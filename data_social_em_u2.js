@@ -772,7 +772,238 @@ const SOCIAL_EM_UNIT_2_DATA = {
           diagramCaption: "India Map: Major River Systems of India (Indus, Ganga, Brahmaputra, Narmada, Tapti, Mahanadi, Godavari, Krishna, Kaveri)"
         }
       ]
+    },
+    {
+      id: "sec_soc_em_2_extra",
+      title: "Additional Practice Questions (SSLC Public Exam High-Yield Q&A)",
+      author: "Geography Unit 1: India - Location, Relief and Drainage - Additional Practice Guide",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_2_extra_1m_1",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Which latitude divides India into almost two equal halves?",
+          options: ["a) Tropic of Capricorn (23°30' S)","b) Tropic of Cancer (23°30' N)","c) Equator (0°)","d) Arctic Circle (66°30' N)"],
+          ans: `<div style="line-height:1.8;">Answer: <b>b) Tropic of Cancer (23°30' N)</b>.<br>The Tropic of Cancer (23°30' N) passes through the middle of India, dividing the country into two almost equal halves: the northern subtropical zone and the southern tropical zone.</div>`,
+          explanation: "The Tropic of Cancer (23°30' N) divides India into two equal halves.",
+          audioScript: "Question: Which latitude divides India into almost two equal halves? Answer: Tropic of Cancer, 23 degrees 30 minutes North."
+        },
+        {
+          id: "soc_em_2_extra_1m_2",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the southernmost point of mainland India?",
+          options: ["a) Indira Point","b) Kanniyakumari (Cape Comorin)","c) Rameswaram","d) Point Calimere"],
+          ans: `<div style="line-height:1.8;">Answer: <b>b) Kanniyakumari (Cape Comorin)</b>.<br>The southernmost point of mainland India is Cape Comorin (Kanniyakumari) at 8°4' N latitude. (Note: The southernmost point of the Indian Union as a whole is Indira Point in Great Nicobar Island).</div>`,
+          explanation: "Kanniyakumari is the southernmost tip of mainland India.",
+          audioScript: "Question: What is the southernmost point of mainland India? Answer: Kanniyakumari, Cape Comorin."
+        },
+        {
+          id: "soc_em_2_extra_1m_3",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Which longitude is taken as the Standard Meridian of India?",
+          options: ["a) 80°30′ E","b) 82°30′ E","c) 84°30′ E","d) 88°30′ E"],
+          ans: `<div style="line-height:1.8;">Answer: <b>b) 82°30′ E</b>.<br>The 82°30′ E longitude passing near Mirzapur (Prayagraj, Uttar Pradesh) is accepted as the Standard Meridian of India for calculating Indian Standard Time (IST).</div>`,
+          explanation: "82°30' E is the Standard Meridian of India.",
+          audioScript: "Question: Which longitude is taken as the Standard Meridian of India? Answer: 82 degrees 30 minutes East longitude."
+        },
+        {
+          id: "soc_em_2_extra_1m_4",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Which water body separates India and Sri Lanka?",
+          options: ["a) Palk Strait and Gulf of Mannar","b) Ten Degree Channel","c) Duncan Passage","d) Malacca Strait"],
+          ans: `<div style="line-height:1.8;">Answer: <b>a) Palk Strait and Gulf of Mannar</b>.<br>A narrow and shallow sea known as Palk Strait and Gulf of Mannar separates India from Sri Lanka.</div>`,
+          explanation: "Palk Strait separates India and Sri Lanka.",
+          audioScript: "Question: Which water body separates India and Sri Lanka? Answer: Palk Strait and Gulf of Mannar."
+        },
+        {
+          id: "soc_em_2_extra_1m_5",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Which island group of India lies in the Arabian Sea?",
+          options: ["a) Andaman and Nicobar Islands","b) Lakshadweep Islands","c) Maldives","d) Sri Lanka"],
+          ans: `<div style="line-height:1.8;">Answer: <b>b) Lakshadweep Islands</b>.<br>The Lakshadweep Islands are a cluster of coral islands located in the Arabian Sea off the Malabar coast of Kerala.</div>`,
+          explanation: "Lakshadweep Islands are located in the Arabian Sea.",
+          audioScript: "Question: Which island group of India lies in the Arabian Sea? Answer: Lakshadweep Islands."
+        },
+        {
+          id: "soc_em_2_extra_2m_1",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Why is India called a subcontinent?",
+          ans: `<div style="line-height:1.8;">
+        <b>India as a Subcontinent:</b><br>
+        • India, along with its neighbouring nations (Pakistan, Nepal, Bhutan, Bangladesh, and Sri Lanka), forms a distinct and unified geographical entity in South Asia.<br>
+        • It is endowed with diverse physical relief features including high mountain barriers, vast fertile river plains, elevated plateaus, arid deserts, and long coastal belts.<br>
+        • It possesses continental diversity in climatic patterns, natural vegetation, wildlife, ethnic groups, languages, and cultural heritage.
+      </div>`,
+          explanation: "India has massive size, diverse relief, varied climate, and rich cultural identity comparable to a continent.",
+          audioScript: "Question: Why is India called a subcontinent? Answer: India is a large landmass with distinct geographical features including mountains, plateaus, plains, deserts and coastal regions, possessing distinct geographical and cultural identity."
+        },
+        {
+          id: "soc_em_2_extra_2m_2",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the importance of the Standard Meridian of India?",
+          ans: `<div style="line-height:1.8;">
+        <b>Importance of the Standard Meridian (82°30′ E):</b><br>
+        • India spans across roughly 30° of longitude (68°7′ E to 97°25′ E), creating a local time difference of almost 2 hours between Arunachal Pradesh in the east and Gujarat in the west.<br>
+        • To avoid utter confusion in railway timetables, air services, television/radio broadcasts, and administrative schedules, the central meridian of 82°30′ E (passing near Mirzapur, UP) was selected as the uniform <b>Indian Standard Time (IST)</b>.<br>
+        • Indian Standard Time is exactly <b>5 hours 30 minutes ahead</b> of Greenwich Mean Time (GMT + 5:30).
+      </div>`,
+          explanation: "Standard Meridian ensures a single uniform time across the nation and eliminates 2-hour regional discrepancies.",
+          audioScript: "Question: What is the importance of the Standard Meridian of India? Answer: It provides a uniform time throughout the country, preventing confusion across wide longitudes, and is 5 hours 30 minutes ahead of GMT."
+        },
+        {
+          id: "soc_em_2_extra_2m_3",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the geographical advantages of India's location.",
+          ans: `<div style="line-height:1.8;">
+        <b>Geographical Advantages of India's Location:</b><br>
+        1. <b>Central Location in the Indian Ocean:</b> India occupies an enviable south-central location at the head of the Indian Ocean between the East and the West.<br>
+        2. <b>International Maritime Routes:</b> Trans-Indian Ocean trade routes connecting developed European and African markets with developing East Asian markets pass right along India's coast.<br>
+        3. <b>Trade & Cultural Contacts:</b> The projecting Deccan Peninsula enables close maritime connectivity with West Asia, Africa, and Europe from the western seaboard, and Southeast Asia, China, and Japan from the eastern seaboard.
+      </div>`,
+          explanation: "Central position in the Indian Ocean connects trade and cultural routes between East and West.",
+          audioScript: "Question: Explain the geographical advantages of India's location. Answer: India occupies a central position in the Indian Ocean, connecting east and west through maritime routes and promoting trade and cultural exchange."
+        },
+        {
+          id: "soc_em_2_extra_2m_4",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Name the major physical divisions of India.",
+          ans: `<div style="line-height:1.8;">
+        <b>Major Physical Divisions of India:</b><br>
+        1. <b>The Northern Mountains</b> (The Himalayas)<br>
+        2. <b>The Northern Great Plains</b> (Indus, Ganga, Brahmaputra basins)<br>
+        3. <b>The Peninsular Plateau</b> (Central Highlands and Deccan Plateau)<br>
+        4. <b>The Indian Desert</b> (Thar Desert)<br>
+        5. <b>The Coastal Plains</b> (Western and Eastern Coastal Plains)<br>
+        6. <b>The Islands</b> (Andaman and Nicobar Islands & Lakshadweep Islands)
+      </div>`,
+          explanation: "Himalayas, Northern Plains, Peninsular Plateau, Thar Desert, Coastal Plains, and Islands.",
+          audioScript: "Question: Name the major physical divisions of India. Answer: 1. The Himalayan Mountains, 2. The Northern Plains, 3. The Peninsular Plateau, 4. The Indian Desert, 5. The Coastal Plains, 6. The Islands."
+        },
+        {
+          id: "soc_em_2_extra_5m_1",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "5m",
+          mark: "5 Marks (Detailed)",
+          examYear: "2025/2026",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of India's geographical location.",
+          ans: `<div style="line-height:1.8;">
+        <b>Importance of India's Geographical Location:</b><br><br>
+        <b>1. Hemispheric & Continental Prominence:</b><br>
+        • India is located completely in the Northern and Eastern Hemispheres, occupying the central position in South Asia.<br>
+        • It forms an organic geographic link between the civilizations of West Asia, Africa, Europe, and the Orient.<br><br>
+        <b>2. Mastery of the Indian Ocean:</b><br>
+        • India commands the longest coastline on the Indian Ocean. No other littoral country possesses such an extensive and strategically positioned maritime frontage, which led to the ocean being named after India.<br><br>
+        <b>3. International Trade & Maritime Corridors:</b><br>
+        • Critical sea lines of communication linking the North Atlantic via the Suez Canal and the Pacific via the Strait of Malacca converge around the Indian peninsula.<br>
+        • This location supports global merchandise trade, oil transport, and robust commercial linkages.<br><br>
+        <b>4. Natural Climatic Barrier & Agricultural Prosperity:</b><br>
+        • The great northern mountain wall of the Himalayas prevents cold polar winds from entering the subcontinent and forces moisture-bearing Southwest Monsoon winds to shed rainfall across India, nurturing its agrarian base.<br><br>
+        <b>5. Historical & Cultural Conduit:</b><br>
+        • The mountain passes (like Khyber, Bolan) and ocean routes facilitated the spread of Indian philosophy, mathematics, epics (Ramayana, Mahabharata), and spices worldwide, while welcoming diverse cultural influences.
+      </div>`,
+          detailedSolution: {
+            step1: "Strategic hemispheric position and undisputed command of the Indian Ocean with extensive coastline",
+            step2: "Critical hub along international maritime trade routes connecting East Asia, Africa, and Europe",
+            step3: "Climatic role of the Himalayas and historical role as a conduit for trade, culture, and ideas"
+          },
+          mistake_warning: `🎯 Key Exam Tip:
+• Mention the central position in the Indian Ocean and connection to Suez and Malacca trade routes.
+• Highlight the role of the Himalayas as a natural barrier and climate modifier.`,
+          explanation: "India's central position in the Indian Ocean provides immense maritime trade advantages, climatic protection, and cultural synthesis.",
+          audioScript: "Question: Explain the importance of India's geographical location. Answer: India occupies a central position in the Indian Ocean, connecting Europe, Africa and Asia with Southeast Asia. It controls important trade routes, possesses natural mountain barriers, and has fostered trade and cultural relations."
+        },
+        {
+          id: "soc_em_2_extra_2m_5",
+          subSectionId: "sec_soc_em_2_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Calculate the local time difference between the westernmost point in Gujarat and the easternmost point in Arunachal Pradesh.",
+          ans: `<div style="line-height:1.8;">
+        <b>Time Calculation:</b><br>
+        • Longitudinal extent of India: <b>68°7′ E (Gujarat) to 97°25′ E (Arunachal Pradesh)</b>.<br>
+        • Longitudinal difference = 97°25′ - 68°7′ ≈ <b>29°18′ (approx. 30°)</b>.<br>
+        • The earth rotates 1° of longitude in <b>4 minutes</b>.<br>
+        • Time difference = 30° × 4 minutes = <b>120 minutes = 2 hours</b>.<br>
+        • Hence, the sun rises approximately <b>2 hours earlier</b> in Arunachal Pradesh compared to Gujarat.
+      </div>`,
+          explanation: "Earth takes 4 minutes per degree of longitude, so a 30-degree span creates a 120-minute (2-hour) difference.",
+          audioScript: "Question: Calculate the local time difference between Gujarat and Arunachal Pradesh. Answer: The longitudinal difference is roughly 30 degrees. Since the earth takes 4 minutes per degree, the time difference is 120 minutes, or 2 hours."
+        }
+      ]
     }
+
   ]
 };
 

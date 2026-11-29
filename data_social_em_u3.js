@@ -226,6 +226,246 @@ const SOCIAL_EM_UNIT_3_DATA = {
           diagramCaption: "India Map: Key Constitutional and Judicial Landmarks of India"
         }
       ]
+    },
+    {
+      id: "sec_soc_em_3_extra",
+      title: "Additional Practice Questions (SSLC Public Exam High-Yield Q&A)",
+      author: "Civics Unit 1: Indian Constitution - Additional Practice Guide",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_3_extra_1m_1",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who was the Chairman of the Drafting Committee of the Indian Constitution?",
+          options: ["a) Dr. Rajendra Prasad","b) Dr. B. R. Ambedkar","c) Jawaharlal Nehru","d) Sardar Vallabhbhai Patel"],
+          ans: `<div style="line-height:1.8;">Answer: <b>b) Dr. B. R. Ambedkar</b>.<br>Dr. B. R. Ambedkar served as the Chairman of the Drafting Committee and is celebrated as the Chief Architect and 'Father of the Constitution of India'.</div>`,
+          explanation: "Dr. B. R. Ambedkar chaired the Drafting Committee.",
+          audioScript: "Question: Who was the Chairman of the Drafting Committee of the Indian Constitution? Answer: Dr. B. R. Ambedkar."
+        },
+        {
+          id: "soc_em_3_extra_1m_2",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "When was the Constitution of India adopted by the Constituent Assembly?",
+          options: ["a) 15 August 1947","b) 26 November 1949","c) 26 January 1950","d) 9 December 1946"],
+          ans: `<div style="line-height:1.8;">Answer: <b>b) 26 November 1949</b>.<br>The Constituent Assembly adopted the Constitution on 26 November 1949 (observed annually as Constitution Day / Samvidhan Diwas).</div>`,
+          explanation: "The Constitution was adopted on 26 November 1949.",
+          audioScript: "Question: When was the Indian Constitution adopted? Answer: 26 November 1949."
+        },
+        {
+          id: "soc_em_3_extra_1m_3",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "When did the Indian Constitution come into force?",
+          options: ["a) 26 January 1950","b) 26 November 1949","c) 15 August 1947","d) 30 January 1948"],
+          ans: `<div style="line-height:1.8;">Answer: <b>a) 26 January 1950</b>.<br>The Constitution came into force on 26 January 1950, commemorated throughout the country as <b>Republic Day</b>.</div>`,
+          explanation: "The Constitution came into force on 26 January 1950.",
+          audioScript: "Question: When did the Indian Constitution come into force? Answer: 26 January 1950."
+        },
+        {
+          id: "soc_em_3_extra_1m_4",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who was elected as the permanent President of the Constituent Assembly?",
+          options: ["a) Dr. Sachchidananda Sinha","b) Dr. Rajendra Prasad","c) Dr. B. R. Ambedkar","d) C. Rajagopalachari"],
+          ans: `<div style="line-height:1.8;">Answer: <b>b) Dr. Rajendra Prasad</b>.<br>Dr. Rajendra Prasad was elected as the permanent President of the Constituent Assembly, while Dr. Sachchidananda Sinha was the temporary president during its opening session.</div>`,
+          explanation: "Dr. Rajendra Prasad was the permanent President of the Constituent Assembly.",
+          audioScript: "Question: Who was the President of the Constituent Assembly? Answer: Dr. Rajendra Prasad."
+        },
+        {
+          id: "soc_em_3_extra_1m_5",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Which Part of the Indian Constitution contains the Fundamental Rights?",
+          options: ["a) Part II","b) Part III","c) Part IV","d) Part IV-A"],
+          ans: `<div style="line-height:1.8;">Answer: <b>b) Part III</b>.<br>Part III of the Constitution (Articles 12 to 35) embodies the Fundamental Rights, famously termed the <b>Magna Carta of India</b>.</div>`,
+          explanation: "Part III covers Fundamental Rights (Articles 12 to 35).",
+          audioScript: "Question: Which part of the Constitution contains Fundamental Rights? Answer: Part III."
+        },
+        {
+          id: "soc_em_3_extra_2m_1",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is a Constitution?",
+          ans: `<div style="line-height:1.8;">
+        <b>Constitution:</b><br>
+        • A Constitution is the supreme fundamental legal document of a country that establishes the basic principles, rules, and laws by which the state is governed.<br>
+        • It defines the powers and functions of the three organs of government (Legislature, Executive, and Judiciary) and regulates their relationship with the citizens by guaranteeing rights and imposing duties.
+      </div>`,
+          explanation: "Supreme law defining state structure, governance principles, and citizen rights.",
+          audioScript: "Question: What is a Constitution? Answer: A Constitution is a set of fundamental rules and principles governing a country, defining the powers of government and the rights and duties of citizens."
+        },
+        {
+          id: "soc_em_3_extra_2m_2",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is meant by secularism?",
+          ans: `<div style="line-height:1.8;">
+        <b>Secularism:</b><br>
+        • Secularism means that the state does not recognise any religion as the official state religion.<br>
+        • The government treats all religions equally and gives equal respect and protection to all faiths.<br>
+        • Every citizen has complete freedom of conscience to profess, practice, and propagate any religion of their choice without state interference or discrimination.
+      </div>`,
+          explanation: "State has no official religion and treats all religions equally.",
+          audioScript: "Question: What is meant by secularism? Answer: Secularism means that the state does not have an official religion, all religions are treated equally, and people have freedom to follow their religion."
+        },
+        {
+          id: "soc_em_3_extra_2m_3",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write any three important features of the Indian Constitution.",
+          ans: `<div style="line-height:1.8;">
+        <b>Important Features of the Indian Constitution:</b><br>
+        1. <b>Sovereign, Socialist, Secular, Democratic Republic:</b> Establishes India as a free, democratic republic where ultimate sovereignty rests with the people.<br>
+        2. <b>Lengthiest Written Constitution:</b> It is the most comprehensive written constitution in the world, combining rigidity with constitutional flexibility.<br>
+        3. <b>Parliamentary Form of Government & Fundamental Rights:</b> Adopts a Westminster parliamentary cabinet system and guarantees justiciable Fundamental Rights with an independent judiciary.
+      </div>`,
+          explanation: "Comprehensive written text, sovereign secular democracy, parliamentary system, and fundamental rights.",
+          audioScript: "Question: Write any three important features of the Indian Constitution. Answer: 1. It establishes a sovereign, socialist, secular and democratic republic. 2. It provides Fundamental Rights to citizens. 3. It establishes a parliamentary form of government."
+        },
+        {
+          id: "soc_em_3_extra_2m_4",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What are Fundamental Duties?",
+          ans: `<div style="line-height:1.8;">
+        <b>Fundamental Duties:</b><br>
+        • Fundamental Duties are the moral and civic obligations expected from every Indian citizen towards the motherland, inspired by the Constitution of the former USSR.<br>
+        • They were inserted into <b>Part IV-A (Article 51A)</b> by the 42nd Constitutional Amendment Act of 1976 based on the Swaran Singh Committee recommendations.<br>
+        • They promote patriotism, protect national unity and sovereignty, safeguard public property, and preserve our rich composite heritage (total 11 duties).
+      </div>`,
+          explanation: "Moral duties under Article 51A promoting patriotism, unity, and constitutional discipline.",
+          audioScript: "Question: What are Fundamental Duties? Answer: Fundamental Duties are the moral obligations of citizens towards the nation. They promote patriotism, national unity and discipline, and are mentioned in Article 51A."
+        },
+        {
+          id: "soc_em_3_extra_5m_1",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "5m",
+          mark: "5 Marks (Detailed)",
+          examYear: "2025/2026",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of the Preamble to the Indian Constitution.",
+          ans: `<div style="line-height:1.8;">
+        <b>Importance of the Preamble to the Indian Constitution:</b><br><br>
+        The term 'Preamble' refers to the preface or introduction to the Constitution. Drafted on the basis of Jawaharlal Nehru's 'Objective Resolution', it is hailed as the <b>'Key to the Constitution'</b>.<br><br>
+        <b>1. Sovereign:</b> India is internally supreme and externally independent; no foreign power can dictate its governance or territorial integrity.<br><br>
+        <b>2. Socialist:</b> The state strives to eliminate socio-economic inequality, eradicate poverty, and ensure that national resources are utilized for collective welfare.<br><br>
+        <b>3. Secular:</b> The state has no official religion; all faiths are accorded equal respect, protection, and freedom of worship.<br><br>
+        <b>4. Democratic Republic:</b> The government derives authority from the people through universal adult franchise, and the Head of State (the President) is elected, not hereditary.<br><br>
+        <b>5. Four Great Guarantees:</b><br>
+        • <b>Justice:</b> Social, economic, and political justice for every citizen.<br>
+        • <b>Liberty:</b> Freedom of thought, expression, belief, faith, and worship.<br>
+        • <b>Equality:</b> Equality of status and opportunity before the law.<br>
+        • <b>Fraternity:</b> Promoting brotherhood among all citizens, assuring individual dignity and the unity and integrity of the nation.
+      </div>`,
+          detailedSolution: {
+            step1: "Definition and origin of Preamble as the keynote and guiding preface to the Constitution",
+            step2: "Five political characteristics: Sovereign, Socialist, Secular, Democratic, and Republic",
+            step3: "Four noble goals: Justice, Liberty, Equality, and Fraternity securing national integrity"
+          },
+          mistake_warning: `🎯 Key Exam Tip:
+• State the five opening terms in exact sequence: SOVEREIGN, SOCIALIST, SECULAR, DEMOCRATIC, REPUBLIC.
+• Clearly explain the four ideals: JUSTICE, LIBERTY, EQUALITY, FRATERNITY.`,
+          explanation: "The Preamble is the guiding light and soul of the Constitution, setting forth its supreme ideals.",
+          audioScript: "Question: Explain the importance of the Preamble to the Indian Constitution. Answer: The Preamble is the introductory statement of the Constitution. It declares India to be Sovereign, Socialist, Secular, Democratic Republic, and assures Justice, Liberty, Equality and Fraternity to all citizens."
+        },
+        {
+          id: "soc_em_3_extra_2m_5",
+          subSectionId: "sec_soc_em_3_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Distinguish between Fundamental Rights and Directive Principles of State Policy (DPSP).",
+          ans: `<div style="line-height:1.8;">
+        <b>Difference between Fundamental Rights and Directive Principles:</b><br><br>
+        <table style="width:100%; border-collapse:collapse; margin-top:6px;">
+          <tr style="background:#f1f5f9; border-bottom:2px solid #cbd5e1;">
+            <th style="padding:6px; text-align:left;">Fundamental Rights</th>
+            <th style="padding:6px; text-align:left;">Directive Principles (DPSP)</th>
+          </tr>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:6px;">Contained in Part III (Articles 12 to 35).</td>
+            <td style="padding:6px;">Contained in Part IV (Articles 36 to 51).</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:6px;">Justiciable (enforceable directly by courts).</td>
+            <td style="padding:6px;">Non-justiciable (moral guidelines for government policy).</td>
+          </tr>
+          <tr>
+            <td style="padding:6px;">Establish political democracy.</td>
+            <td style="padding:6px;">Establish social and economic democracy (Welfare State).</td>
+          </tr>
+        </table>
+      </div>`,
+          explanation: "Fundamental Rights are justiciable civil liberties; Directive Principles are non-justiciable socio-economic policy goals.",
+          audioScript: "Question: Distinguish between Fundamental Rights and Directive Principles. Answer: Fundamental Rights are in Part III and enforceable by courts. Directive Principles are in Part IV and guide government policy for social welfare."
+        }
+      ]
     }
+
   ]
 };
+
+if (typeof window !== 'undefined') { window.SOCIAL_EM_UNIT_3_DATA = SOCIAL_EM_UNIT_3_DATA; }

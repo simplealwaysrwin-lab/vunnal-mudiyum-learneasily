@@ -150,6 +150,254 @@ const SOCIAL_EM_UNIT_4_DATA = {
           diagramCaption: "India Map: Major Economic and Industrial Hubs Driving India's GDP"
         }
       ]
+    },
+    {
+      id: "sec_soc_em_4_extra",
+      title: "Additional Practice Questions (SSLC Public Exam High-Yield Q&A)",
+      author: "Economics Unit 1: Gross Domestic Product and its Growth - Additional Practice Guide",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_4_extra_1m_1",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the full form of GDP?",
+          options: ["a) Gross Domestic Product","b) General Domestic Production","c) Gross Development Profit","d) Government Domestic Price"],
+          ans: `<div style="line-height:1.8;">Answer: <b>a) Gross Domestic Product</b>.<br>GDP stands for Gross Domestic Product, representing the aggregate monetary value of all final goods and services produced within a country's borders in a specific period.</div>`,
+          explanation: "GDP stands for Gross Domestic Product.",
+          audioScript: "Question: What is the full form of GDP? Answer: Gross Domestic Product."
+        },
+        {
+          id: "soc_em_4_extra_1m_2",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Which economic sector includes agriculture, forestry, and fishing?",
+          options: ["a) Primary Sector","b) Secondary Sector","c) Tertiary Sector","d) Quaternary Sector"],
+          ans: `<div style="line-height:1.8;">Answer: <b>a) Primary Sector</b>.<br>The Primary Sector (agricultural sector) directly harvests natural resources and comprises farming, animal husbandry, forestry, mining, and fishing.</div>`,
+          explanation: "Agriculture and fishing belong to the Primary Sector.",
+          audioScript: "Question: Which sector includes agriculture and fishing? Answer: Primary Sector."
+        },
+        {
+          id: "soc_em_4_extra_1m_3",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Which sector includes manufacturing and construction industries?",
+          options: ["a) Primary Sector","b) Secondary Sector","c) Tertiary Sector","d) Public Sector"],
+          ans: `<div style="line-height:1.8;">Answer: <b>b) Secondary Sector</b>.<br>The Secondary Sector (industrial sector) transforms primary raw materials into finished usable commodities through manufacturing and processing.</div>`,
+          explanation: "Manufacturing belongs to the Secondary Sector.",
+          audioScript: "Question: Which sector includes manufacturing industries? Answer: Secondary Sector."
+        },
+        {
+          id: "soc_em_4_extra_1m_4",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Which sector provides intangible services such as banking, insurance, and education?",
+          options: ["a) Primary Sector","b) Secondary Sector","c) Tertiary Sector","d) Unorganized Sector"],
+          ans: `<div style="line-height:1.8;">Answer: <b>c) Tertiary Sector</b>.<br>The Tertiary Sector (services sector) produces vital services including banking, transport, education, health, communication, and information technology.</div>`,
+          explanation: "Banking and education belong to the Tertiary Sector.",
+          audioScript: "Question: Which sector provides services such as banking and education? Answer: Tertiary Sector."
+        },
+        {
+          id: "soc_em_4_extra_1m_5",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is Per Capita Income (PCI)?",
+          options: ["a) Average income per person in a country","b) Total income of rich families","c) Minimum daily wage of a labourer","d) Total tax collected by government"],
+          ans: `<div style="line-height:1.8;">Answer: <b>a) Average income per person in a country</b>.<br>Per Capita Income is obtained by dividing the total National Income by the country's Total Population (<b>PCI = National Income ÷ Population</b>), reflecting living standards.</div>`,
+          explanation: "Per Capita Income = National Income / Total Population.",
+          audioScript: "Question: What is per capita income? Answer: Average income per person, calculated by dividing national income by total population."
+        },
+        {
+          id: "soc_em_4_extra_2m_1",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Define Gross Domestic Product (GDP).",
+          ans: `<div style="line-height:1.8;">
+        <b>Gross Domestic Product (GDP):</b><br>
+        • GDP is the total monetary value of all <b>final goods and services</b> produced within the domestic geographical territory of a country during a particular period of time (normally one year).<br>
+        • <b>Equation: GDP = C + I + G + (X - M)</b><br>
+        (where C = Consumption, I = Investment, G = Government expenditure, X - M = Net Exports).
+      </div>`,
+          explanation: "Total market value of all final goods and services produced domestically within a year.",
+          audioScript: "Question: Define GDP. Answer: GDP is the total monetary value of all final goods and services produced within the domestic territory of a country during a particular period, usually one year."
+        },
+        {
+          id: "soc_em_4_extra_2m_2",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Differentiate between economic growth and economic development.",
+          ans: `<div style="line-height:1.8;">
+        <b>Economic Growth vs Economic Development:</b><br><br>
+        <table style="width:100%; border-collapse:collapse; margin-top:6px;">
+          <tr style="background:#f1f5f9; border-bottom:2px solid #cbd5e1;">
+            <th style="padding:6px; text-align:left;">Economic Growth</th>
+            <th style="padding:6px; text-align:left;">Economic Development</th>
+          </tr>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:6px;">Increase in real national output and national income over time.</td>
+            <td style="padding:6px;">Progress in standard of living, reduction in poverty, and better health/literacy.</td>
+          </tr>
+          <tr>
+            <td style="padding:6px;">Primarily a quantitative measure (GDP/GNP).</td>
+            <td style="padding:6px;">Both quantitative and qualitative measure (Human Development Index - HDI).</td>
+          </tr>
+        </table>
+      </div>`,
+          explanation: "Growth is quantitative output rise; development is qualitative socio-economic progress and well-being.",
+          audioScript: "Question: Differentiate between economic growth and economic development. Answer: Economic growth is the increase in real national output and is mainly quantitative. Economic development is improvement in overall human well-being and is both quantitative and qualitative."
+        },
+        {
+          id: "soc_em_4_extra_2m_3",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the three sectors of the economy.",
+          ans: `<div style="line-height:1.8;">
+        <b>Three Major Sectors of the Economy:</b><br>
+        1. <b>Primary Sector (Agriculture):</b> Extracts and gathers raw products directly from nature (farming, animal husbandry, fishing, mining, forestry). Employs the largest workforce in India.<br>
+        2. <b>Secondary Sector (Manufacturing & Industry):</b> Processes raw materials into finished consumer and capital goods using machines and technology (textiles, steel, automobiles, electronics, construction).<br>
+        3. <b>Tertiary Sector (Services):</b> Provides essential services that support society and industry (banking, education, transport, healthcare, IT). Generates more than 53% of India's GDP.
+      </div>`,
+          explanation: "Primary (nature), Secondary (processing/factories), Tertiary (services).",
+          audioScript: "Question: Explain the three sectors of the economy. Answer: Primary Sector includes agriculture and mining. Secondary Sector includes manufacturing and construction. Tertiary Sector includes services like banking, transport, and education."
+        },
+        {
+          id: "soc_em_4_extra_2m_4",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What are the limitations of GDP as a measure of welfare?",
+          ans: `<div style="line-height:1.8;">
+        <b>Limitations of GDP as a Measure of Welfare:</b><br>
+        1. <b>Ignores Income Distribution:</b> A high GDP does not show whether national wealth is shared equitably among citizens or accumulated by a tiny wealthy elite.<br>
+        2. <b>Excludes Non-Market Services:</b> Productive unpaid household work (housewives' labour, childcare, eldercare) is left uncounted in GDP.<br>
+        3. <b>Neglects Environmental Damage:</b> GDP counts industrial production as positive output but ignores negative costs like severe pollution, deforestation, and resource depletion.
+      </div>`,
+          explanation: "GDP ignores income equity, unpaid domestic work, and environmental costs.",
+          audioScript: "Question: What are the limitations of GDP as a measure of welfare? Answer: GDP does not show income distribution, does not measure unpaid household work, and does not account for environmental degradation."
+        },
+        {
+          id: "soc_em_4_extra_5m_1",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "5m",
+          mark: "5 Marks (Detailed)",
+          examYear: "2025/2026",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of GDP in measuring economic growth.",
+          ans: `<div style="line-height:1.8;">
+        <b>Importance of GDP in Measuring Economic Growth:</b><br><br>
+        <b>1. Comprehensive Macroeconomic Indicator:</b><br>
+        • GDP measures the total market value of all final goods and services produced within the country, serving as the benchmark barometer of economic size and health.<br><br>
+        <b>2. Evaluating Productive Performance:</b><br>
+        • It helps evaluate how effectively the nation's natural resources, industrial machinery, and labour force are employed in wealth generation.<br><br>
+        <b>3. Year-on-Year Growth & Trend Comparison:</b><br>
+        • Tracking Real GDP over consecutive quarters and years enables calculation of national growth rates, indicating whether the economy is expanding or entering recession.<br><br>
+        <b>4. Framework for Government Policy Formulation:</b><br>
+        • GDP trends assist central and state governments in framing fiscal policies (tax rates, infrastructure spending, poverty alleviation) and monetary policies (interest rates, money supply).<br><br>
+        <b>5. Understanding Sectoral Transformation:</b><br>
+        • By decomposing GDP into Primary (Agriculture), Secondary (Industry), and Tertiary (Services) contributions, policymakers detect structural shifts from farm-dependent to modern service/industrial economies.
+      </div>`,
+          detailedSolution: {
+            step1: "Primary barometer of national economic output and productive strength",
+            step2: "Facilitates multi-year growth comparisons and international performance ranking",
+            step3: "Essential guide for macroeconomic fiscal/monetary policies and sectoral planning"
+          },
+          mistake_warning: `🎯 Key Exam Tip:
+• Detail: 1. Total Output Barometer, 2. Performance Tracking, 3. Comparative Growth, 4. Policy Planning, 5. Sectoral Composition.
+• Highlight that the Services (Tertiary) sector contributes over 53% of India's GDP.`,
+          explanation: "GDP tracks overall national output, sectoral trends, economic health, and guides economic policy.",
+          audioScript: "Question: Explain the importance of GDP in measuring economic growth. Answer: GDP measures total output, tracks national performance, allows comparison between years, guides government policy, and identifies sectoral contributions."
+        },
+        {
+          id: "soc_em_4_extra_2m_5",
+          subSectionId: "sec_soc_em_4_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examYear: "2025/2026",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Differentiate between Nominal GDP and Real GDP.",
+          ans: `<div style="line-height:1.8;">
+        <b>Difference between Nominal GDP and Real GDP:</b><br><br>
+        <table style="width:100%; border-collapse:collapse; margin-top:6px;">
+          <tr style="background:#f1f5f9; border-bottom:2px solid #cbd5e1;">
+            <th style="padding:6px; text-align:left;">Nominal GDP</th>
+            <th style="padding:6px; text-align:left;">Real GDP</th>
+          </tr>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:6px;">Calculated using current market prices of the same year.</td>
+            <td style="padding:6px;">Calculated using constant base-year prices.</td>
+          </tr>
+          <tr>
+            <td style="padding:6px;">Influenced by price changes and inflation.</td>
+            <td style="padding:6px;">Adjusted for inflation; reflects genuine physical output growth.</td>
+          </tr>
+        </table>
+      </div>`,
+          explanation: "Nominal GDP is evaluated at current market prices; Real GDP is inflation-adjusted at constant base-year prices.",
+          audioScript: "Question: Differentiate between Nominal GDP and Real GDP. Answer: Nominal GDP is measured at current market prices including inflation. Real GDP is measured at constant base-year prices and reflects actual output growth."
+        }
+      ]
     }
+
   ]
 };
+
+if (typeof window !== 'undefined') { window.SOCIAL_EM_UNIT_4_DATA = SOCIAL_EM_UNIT_4_DATA; }

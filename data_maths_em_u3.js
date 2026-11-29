@@ -1116,8 +1116,8 @@ const MATHS_EM_UNIT_3_DATA = {
                     </div>
                   </div>
                 `,
-                audioScriptEn: "Now children, look at the factor pairs table of 54. We need product 54 and sum 15. 1 into 54 gives sum 55, no. 2 into 27 gives sum 29, no. 3 into 18 gives sum 21, no. But 6 into 9 gives 54, and 6 plus 9 is 15! Yes! We have found our correct pair: 6 and 9.",
-                audioScriptTa: "குழந்தைகளே, கரும்பலகையில் உள்ள காரணிகள் அட்டவணையைப் பாருங்கள். 54-ன் காரணிகள்: 1 பெருக்கல் 54, கூடுதல் 55 இல்லை. 2 பெருக்கல் 27, கூடுதல் 29 இல்லை. 3 பெருக்கல் 18, கூடுதல் 21 இல்லை. ஆனால் 6 பெருக்கல் 9 சமம் 54, மற்றும் 6 கூட்டல் 9 சமம் 15! ஆம்! நமக்குத் தேவையான எண்கள் 6 மற்றும் 9 கிடைத்துவிட்டது!"
+                audioScriptEn: "Now children, look at the factor pairs table of 54. We need two conditions: when we multiply, it must give 54, and when we add, it must give 15. Let us check each pair slowly. 1 times 54 gives 54. But 1 plus 54 gives 55. That does not give 15. 2 times 27 gives 54. But 2 plus 27 gives 29. That does not give 15. 3 times 18 gives 54. But 3 plus 18 gives 21. That does not give 15 either. Now look at 6 and 9: 6 times 9 gives 54. And 6 plus 9 gives 15! Yes, exactly 15! We have found our two numbers: 6 and 9.",
+                audioScriptTa: "குழந்தைகளே, கரும்பலகையில் உள்ள காரணிகள் அட்டவணையைப் பாருங்கள். நமக்கு இரண்டு நிபந்தனைகள்: பெருக்கினால் 54 வர வேண்டும், கூட்டினால் 15 வர வேண்டும். ஒவ்வொரு ஜோடியாகப் பார்ப்போம். 1 பெருக்கல் 54 தரும் 54. ஆனால் 1 கூட்டல் 54 தரும் 55, இது 15 இல்லை. 2 பெருக்கல் 27 தரும் 54. ஆனால் 2 கூட்டல் 27 தரும் 29, இதுவும் 15 இல்லை. 3 பெருக்கல் 18 தரும் 54. ஆனால் 3 கூட்டல் 18 தரும் 21, இதுவும் 15 இல்லை. இப்போது 6 மற்றும் 9-ஐப் பாருங்கள்: 6 பெருக்கல் 9 தரும் 54, மற்றும் 6 கூட்டல் 9 தரும் 15! ஆம்! மிகச் சரியாக 15 கிடைத்துவிட்டது! நமது இரண்டு எண்கள் 6 மற்றும் 9 ஆகும்!"
               },
               {
                 stepNum: 5,

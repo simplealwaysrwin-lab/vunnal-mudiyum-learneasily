@@ -918,7 +918,7 @@ const MATHS_TM_UNIT_3_DATA = {
           </div>`,
           audioScript: "இருபடிச் சமன்பாடு 2x squared minus 7x plus 3 சமம் 0. நடு உறுப்பைப் பிரிக்க: 2x squared minus 6x minus x plus 3 சமம் 0. காரணிப்படுத்தினால் 2x minus 1 பெருக்கல் x minus 3 சமம் 0. எனவே x சமம் 1 கீழ் 2 அல்லது x சமம் 3. தீர்வு x சமம் அரை மற்றும் 3."
         },
-        {
+                {
           id: "m_tm_u3_add_q3",
           type: "5m",
           mark: "5 மதிப்பெண் | கூடுதல் பயிற்சி வினா",
@@ -926,235 +926,346 @@ const MATHS_TM_UNIT_3_DATA = {
           isAdditionalPractice: true,
           subSectionId: "sec_math_tm_u3_add_practice",
           blackboard: {
-            title: "இருபடிச் சமன்பாட்டைப் பயன்படுத்தி இரு எண்களைக் காணுதல்",
-            engTitle: "Finding Two Numbers Using Quadratic Equation",
+            title: "இரு எண்களைக் காணுதல் (ஆசிரியர் நேரடி கற்பித்தல்)",
+            engTitle: "Finding Two Numbers (Step-by-Step Teacher Masterclass)",
             steps: [
               {
                 stepNum: 1,
-                badge: "① மாறிகளை அமைத்தல்",
-                badgeEn: "① Assign Variables",
+                badge: "① வினாவைப் புரிந்துகொள்ளுதல் & சமன்பாடுகள்",
+                badgeEn: "① Understand Problem & Form Equations",
                 chalkHtml: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 1: மாறிகளை அமைத்தல்</div>
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 1: வினாவைப் புரிந்துகொண்டு மாறிகளை அமைத்தல்</div>
                   <div class="bb-box-cyan">
-                    <div class="bb-box-title" style="color:#67e8f9;">ஊகம்:</div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:6px 0;">
-                      தேவையான இரு எண்கள் <b style="color:#fde047;">x</b> மற்றும் <b style="color:#67e8f9;">y</b> என்க.
-                    </div>
+                    <div class="bb-box-title" style="color:#67e8f9;">கருத்துப் புரிதல்:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• <b>கூடுதல்</b> = கூட்டுவது (+) &nbsp;➔&nbsp; கூட்டினால் <b>15</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• <b>பெருக்கற்பலன்</b> = பெருக்குவது (×) &nbsp;➔&nbsp; பெருக்கினால் <b>54</b></div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">தேவையான இரு எண்கள் x மற்றும் y என்க:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">1. x + y = 15 &nbsp;...(கூடுதல்)</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:4px;">2. xy = 54 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...(பெருக்கற்பலன்)</div>
                   </div>
                 `,
                 chalkHtmlEn: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Assign Unknown Variables</div>
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand Problem & Assign Variables</div>
                   <div class="bb-box-cyan">
-                    <div class="bb-box-title" style="color:#67e8f9;">Assumption:</div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:6px 0;">
-                      Let the two unknown numbers be <b style="color:#fde047;">x</b> and <b style="color:#67e8f9;">y</b>.
-                    </div>
+                    <div class="bb-box-title" style="color:#67e8f9;">Concept Breakdown:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• <b>Sum</b> = Addition (+) &nbsp;➔&nbsp; When added, gives <b>15</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• <b>Product</b> = Multiplication (×) &nbsp;➔&nbsp; When multiplied, gives <b>54</b></div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Let the two numbers be x and y:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">1. x + y = 15 &nbsp;...(Sum)</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:4px;">2. xy = 54 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...(Product)</div>
                   </div>
                 `,
-                audioScriptEn: "Step 1. First, let us assign variables for the two unknown numbers. Let the two numbers be x and y.",
-                audioScriptTa: "படி 1. முதலில், தேவையான தெரியாத இரு எண்களை x மற்றும் y என அமைத்துக் கொள்வோம்."
+                audioScriptEn: "Hello children! First, let us understand what the question says. The sum of two numbers is 15. Sum means addition! So, when we add the two numbers, we get 15. The product of two numbers is 54. Product means multiplication. Now, let us assume the first number as x and the second number as y. Look at the blackboard: x plus y equal to 15 is our first equation, and xy equal to 54 is our second equation.",
+                audioScriptTa: "வணக்கம் குழந்தைகளே! இரு எண்களின் கூடுதல் 15, பெருக்கற்பலன் 54. கூடுதல் என்றால் கூட்டுவது, பெருக்கற்பலன் என்றால் பெருக்குவது! முதல் எண்ணை x என்றும் இரண்டாம் எண்ணை y என்றும் கொள்வோம். கூடுதல் 15 என்பதால் x கூட்டல் y சமம் 15, பெருக்கற்பலன் 54 என்பதால் xy சமம் 54."
               },
               {
                 stepNum: 2,
-                badge: "② சமன்பாடுகளை அமைத்தல்",
-                badgeEn: "② Form Equations",
+                badge: "② y-ஐ x-ல் மாற்றுதல்",
+                badgeEn: "② Make y the Subject",
                 chalkHtml: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 2: கொடுக்கப்பட்ட நிபந்தனைகளிலிருந்து சமன்பாடுகள்</div>
-                  <div class="bb-box-yellow">
-                    <div class="bb-box-title" style="color:#fde047;">நிபந்தனை 1 (கூடுதல்):</div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:4px 0;">
-                      x + y = 15 &nbsp;...(1)
-                    </div>
-                  </div>
-                  <div class="bb-box-cyan" style="margin-top:10px;">
-                    <div class="bb-box-title" style="color:#67e8f9;">நிபந்தனை 2 (பெருக்கற்பலன்):</div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:4px 0;">
-                      xy = 54 &nbsp;...(2)
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 2: ஒரு மாறியை மற்றொன்றில் அமைத்தல்</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">சமன்பாடு (1)-லிருந்து: &nbsp;x + y = 15</div>
+                    <div class="bb-line" style="font-size:15px; color:#93c5fd; margin-top:6px;">x-ஐ சமக்குறிக்கு வலது பக்கம் கொண்டு செல்ல:</div>
+                    <div class="bb-line" style="font-size:20px; font-weight:800; color:#fde047; margin-top:6px;">
+                      y = 15 - x
                     </div>
                   </div>
                 `,
                 chalkHtmlEn: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Form Equations from Given Conditions</div>
-                  <div class="bb-box-yellow">
-                    <div class="bb-box-title" style="color:#fde047;">Condition 1 (Sum):</div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:4px 0;">
-                      x + y = 15 &nbsp;...(1)
-                    </div>
-                  </div>
-                  <div class="bb-box-cyan" style="margin-top:10px;">
-                    <div class="bb-box-title" style="color:#67e8f9;">Condition 2 (Product):</div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:4px 0;">
-                      xy = 54 &nbsp;...(2)
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Express y in terms of x</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">From Equation (1): &nbsp;x + y = 15</div>
+                    <div class="bb-line" style="font-size:15px; color:#93c5fd; margin-top:6px;">Take x to the right-hand side:</div>
+                    <div class="bb-line" style="font-size:20px; font-weight:800; color:#fde047; margin-top:6px;">
+                      y = 15 - x
                     </div>
                   </div>
                 `,
-                audioScriptEn: "Step 2. Next, from the given conditions: The sum of the two numbers is 15. So, x plus y equals 15. And their product is 54. That means, x times y equals 54.",
-                audioScriptTa: "படி 2. கொடுக்கப்பட்ட நிபந்தனைகளிலிருந்து: கூடுதல் 15, எனவே x கூட்டல் y சமம் 15. மேலும் பெருக்கற்பலன் 54, எனவே x பெருக்கல் y சமம் 54."
+                audioScriptEn: "Now, children, we have two variables, x and y. It will be easier if we write one variable in terms of the other. From our first equation, x plus y equal to 15. Take x to the right-hand side. So, y equal to 15 minus x. Very good! Now we know the value of y in terms of x.",
+                audioScriptTa: "இப்போது முதல் சமன்பாட்டிலிருந்து y-ஐ x-ல் எழுதுவோம். x கூட்டல் y சமம் 15. x-ஐ வலது பக்கம் கொண்டு போனால் y சமம் 15 கழித்தல் x என வரும். மிக நன்று!"
               },
               {
                 stepNum: 3,
-                badge: "③ பிரதியிடல்",
-                badgeEn: "③ Express y & Substitute",
+                badge: "③ இருபடிச் சமன்பாடு அமைத்தல்",
+                badgeEn: "③ Form Quadratic Equation",
                 chalkHtml: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 3: y-ன் மதிப்பை அமைத்துப் பிரதியிடுக</div>
-                  <div class="bb-box-blue">
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">
-                      சமன்பாடு (1)-லிருந்து: &nbsp;<b style="color:#fde047;">y = 15 - x</b>
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 3: பெருக்கற்பலன் சமன்பாட்டில் பிரதியிடல்</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">xy = 54-ல் y = 15 - x எனப் பிரதியிட:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#fde047; margin-top:6px;">
+                      x(15 - x) = 54
                     </div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px;">
-                      (2)-ல் பிரதியிட: &nbsp;<b style="color:#67e8f9;">x(15 - x) = 54</b>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      15x - x² = 54
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#94a3b8; margin-top:6px;">
+                      உறுப்புகளை இடமாற்ற (சமக்குறியைத் தாண்டும்போது குறியீடு மாறும்):
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      x² - 15x + 54 = 0
                     </div>
                   </div>
                 `,
                 chalkHtmlEn: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Express y and Substitute into Product</div>
-                  <div class="bb-box-blue">
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">
-                      From (1): &nbsp;<b style="color:#fde047;">y = 15 - x</b>
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Substitute into Product Equation</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Substitute y = 15 - x into xy = 54:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#fde047; margin-top:6px;">
+                      x(15 - x) = 54
                     </div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px;">
-                      Substitute y into (2): &nbsp;<b style="color:#67e8f9;">x(15 - x) = 54</b>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      15x - x² = 54
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#94a3b8; margin-top:6px;">
+                      Rearrange terms (signs change when crossing =):
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      x² - 15x + 54 = 0
                     </div>
                   </div>
                 `,
-                audioScriptEn: "Step 3. From our first equation, express y in terms of x: y equals 15 minus x. Now substitute y into equation 2. We get: x into 15 minus x equals 54.",
-                audioScriptTa: "படி 3. முதல் சமன்பாட்டிலிருந்து y சமம் 15 கழித்தல் x. இதனை இரண்டாம் சமன்பாட்டில் பிரதியிட: x பெருக்கல் 15 கழித்தல் x சமம் 54 கிடைக்கிறது."
+                audioScriptEn: "Now look at our second equation: x into y equal to 54. We already found that y is 15 minus x. Substitute it: x into 15 minus x equal to 54. Multiply x inside: 15x minus x square equal to 54. Bring everything to one side. Remember, when a term crosses the equal sign, its sign changes! So we get: x square minus 15x plus 54 equal to zero.",
+                audioScriptTa: "இரண்டாம் சமன்பாட்டில் y-க்கு பதிலாக 15 கழித்தல் x-ஐப் பிரதியிடுங்கள். x பெருக்கல் 15 கழித்தல் x சமம் 54. அடைப்பை நீக்கினால் 15x கழித்தல் x squared சமம் 54. அனைத்தையும் ஒரே பக்கமாகக் கொண்டு வர x squared minus 15x plus 54 சமம் 0 என்ற இருபடிச் சமன்பாடு கிடைக்கிறது."
               },
               {
                 stepNum: 4,
-                badge: "④ இருபடிச் சமன்பாடு",
-                badgeEn: "④ Quadratic Equation",
+                badge: "④ 6 & 9 காரணிகளைக் கண்டறிதல் (அட்டவணை)",
+                badgeEn: "④ Finding 6 & 9 (Factor Pairs of 54)",
                 chalkHtml: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 4: இருபடிச் சமன்பாட்டின் பொது வடிவத்திற்கு மாற்றுதல்</div>
-                  <div class="bb-box-cyan">
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">
-                      15x - x² = 54
-                    </div>
-                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:8px;">
-                      x² - 15x + 54 = 0
-                    </div>
-                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:6px;">
-                      • பொது வடிவம்: ax² + bx + c = 0
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 4: காரணிப்படுத்த இரு எண்களைக் காணுதல்</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">நிபந்தனைகள்: பெருக்கற்பலன் = 54 &nbsp;|&nbsp; கூடுதல் = 15</div>
+                    <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:14px; text-align:center; background:rgba(0,0,0,0.3); border-radius:6px; overflow:hidden;" border="1">
+                      <tr style="background:#0284c7; color:#ffffff; font-weight:700;">
+                        <th style="padding:5px;">காரணி ஜோடி</th>
+                        <th style="padding:5px;">பெருக்கற்பலன்</th>
+                        <th style="padding:5px;">கூடுதல்</th>
+                        <th style="padding:5px;">பொருந்துமா?</th>
+                      </tr>
+                      <tr>
+                        <td style="padding:5px;">1 × 54</td>
+                        <td style="padding:5px;">54</td>
+                        <td style="padding:5px;">1 + 54 = 55</td>
+                        <td style="padding:5px; color:#f87171;">❌ இல்லை</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:5px;">2 × 27</td>
+                        <td style="padding:5px;">54</td>
+                        <td style="padding:5px;">2 + 27 = 29</td>
+                        <td style="padding:5px; color:#f87171;">❌ இல்லை</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:5px;">3 × 18</td>
+                        <td style="padding:5px;">54</td>
+                        <td style="padding:5px;">3 + 18 = 21</td>
+                        <td style="padding:5px; color:#f87171;">❌ இல்லை</td>
+                      </tr>
+                      <tr style="background:rgba(34,197,94,0.3); font-weight:800; color:#86efac;">
+                        <td style="padding:5px;">6 × 9</td>
+                        <td style="padding:5px;">54</td>
+                        <td style="padding:5px;">6 + 9 = 15</td>
+                        <td style="padding:5px;">✅ சரி! பொருந்துகிறது!</td>
+                      </tr>
+                    </table>
+                    <div class="bb-line" style="font-size:15px; font-weight:700; color:#67e8f9; margin-top:8px;">
+                      • காரணிப்படுத்துவதற்குத் தேவையான எண்கள் <b>6 மற்றும் 9</b>!
                     </div>
                   </div>
                 `,
                 chalkHtmlEn: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Expand to Standard Quadratic Equation</div>
-                  <div class="bb-box-cyan">
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">
-                      15x - x² = 54
-                    </div>
-                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:8px;">
-                      x² - 15x + 54 = 0
-                    </div>
-                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:6px;">
-                      • Standard Form: ax² + bx + c = 0
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Finding the Magic Numbers for Factorisation</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">We need two numbers with: Product = 54 &nbsp;|&nbsp; Sum = 15</div>
+                    <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:14px; text-align:center; background:rgba(0,0,0,0.3); border-radius:6px; overflow:hidden;" border="1">
+                      <tr style="background:#0284c7; color:#ffffff; font-weight:700;">
+                        <th style="padding:5px;">Factor Pair</th>
+                        <th style="padding:5px;">Product</th>
+                        <th style="padding:5px;">Sum</th>
+                        <th style="padding:5px;">Result</th>
+                      </tr>
+                      <tr>
+                        <td style="padding:5px;">1 × 54</td>
+                        <td style="padding:5px;">54</td>
+                        <td style="padding:5px;">1 + 54 = 55</td>
+                        <td style="padding:5px; color:#f87171;">❌ No</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:5px;">2 × 27</td>
+                        <td style="padding:5px;">54</td>
+                        <td style="padding:5px;">2 + 27 = 29</td>
+                        <td style="padding:5px; color:#f87171;">❌ No</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:5px;">3 × 18</td>
+                        <td style="padding:5px;">54</td>
+                        <td style="padding:5px;">3 + 18 = 21</td>
+                        <td style="padding:5px; color:#f87171;">❌ No</td>
+                      </tr>
+                      <tr style="background:rgba(34,197,94,0.3); font-weight:800; color:#86efac;">
+                        <td style="padding:5px;">6 × 9</td>
+                        <td style="padding:5px;">54</td>
+                        <td style="padding:5px;">6 + 9 = 15</td>
+                        <td style="padding:5px;">✅ MATCH!</td>
+                      </tr>
+                    </table>
+                    <div class="bb-line" style="font-size:15px; font-weight:700; color:#67e8f9; margin-top:8px;">
+                      • The two numbers for factorisation are <b>6 and 9</b>!
                     </div>
                   </div>
                 `,
-                audioScriptEn: "Step 4. Expanding the bracket: 15x minus x squared equals 54. Rearranging to standard form gives: x squared minus 15x plus 54 equals 0.",
-                audioScriptTa: "படி 4. அடைப்பை விரிவுபடுத்த: 15x கழித்தல் x squared சமம் 54. இதனை மாற்றியமைக்க: x squared minus 15x plus 54 சமம் 0 என்ற இருபடிச் சமன்பாடு கிடைக்கிறது."
+                audioScriptEn: "Now children, look at the factor pairs table of 54. We need product 54 and sum 15. 1 into 54 gives sum 55, no. 2 into 27 gives sum 29, no. 3 into 18 gives sum 21, no. But 6 into 9 gives 54, and 6 plus 9 is 15! Yes! We have found our correct pair: 6 and 9.",
+                audioScriptTa: "குழந்தைகளே, கரும்பலகையில் உள்ள காரணிகள் அட்டவணையைப் பாருங்கள். 54-ன் காரணிகள்: 1 பெருக்கல் 54, கூடுதல் 55 இல்லை. 2 பெருக்கல் 27, கூடுதல் 29 இல்லை. 3 பெருக்கல் 18, கூடுதல் 21 இல்லை. ஆனால் 6 பெருக்கல் 9 சமம் 54, மற்றும் 6 கூட்டல் 9 சமம் 15! ஆம்! நமக்குத் தேவையான எண்கள் 6 மற்றும் 9 கிடைத்துவிட்டது!"
               },
               {
                 stepNum: 5,
                 badge: "⑤ காரணிப்படுத்துதல்",
-                badgeEn: "⑤ Factorise & Solve",
+                badgeEn: "⑤ Factorisation",
                 chalkHtml: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 5: இருபடிச் சமன்பாட்டைக் காரணிப்படுத்துதல்</div>
-                  <div class="bb-box-yellow">
-                    <div class="bb-box-title" style="color:#fde047;">காரணிகளைக் காணுதல்:</div>
-                    <div class="bb-line" style="font-size:14px; color:#ffffff;">பெருக்கற்பலன் = 54, கூடுதல் = -15 &nbsp;➔&nbsp; காரணிகள்: <b>-6</b> மற்றும் <b>-9</b></div>
-                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin-top:8px;">
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 5: நடு உறுப்பைப் பிரித்துக் காரணிப்படுத்துதல்</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">-15x-ஐ -6x மற்றும் -9x எனப் பிரிக்க:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#ffffff; margin-top:6px;">
+                      x² - 6x - 9x + 54 = 0
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#93c5fd; margin-top:6px;">பொது உறுப்புகளை வெளியே எடுக்க:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#ffffff; margin-top:4px;">
+                      x(x - 6) - 9(x - 6) = 0
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#fde047; margin-top:8px;">
                       (x - 6)(x - 9) = 0
                     </div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#67e8f9; margin-top:6px;">
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#67e8f9; margin-top:6px;">
                       x = 6 &nbsp;அல்லது&nbsp; x = 9
                     </div>
                   </div>
                 `,
                 chalkHtmlEn: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 5: Factorise the Quadratic Equation</div>
-                  <div class="bb-box-yellow">
-                    <div class="bb-box-title" style="color:#fde047;">Finding Factors:</div>
-                    <div class="bb-line" style="font-size:14px; color:#ffffff;">Product = 54, Sum = -15 &nbsp;➔&nbsp; Factors: <b>-6</b> and <b>-9</b></div>
-                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin-top:8px;">
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 5: Factorise by Splitting the Middle Term</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Split -15x into -6x and -9x:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#ffffff; margin-top:6px;">
+                      x² - 6x - 9x + 54 = 0
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#93c5fd; margin-top:6px;">Take common factors:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#ffffff; margin-top:4px;">
+                      x(x - 6) - 9(x - 6) = 0
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#fde047; margin-top:8px;">
                       (x - 6)(x - 9) = 0
                     </div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#67e8f9; margin-top:6px;">
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#67e8f9; margin-top:6px;">
                       x = 6 &nbsp;or&nbsp; x = 9
                     </div>
                   </div>
                 `,
-                audioScriptEn: "Step 5. We factorise the quadratic equation. The two factors for product 54 and sum minus 15 are minus 6 and minus 9. So, x minus 6 into x minus 9 equals 0. This gives x equals 6, or x equals 9.",
-                audioScriptTa: "படி 5. பெருக்கற்பலன் 54 மற்றும் கூடுதல் மைனஸ் 15 தரும் காரணிகள் மைனஸ் 6 மற்றும் மைனஸ் 9. எனவே x minus 6 பெருக்கல் x minus 9 சமம் 0. இதனால் x சமம் 6 அல்லது x சமம் 9."
+                audioScriptEn: "Now let us use 6 and 9 in our equation. Split minus 15x into minus 6x and minus 9x: x square minus 6x minus 9x plus 54 equal to zero. Take x common from first two terms: x into x minus 6. Take minus 9 common from last two terms: minus 9 into x minus 6 equal to zero. Taking x minus 6 common gives x minus 6 into x minus 9 equal to zero. Therefore, x is 6 or x is 9. Excellent children!",
+                audioScriptTa: "இப்போது மைனஸ் 15x-ஐ, மைனஸ் 6x மற்றும் மைனஸ் 9x எனப் பிரிக்கவும்: x squared minus 6x minus 9x plus 54 சமம் 0. பொது உறுப்புகளை எடுக்க: x பெருக்கல் x minus 6, கழித்தல் 9 பெருக்கல் x minus 6 சமம் 0. எனவே x minus 6 பெருக்கல் x minus 9 சமம் 0 கிடைக்கிறது. இதனால் x சமம் 6 அல்லது 9 ஆகும்."
               },
               {
                 stepNum: 6,
-                badge: "⑥ முடிவு & விடை",
-                badgeEn: "⑥ Final Result & Highlight",
+                badge: "⑥ இரு எண்களையும் கண்டறிதல்",
+                badgeEn: "⑥ Determine Both Numbers",
                 chalkHtml: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 6: தேவையான இரு எண்களைக் கண்டறிதல்</div>
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 6: தேவையான இரு எண்களின் மதிப்புகள்</div>
                   <div class="bb-box-green">
-                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• x = 6 எனில், &nbsp;y = 15 - 6 = 9</div>
-                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• x = 9 எனில், &nbsp;y = 15 - 9 = 6</div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:6px;">
-                      தேவையான இரண்டு எண்கள் 6 மற்றும் 9 ஆகும்.
-                    </div>
-                  </div>
-                  <div style="margin-top:14px; padding:12px 16px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
-                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ சரிபார்க்கப்பட்ட இறுதி முடிவு ⭐</div>
-                    <div style="font-size:22px; font-weight:900; color:#ffffff; text-shadow:0 0 10px rgba(253,224,71,0.8); margin-top:4px;">
-                      இறுதி விடை: 6 மற்றும் 9 (FINAL ANSWER: 6 AND 9)
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• x = 6 எனில் &nbsp;➔&nbsp; y = 15 - 6 = <b>9</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• x = 9 எனில் &nbsp;➔&nbsp; y = 15 - 9 = <b>6</b></div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px;">
+                      தேவையான இரண்டு எண்கள் <b style="color:#fde047;">6</b> மற்றும் <b style="color:#67e8f9;">9</b> ஆகும்.
                     </div>
                   </div>
                 `,
                 chalkHtmlEn: `
-                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 6: Determine the Two Numbers</div>
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 6: Determine the Value of Both Numbers</div>
                   <div class="bb-box-green">
-                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• If x = 6, &nbsp;y = 15 - 6 = 9</div>
-                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• If x = 9, &nbsp;y = 15 - 9 = 6</div>
-                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:6px;">
-                      The two numbers are 6 and 9.
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• If x = 6 &nbsp;➔&nbsp; y = 15 - 6 = <b>9</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• If x = 9 &nbsp;➔&nbsp; y = 15 - 9 = <b>6</b></div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px;">
+                      The required two numbers are <b style="color:#fde047;">6</b> and <b style="color:#67e8f9;">9</b>.
                     </div>
+                  </div>
+                `,
+                audioScriptEn: "If x is 6, the other number y is 15 minus 6, which is 9. If x is 9, the other number y is 15 minus 9, which is 6. So children, the two numbers are 6 and 9!",
+                audioScriptTa: "x சமம் 6 எனில் y சமம் 15 கழித்தல் 6, அதாவது 9. x சமம் 9 எனில் y சமம் 15 கழித்தல் 9, அதாவது 6. எனவே தேவையான இரண்டு எண்கள் 6 மற்றும் 9 ஆகும்!"
+              },
+              {
+                stepNum: 7,
+                badge: "⑦ சரிபார்த்தல் & இறுதி விடை",
+                badgeEn: "⑦ Verification & Final Answer",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">படி 7: விடையைச் சரிபார்த்தல் & முடிவு</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">சரிபார்த்தல்:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">1. கூடுதல்: 6 + 9 = 15 &nbsp;<span style="color:#86efac; font-weight:800;">✔ சரி!</span></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">2. பெருக்கற்பலன்: 6 × 9 = 54 &nbsp;<span style="color:#86efac; font-weight:800;">✔ சரி!</span></div>
+                  </div>
+                  <div style="margin-top:14px; padding:12px 16px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ சரிபார்க்கப்பட்ட முடிவு ⭐</div>
+                    <div style="font-size:22px; font-weight:900; color:#ffffff; text-shadow:0 0 10px rgba(253,224,71,0.8); margin-top:4px;">
+                      இறுதி விடை: 6 மற்றும் 9 (FINAL ANSWER: 6 AND 9)
+                    </div>
+                    <div style="font-size:14px; color:#86efac; margin-top:6px; font-style:italic;">
+                      "உங்களால் முடியும்! உங்கள் மீது நம்பிக்கை வையுங்கள்!"
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 7: Verification & Final Highlight</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Checking our answer:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">1. Sum: 6 + 9 = 15 &nbsp;<span style="color:#86efac; font-weight:800;">✔ Correct!</span></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">2. Product: 6 × 9 = 54 &nbsp;<span style="color:#86efac; font-weight:800;">✔ Correct!</span></div>
                   </div>
                   <div style="margin-top:14px; padding:12px 16px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
                     <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ VERIFIED CONCLUSION ⭐</div>
                     <div style="font-size:22px; font-weight:900; color:#ffffff; text-shadow:0 0 10px rgba(253,224,71,0.8); margin-top:4px;">
                       FINAL ANSWER: 6 AND 9
                     </div>
+                    <div style="font-size:14px; color:#86efac; margin-top:6px; font-style:italic;">
+                      "You can do maths. Believe in yourself!"
+                    </div>
                   </div>
                 `,
-                audioScriptEn: "Step 6. If x is 6, y equals 15 minus 6, which is 9. If x is 9, y equals 15 minus 9, which is 6. In both cases, the two numbers are 6 and 9. Highlighted on the blackboard: FINAL ANSWER: 6 AND 9! Excellent job students!",
-                audioScriptTa: "படி 6. x சமம் 6 எனில் y சமம் 9. x சமம் 9 எனில் y சமம் 6. எனவே தேவையான இரண்டு எண்கள் 6 மற்றும் 9 ஆகும். கரும்பலகையைக் கவனியுங்கள்: இறுதி விடை: 6 மற்றும் 9! மிகச் சிறப்பு மாணவச் செல்வங்களே!"
+                audioScriptEn: "Let us check our answer! Six plus nine is fifteen. Correct! Six multiplied by nine is fifty-four. Correct! So, our answer is absolutely right. Highlighted in glowing chalk: FINAL ANSWER: 6 AND 9! Well done, children! Remember, understand the question first. Then solve it step by step. You can do maths. Believe in yourself!",
+                audioScriptTa: "நமது விடையைச் சோதிப்போம்! ஆறு கூட்டல் ஒன்பது பதினைந்து, ஆறு பெருக்கல் ஒன்பது ஐம்பத்து நான்கு! நமது விடை மிகச் சரி! கரும்பலகையில் இறுதி விடை: 6 மற்றும் 9! மிகச் சிறப்பு குழந்தைகளே! கேள்வியைப் புரிந்து கொண்டு படிப் படியாகப் போட்டால் கணிதம் மிக எளிது. உங்களால் முடியும், உங்கள் மீது நம்பிக்கை வையுங்கள்!"
               }
             ]
           },
           q: "இரு எண்களின் கூடுதல் 15 மற்றும் அவற்றின் பெருக்கற்பலன் 54 எனில், அந்த எண்களைக் காண்க.",
           ans: `<div style="line-height:1.8;">
-            <b>படி 1: மாறிகளை அமைத்தல்:</b><br>
+            <b>படி 1: வினாவைப் புரிந்துகொண்டு மாறிகளை அமைத்தல்:</b><br>
+            • கூடுதல் = 15 &nbsp;⇒&nbsp; x + y = 15<br>
+            • பெருக்கற்பலன் = 54 &nbsp;⇒&nbsp; xy = 54<br>
             தேவையான இரு எண்கள் x மற்றும் y என்க.<br><br>
-            <b>படி 2: கொடுக்கப்பட்ட நிபந்தனைகளிலிருந்து சமன்பாடுகளை அமைத்தல்:</b><br>
-            1. x + y = 15 &nbsp;⇒&nbsp; y = 15 - x<br>
-            2. x · y = 54<br><br>
-            <b>படி 3: சமன்பாடு (1)-ஐ சமன்பாடு (2)-ல் பிரதியிட:</b><br>
+            <b>படி 2: ஒரு மாறியை மற்றொன்றின் வழியே அமைத்தல்:</b><br>
+            சமன்பாடு (1)-லிருந்து: <b>y = 15 - x</b><br><br>
+            <b>படி 3: பிரதியிட்டு இருபடிச் சமன்பாடு அமைத்தல்:</b><br>
             x(15 - x) = 54<br>
             15x - x² = 54<br>
-            x² - 15x + 54 = 0<br><br>
-            <b>படி 4: இருபடிச் சமன்பாட்டைக் காரணிப்படுத்துக:</b><br>
-            • பெருக்கற்பலன் = 54, கூடுதல் = -15 ⇒ காரணிகள் -6 மற்றும் -9<br>
+            <b>x² - 15x + 54 = 0</b><br><br>
+            <b>படி 4: காரணிகள் அட்டவணை மூலம் எண்களைக் கண்டு காரணிப்படுத்துதல்:</b><br>
+            • பெருக்கற்பலன் = 54, கூடுதல் = 15 &nbsp;⇒&nbsp; 6 × 9 = 54 மற்றும் 6 + 9 = 15<br>
             x² - 6x - 9x + 54 = 0<br>
             x(x - 6) - 9(x - 6) = 0<br>
             (x - 6)(x - 9) = 0<br>
-            x = 6 &nbsp;அல்லது&nbsp; x = 9<br><br>
+            <b>x = 6 &nbsp;அல்லது&nbsp; x = 9</b><br><br>
             <b>படி 5: எண்களைக் கண்டறிதல்:</b><br>
             • x = 6 எனில், y = 15 - 6 = 9<br>
             • x = 9 எனில், y = 15 - 9 = 6<br><br>
+            <b>படி 6: விடையைச் சரிபார்த்தல்:</b><br>
+            • கூடுதல்: 6 + 9 = 15 &nbsp;✔ சரி<br>
+            • பெருக்கற்பலன்: 6 × 9 = 54 &nbsp;✔ சரி<br><br>
             <div style="padding:10px 14px; background:#f0fdf4; border-left:4px solid #16a34a; border-radius:6px; font-weight:700; color:#15803d;">
-              தேவையான இரண்டு எண்கள் 6 மற்றும் 9 ஆகும்.
+              இறுதி விடை: தேவையான இரண்டு எண்கள் 6 மற்றும் 9 ஆகும். (FINAL ANSWER: 6 AND 9)
             </div>
           </div>`,
-          audioScript: "வணக்கம் மாணவச் செல்வங்களே! இன்றைய இயற்கணித வகுப்பில் இந்த வினாவைத் தீர்ப்போம். இரு எண்களின் கூடுதல் 15 மற்றும் அவற்றின் பெருக்கற்பலன் 54 எனில், அந்த எண்களைக் காண்க. படி 1: தேவையான இரு எண்களை x மற்றும் y என்க. படி 2: கூடுதல் 15 என்பதால் x கூட்டல் y சமம் 15. பெருக்கற்பலன் 54 என்பதால் x பெருக்கல் y சமம் 54. படி 3: y சமம் 15 கழித்தல் x எனப் பிரதியிட x squared minus 15x plus 54 சமம் 0 என்ற இருபடிச் சமன்பாடு கிடைக்கிறது. படி 4: காரணிப்படுத்த x minus 6 பெருக்கல் x minus 9 சமம் 0. இதனால் x சமம் 6 அல்லது 9. தேவையான இரண்டு எண்கள் 6 மற்றும் 9 ஆகும். இறுதி விடை: 6 மற்றும் 9."
-        }        ,
+          audioScript: "வணக்கம் மாணவச் செல்வங்களே! இரு எண்களின் கூடுதல் 15 மற்றும் அவற்றின் பெருக்கற்பலன் 54 எனில், அந்த எண்களைக் காண்க. படி 1: தேவையான இரு எண்களை x மற்றும் y என்க. x கூட்டல் y சமம் 15, மற்றும் xy சமம் 54. படி 2: y சமம் 15 கழித்தல் x. படி 3: பிரதியிட x squared minus 15x plus 54 சமம் 0 என்ற இருபடிச் சமன்பாடு கிடைக்கிறது. படி 4: 54-ன் காரணிகள் 6 மற்றும் 9. காரணிப்படுத்த x minus 6 பெருக்கல் x minus 9 சமம் 0, எனவே x சமம் 6 அல்லது 9. படி 5: தேவையான இரு எண்கள் 6 மற்றும் 9 ஆகும். படி 6: சரிபார்த்தல்: 6 கூட்டல் 9 பதினைந்து, 6 பெருக்கல் 9 ஐம்பத்து நான்கு. இறுதி விடை: 6 மற்றும் 9! உங்கள் மீது நம்பிக்கை வையுங்கள்!"
+        },
         {
           id: "m_tm_u3_add_q4",
           diagramSvg: true,

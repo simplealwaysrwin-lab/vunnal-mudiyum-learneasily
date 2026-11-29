@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>👨‍🏫 AI Maths Teacher - Interactive Blackboard Classroom</title>
+  <title>👨‍🏫 10th Standard AI Maths Teacher - Classroom Blackboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chalkboard+SE&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,8 +17,6 @@
       --chalk-pink: #f472b6;
       --board-green: #143324;
       --board-green-dark: #0b1f15;
-      --board-frame: #6c3c1e;
-      --board-frame-outer: #42220f;
     }
 
     * {
@@ -29,7 +27,7 @@
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 100%);
+      background: radial-gradient(circle at top center, #1e293b 0%, #0b1329 100%);
       color: #f1f5f9;
       min-height: 100vh;
       display: flex;
@@ -40,8 +38,8 @@
 
     header {
       width: 100%;
-      max-width: 960px;
-      margin-bottom: 16px;
+      max-width: 980px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -84,13 +82,6 @@
       color: #94a3b8;
     }
 
-    .top-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .lang-toggle {
       display: flex;
       background: #0f172a;
@@ -100,8 +91,8 @@
     }
 
     .lang-btn {
-      padding: 6px 12px;
-      font-size: 12px;
+      padding: 6px 14px;
+      font-size: 13px;
       font-weight: 700;
       border: none;
       background: transparent;
@@ -117,10 +108,88 @@
       box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
     }
 
-    /* Blackboard Frame & Surface */
+    /* Live Teacher Speaking Banner */
+    .teacher-live-bar {
+      width: 100%;
+      max-width: 980px;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.5) 0%, rgba(6, 78, 59, 0.5) 100%);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .teacher-speech-avatar {
+      font-size: 32px;
+      flex-shrink: 0;
+      animation: gentle-bob 2.5s ease-in-out infinite;
+    }
+
+    @keyframes gentle-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .teacher-speech-content {
+      flex: 1;
+    }
+
+    .teacher-speech-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .teacher-speech-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .teacher-speaking-waves {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 8px;
+    }
+
+    .wave-bar {
+      width: 3px;
+      height: 12px;
+      background: #34d399;
+      border-radius: 2px;
+      animation: pulse-wave 1s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; height: 16px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.4s; height: 10px; }
+
+    @keyframes pulse-wave {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+      50% { transform: scaleY(1.2); opacity: 1; }
+    }
+
+    .wave-bar.paused {
+      animation: none !important;
+      transform: scaleY(0.4);
+      opacity: 0.4;
+    }
+
+    /* Blackboard Frame & Slate */
     .blackboard-frame {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       background: linear-gradient(145deg, #78350f, #451a03);
       padding: 16px;
       border-radius: 20px;
@@ -132,10 +201,10 @@
     }
 
     .blackboard-slate {
-      background: radial-gradient(circle at 50% 30%, #173827 0%, #0d2318 100%);
+      background: radial-gradient(circle at 50% 30%, #163c29 0%, #0c2419 100%);
       border-radius: 12px;
       padding: 24px 28px;
-      min-height: 520px;
+      min-height: 540px;
       box-shadow: 
         inset 0 0 40px rgba(0, 0, 0, 0.8),
         inset 0 1px 3px rgba(0, 0, 0, 0.9);
@@ -145,7 +214,6 @@
       font-family: 'Caveat', 'Chalkboard SE', 'Fredoka', cursive, sans-serif;
     }
 
-    /* Subtle Chalkboard Dust Background Texture */
     .blackboard-slate::before {
       content: "";
       position: absolute;
@@ -190,69 +258,10 @@
       margin-left: auto;
     }
 
-    /* Teacher Presence Badge */
-    .teacher-badge {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(254, 240, 138, 0.3);
-      padding: 8px 14px;
-      border-radius: 30px;
-      width: fit-content;
-      margin-bottom: 18px;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .teacher-avatar {
-      font-size: 22px;
-      animation: gentle-bob 3s ease-in-out infinite;
-    }
-
-    @keyframes gentle-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-
-    .teacher-status {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--chalk-yellow);
-      letter-spacing: 0.02em;
-    }
-
-    .teacher-speaking-waves {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      margin-left: 6px;
-    }
-
-    .wave-bar {
-      width: 3px;
-      height: 12px;
-      background: var(--chalk-green);
-      border-radius: 2px;
-      animation: pulse-wave 1s ease-in-out infinite;
-    }
-    .wave-bar:nth-child(2) { animation-delay: 0.2s; height: 16px; }
-    .wave-bar:nth-child(3) { animation-delay: 0.4s; height: 10px; }
-
-    @keyframes pulse-wave {
-      0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
-      50% { transform: scaleY(1.2); opacity: 1; }
-    }
-
-    .wave-bar.paused {
-      animation: none !important;
-      transform: scaleY(0.4);
-      opacity: 0.4;
-    }
-
-    /* Question Banner on Slate */
+    /* Problem Statement */
     .slate-question-box {
       border: 2px dashed rgba(103, 232, 249, 0.6);
-      background: rgba(6, 44, 30, 0.4);
+      background: rgba(6, 44, 30, 0.5);
       border-radius: 12px;
       padding: 14px 18px;
       margin-bottom: 20px;
@@ -280,7 +289,7 @@
       text-shadow: 0 0 3px rgba(255,255,255,0.4);
     }
 
-    /* Chalkboard Steps Container */
+    /* Steps */
     .steps-container {
       display: flex;
       flex-direction: column;
@@ -290,12 +299,12 @@
     .chalk-step {
       opacity: 0;
       transform: translateY(12px);
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.4s ease;
       display: none;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.15);
-      border-left: 4px solid var(--chalk-yellow);
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border-left: 5px solid var(--chalk-yellow);
     }
 
     .chalk-step.visible {
@@ -306,50 +315,85 @@
 
     .chalk-step.current {
       background: rgba(254, 240, 138, 0.08);
-      border-left: 4px solid #fde047;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      border-left: 5px solid #fde047;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
 
     .step-header {
       font-family: 'Inter', sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--chalk-yellow);
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .step-equation {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: var(--chalk-white);
       letter-spacing: 0.02em;
-      line-height: 1.5;
+      line-height: 1.6;
       text-shadow: 0 0 2px rgba(255,255,255,0.4);
     }
 
-    .step-note {
-      font-size: 18px;
+    .step-tip {
+      font-size: 17px;
       color: var(--chalk-cyan);
-      margin-top: 4px;
+      margin-top: 6px;
       font-weight: 600;
+    }
+
+    /* Factor Pairs Table */
+    .factor-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 18px;
+    }
+
+    .factor-table th, .factor-table td {
+      padding: 8px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .factor-table th {
+      background: rgba(14, 165, 233, 0.2);
+      color: #7dd3fc;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .factor-row.match {
+      background: rgba(34, 197, 94, 0.25);
+      border: 2px solid #4ade80;
+      font-weight: 800;
+    }
+
+    .factor-row.match td {
+      color: #86efac;
     }
 
     /* Final Answer Highlight Box */
     .final-highlight-box {
       margin-top: 24px;
       border: 3px double #fde047;
-      background: radial-gradient(circle, rgba(234, 179, 8, 0.2) 0%, rgba(20, 83, 45, 0.4) 100%);
-      padding: 20px 24px;
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.25) 0%, rgba(20, 83, 45, 0.5) 100%);
+      padding: 22px 24px;
       border-radius: 16px;
       text-align: center;
-      box-shadow: 
-        0 0 30px rgba(253, 224, 71, 0.3),
-        inset 0 0 20px rgba(253, 224, 71, 0.15);
+      box-shadow: 0 0 35px rgba(253, 224, 71, 0.35);
       transform: scale(0.95);
       opacity: 0;
       transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -365,7 +409,7 @@
 
     @keyframes glow-pulse {
       from { box-shadow: 0 0 25px rgba(253, 224, 71, 0.3); }
-      to { box-shadow: 0 0 45px rgba(253, 224, 71, 0.6); }
+      to { box-shadow: 0 0 45px rgba(253, 224, 71, 0.65); }
     }
 
     .final-badge {
@@ -379,19 +423,24 @@
     }
 
     .final-text {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 800;
       color: #ffffff;
-      text-shadow: 
-        0 0 10px rgba(253, 224, 71, 0.8),
-        0 0 20px rgba(253, 224, 71, 0.4);
+      text-shadow: 0 0 12px rgba(253, 224, 71, 0.8);
       letter-spacing: 0.04em;
     }
 
-    /* Blackboard Player Controls Bar */
+    .final-quote {
+      font-size: 20px;
+      color: #86efac;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* Player Controls Panel */
     .controls-panel {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       margin-top: 18px;
       background: rgba(30, 41, 59, 0.8);
       backdrop-filter: blur(12px);
@@ -436,7 +485,7 @@
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
-      min-width: 140px;
+      min-width: 145px;
     }
 
     .ctrl-btn-primary:hover {
@@ -455,16 +504,10 @@
       color: #ffffff;
     }
 
-    .ctrl-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
     .step-navigator {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       padding: 4px;
     }
@@ -476,7 +519,7 @@
       border: 2px solid #475569;
       background: #1e293b;
       color: #94a3b8;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -516,10 +559,6 @@
       gap: 10px;
     }
 
-    .setting-item select, .setting-item input[type="range"] {
-      accent-color: #10b981;
-    }
-
     .setting-select {
       background: #0f172a;
       border: 1px solid #334155;
@@ -530,84 +569,6 @@
       outline: none;
       max-width: 260px;
     }
-
-    /* Explanation & Architecture Card */
-    .info-card {
-      width: 100%;
-      max-width: 960px;
-      margin-top: 20px;
-      margin-bottom: 40px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 24px;
-    }
-
-    .info-card h2 {
-      font-size: 18px;
-      color: #38bdf8;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .info-card p {
-      font-size: 14px;
-      color: #94a3b8;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-
-    .comparison-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .comparison-box {
-      border-radius: 12px;
-      padding: 16px;
-      border: 1px solid #334155;
-    }
-
-    .comparison-box.bad {
-      background: rgba(239, 68, 68, 0.08);
-      border-color: rgba(239, 68, 68, 0.3);
-    }
-
-    .comparison-box.good {
-      background: rgba(16, 185, 129, 0.08);
-      border-color: rgba(16, 185, 129, 0.3);
-    }
-
-    .comparison-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .comparison-box.bad .comparison-title { color: #f87171; }
-    .comparison-box.good .comparison-title { color: #34d399; }
-
-    .comparison-box ul {
-      list-style-type: none;
-      font-size: 13px;
-      color: #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .comparison-box ul li::before {
-      margin-right: 6px;
-    }
-    .comparison-box.bad ul li::before { content: "❌"; }
-    .comparison-box.good ul li::before { content: "✅"; }
 
     @media (max-width: 640px) {
       .blackboard-slate {
@@ -632,8 +593,8 @@
     <div class="brand">
       <div class="brand-icon">👨‍🏫</div>
       <div class="brand-text">
-        <h1>AI Maths Teacher Blackboard</h1>
-        <p>Pedagogical Voice with Animated Step-by-Step Blackboard Demonstration</p>
+        <h1>10th Standard AI Maths Teacher</h1>
+        <p>Real Classroom Pedagogy • Slow, Clear & Natural Teacher Explanation</p>
       </div>
     </div>
     <div class="top-controls">
@@ -644,20 +605,27 @@
     </div>
   </header>
 
-  <!-- Blackboard Frame -->
-  <div class="blackboard-frame">
-    <div class="blackboard-slate" id="chalkSlate">
-      
-      <!-- Teacher Status Badge -->
-      <div class="teacher-badge">
-        <span class="teacher-avatar">👨‍🏫</span>
-        <span class="teacher-status" id="teacherStatusText">Teacher Ready</span>
+  <!-- Live Teacher Voice & Dialogue Bar -->
+  <div class="teacher-live-bar">
+    <div class="teacher-speech-avatar">👨‍🏫</div>
+    <div class="teacher-speech-content">
+      <div class="teacher-speech-label">
+        <span id="teacherNameLabel">Teacher's Voice (Live Classroom Explanation):</span>
         <div class="teacher-speaking-waves" id="speakingWaves">
           <div class="wave-bar paused"></div>
           <div class="wave-bar paused"></div>
           <div class="wave-bar paused"></div>
         </div>
       </div>
+      <div class="teacher-speech-text" id="liveSubtitleText">
+        "Hello children! Click 'Start Teaching' to begin our step-by-step algebra lesson."
+      </div>
+    </div>
+  </div>
+
+  <!-- Blackboard Frame -->
+  <div class="blackboard-frame">
+    <div class="blackboard-slate" id="chalkSlate">
 
       <!-- Problem Statement -->
       <div class="slate-question-box">
@@ -672,71 +640,157 @@
       <!-- Sequential Chalk Steps -->
       <div class="steps-container" id="chalkStepsList">
         
-        <!-- Step 1 -->
+        <!-- Step 0: Understand Question -->
+        <div class="chalk-step" id="stepCard0">
+          <div class="step-header">
+            <span>🔍</span> <span id="s0Title">Understanding the Question</span>
+          </div>
+          <div class="step-equation">
+            • <b>Sum</b> = <span style="color:var(--chalk-yellow);">Addition (+)</span> &nbsp;➔&nbsp; When we add, we get <b>15</b><br>
+            • <b>Product</b> = <span style="color:var(--chalk-cyan);">Multiplication (×)</span> &nbsp;➔&nbsp; When we multiply, we get <b>54</b>
+          </div>
+          <div class="step-tip">
+            Goal: Find those two mystery numbers!
+          </div>
+        </div>
+
+        <!-- Step 1: Assume Numbers -->
         <div class="chalk-step" id="stepCard1">
           <div class="step-header">
-            <span>①</span> <span id="s1Title">Step 1: Assign Unknown Variables</span>
+            <span>①</span> <span id="s1Title">Step 1: Assume Unknown Numbers & Form Equations</span>
           </div>
           <div class="step-equation">
-            Let the two numbers be <span style="color:var(--chalk-yellow);">x</span> and <span style="color:var(--chalk-cyan);">y</span>.
+            Let the first number be <span style="color:var(--chalk-yellow);">x</span>, and the second number be <span style="color:var(--chalk-cyan);">y</span>.<br>
+            <div style="margin-top:6px; font-size:28px;">
+              <span style="color:var(--chalk-yellow);">x + y = 15</span> &nbsp;&nbsp;(Equation 1: Sum)<br>
+              <span style="color:var(--chalk-cyan);">xy = 54</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Equation 2: Product)
+            </div>
           </div>
         </div>
 
-        <!-- Step 2 -->
+        <!-- Step 2: Make y the Subject -->
         <div class="chalk-step" id="stepCard2">
           <div class="step-header">
-            <span>②</span> <span id="s2Title">Step 2: Form Equations from Given Conditions</span>
+            <span>②</span> <span id="s2Title">Step 2: Make One Variable the Subject</span>
           </div>
           <div class="step-equation">
-            Condition 1 (Sum): &nbsp;<span style="color:var(--chalk-yellow);">x + y = 15</span><br>
-            Condition 2 (Product): &nbsp;<span style="color:var(--chalk-cyan);">x · y = 54</span>
+            From Equation (1): &nbsp;x + y = 15<br>
+            Take x to the right-hand side:<br>
+            <span style="color:var(--chalk-orange); font-size:32px;">y = 15 - x</span>
+          </div>
+          <div class="step-tip">
+            Very good! Now we know y in terms of x.
           </div>
         </div>
 
-        <!-- Step 3 -->
+        <!-- Step 3: Substitute & Form Quadratic Equation -->
         <div class="chalk-step" id="stepCard3">
           <div class="step-header">
-            <span>③</span> <span id="s3Title">Step 3: Express y & Substitute</span>
+            <span>③</span> <span id="s3Title">Step 3: Substitute y into Product Equation</span>
           </div>
           <div class="step-equation">
-            From (1): &nbsp;<span style="color:var(--chalk-orange);">y = 15 - x</span><br>
-            Substitute in (2): &nbsp;<span style="color:var(--chalk-yellow);">x(15 - x) = 54</span>
+            Substitute y = 15 - x into xy = 54:<br>
+            <span style="color:var(--chalk-yellow);">x(15 - x) = 54</span><br>
+            Multiply inside the bracket:<br>
+            15x - x² = 54<br>
+            Rearrange terms to standard form (ax² + bx + c = 0):<br>
+            <span style="color:var(--chalk-green); font-size:32px;">x² - 15x + 54 = 0</span>
+          </div>
+          <div class="step-tip">
+            Remember: When terms cross the equal sign, their signs change!
           </div>
         </div>
 
-        <!-- Step 4 -->
+        <!-- Step 4: Finding 6 and 9 (Factor Pairs of 54 Table) -->
         <div class="chalk-step" id="stepCard4">
           <div class="step-header">
-            <span>④</span> <span id="s4Title">Step 4: Expand to Standard Quadratic Equation</span>
+            <span>④</span> <span id="s4Title">Step 4: Finding the Magic Numbers (Factor Pairs of 54)</span>
           </div>
-          <div class="step-equation">
-            15x - x² = 54 &nbsp;⇒&nbsp; <span style="color:var(--chalk-green); font-size:32px;">x² - 15x + 54 = 0</span>
+          <div class="step-equation" style="font-size:22px;">
+            We need two numbers: <b>Product = 54</b> &nbsp;and&nbsp; <b>Sum = 15</b>.
           </div>
-          <div class="step-note" id="s4Note">
-            • Need factors with Product = +54 and Sum = -15 &nbsp;➔&nbsp; (-6) and (-9)
+          
+          <table class="factor-table">
+            <thead>
+              <tr>
+                <th>Factor Pair</th>
+                <th>Product</th>
+                <th>Sum</th>
+                <th>Matches 15?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 × 54</td>
+                <td>54</td>
+                <td>1 + 54 = 55</td>
+                <td style="color:#f87171;">❌ No</td>
+              </tr>
+              <tr>
+                <td>2 × 27</td>
+                <td>54</td>
+                <td>2 + 27 = 29</td>
+                <td style="color:#f87171;">❌ No</td>
+              </tr>
+              <tr>
+                <td>3 × 18</td>
+                <td>54</td>
+                <td>3 + 18 = 21</td>
+                <td style="color:#f87171;">❌ No</td>
+              </tr>
+              <tr class="factor-row match">
+                <td><b>6 × 9</b></td>
+                <td><b>54</b></td>
+                <td><b>6 + 9 = 15</b></td>
+                <td style="color:#86efac; font-weight:800;">✅ YES! Found!</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="step-tip" style="color:var(--chalk-yellow); margin-top:8px;">
+            • Both conditions satisfied! The two numbers for factorisation are <b>6 and 9</b>.
           </div>
         </div>
 
-        <!-- Step 5 -->
+        <!-- Step 5: Factorisation -->
         <div class="chalk-step" id="stepCard5">
           <div class="step-header">
-            <span>⑤</span> <span id="s5Title">Step 5: Factorise & Solve for x</span>
+            <span>⑤</span> <span id="s5Title">Step 5: Factorisation by Splitting Middle Term</span>
           </div>
           <div class="step-equation">
-            (x - 6)(x - 9) = 0<br>
-            <span style="color:var(--chalk-yellow);">x = 6</span> &nbsp; or &nbsp; <span style="color:var(--chalk-cyan);">x = 9</span>
+            Split -15x into -6x and -9x:<br>
+            x² - 6x - 9x + 54 = 0<br>
+            Take common terms:<br>
+            x(x - 6) - 9(x - 6) = 0<br>
+            <span style="color:var(--chalk-yellow); font-size:30px;">(x - 6)(x - 9) = 0</span><br>
+            Either x - 6 = 0 &nbsp;or&nbsp; x - 9 = 0<br>
+            <span style="color:var(--chalk-green);">x = 6 &nbsp;or&nbsp; x = 9</span>
           </div>
         </div>
 
-        <!-- Step 6 -->
+        <!-- Step 6: Finding Both Numbers -->
         <div class="chalk-step" id="stepCard6">
           <div class="step-header">
-            <span>⑥</span> <span id="s6Title">Step 6: Determine Both Numbers</span>
+            <span>⑥</span> <span id="s6Title">Step 6: Finding the Value of Both Numbers</span>
           </div>
           <div class="step-equation">
-            If x = 6, &nbsp;y = 15 - 6 = 9<br>
-            If x = 9, &nbsp;y = 15 - 9 = 6<br>
+            If x = 6 &nbsp;➔&nbsp; y = 15 - 6 = <span style="color:var(--chalk-cyan);">9</span><br>
+            If x = 9 &nbsp;➔&nbsp; y = 15 - 9 = <span style="color:var(--chalk-yellow);">6</span><br>
             <span style="color:var(--chalk-white);">The two numbers are <b style="color:var(--chalk-yellow);">6</b> and <b style="color:var(--chalk-cyan);">9</b>.</span>
+          </div>
+        </div>
+
+        <!-- Step 7: Verification -->
+        <div class="chalk-step" id="stepCard7">
+          <div class="step-header">
+            <span>✔️</span> <span id="s7Title">Step 7: Verification (Checking Our Work)</span>
+          </div>
+          <div class="step-equation">
+            1. Sum: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>6 + 9 = 15</b> &nbsp;&nbsp;<span style="color:var(--chalk-green);">✔ Correct!</span><br>
+            2. Product: &nbsp;<b>6 × 9 = 54</b> &nbsp;&nbsp;<span style="color:var(--chalk-green);">✔ Correct!</span>
+          </div>
+          <div class="step-tip" style="color:var(--chalk-green);">
+            Our answer is absolutely verified and 100% correct!
           </div>
         </div>
 
@@ -746,6 +800,7 @@
       <div class="final-highlight-box" id="finalAnswerBox">
         <div class="final-badge">⭐ <span id="finalBadgeText">VERIFIED CONCLUSION</span> ⭐</div>
         <div class="final-text">FINAL ANSWER: 6 AND 9</div>
+        <div class="final-quote" id="finalQuoteText">"You can do maths. Believe in yourself!"</div>
       </div>
 
     </div>
@@ -778,13 +833,14 @@
       </div>
 
       <div class="step-navigator" id="stepNavDots">
-        <button type="button" class="step-pill" onclick="goToStep(0)" title="Problem Statement">📋</button>
-        <button type="button" class="step-pill" onclick="goToStep(1)" title="Step 1">1</button>
-        <button type="button" class="step-pill" onclick="goToStep(2)" title="Step 2">2</button>
-        <button type="button" class="step-pill" onclick="goToStep(3)" title="Step 3">3</button>
-        <button type="button" class="step-pill" onclick="goToStep(4)" title="Step 4">4</button>
-        <button type="button" class="step-pill" onclick="goToStep(5)" title="Step 5">5</button>
-        <button type="button" class="step-pill" onclick="goToStep(6)" title="Step 6">6</button>
+        <button type="button" class="step-pill" onclick="goToStep(0)" title="Introduction">0</button>
+        <button type="button" class="step-pill" onclick="goToStep(1)" title="Step 1: Assume Numbers">1</button>
+        <button type="button" class="step-pill" onclick="goToStep(2)" title="Step 2: Make y Subject">2</button>
+        <button type="button" class="step-pill" onclick="goToStep(3)" title="Step 3: Substitute">3</button>
+        <button type="button" class="step-pill" onclick="goToStep(4)" title="Step 4: Finding 6 & 9 Table">4</button>
+        <button type="button" class="step-pill" onclick="goToStep(5)" title="Step 5: Factorisation">5</button>
+        <button type="button" class="step-pill" onclick="goToStep(6)" title="Step 6: Both Numbers">6</button>
+        <button type="button" class="step-pill" onclick="goToStep(7)" title="Step 7: Verification">7</button>
       </div>
     </div>
 
@@ -794,7 +850,7 @@
         <select id="voiceSelect" class="setting-select" onchange="onVoiceSelected()"></select>
       </div>
       <div class="setting-item">
-        <label for="speedRange">⏱️ Teacher Speed (<span id="speedVal">0.82x</span>):</label>
+        <label for="speedRange">⏱️ Teacher Cadence (<span id="speedVal">0.82x</span>):</label>
         <input type="range" id="speedRange" min="0.65" max="1.05" step="0.02" value="0.82" oninput="onSpeedChange(this.value)">
       </div>
       <div class="setting-item">
@@ -806,40 +862,8 @@
     </div>
   </div>
 
-  <!-- Educational & Architectural Note -->
-  <div class="info-card">
-    <h2>💡 How AI Teacher Voice Works (Pedagogical vs. Robotic)</h2>
-    <p>
-      Standard text-to-speech engines read code and raw text in a flat, monotone recital (e.g. <em>"x plus y equals fifteen, x y equals fifty four"</em>).
-      An <strong>AI Teacher Engine</strong> transforms this into true classroom instruction:
-    </p>
-
-    <div class="comparison-grid">
-      <div class="comparison-box bad">
-        <div class="comparison-title">❌ Ordinary Robotic Reader (What we had)</div>
-        <ul>
-          <li>Rushes through math symbols without pauses</li>
-          <li>Cold, emotionless text dump</li>
-          <li>Reads equations like variable code</li>
-          <li>No board synchronization</li>
-          <li>Student loses attention quickly</li>
-        </ul>
-      </div>
-      <div class="comparison-box good">
-        <div class="comparison-title">✅ Pedagogical AI Teacher (What we built)</div>
-        <ul>
-          <li>Warm, natural Indian English conversational delivery</li>
-          <li>1.5s natural breath pauses while equations appear</li>
-          <li>Explains <em>why</em> each mathematical step is taken</li>
-          <li>Step-by-step chalk writing synchronised with narration</li>
-          <li>Grand finale emphasis on <strong>FINAL ANSWER: 6 AND 9</strong></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // Pedagogical Teacher Scripts (English & Tamil)
+    // Authentic Classroom Pedagogical Scripts
     const LESSON_DATA = {
       en: {
         title: "The sum of two numbers is 15 and their product is 54. Find the numbers.",
@@ -847,51 +871,51 @@
         steps: [
           {
             stepNum: 0,
-            badge: "📋 Problem Introduction",
-            teacherSpeech: "Hello students! Welcome to our Algebra class. Let us solve this interesting word problem: The sum of two numbers is 15, and their product is 54. We need to find the two numbers. Let us write this down step-by-step on our blackboard.",
-            pauseAfter: 1200
+            badge: "Introduction & Understanding the Problem",
+            teacherSpeech: "Hello children! Today, we are going to solve a very interesting maths problem. Don't worry if you find this question difficult. I will explain it step by step. Just listen carefully and look at the blackboard. Children, first let us understand what the question says. The sum of two numbers is 15. What does sum mean? Sum means addition! So, when we add the two numbers, we must get 15. The product of the two numbers is 54. Product means multiplication. So, when we multiply those two numbers, we must get 54. Our job is to find those two numbers. Okay?",
+            pauseAfter: 1500
           },
           {
             stepNum: 1,
-            badge: "Step 1: Assign Variables",
-            teacherSpeech: "Step 1. First, let us assign variables for our two unknown numbers. Let the two numbers be x and y.",
+            badge: "Step 1: Assume the Numbers",
+            teacherSpeech: "Now, children, we don't know the two numbers. So, what shall we do? Let us assume the first number as x and the second number as y. Please look at the blackboard: x plus y equal to 15. This is our first equation, because their sum is 15. xy equal to 54. And this is our second equation, because their product is 54.",
             pauseAfter: 1500
           },
           {
             stepNum: 2,
-            badge: "Step 2: Form Equations",
-            teacherSpeech: "Step 2. Let us convert the problem conditions into mathematical equations. Condition 1: Their sum is 15. So, x plus y equals 15. Condition 2: Their product is 54. That means, x multiplied by y equals 54.",
+            badge: "Step 2: Make One Variable the Subject",
+            teacherSpeech: "Now, children, we have two variables, x and y. It will be easier if we write one variable in terms of the other. From our first equation, x plus y equal to 15. Take x to the right-hand side. So, y equal to 15 minus x. Very good! Now we know the value of y in terms of x.",
             pauseAfter: 1500
           },
           {
             stepNum: 3,
-            badge: "Step 3: Express y & Substitute",
-            teacherSpeech: "Step 3. From our first equation, let us express y in terms of x. y equals 15 minus x. Now, substitute this value of y into our second equation. We get: x into 15 minus x equals 54.",
-            pauseAfter: 1500
-          },
-          {
-            stepNum: 4,
-            badge: "Step 4: Standard Quadratic Equation",
-            teacherSpeech: "Step 4. Let us expand the brackets: 15x minus x squared equals 54. Shifting all terms to one side, we get: x squared minus 15x plus 54 equals 0. Notice students, this is a quadratic equation in standard form!",
+            badge: "Step 3: Substitute & Quadratic Equation",
+            teacherSpeech: "Now look at our second equation: x into y equal to 54. We already found that y is 15 minus x. So, instead of y, we write 15 minus x. Therefore, x into 15 minus x equal to 54. Now multiply x by both the terms inside the bracket: 15x minus x square equal to 54. Bring everything to the left-hand side. Remember, when a term crosses the equal sign, its sign changes! So we get: x square minus 15x plus 54 equal to zero.",
             pauseAfter: 1600
           },
           {
+            stepNum: 4,
+            badge: "Step 4: Finding 6 and 9 (Factor Pairs of 54)",
+            teacherSpeech: "Now children, we have reached an important step. Look at this equation on the blackboard: x square minus 15x plus 54 equal to zero. To factorise this equation, we need to find two numbers. What are the two conditions? First, when we multiply the two numbers, the answer must be 54. Second, when we add the two numbers, the answer must be 15. Let us find these numbers slowly. Children, first let us find which numbers can multiply to give 54. Look at the factor pairs table: 1 times 54 is 54. 2 times 27 is 54. 3 times 18 is 54. 6 times 9 is 54. Now children, we must check which pair gives a sum of 15. One plus 54 is 55. No. Two plus 27 is 29. No. Three plus 18 is 21. No. Six plus 9 is 15! Yes! We have found our correct pair. So, our two numbers are 6 and 9.",
+            pauseAfter: 1700
+          },
+          {
             stepNum: 5,
-            badge: "Step 5: Factorise & Solve",
-            teacherSpeech: "Step 5. Now, let us factorise. We need two numbers whose product is 54, and whose sum is minus 15. Those numbers are minus 6 and minus 9. So, factoring gives: x minus 6 into x minus 9 equals 0. Therefore, x equals 6, or x equals 9.",
-            pauseAfter: 1500
+            badge: "Step 5: Factorisation by Splitting the Middle Term",
+            teacherSpeech: "Now let us use these two numbers in our equation. We split minus 15x into minus 6x and minus 9x: x square minus 6x minus 9x plus 54 equal to zero. Take x common from the first two terms: x into x minus 6. Take minus 9 common from the last two terms: minus 9 into x minus 6 equal to zero. Now take x minus 6 common: x minus 6 into x minus 9 equal to zero. Now, either x minus 6 is zero, or x minus 9 is zero. Therefore, x is 6 or x is 9. Excellent children! This is how we got the factors.",
+            pauseAfter: 1600
           },
           {
             stepNum: 6,
-            badge: "Step 6: Find Both Numbers",
-            teacherSpeech: "Step 6. If x is 6, then y equals 15 minus 6, which is 9. If x is 9, then y equals 15 minus 9, which is 6. In both cases, the two numbers are 6 and 9.",
-            pauseAfter: 1000
+            badge: "Step 6: Finding Both Numbers",
+            teacherSpeech: "If x is 6, the other number y is 15 minus 6, which is 9. If x is 9, the other number y is 15 minus 9, which is 6. So, children, what is our answer? The two numbers are 6 and 9!",
+            pauseAfter: 1200
           },
           {
             stepNum: 7,
-            badge: "Final Answer Highlight",
-            teacherSpeech: "Look at the blackboard! Highlighted in glowing chalk: FINAL ANSWER: 6 AND 9! Excellent job students, we have solved the problem successfully!",
-            pauseAfter: 1500
+            badge: "Step 7: Verification & Final Highlight",
+            teacherSpeech: "Let us check our answer! Six plus nine is fifteen. Correct! Six multiplied by nine is fifty-four. Correct! So, our answer is absolutely right. Look at the blackboard: FINAL ANSWER: 6 AND 9! Well done, children! Remember, understand the question first. Then solve it step by step. You can do maths. Believe in yourself!",
+            pauseAfter: 1800
           }
         ]
       },
@@ -901,51 +925,51 @@
         steps: [
           {
             stepNum: 0,
-            badge: "📋 வினா அறிமுகம்",
-            teacherSpeech: "வணக்கம் மாணவச் செல்வங்களே! இன்றைய இயற்கணித வகுப்பில் இந்த வினாவைத் தீர்ப்போம். இரு எண்களின் கூடுதல் 15 மற்றும் அவற்றின் பெருக்கற்பலன் 54 எனில், அந்த எண்களைக் காண்க. இதனை கரும்பலகையில் படிப் படியாகக் காண்போம்.",
-            pauseAfter: 1200
+            badge: "அறிமுகம் & வினாவைப் புரிந்துகொள்ளுதல்",
+            teacherSpeech: "வணக்கம் அன்பு மாணவச் செல்வங்களே! இன்று நாம் மிக எளிமையான, சுவாரசியமான ஒரு இயற்கணிதக் கணக்கைத் தீர்க்கப் போகிறோம். கணக்கு கஷ்டம் என்று யாரும் பயப்பட வேண்டாம். நான் படிப் படியாக, மிகத் தெளிவாகச் சொல்லிக் கொடுக்கிறேன். கரும்பலகையைக் கவனித்துக் கேளுங்கள். குழந்தைகளே, முதலில் கேள்வி என்ன சொல்கிறது என்று புரிந்துகொள்வோம். இரு எண்களின் கூடுதல் 15. கூடுதல் என்றால் என்ன? கூட்டுவது! அந்த இரண்டு எண்களையும் கூட்டினால் 15 வர வேண்டும். அடுத்ததாக, அவற்றின் பெருக்கற்பலன் 54. பெருக்கற்பலன் என்றால் பெருக்குவது! அந்த இரு எண்களையும் பெருக்கினால் 54 வர வேண்டும். நாம் செய்ய வேண்டியது, அந்த இரண்டு எண்கள் எவை என்று கண்டுபிடிக்க வேண்டும். சரியா?",
+            pauseAfter: 1500
           },
           {
             stepNum: 1,
             badge: "படி 1: மாறிகளை அமைத்தல்",
-            teacherSpeech: "படி 1. முதலில், நமக்குத் தெரியாத தேவையான இரு எண்களை x மற்றும் y என எடுத்துக் கொள்வோம்.",
+            teacherSpeech: "குழந்தைகளே, நமக்கு அந்த இரண்டு எண்கள் என்னவென்று தெரியாது அல்லவா? எனவே முதல் எண்ணை x என்றும், இரண்டாவது எண்ணை y என்றும் வைத்துக் கொள்வோம். கரும்பலகையைப் பாருங்கள். கூடுதல் 15 என்பதால், x கூட்டல் y சமம் 15. இது நமது முதல் சமன்பாடு. பெருக்கற்பலன் 54 என்பதால், xy சமம் 54. இது நமது இரண்டாவது சமன்பாடு.",
             pauseAfter: 1500
           },
           {
             stepNum: 2,
-            badge: "படி 2: சமன்பாடுகளை அமைத்தல்",
-            teacherSpeech: "படி 2. கொடுக்கப்பட்ட நிபந்தனைகளைச் சமன்பாடுகளாக அமைப்போம். முதல் நிபந்தனை: கூடுதல் 15. எனவே x கூட்டல் y சமம் 15. இரண்டாம் நிபந்தனை: பெருக்கற்பலன் 54. எனவே x பெருக்கல் y சமம் 54.",
+            badge: "படி 2: ஒரு மாறியை மற்றொன்றில் மாற்றுதல்",
+            teacherSpeech: "குழந்தைகளே, இங்கே x மற்றும் y என இரண்டு மாறிகள் உள்ளன. ஒரு மாறியை மற்றொன்றின் வழியே எழுதினால் நமக்குக் கணக்கு போடுவது சுலபமாகும். முதல் சமன்பாட்டிலிருந்து, x கூட்டல் y சமம் 15. இந்த x-ஐ சமக்குறிக்கு வலது பக்கம் கொண்டு போங்கள். அப்போது y சமம் 15 கழித்தல் x என வரும். மிக நன்று! இப்போது y-ன் மதிப்பு நமக்குத் தெரிந்துவிட்டது.",
             pauseAfter: 1500
           },
           {
             stepNum: 3,
-            badge: "படி 3: y-ன் மதிப்பை பிரதியிடல்",
-            teacherSpeech: "படி 3. முதல் சமன்பாட்டிலிருந்து y-ஐ x-ல் எழுதினால், y சமம் 15 கழித்தல் x. இதனை இரண்டாம் சமன்பாட்டில் பிரதியிட x பெருக்கல் 15 கழித்தல் x சமம் 54 எனக் கிடைக்கிறது.",
-            pauseAfter: 1500
-          },
-          {
-            stepNum: 4,
-            badge: "படி 4: இருபடிச் சமன்பாடு அமைத்தல்",
-            teacherSpeech: "படி 4. அடைப்புக் குறியை நீக்கி வரிசைப்படுத்தினால்: x squared minus 15x plus 54 சமம் 0 என்ற இருபடிச் சமன்பாடு கிடைக்கிறது.",
+            badge: "படி 3: பிரதியிட்டு இருபடிச் சமன்பாடு அமைத்தல்",
+            teacherSpeech: "இப்போது இரண்டாம் சமன்பாட்டைப் பாருங்கள். x பெருக்கல் y சமம் 54. நாம் ஏற்கனவே y-க்கு 15 கழித்தல் x எனக் கண்டுபிடித்துள்ளோம் அல்லவா? அந்த y-க்கு பதிலாக 15 கழித்தல் x-ஐப் போடுங்கள். எனவே, x பெருக்கல் 15 கழித்தல் x சமம் 54. இப்போது அடைப்புக் குறிக்குள் உள்ள இரண்டு உறுப்புகளையும் x-ஆல் பெருக்குங்கள்: 15x கழித்தல் x squared சமம் 54. எல்லாவற்றையும் ஒரே பக்கமாகக் கொண்டு வாருங்கள். சமக்குறியைத் தாண்டும்போது குறியீடு மாறும் என்பதை நினைவில் வையுங்கள். எனவே, x squared minus 15x plus 54 சமம் 0 என்ற அழகான இருபடிச் சமன்பாடு கிடைத்துவிட்டது!",
             pauseAfter: 1600
           },
           {
+            stepNum: 4,
+            badge: "படி 4: 6 மற்றும் 9 எண்களைக் கண்டறிதல் (காரணிகள் அட்டவணை)",
+            teacherSpeech: "குழந்தைகளே, இப்போது மிக முக்கியமான படிக்கு வந்துள்ளோம். கரும்பலகையில் உள்ள சமன்பாட்டைப் பாருங்கள்: x squared minus 15x plus 54 சமம் 0. இதைக் காரணிப்படுத்த நமக்கு இரண்டு எண்கள் தேவை. இரண்டு நிபந்தனைகள்: பெருக்கினால் 54 வர வேண்டும், கூட்டினால் 15 வர வேண்டும். இதை நாம் மெதுவாகக் கண்டுபிடிப்போம். முதலில் பெருக்கினால் 54 தரும் ஜோடிகளைப் பார்ப்போம்: 1 பெருக்கல் 54 சமம் 54, 2 பெருக்கல் 27 சமம் 54, 3 பெருக்கல் 18 சமம் 54, 6 பெருக்கல் 9 சமம் 54. இப்போது இவற்றைக் கூட்டிப் பார்ப்போம்: 1 கூட்டல் 54 சமம் 55, இல்லை. 2 கூட்டல் 27 சமம் 29, இல்லை. 3 கூட்டல் 18 சமம் 21, இல்லை. 6 கூட்டல் 9 சமம் 15! ஆம்! நமக்குத் தேவையான சரியான ஜோடி கிடைத்துவிட்டது! அந்த இரண்டு எண்கள் 6 மற்றும் 9!",
+            pauseAfter: 1700
+          },
+          {
             stepNum: 5,
-            badge: "படி 5: காரணிப்படுத்துதல்",
-            teacherSpeech: "படி 5. பெருக்கற்பலன் 54, கூடுதல் மைனஸ் 15 தரும் காரணிகள் மைனஸ் 6 மற்றும் மைனஸ் 9. எனவே x minus 6 பெருக்கல் x minus 9 சமம் 0. இதனால் x சமம் 6 அல்லது x சமம் 9.",
-            pauseAfter: 1500
+            badge: "படி 5: நடு உறுப்பைப் பிரித்துக் காரணிப்படுத்துதல்",
+            teacherSpeech: "இப்போது இந்த 6 மற்றும் 9-ஐ நமது சமன்பாட்டில் பயன்படுத்துவோம். மைனஸ் 15x-ஐ, மைனஸ் 6x மற்றும் மைனஸ் 9x எனப் பிரித்து எழுதுங்கள்: x squared minus 6x minus 9x plus 54 சமம் 0. முதல் இரண்டு உறுப்புகளில் இருந்து x-ஐ பொதுவாக வெளியே எடுங்கள்: x பெருக்கல் x minus 6. அடுத்த இரண்டு உறுப்புகளில் இருந்து மைனஸ் 9-ஐ பொதுவாக எடுங்கள்: மைனஸ் 9 பெருக்கல் x minus 6 சமம் 0. இப்போது x minus 6-ஐ பொதுவாக எடுத்தால்: x minus 6 பெருக்கல் x minus 9 சமம் 0. எனவே, x minus 6 சமம் 0 அல்லது x minus 9 சமம் 0. இதனால் x சமம் 6 அல்லது x சமம் 9. அருமை குழந்தைகளே! இப்படித்தான் காரணிகள் வருகின்றன.",
+            pauseAfter: 1600
           },
           {
             stepNum: 6,
-            badge: "படி 6: எண்களைக் கண்டறிதல்",
-            teacherSpeech: "படி 6. x சமம் 6 எனில் y சமம் 9. x சமம் 9 எனில் y சமம் 6. எனவே தேவையான இரண்டு எண்கள் 6 மற்றும் 9 ஆகும்.",
-            pauseAfter: 1000
+            badge: "படி 6: இரு எண்களையும் கண்டறிதல்",
+            teacherSpeech: "x சமம் 6 எனில், மற்றோர் எண் y சமம் 15 கழித்தல் 6, அதாவது 9. x சமம் 9 எனில், y சமம் 15 கழித்தல் 9, அதாவது 6. எனவே குழந்தைகளே, நமது விடை என்ன? அந்த இரண்டு எண்கள் 6 மற்றும் 9 ஆகும்!",
+            pauseAfter: 1200
           },
           {
             stepNum: 7,
-            badge: "முடிவு",
-            teacherSpeech: "கரும்பலகையைக் கவனியுங்கள்! இறுதி விடை: 6 மற்றும் 9! மிகச் சிறப்பு மாணவர்களே!",
-            pauseAfter: 1500
+            badge: "படி 7: சரிபார்த்தல் மற்றும் இறுதி விடை",
+            teacherSpeech: "நாம் கண்டுபிடித்த விடை சரியா என்று சோதித்துப் பார்த்து விடுவோமா? ஆறு கூட்டல் ஒன்பது சமம் பதினைந்து. சரி! ஆறு பெருக்கல் ஒன்பது சமம் ஐம்பத்து நான்கு. சரி! நமது விடை நூற்றுக்கு நூறு சரி! கரும்பலகையில் பாருங்கள்: இறுதி விடை: 6 மற்றும் 9! மிகச் சிறப்பு குழந்தைகளே! எப்போதும் நினைவில் வையுங்கள்: கேள்வியை நன்றாகப் புரிந்து கொண்டு, படிப் படியாகப் போட்டால் கணிதம் மிக எளிது. உங்களால் முடியும், உங்கள் மீது நம்பிக்கை வையுங்கள்!",
+            pauseAfter: 1800
           }
         ]
       }
@@ -953,7 +977,7 @@
 
     // State Variables
     let currentLang = 'en';
-    let currentStepIndex = -1; // -1: Not started, 0: Intro, 1..6: steps, 7: final
+    let currentStepIndex = -1; // -1: Not started, 0..7
     let isPlaying = false;
     let isPaused = false;
     let teacherSpeed = 0.82;
@@ -969,11 +993,11 @@
         if (!audioCtx) audioCtx = new AudioContext();
         if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        const bufferSize = audioCtx.sampleRate * 0.18; // 180ms chalk scratch
+        const bufferSize = audioCtx.sampleRate * 0.18;
         const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = buffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * 0.08; // subtle white noise
+          data[i] = (Math.random() * 2 - 1) * 0.08;
         }
 
         const noise = audioCtx.createBufferSource();
@@ -981,7 +1005,7 @@
 
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.value = 2400; // Chalk scratching slate frequency
+        filter.frequency.value = 2400;
         filter.Q.value = 3.0;
 
         const gain = audioCtx.createGain();
@@ -992,9 +1016,7 @@
         filter.connect(gain);
         gain.connect(audioCtx.destination);
         noise.start();
-      } catch (e) {
-        // AudioContext not allowed before user gesture
-      }
+      } catch (e) {}
     }
 
     // Populate Available TTS Voices
@@ -1004,7 +1026,6 @@
       const voices = window.speechSynthesis.getVoices();
       voiceSelect.innerHTML = '';
 
-      // Prefer Indian English (en-IN) voices
       let indianVoices = voices.filter(v => v.lang === 'en-IN' || v.lang.startsWith('en_IN'));
       let tamilVoices = voices.filter(v => v.lang.startsWith('ta'));
       let generalEnglishVoices = voices.filter(v => v.lang.startsWith('en') && v.lang !== 'en-IN');
@@ -1012,7 +1033,7 @@
       let combined = [...indianVoices, ...tamilVoices, ...generalEnglishVoices];
       if (combined.length === 0) combined = voices;
 
-      combined.forEach((v, idx) => {
+      combined.forEach((v) => {
         const opt = document.createElement('option');
         opt.value = v.name;
         let prefix = '';
@@ -1023,7 +1044,6 @@
         voiceSelect.appendChild(opt);
       });
 
-      // Auto-select best voice
       selectBestVoice();
     }
 
@@ -1050,11 +1070,7 @@
       setTimeout(initVoices, 300);
     }
 
-    function onVoiceSelected() {
-      if (isPlaying) {
-        // Voice will take effect on next step
-      }
-    }
+    function onVoiceSelected() {}
 
     function onSpeedChange(val) {
       teacherSpeed = parseFloat(val);
@@ -1081,8 +1097,7 @@
 
     // Visual Slate Updates
     function updateSlateUI() {
-      // Hide all steps first
-      for (let i = 1; i <= 6; i++) {
+      for (let i = 0; i <= 7; i++) {
         const card = document.getElementById('stepCard' + i);
         if (card) {
           card.classList.remove('visible', 'current');
@@ -1115,20 +1130,22 @@
         }
       }
 
-      // Update Teacher Status Text
-      const statusEl = document.getElementById('teacherStatusText');
+      // Update Live Subtitle Text
+      const subEl = document.getElementById('liveSubtitleText');
       const waves = document.getElementById('speakingWaves');
       const waveBars = waves.querySelectorAll('.wave-bar');
 
-      if (isPlaying && !isPaused) {
-        const stepData = LESSON_DATA[currentLang].steps[currentStepIndex];
-        statusEl.textContent = stepData ? `Teaching: ${stepData.badge}` : 'Teacher Explaining...';
-        waveBars.forEach(b => b.classList.remove('paused'));
-      } else if (isPaused) {
-        statusEl.textContent = 'Teacher Paused (Click Play to continue)';
-        waveBars.forEach(b => b.classList.add('paused'));
+      if (currentStepIndex >= 0 && currentStepIndex < LESSON_DATA[currentLang].steps.length) {
+        subEl.textContent = `"${LESSON_DATA[currentLang].steps[currentStepIndex].teacherSpeech}"`;
       } else {
-        statusEl.textContent = currentStepIndex >= 7 ? 'Lesson Completed! ⭐' : 'Teacher Ready';
+        subEl.textContent = currentLang === 'en' 
+          ? '"Hello children! Click Start Teaching to begin our step-by-step algebra lesson."'
+          : '"வணக்கம் மாணவச் செல்வங்களே! தொடங்குவதற்கு Start Teaching பொத்தானை அழுத்தவும்."';
+      }
+
+      if (isPlaying && !isPaused) {
+        waveBars.forEach(b => b.classList.remove('paused'));
+      } else {
         waveBars.forEach(b => b.classList.add('paused'));
       }
 
@@ -1155,18 +1172,15 @@
       }
 
       if (isPlaying && !isPaused) {
-        // Pause
         isPaused = true;
         window.speechSynthesis.pause();
         if (stepTimer) clearTimeout(stepTimer);
         updateSlateUI();
       } else if (isPaused) {
-        // Resume
         isPaused = false;
         window.speechSynthesis.resume();
         updateSlateUI();
       } else {
-        // Start or Replay
         if (currentStepIndex >= 7 || currentStepIndex < 0) {
           currentStepIndex = 0;
         }
@@ -1188,8 +1202,7 @@
       currentStepIndex = idx;
       updateSlateUI();
 
-      // Play chalk scratch sound when a step appears
-      if (idx >= 1 && idx <= 6) {
+      if (idx >= 0 && idx <= 7) {
         playChalkSound();
         setTimeout(playChalkSound, 400);
       }
@@ -1200,7 +1213,6 @@
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(speechText);
 
-      // Selected voice
       const voiceSelect = document.getElementById('voiceSelect');
       const voices = window.speechSynthesis.getVoices();
       const selectedVoice = voices.find(v => v.name === voiceSelect.value);
@@ -1217,8 +1229,7 @@
       utterance.onend = () => {
         if (!isPlaying || isPaused) return;
 
-        // Pedagogical breath pause before next step
-        const pauseTime = stepData.pauseAfter || 1400;
+        const pauseTime = stepData.pauseAfter || 1500;
         stepTimer = setTimeout(() => {
           if (!isPlaying || isPaused) return;
           if (currentStepIndex < LESSON_DATA[currentLang].steps.length - 1) {
@@ -1264,7 +1275,6 @@
       updateSlateUI();
     }
 
-    // Auto initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       setLanguage('en');
     });

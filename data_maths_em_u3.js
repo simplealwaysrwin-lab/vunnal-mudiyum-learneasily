@@ -923,6 +923,210 @@ const MATHS_EM_UNIT_3_DATA = {
           sectionTag: "Additional Practice (In-Text)",
           isAdditionalPractice: true,
           subSectionId: "sec_math_em_u3_add_practice",
+          blackboard: {
+            title: "Word Problem: Finding Two Numbers (Quadratic Equation)",
+            engTitle: "Word Problem: Finding Two Numbers (Quadratic Equation)",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Assign Variables",
+                badgeEn: "① Assign Variables",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Assign Unknown Variables</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Assumption:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:6px 0;">
+                      Let the two unknown numbers be <b style="color:#fde047;">x</b> and <b style="color:#67e8f9;">y</b>.
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Assign Unknown Variables</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Assumption:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:6px 0;">
+                      Let the two unknown numbers be <b style="color:#fde047;">x</b> and <b style="color:#67e8f9;">y</b>.
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 1. First, let us assign variables for the two unknown numbers. Let the two numbers be x and y.",
+                audioScriptTa: "படி 1. முதலில், தேவையான தெரியாத இரு எண்களை x மற்றும் y என்க."
+              },
+              {
+                stepNum: 2,
+                badge: "② Form Equations",
+                badgeEn: "② Form Equations",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Form Equations from Given Conditions</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Condition 1 (Sum of two numbers):</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:4px 0;">
+                      x + y = 15 &nbsp;...(1)
+                    </div>
+                  </div>
+                  <div class="bb-box-cyan" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#67e8f9;">Condition 2 (Product of two numbers):</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:4px 0;">
+                      xy = 54 &nbsp;...(2)
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Form Equations from Given Conditions</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Condition 1 (Sum of two numbers):</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:4px 0;">
+                      x + y = 15 &nbsp;...(1)
+                    </div>
+                  </div>
+                  <div class="bb-box-cyan" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#67e8f9;">Condition 2 (Product of two numbers):</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin:4px 0;">
+                      xy = 54 &nbsp;...(2)
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Next, from the given conditions: The sum of the two numbers is 15. So, x plus y equals 15. And their product is 54. That means, x times y equals 54.",
+                audioScriptTa: "படி 2. கொடுக்கப்பட்ட நிபந்தனைகளிலிருந்து: கூடுதல் 15, எனவே x கூட்டல் y சமம் 15. மேலும் பெருக்கற்பலன் 54, எனவே x பெருக்கல் y சமம் 54."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Express y & Substitute",
+                badgeEn: "③ Express y & Substitute",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Express y and Substitute into Product Equation</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">
+                      From equation (1): &nbsp;<b style="color:#fde047;">y = 15 - x</b>
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px;">
+                      Substitute y into (2): &nbsp;<b style="color:#67e8f9;">x(15 - x) = 54</b>
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Express y and Substitute into Product Equation</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">
+                      From equation (1): &nbsp;<b style="color:#fde047;">y = 15 - x</b>
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px;">
+                      Substitute y into (2): &nbsp;<b style="color:#67e8f9;">x(15 - x) = 54</b>
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. From our first equation, express y in terms of x: y equals 15 minus x. Now substitute y into equation 2. We get: x into 15 minus x equals 54.",
+                audioScriptTa: "படி 3. முதல் சமன்பாட்டிலிருந்து y சமம் 15 கழித்தல் x. இதனை இரண்டாம் சமன்பாட்டில் பிரதியிட: x பெருக்கல் 15 கழித்தல் x சமம் 54 கிடைக்கிறது."
+              },
+              {
+                stepNum: 4,
+                badge: "④ Quadratic Equation",
+                badgeEn: "④ Quadratic Equation",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Expand to Standard Quadratic Equation</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">
+                      15x - x² = 54
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:8px;">
+                      x² - 15x + 54 = 0
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:6px;">
+                      • Standard Form: ax² + bx + c = 0
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Expand to Standard Quadratic Equation</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">
+                      15x - x² = 54
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:8px;">
+                      x² - 15x + 54 = 0
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:6px;">
+                      • Standard Form: ax² + bx + c = 0
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 4. Expanding the bracket: 15x minus x squared equals 54. Rearranging all terms to one side gives: x squared minus 15x plus 54 equals 0. Notice students, this is a quadratic equation in standard form!",
+                audioScriptTa: "படி 4. அடைப்பை விரிவுபடுத்த: 15x கழித்தல் x squared சமம் 54. இதனை மாற்றியமைக்க: x squared minus 15x plus 54 சமம் 0 என்ற இருபடிச் சமன்பாடு கிடைக்கிறது."
+              },
+              {
+                stepNum: 5,
+                badge: "⑤ Factorise & Solve",
+                badgeEn: "⑤ Factorise & Solve",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 5: Factorise the Quadratic Equation</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Finding Factors:</div>
+                    <div class="bb-line" style="font-size:14px; color:#ffffff;">Product = 54, Sum = -15 &nbsp;➔&nbsp; Factors: <b>-6</b> and <b>-9</b></div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin-top:8px;">
+                      (x - 6)(x - 9) = 0
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#67e8f9; margin-top:6px;">
+                      x = 6 &nbsp;or&nbsp; x = 9
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 5: Factorise the Quadratic Equation</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Finding Factors:</div>
+                    <div class="bb-line" style="font-size:14px; color:#ffffff;">Product = 54, Sum = -15 &nbsp;➔&nbsp; Factors: <b>-6</b> and <b>-9</b></div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin-top:8px;">
+                      (x - 6)(x - 9) = 0
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#67e8f9; margin-top:6px;">
+                      x = 6 &nbsp;or&nbsp; x = 9
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 5. Now let us factorise. We need two numbers with product 54 and sum minus 15. Those numbers are minus 6 and minus 9. So, x minus 6 into x minus 9 equals 0. Therefore, x equals 6, or x equals 9.",
+                audioScriptTa: "படி 5. பெருக்கற்பலன் 54 மற்றும் கூடுதல் மைனஸ் 15 தரும் காரணிகள் மைனஸ் 6 மற்றும் மைனஸ் 9. எனவே x minus 6 பெருக்கல் x minus 9 சமம் 0. இதனால் x சமம் 6 அல்லது x சமம் 9."
+              },
+              {
+                stepNum: 6,
+                badge: "⑥ Final Result & Highlight",
+                badgeEn: "⑥ Final Result & Highlight",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 6: Determine the Two Numbers</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• If x = 6, &nbsp;y = 15 - 6 = 9</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• If x = 9, &nbsp;y = 15 - 9 = 6</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:6px;">
+                      The two numbers are 6 and 9.
+                    </div>
+                  </div>
+                  <div style="margin-top:14px; padding:12px 16px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ VERIFIED CONCLUSION ⭐</div>
+                    <div style="font-size:22px; font-weight:900; color:#ffffff; text-shadow:0 0 10px rgba(253,224,71,0.8); margin-top:4px;">
+                      FINAL ANSWER: 6 AND 9
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 6: Determine the Two Numbers</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• If x = 6, &nbsp;y = 15 - 6 = 9</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• If x = 9, &nbsp;y = 15 - 9 = 6</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:6px;">
+                      The two numbers are 6 and 9.
+                    </div>
+                  </div>
+                  <div style="margin-top:14px; padding:12px 16px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ VERIFIED CONCLUSION ⭐</div>
+                    <div style="font-size:22px; font-weight:900; color:#ffffff; text-shadow:0 0 10px rgba(253,224,71,0.8); margin-top:4px;">
+                      FINAL ANSWER: 6 AND 9
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 6. If x is 6, y equals 15 minus 6, which is 9. If x is 9, y equals 15 minus 9, which is 6. In both cases, the two numbers are 6 and 9. Look at the blackboard: FINAL ANSWER: 6 AND 9! Excellent job students!",
+                audioScriptTa: "படி 6. x சமம் 6 எனில் y சமம் 9. x சமம் 9 எனில் y சமம் 6. எனவே தேவையான இரண்டு எண்கள் 6 மற்றும் 9 ஆகும். கரும்பலகையைக் கவனியுங்கள்: இறுதி விடை: 6 மற்றும் 9! மிகச் சிறப்பு மாணவச் செல்வங்களே!"
+              }
+            ]
+          },
           q: "The sum of two numbers is 15 and their product is 54. Find the numbers.",
           ans: `<div style="line-height:1.8;">
             <b>Step 1: Assign variables:</b><br>
@@ -947,7 +1151,7 @@ const MATHS_EM_UNIT_3_DATA = {
               The required two numbers are 6 and 9.
             </div>
           </div>`,
-          audioScript: "Let the two numbers be x and y. Condition 1: x plus y equals 15, so y equals 15 minus x. Condition 2: x times y equals 54. Substituting y gives x times 15 minus x equals 54, resulting in quadratic equation x squared minus 15x plus 54 equals 0. Factorising gives x minus 6 times x minus 9 equals 0. Thus x equals 6 or 9. The two numbers are 6 and 9."
+          audioScript: "Welcome students! Today let us solve this algebra word problem: The sum of two numbers is 15 and their product is 54. Find the numbers. Step 1: Let the two numbers be x and y. Condition 1 gives x plus y equals 15, so y equals 15 minus x. Condition 2 gives x times y equals 54. Substituting y gives x into 15 minus x equals 54, resulting in the quadratic equation x squared minus 15x plus 54 equals 0. Factorising gives x minus 6 times x minus 9 equals 0. Thus x equals 6 or 9. The two numbers are 6 and 9. Final Answer: 6 and 9."
         }        ,
         {
           id: "m_em_u3_add_q4",

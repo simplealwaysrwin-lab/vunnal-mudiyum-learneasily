@@ -30,6 +30,177 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_1_1",
           type: "2m",
           mark: "2 Marks",
+          blackboard: {
+            title: "Exercise 1.1 (Q1): Cartesian Products A × B, A × A and B × A",
+            engTitle: "Exercise 1.1 (Q1): Cartesian Products A × B, A × A and B × A",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Concept of Cartesian Product & Given Sets",
+                badgeEn: "① Concept of Cartesian Product & Given Sets",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand Cartesian Product & Given Sets</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Sets:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">• A = {2, -2, 3} &nbsp;[3 elements]</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:4px;">• B = {1, -4} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2 elements]</div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Definition of Cartesian Product (A × B):</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• Set of all ordered pairs (a, b) such that <b>a ∈ A</b> and <b>b ∈ B</b>.</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; font-weight:700; margin-top:4px;">• Total pairs expected: n(A × B) = 3 × 2 = 6 ordered pairs.</div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand Cartesian Product & Given Sets</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Sets:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">• A = {2, -2, 3} &nbsp;[3 elements]</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:4px;">• B = {1, -4} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2 elements]</div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Definition of Cartesian Product (A × B):</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• Set of all ordered pairs (a, b) such that <b>a ∈ A</b> and <b>b ∈ B</b>.</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; font-weight:700; margin-top:4px;">• Total pairs expected: n(A × B) = 3 × 2 = 6 ordered pairs.</div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! Welcome to Chapter 1: Relations and Functions. Today we will learn Cartesian Product of Sets. We are given two sets: Set A has elements 2, minus 2, and 3. Set B has elements 1 and minus 4. The Cartesian product A cross B is the set of all ordered pairs where the first element comes from set A, and the second comes from set B. Since A has 3 elements and B has 2 elements, we expect 3 into 2, which gives 6 pairs!",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! பத்தாம் வகுப்பு கணிதத்தின் முதல் அத்தியாயத்திற்கு உங்களை அன்போடு வரவேற்கிறேன். இன்று நாம் கார்ட்டீசியன் பெருக்கல் பற்றிப் பார்ப்போம். A என்ற கணத்தில் 2, -2, 3 ஆகிய மூன்று உறுப்புகளும், B என்ற கணத்தில் 1, -4 ஆகிய இரண்டு உறுப்புகளும் உள்ளன. கார்ட்டீசியன் பெருக்கல் என்பது முதல் உறுப்பு A-யிலும், இரண்டாம் உறுப்பு B-யிலும் இருக்கும் அனைத்து வரிசைச் சோடிகளின் கணம் ஆகும். மொத்தம் 3 பெருக்கல் 2, அதாவது 6 சோடிகள் கிடைக்கும்!"
+              },
+              {
+                stepNum: 2,
+                badge: "② Calculate A × B",
+                badgeEn: "② Calculate A × B",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Find Cartesian Product A × B</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-box-title" style="color:#93c5fd;">Pair each element of A = {2, -2, 3} with B = {1, -4}:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• From <b>2</b> &nbsp;➔&nbsp; <span style="color:#fde047;">(2, 1), (2, -4)</span></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• From <b>-2</b> ➔&nbsp; <span style="color:#fde047;">(-2, 1), (-2, -4)</span></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• From <b>3</b> &nbsp;➔&nbsp; <span style="color:#fde047;">(3, 1), (3, -4)</span></div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:10px;">
+                      A × B = {(2, 1), (2, -4), (-2, 1), (-2, -4), (3, 1), (3, -4)}
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Find Cartesian Product A × B</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-box-title" style="color:#93c5fd;">Pair each element of A = {2, -2, 3} with B = {1, -4}:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• From <b>2</b> &nbsp;➔&nbsp; <span style="color:#fde047;">(2, 1), (2, -4)</span></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• From <b>-2</b> ➔&nbsp; <span style="color:#fde047;">(-2, 1), (-2, -4)</span></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• From <b>3</b> &nbsp;➔&nbsp; <span style="color:#fde047;">(3, 1), (3, -4)</span></div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:10px;">
+                      A × B = {(2, 1), (2, -4), (-2, 1), (-2, -4), (3, 1), (3, -4)}
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Let us find A cross B. Take the first element of A, which is 2. Pair it with both elements of B: we get (2, 1) and (2, minus 4). Next, take minus 2: we get (minus 2, 1) and (minus 2, minus 4). Finally, take 3: we get (3, 1) and (3, minus 4). Put them all together inside set brackets: A cross B has exactly 6 ordered pairs!",
+                audioScriptTa: "படி 2. A பெருக்கல் B காண்போம். A-ன் முதல் உறுப்பான 2-ஐ B-ன் உறுப்புகளோடு சோடி சேர்த்தால் (2, 1) மற்றும் (2, -4). அடுத்ததாக -2-ஐச் சேர்த்தால் (-2, 1) மற்றும் (-2, -4). இறுதியாக 3-ஐச் சேர்த்தால் (3, 1) மற்றும் (3, -4). எனவே A பெருக்கல் B-ல் மொத்தம் 6 வரிசைச் சோடிகள் உள்ளன!"
+              },
+              {
+                stepNum: 3,
+                badge: "③ Calculate A × A",
+                badgeEn: "③ Calculate A × A",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Find Cartesian Product A × A</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Pair set A with itself: {2, -2, 3} × {2, -2, 3}</div>
+                    <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:6px;">• From <b>2</b> &nbsp;➔ (2, 2), (2, -2), (2, 3)</div>
+                    <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:3px;">• From <b>-2</b> ➔ (-2, 2), (-2, -2), (-2, 3)</div>
+                    <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:3px;">• From <b>3</b> &nbsp;➔ (3, 2), (3, -2), (3, 3)</div>
+                    <div class="bb-line" style="font-size:15px; font-weight:800; color:#fde047; margin-top:8px;">
+                      A × A = {(2, 2), (2, -2), (2, 3), (-2, 2), (-2, -2), (-2, 3), (3, 2), (3, -2), (3, 3)}
+                    </div>
+                    <div class="bb-line" style="font-size:13px; color:#86efac; margin-top:4px;">Total pairs: 3 × 3 = 9 ordered pairs.</div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Find Cartesian Product A × A</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Pair set A with itself: {2, -2, 3} × {2, -2, 3}</div>
+                    <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:6px;">• From <b>2</b> &nbsp;➔ (2, 2), (2, -2), (2, 3)</div>
+                    <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:3px;">• From <b>-2</b> ➔ (-2, 2), (-2, -2), (-2, 3)</div>
+                    <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:3px;">• From <b>3</b> &nbsp;➔ (3, 2), (3, -2), (3, 3)</div>
+                    <div class="bb-line" style="font-size:15px; font-weight:800; color:#fde047; margin-top:8px;">
+                      A × A = {(2, 2), (2, -2), (2, 3), (-2, 2), (-2, -2), (-2, 3), (3, 2), (3, -2), (3, 3)}
+                    </div>
+                    <div class="bb-line" style="font-size:13px; color:#86efac; margin-top:4px;">Total pairs: 3 × 3 = 9 ordered pairs.</div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Now let us find A cross A. We pair elements of set A with set A itself! Since set A has 3 elements, 3 times 3 gives 9 ordered pairs. Pair 2 with all three elements, then minus 2 with all three elements, then 3 with all three elements. We get exactly 9 ordered pairs inside set A cross A.",
+                audioScriptTa: "படி 3. A பெருக்கல் A காண்போம். A என்ற கணத்தை அதனுடனேயே பெருக்க வேண்டும்! 3 பெருக்கல் 3 மொத்தம் 9 வரிசைச் சோடிகள் கிடைக்கும். 2, -2, 3 ஆகிய ஒவ்வொன்றையும் சோடி சேர்த்தால் மொத்தம் 9 சோடிகள் கரும்பலகையில் உள்ளது போல் கிடைக்கின்றன."
+              },
+              {
+                stepNum: 4,
+                badge: "④ Calculate B × A",
+                badgeEn: "④ Calculate B × A",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Find Cartesian Product B × A</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Set B comes first: B = {1, -4} and A = {2, -2, 3}</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• From <b>1</b> &nbsp;➔ (1, 2), (1, -2), (1, 3)</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• From <b>-4</b> ➔ (-4, 2), (-4, -2), (-4, 3)</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:10px;">
+                      B × A = {(1, 2), (1, -2), (1, 3), (-4, 2), (-4, -2), (-4, 3)}
+                    </div>
+                    <div class="bb-line" style="font-size:13px; color:#cbd5e1; margin-top:4px;">Total pairs: 2 × 3 = 6 ordered pairs.</div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Find Cartesian Product B × A</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Set B comes first: B = {1, -4} and A = {2, -2, 3}</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• From <b>1</b> &nbsp;➔ (1, 2), (1, -2), (1, 3)</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• From <b>-4</b> ➔ (-4, 2), (-4, -2), (-4, 3)</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:10px;">
+                      B × A = {(1, 2), (1, -2), (1, 3), (-4, 2), (-4, -2), (-4, 3)}
+                    </div>
+                    <div class="bb-line" style="font-size:13px; color:#cbd5e1; margin-top:4px;">Total pairs: 2 × 3 = 6 ordered pairs.</div>
+                  </div>
+                `,
+                audioScriptEn: "Step 4. Now let us find B cross A. Pay close attention children! Here, set B comes first! So the first element of each pair must come from set B. From 1, we get (1, 2), (1, minus 2), and (1, 3). From minus 4, we get (-4, 2), (-4, minus 2), and (-4, 3). B cross A has 6 ordered pairs.",
+                audioScriptTa: "படி 4. B பெருக்கல் A காண்போம். இங்கே B என்ற கணம் முதலில் வருகிறது! எனவே முதல் உறுப்பு B-யிலிருந்து வர வேண்டும். 1-லிருந்து மூன்று சோடிகளும், -4-லிருந்து மூன்று சோடிகளும் என மொத்தம் 6 வரிசைச் சோடிகள் கிடைக்கின்றன."
+              },
+              {
+                stepNum: 5,
+                badge: "⑤ Final Answer & Key Property",
+                badgeEn: "⑤ Final Answer & Key Property",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 5: Verified Conclusion & Important Property</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• A × B has 6 pairs | B × A has 6 pairs</div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; font-weight:700; margin-top:4px;">• <b>Note:</b> A × B ≠ B × A, but n(A × B) = n(B × A) = 6!</div>
+                  </div>
+                  <div style="margin-top:14px; padding:12px 16px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ FINAL ANSWER ⭐</div>
+                    <div style="font-size:15px; font-weight:700; color:#ffffff; margin-top:4px; text-align:left;">
+                      • <b>A × B</b> = {(2, 1), (2, -4), (-2, 1), (-2, -4), (3, 1), (3, -4)}<br>
+                      • <b>A × A</b> = {(2, 2), (2, -2), (2, 3), (-2, 2), (-2, -2), (-2, 3), (3, 2), (3, -2), (3, 3)}<br>
+                      • <b>B × A</b> = {(1, 2), (1, -2), (1, 3), (-4, 2), (-4, -2), (-4, 3)}
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 5: Verified Conclusion & Important Property</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• A × B has 6 pairs | B × A has 6 pairs</div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; font-weight:700; margin-top:4px;">• <b>Note:</b> A × B ≠ B × A, but n(A × B) = n(B × A) = 6!</div>
+                  </div>
+                  <div style="margin-top:14px; padding:12px 16px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ FINAL ANSWER ⭐</div>
+                    <div style="font-size:15px; font-weight:700; color:#ffffff; margin-top:4px; text-align:left;">
+                      • <b>A × B</b> = {(2, 1), (2, -4), (-2, 1), (-2, -4), (3, 1), (3, -4)}<br>
+                      • <b>A × A</b> = {(2, 2), (2, -2), (2, 3), (-2, 2), (-2, -2), (-2, 3), (3, 2), (3, -2), (3, 3)}<br>
+                      • <b>B × A</b> = {(1, 2), (1, -2), (1, 3), (-4, 2), (-4, -2), (-4, 3)}
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Notice an important mathematical concept, children! A cross B is not equal to B cross A, because (2, 1) is not the same as (1, 2). But their total counts are equal: both have 6 pairs! Look at the blackboard for our final answer. Excellent job! Believe in yourself, you can do maths!",
+                audioScriptTa: "முக்கியமான ஒரு பண்பைக் கவனியுங்கள் குழந்தைகளே! A பெருக்கல் B மற்றும் B பெருக்கல் A இரண்டும் சமமல்ல! ஆனால் இரண்டிலும் உள்ள சோடிகளின் எண்ணிக்கை சமம். கரும்பலகையில் நமது இறுதி விடை தெளிவாக உள்ளது. மிகச் சிறப்பு! உங்களால் முடியும், உங்கள் மீது நம்பிக்கை வையுங்கள்!"
+              }
+            ]
+          },
           q: "Find A × B, A × A and B × A for:<br><div style='margin:6px 0 6px 18px; font-weight:700;'>A = {2,&nbsp;-2,&nbsp;3} and B = {1,&nbsp;-4}</div>",
           ans: `<div style="line-height:1.8;">
             <b>Solution:</b><br>
@@ -58,6 +229,111 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_1_2",
           type: "2m",
           mark: "2 Marks",
+          blackboard: {
+            title: "Exercise 1.1 (Q2): Equal Sets A = B = {p, q}",
+            engTitle: "Exercise 1.1 (Q2): Equal Sets A = B = {p, q}",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Equal Sets Concept",
+                badgeEn: "① Equal Sets Concept",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand Equal Sets Condition</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Condition:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin:4px 0;">
+                      A = B = {p, q}
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      • Both sets have the exact same elements: A = {p, q} and B = {p, q}.
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Key Rule for Equal Sets:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• When A = B, then <b>A × B = A × A = B × A</b>!</div>
+                    <div class="bb-line" style="font-size:14px; color:#86efac; margin-top:4px;">• Number of elements: 2 × 2 = 4 pairs in each product.</div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand Equal Sets Condition</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Condition:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin:4px 0;">
+                      A = B = {p, q}
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      • Both sets have the exact same elements: A = {p, q} and B = {p, q}.
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Key Rule for Equal Sets:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• When A = B, then <b>A × B = A × A = B × A</b>!</div>
+                    <div class="bb-line" style="font-size:14px; color:#86efac; margin-top:4px;">• Number of elements: 2 × 2 = 4 pairs in each product.</div>
+                  </div>
+                `,
+                audioScriptEn: "Children, look at question 2: A equals B equals set {p, q}. What does this mean? It means both set A and set B have the exact same elements! Set A is {p, q} and Set B is {p, q}. When two sets are equal, A cross B, A cross A, and B cross A will all be identical! Let us find them on the blackboard.",
+                audioScriptTa: "குழந்தைகளே, வினா இரண்டைப் பாருங்கள்: A சமம் B சமம் {p, q}. இதன் பொருள், A மற்றும் B ஆகிய இரண்டு கணங்களிலும் ஒரே உறுப்புகள் உள்ளன என்பதாகும். இரண்டு கணங்களும் சமமாக இருக்கும்போது, A பெருக்கல் B, A பெருக்கல் A, மற்றும் B பெருக்கல் A ஆகிய மூன்றுமே ஒரே மாதிரியாக அமையும்!"
+              },
+              {
+                stepNum: 2,
+                badge: "② Compute Cartesian Products",
+                badgeEn: "② Compute Cartesian Products",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Form Ordered Pairs {p, q} × {p, q}</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Pair each element:</div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; margin-top:4px;">• From <b>p</b> &nbsp;➔ (p, p), (p, q)</div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; margin-top:4px;">• From <b>q</b> &nbsp;➔ (q, p), (q, q)</div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:10px;">
+                      {(p, p), (p, q), (q, p), (q, q)}
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Form Ordered Pairs {p, q} × {p, q}</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Pair each element:</div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; margin-top:4px;">• From <b>p</b> &nbsp;➔ (p, p), (p, q)</div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; margin-top:4px;">• From <b>q</b> &nbsp;➔ (q, p), (q, q)</div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:10px;">
+                      {(p, p), (p, q), (q, p), (q, q)}
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Let us form the pairs: Take p, pair it with p and q: we get (p, p) and (p, q). Take q, pair it with p and q: we get (q, p) and (q, q). This gives 4 ordered pairs.",
+                audioScriptTa: "படி 2. சோடிகளை அமைப்போம்: p-ஐ p மற்றும் q-உடன் சேர்த்தால் (p, p) மற்றும் (p, q). q-ஐ சேர்த்தால் (q, p) மற்றும் (q, q). மொத்தம் 4 வரிசைச் சோடிகள் கிடைக்கின்றன."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Final Answer",
+                badgeEn: "③ Final Answer",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Verified Final Answer</div>
+                  <div style="padding:14px 18px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ FINAL ANSWER ⭐</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px; text-align:left;">
+                      • <b>A × B</b> = {(p, p), (p, q), (q, p), (q, q)}<br>
+                      • <b>A × A</b> = {(p, p), (p, q), (q, p), (q, q)}<br>
+                      • <b>B × A</b> = {(p, p), (p, q), (q, p), (q, q)}
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Verified Final Answer</div>
+                  <div style="padding:14px 18px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ FINAL ANSWER ⭐</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px; text-align:left;">
+                      • <b>A × B</b> = {(p, p), (p, q), (q, p), (q, q)}<br>
+                      • <b>A × A</b> = {(p, p), (p, q), (q, p), (q, q)}<br>
+                      • <b>B × A</b> = {(p, p), (p, q), (q, p), (q, q)}
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Since set A equals set B, all three products are identical! A cross B equals A cross A equals B cross A equals {(p, p), (p, q), (q, p), (q, q)}. Well done children, this question is solved!",
+                audioScriptTa: "கணங்கள் A மற்றும் B சமமாக இருப்பதால், மூன்று கார்ட்டீசியன் பெருக்கல் விடைகளும் ஒரே மாதிரியாக இருக்கும்! A பெருக்கல் B, A பெருக்கல் A, B பெருக்கல் A ஆகிய மூன்றும் சமம். மிகச் சிறப்பு குழந்தைகளே!"
+              }
+            ]
+          },
           q: "If A = B = {p,&nbsp;q}, then find A × B, A × A and B × A.",
           ans: `<div style="line-height:1.8;">
             <b>Solution:</b><br>
@@ -894,6 +1170,169 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_2_1",
           type: "2m",
           mark: "2 Marks",
+          blackboard: {
+            title: "Exercise 1.2 (Q1): Identifying Relations from Set A to Set B",
+            engTitle: "Exercise 1.2 (Q1): Identifying Relations from Set A to Set B",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Definition of a Relation",
+                badgeEn: "① Definition of a Relation",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Fundamental Definition of a Relation</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Sets:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">• A = {1, 2, 3, 7}</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:4px;">• B = {3, 0, -1, 7}</div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Rule (Condition for a Relation):</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">A relation R from A to B must be a <b>subset of A × B</b> (R ⊆ A × B).</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; font-weight:700; margin-top:4px;">Every pair (a, b) in R must satisfy: <b>a ∈ A</b> and <b>b ∈ B</b>.</div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Fundamental Definition of a Relation</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Sets:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff;">• A = {1, 2, 3, 7}</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:4px;">• B = {3, 0, -1, 7}</div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Rule (Condition for a Relation):</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">A relation R from A to B must be a <b>subset of A × B</b> (R ⊆ A × B).</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; font-weight:700; margin-top:4px;">Every pair (a, b) in R must satisfy: <b>a ∈ A</b> and <b>b ∈ B</b>.</div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! In Exercise 1.2, we learn what a relation is. A relation from set A to set B is simply a subset of the Cartesian product A cross B. That means, for every ordered pair (a, b) in the relation, the first element 'a' MUST belong to set A, and the second element 'b' MUST belong to set B. Let us check the three given sets on our blackboard.",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! பயிற்சி 1.2-ல் உறவுகள் பற்றிப் பார்க்கிறோம். A-லிருந்து B-க்கான ஓர் உறவு என்பது A பெருக்கல் B-ன் உட்கணமாக இருக்க வேண்டும். அதாவது வரிசைச் சோடியில் உள்ள முதல் உறுப்பு A-யிலும், இரண்டாம் உறுப்பு B-யிலும் இருக்க வேண்டும். இப்போது கொடுக்கப்பட்ட மூன்று கணங்களையும் ஒவ்வொன்றாகச் சோதிப்போம்."
+              },
+              {
+                stepNum: 2,
+                badge: "② Check R₁ = {(2, 1), (7, 1)}",
+                badgeEn: "② Check R₁ = {(2, 1), (7, 1)}",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Checking R₁ = {(2, 1), (7, 1)}</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Look at the second element: <b>1</b></div>
+                    <div class="bb-line" style="font-size:16px; color:#f87171; font-weight:700; margin-top:6px;">
+                      Is 1 in set B? &nbsp;➔&nbsp; 1 ∉ B = {3, 0, -1, 7}
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">Therefore, (2, 1) ∉ A × B.</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#f87171; margin-top:8px;">
+                      ∴ R₁ is NOT a relation from A to B.
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Checking R₁ = {(2, 1), (7, 1)}</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Look at the second element: <b>1</b></div>
+                    <div class="bb-line" style="font-size:16px; color:#f87171; font-weight:700; margin-top:6px;">
+                      Is 1 in set B? &nbsp;➔&nbsp; 1 ∉ B = {3, 0, -1, 7}
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">Therefore, (2, 1) ∉ A × B.</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#f87171; margin-top:8px;">
+                      ∴ R₁ is NOT a relation from A to B.
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Look at R1: it has pairs (2, 1) and (7, 1). Look at the second element, which is 1. Is 1 present in set B? No! Set B is {3, 0, -1, 7}. Since 1 does not belong to set B, (2, 1) is not in A cross B. Therefore, R1 is NOT a relation from A to B.",
+                audioScriptTa: "படி 2. R1-ஐப் பாருங்கள்: இதில் (2, 1) மற்றும் (7, 1) உள்ளன. இரண்டாம் உறுப்பான 1 என்ற எண் B கணத்தில் உள்ளதா? இல்லை! எனவே (2, 1) என்ற சோடி A பெருக்கல் B-ல் இல்லை. இதனால் R1 என்பது ஓர் உறவு அல்ல!"
+              },
+              {
+                stepNum: 3,
+                badge: "③ Check R₂ = {(-1, 1)}",
+                badgeEn: "③ Check R₂ = {(-1, 1)}",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Checking R₂ = {(-1, 1)}</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Look at the elements of (-1, 1):</div>
+                    <div class="bb-line" style="font-size:16px; color:#f87171; font-weight:700; margin-top:6px;">
+                      • -1 ∉ A = {1, 2, 3, 7} &nbsp;(First element not in A)<br>
+                      • 1 ∉ B = {3, 0, -1, 7} &nbsp;&nbsp;(Second element not in B)
+                    </div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#f87171; margin-top:8px;">
+                      ∴ R₂ is NOT a relation from A to B.
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Checking R₂ = {(-1, 1)}</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Look at the elements of (-1, 1):</div>
+                    <div class="bb-line" style="font-size:16px; color:#f87171; font-weight:700; margin-top:6px;">
+                      • -1 ∉ A = {1, 2, 3, 7} &nbsp;(First element not in A)<br>
+                      • 1 ∉ B = {3, 0, -1, 7} &nbsp;&nbsp;(Second element not in B)
+                    </div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#f87171; margin-top:8px;">
+                      ∴ R₂ is NOT a relation from A to B.
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Look at R2: it has (-1, 1). Here, minus 1 is not in set A, and 1 is not in set B! Both elements fail! Therefore, R2 is NOT a relation.",
+                audioScriptTa: "படி 3. R2-ல் உள்ள (-1, 1) சோடியைப் பாருங்கள். முதல் உறுப்பான -1 கணம் A-ல் இல்லை, இரண்டாம் உறுப்பான 1 கணம் B-ல் இல்லை. எனவே R2 என்பதும் ஓர் உறவு அல்ல!"
+              },
+              {
+                stepNum: 4,
+                badge: "④ Check R₃ = {(2, -1), (7, 7), (1, 3)}",
+                badgeEn: "④ Check R₃ = {(2, -1), (7, 7), (1, 3)}",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Checking R₃ = {(2, -1), (7, 7), (1, 3)}</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Testing each ordered pair:</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:4px;">• (2, -1): 2 ∈ A and -1 ∈ B &nbsp;✔ Valid!</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:3px;">• (7, 7): &nbsp;&nbsp;7 ∈ A and 7 ∈ B &nbsp;&nbsp;✔ Valid!</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:3px;">• (1, 3): &nbsp;&nbsp;1 ∈ A and 3 ∈ B &nbsp;&nbsp;✔ Valid!</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:8px;">
+                      All pairs belong to A × B &nbsp;⇒&nbsp; R₃ ⊆ A × B!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Checking R₃ = {(2, -1), (7, 7), (1, 3)}</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Testing each ordered pair:</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:4px;">• (2, -1): 2 ∈ A and -1 ∈ B &nbsp;✔ Valid!</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:3px;">• (7, 7): &nbsp;&nbsp;7 ∈ A and 7 ∈ B &nbsp;&nbsp;✔ Valid!</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:3px;">• (1, 3): &nbsp;&nbsp;1 ∈ A and 3 ∈ B &nbsp;&nbsp;✔ Valid!</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:8px;">
+                      All pairs belong to A × B &nbsp;⇒&nbsp; R₃ ⊆ A × B!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 4. Now look at R3: it has three pairs: (2, -1), (7, 7), and (1, 3). For every pair, the first element is in A and the second is in B! All pairs belong to A cross B! Therefore, R3 is a relation from A to B.",
+                audioScriptTa: "படி 4. R3-ஐப் பாருங்கள்: இதில் உள்ள (2, -1), (7, 7), (1, 3) ஆகிய மூன்று சோடிகளிலுமே முதல் உறுப்பு A-யிலும், இரண்டாம் உறுப்பு B-யிலும் உள்ளன! எனவே R3 என்பது A பெருக்கல் B-ன் உட்கணம் ஆகும். இதனால் R3 என்பது ஓர் உறவு ஆகும்!"
+              },
+              {
+                stepNum: 5,
+                badge: "⑤ Final Summary",
+                badgeEn: "⑤ Final Summary",
+                chalkHtml: `
+                  <div style="padding:14px 18px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ FINAL CONCLUSION ⭐</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px; text-align:left;">
+                      1. <b>R₁</b> is NOT a relation (1 ∉ B)<br>
+                      2. <b>R₂</b> is NOT a relation (-1 ∉ A, 1 ∉ B)<br>
+                      3. <b>R₃ is a valid relation from A to B</b> (R₃ ⊆ A × B)
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div style="padding:14px 18px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ FINAL CONCLUSION ⭐</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; margin-top:8px; text-align:left;">
+                      1. <b>R₁</b> is NOT a relation (1 ∉ B)<br>
+                      2. <b>R₂</b> is NOT a relation (-1 ∉ A, 1 ∉ B)<br>
+                      3. <b>R₃ is a valid relation from A to B</b> (R₃ ⊆ A × B)
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "To conclude: R1 is not a relation, R2 is not a relation, and R3 is a valid relation! Look at the chalkboard for our final summary. Excellent job children!",
+                audioScriptTa: "முடிவாக: R1 உறவல்ல, R2 உறவல்ல, R3 மட்டுமே சரியான உறவு ஆகும்! கரும்பலகையில் நமது இறுதி விடை தெளிவாக உள்ளது. மிகச் சிறப்பு குழந்தைகளே!"
+              }
+            ]
+          },
           q: "Let A = {1,&nbsp;2,&nbsp;3,&nbsp;7} and B = {3,&nbsp;0,&nbsp;-1,&nbsp;7}. Which of the following are relations from A to B?<br><div style='margin:6px 0 6px 18px;'>1. R₁ = {(2,&nbsp;1), (7,&nbsp;1)}<br>2. R₂ = {(-1,&nbsp;1)}<br>3. R₃ = {(2,&nbsp;-1), (7,&nbsp;7), (1,&nbsp;3)}</div>",
           ans: `<div style="line-height:1.8;">
             <b>Solution:</b><br>
@@ -1056,6 +1495,170 @@ const MATHS_EM_UNIT_1_DATA = {
           videoUrl: "https://youtu.be/dCyiAdWQEmg",
           type: "5m",
           mark: "5 Marks",
+          blackboard: {
+            title: "Exercise 1.2 (Q4): Representing Relation by Arrow Diagram, Graph and Ordered Pairs",
+            engTitle: "Exercise 1.2 (Q4): Representing Relation by Arrow Diagram, Graph and Ordered Pairs",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Given Rule & Find Pairs",
+                badgeEn: "① Given Rule & Find Pairs",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Given Sets & Relation Rule</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Problem:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• Set X = {2, 3, 4, 5}</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:2px;">• Set Y = {1, 2, 3, 4}</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin-top:6px;">
+                      Rule: x = 2y &nbsp;⇒&nbsp; y = x / 2
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Testing each x ∈ X:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• For x = 2 ➔ y = 2/2 = <b>1 ∈ Y</b> &nbsp;➔&nbsp; <b style="color:#86efac;">(2, 1)</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:2px;">• For x = 3 ➔ y = 3/2 = 1.5 ∉ Y &nbsp;(no pair)</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:2px;">• For x = 4 ➔ y = 4/2 = <b>2 ∈ Y</b> &nbsp;➔&nbsp; <b style="color:#86efac;">(4, 2)</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:2px;">• For x = 5 ➔ y = 5/2 = 2.5 ∉ Y &nbsp;(no pair)</div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Given Sets & Relation Rule</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Problem:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• Set X = {2, 3, 4, 5}</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:2px;">• Set Y = {1, 2, 3, 4}</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin-top:6px;">
+                      Rule: x = 2y &nbsp;⇒&nbsp; y = x / 2
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Testing each x ∈ X:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• For x = 2 ➔ y = 2/2 = <b>1 ∈ Y</b> &nbsp;➔&nbsp; <b style="color:#86efac;">(2, 1)</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:2px;">• For x = 3 ➔ y = 3/2 = 1.5 ∉ Y &nbsp;(no pair)</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:2px;">• For x = 4 ➔ y = 4/2 = <b>2 ∈ Y</b> &nbsp;➔&nbsp; <b style="color:#86efac;">(4, 2)</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:2px;">• For x = 5 ➔ y = 5/2 = 2.5 ∉ Y &nbsp;(no pair)</div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! This is a classic 5-mark question from Exercise 1.2. We are given Set X with elements 2, 3, 4, 5, and Set Y with elements 1, 2, 3, 4. The rule is x equals 2y, which means y equals x divided by 2. When x is 2, y is 1, which belongs to Y: so we get (2, 1). When x is 3, y is 1.5, which is not an integer in Y. When x is 4, y is 2, which gives (4, 2). When x is 5, y is 2.5, not in Y. So our relation has only two pairs: (2, 1) and (4, 2).",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! இது 5 மதிப்பெண் வினாவாகும். X கணத்தில் 2, 3, 4, 5 மற்றும் Y கணத்தில் 1, 2, 3, 4 உள்ளன. விதி x சமம் 2y, அதாவது y சமம் x வகுத்தல் 2. x சமம் 2 எனில் y சமம் 1 (Y-ல் உள்ளது), எனவே (2, 1). x சமம் 4 எனில் y சமம் 2 (Y-ல் உள்ளது), எனவே (4, 2). 3 மற்றும் 5-க்கு முழு எண்கள் கிடைக்காததால், உறவில் (2, 1) மற்றும் (4, 2) ஆகிய இரண்டு சோடிகள் மட்டுமே உள்ளன!"
+              },
+              {
+                stepNum: 2,
+                badge: "② Representation 1: Set of Ordered Pairs",
+                badgeEn: "② Representation 1: Set of Ordered Pairs",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">(1) Set of Ordered Pairs (Roster Form)</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; text-align:center;">
+                      R = {(2, 1), (4, 2)}
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">(1) Set of Ordered Pairs (Roster Form)</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; text-align:center;">
+                      R = {(2, 1), (4, 2)}
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. The first representation is the Set of Ordered Pairs. We write the pairs inside curly brackets: R equals set containing (2, 1) and (4, 2).",
+                audioScriptTa: "படி 2. முதல் முறை: வரிசைச் சோடிகளின் கணம். R சமம் கன அடைப்புக்குள் (2, 1) மற்றும் (4, 2) ஆகும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Representation 2: Arrow Diagram",
+                badgeEn: "③ Representation 2: Arrow Diagram",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">(2) Arrow Diagram Representation</div>
+                  <div class="bb-box-blue" style="text-align:center;">
+                    <div style="display:flex; justify-content:center; align-items:center; gap:30px; margin:10px 0;">
+                      <div style="border:2px solid #38bdf8; border-radius:30px; padding:10px 16px; background:rgba(0,0,0,0.3);">
+                        <div style="color:#38bdf8; font-weight:800; margin-bottom:6px;">Set X</div>
+                        <div>2 ➔</div>
+                        <div style="color:#94a3b8;">3</div>
+                        <div>4 ➔</div>
+                        <div style="color:#94a3b8;">5</div>
+                      </div>
+                      <div style="font-size:22px; color:#fde047;">➔</div>
+                      <div style="border:2px solid #4ade80; border-radius:30px; padding:10px 16px; background:rgba(0,0,0,0.3);">
+                        <div style="color:#4ade80; font-weight:800; margin-bottom:6px;">Set Y</div>
+                        <div>➔ 1</div>
+                        <div>➔ 2</div>
+                        <div style="color:#94a3b8;">3</div>
+                        <div style="color:#94a3b8;">4</div>
+                      </div>
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1;">Arrows connect: 2 ➔ 1 and 4 ➔ 2. Elements 3 and 5 in X have no arrows.</div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">(2) Arrow Diagram Representation</div>
+                  <div class="bb-box-blue" style="text-align:center;">
+                    <div style="display:flex; justify-content:center; align-items:center; gap:30px; margin:10px 0;">
+                      <div style="border:2px solid #38bdf8; border-radius:30px; padding:10px 16px; background:rgba(0,0,0,0.3);">
+                        <div style="color:#38bdf8; font-weight:800; margin-bottom:6px;">Set X</div>
+                        <div>2 ➔</div>
+                        <div style="color:#94a3b8;">3</div>
+                        <div>4 ➔</div>
+                        <div style="color:#94a3b8;">5</div>
+                      </div>
+                      <div style="font-size:22px; color:#fde047;">➔</div>
+                      <div style="border:2px solid #4ade80; border-radius:30px; padding:10px 16px; background:rgba(0,0,0,0.3);">
+                        <div style="color:#4ade80; font-weight:800; margin-bottom:6px;">Set Y</div>
+                        <div>➔ 1</div>
+                        <div>➔ 2</div>
+                        <div style="color:#94a3b8;">3</div>
+                        <div style="color:#94a3b8;">4</div>
+                      </div>
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1;">Arrows connect: 2 ➔ 1 and 4 ➔ 2. Elements 3 and 5 in X have no arrows.</div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. The second representation is the Arrow Diagram. Draw two ovals: the left oval for Set X with elements 2, 3, 4, 5, and the right oval for Set Y with elements 1, 2, 3, 4. Draw an arrow from 2 to 1, and an arrow from 4 to 2. Notice that 3 and 5 have no arrows.",
+                audioScriptTa: "படி 3. இரண்டாம் முறை: அம்பு வரைபடம். இடதுபுறம் X கணத்திற்கான நீள்வட்டமும், வலதுபுறம் Y கணத்திற்கான நீள்வட்டமும் வரைவோம். 2-லிருந்து 1-க்கும், 4-லிருந்து 2-க்கும் அம்புக்குறிகள் இடுவோம். 3 மற்றும் 5-க்கு அம்புக்குறி கிடையாது."
+              },
+              {
+                stepNum: 4,
+                badge: "④ Representation 3: Cartesian Graph & Summary",
+                badgeEn: "④ Representation 3: Cartesian Graph & Summary",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">(3) Graph Representation on Cartesian Plane</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Plot the two points on the XY axes:</div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin:8px 0;">
+                      • Point A: (2, 1) &nbsp;&nbsp;|&nbsp;&nbsp; • Point B: (4, 2)
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1;">Both points lie on the line x = 2y.</div>
+                  </div>
+                  <div style="margin-top:14px; padding:12px 16px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ 5 MARKS FULL CONCLUSION ⭐</div>
+                    <div style="font-size:16px; font-weight:700; color:#ffffff; margin-top:4px;">
+                      Relation R = {(2, 1), (4, 2)} successfully represented by all 3 methods!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">(3) Graph Representation on Cartesian Plane</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Plot the two points on the XY axes:</div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin:8px 0;">
+                      • Point A: (2, 1) &nbsp;&nbsp;|&nbsp;&nbsp; • Point B: (4, 2)
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1;">Both points lie on the line x = 2y.</div>
+                  </div>
+                  <div style="margin-top:14px; padding:12px 16px; background:radial-gradient(circle, rgba(234,179,8,0.25) 0%, rgba(20,83,45,0.4) 100%); border:2px double #fde047; border-radius:12px; text-align:center; box-shadow:0 0 20px rgba(253,224,71,0.3);">
+                    <div style="font-size:12px; font-weight:800; color:#fef08a; letter-spacing:0.12em; text-transform:uppercase;">⭐ 5 MARKS FULL CONCLUSION ⭐</div>
+                    <div style="font-size:16px; font-weight:700; color:#ffffff; margin-top:4px;">
+                      Relation R = {(2, 1), (4, 2)} successfully represented by all 3 methods!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 4. The third representation is the Graph. On the coordinate plane, plot the points (2, 1) and (4, 2). We have now successfully represented the relation in all three forms: ordered pairs, arrow diagram, and graph! Excellent work, children!",
+                audioScriptTa: "படி 4. மூன்றாம் முறை: வரைபடம். கார்ட்டீசியன் தளத்தில் (2, 1) மற்றும் (4, 2) ஆகிய இரண்டு புள்ளிகளையும் குறிக்க வேண்டும். நாம் உறவினை வரிசைச் சோடிகள், அம்பு வரைபடம், வரைபடம் என மூன்று முறைகளிலும் வெற்றிகரமாகக் குறித்துவிட்டோம். மிகச் சிறப்பு குழந்தைகளே!"
+              }
+            ]
+          },
           examYear: "2020",
           examTag: "2020*",
           isImportant: true,
@@ -1214,6 +1817,105 @@ const MATHS_EM_UNIT_1_DATA = {
           videoUrl: "https://youtu.be/p_3GBkMwmBo",
           type: "2m",
           mark: "2 Marks",
+          blackboard: {
+            title: "Exercise 1.3 (Q1): Domain, Co-domain, Range and Function Test",
+            engTitle: "Exercise 1.3 (Q1): Domain, Co-domain, Range and Function Test",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Relation Rule on N",
+                badgeEn: "① Relation Rule on N",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand Rule y = 2x on Natural Numbers N</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Natural Numbers N = {1, 2, 3, 4, 5, ...}</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">Rule: y = 2x (each y is double of x)</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:6px;">
+                      • x = 1 ➔ y = 2(1) = 2 &nbsp;➔ (1, 2)<br>
+                      • x = 2 ➔ y = 2(2) = 4 &nbsp;➔ (2, 4)<br>
+                      • x = 3 ➔ y = 2(3) = 6 &nbsp;➔ (3, 6)<br>
+                      • x = 4 ➔ y = 2(4) = 8 &nbsp;➔ (4, 8)
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      f = {(1, 2), (2, 4), (3, 6), (4, 8), ...}
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand Rule y = 2x on Natural Numbers N</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Natural Numbers N = {1, 2, 3, 4, 5, ...}</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">Rule: y = 2x (each y is double of x)</div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:6px;">
+                      • x = 1 ➔ y = 2(1) = 2 &nbsp;➔ (1, 2)<br>
+                      • x = 2 ➔ y = 2(2) = 4 &nbsp;➔ (2, 4)<br>
+                      • x = 3 ➔ y = 2(3) = 6 &nbsp;➔ (3, 6)<br>
+                      • x = 4 ➔ y = 2(4) = 8 &nbsp;➔ (4, 8)
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      f = {(1, 2), (2, 4), (3, 6), (4, 8), ...}
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! In Exercise 1.3, we begin functions. We are given the relation y equals 2x on natural numbers N. When x is 1, y is 2. When x is 2, y is 4. When x is 3, y is 6. So relation f is {(1, 2), (2, 4), (3, 6), ...}. Every natural number is doubled.",
+                audioScriptTa: "வணக்கம் குழந்தைகளே! பயிற்சி 1.3-ல் சார்புகள் பற்றிப் படிக்கிறோம். இயல் எண்கள் N-ல் y சமம் 2x என்ற விதி கொடுக்கப்பட்டுள்ளது. x சமம் 1 எனில் y சமம் 2. x சமம் 2 எனில் y சமம் 4. எனவே f = {(1, 2), (2, 4), (3, 6), ...} என அமையும்."
+              },
+              {
+                stepNum: 2,
+                badge: "② Domain, Co-domain and Range",
+                badgeEn: "② Domain, Co-domain and Range",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Determine Domain, Co-domain & Range</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• <b>Domain:</b> Set of all inputs x ∈ N ➔ <b style="color:#fde047;">N = {1, 2, 3, 4, ...}</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• <b>Co-domain:</b> The destination set N ➔ <b style="color:#67e8f9;">N = {1, 2, 3, 4, ...}</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• <b>Range:</b> Set of all outputs (even numbers) ➔ <b style="color:#86efac;">{2, 4, 6, 8, ...}</b></div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Determine Domain, Co-domain & Range</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• <b>Domain:</b> Set of all inputs x ∈ N ➔ <b style="color:#fde047;">N = {1, 2, 3, 4, ...}</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• <b>Co-domain:</b> The destination set N ➔ <b style="color:#67e8f9;">N = {1, 2, 3, 4, ...}</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• <b>Range:</b> Set of all outputs (even numbers) ➔ <b style="color:#86efac;">{2, 4, 6, 8, ...}</b></div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Let us find the Domain, Co-domain, and Range. Domain is the set of all input values: N = {1, 2, 3, 4, ...}. Co-domain is the entire destination set N. And Range is the set of all outputs: {2, 4, 6, 8, ...}, which are all even natural numbers.",
+                audioScriptTa: "படி 2. மதிப்பகம், துணை மதிப்பகம் மற்றும் வீச்சகம் காண்போம். மதிப்பகம் என்பது உள்ளீடுகளின் கணம் N = {1, 2, 3, ...}. துணை மதிப்பகமும் N ஆகும். வீச்சகம் என்பது வெளியீடுகளின் கணம், அதாவது இரட்டை இயல் எண்கள் {2, 4, 6, 8, ...} ஆகும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Is this Relation a Function?",
+                badgeEn: "③ Is this Relation a Function?",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Verification of Function Definition</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Function Condition Check:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#86efac; margin-top:6px;">
+                      Every element in the Domain N has a <b>unique (one and only one) image</b> in the Co-domain N.
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#fde047; margin-top:8px;">
+                      ∴ Yes, this relation is a FUNCTION!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Verification of Function Definition</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Function Condition Check:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#86efac; margin-top:6px;">
+                      Every element in the Domain N has a <b>unique (one and only one) image</b> in the Co-domain N.
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#fde047; margin-top:8px;">
+                      ∴ Yes, this relation is a FUNCTION!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Is this relation a function? Yes! Because every element in Domain N has a unique image in Co-domain N. No element has two images. Therefore, this relation is a function!",
+                audioScriptTa: "படி 3. இந்த உறவு ஒரு சார்பாகுமா? ஆம்! ஏனென்றால் மதிப்பகம் N-ல் உள்ள ஒவ்வொரு உறுப்பிற்கும் துணை மதிப்பகம் N-ல் ஒரே ஒரு நிழலுரு மட்டுமே உள்ளது. எனவே இந்த உறவு ஒரு சார்பாகும்!"
+              }
+            ]
+          },
           examYear: "2023",
           examTag: "2023*",
           isImportant: true,
@@ -1244,6 +1946,200 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_3_2",
           type: "2m",
           mark: "2 Marks",
+          blackboard: {
+            title: "Exercise 1.3 (Q2): Evaluating Quadratic Function f(x) = x² - 5x + 6",
+            engTitle: "Exercise 1.3 (Q2): Evaluating Quadratic Function f(x) = x² - 5x + 6",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Given Rule",
+                badgeEn: "① Given Rule",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand the Given Function</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Function Rule:</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#ffffff; text-align:center; margin:8px 0;">
+                      f(x) = x² - 5x + 6
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1;">
+                      Whatever value is inside the bracket, replace every <b>x</b> with that value!
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">We need to calculate two parts:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">1. <b>f(-1)</b> &nbsp;➔&nbsp; substitute x = -1</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2. <b>f(2a)</b> &nbsp;➔&nbsp; substitute x = 2a</div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand the Given Function</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Function Rule:</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#ffffff; text-align:center; margin:8px 0;">
+                      f(x) = x² - 5x + 6
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1;">
+                      Whatever value is inside the bracket, replace every <b>x</b> with that value!
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">We need to calculate two parts:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">1. <b>f(-1)</b> &nbsp;➔&nbsp; substitute x = -1</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2. <b>f(2a)</b> &nbsp;➔&nbsp; substitute x = 2a</div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! Look at this nice question from Exercise 1.3. We are given the quadratic function f of x equals x square minus 5x plus 6. We need to evaluate two values: first f of minus 1, and second f of 2a. The golden rule in functions is simple: whatever is inside the brackets, replace every x in the formula with that value. Let us do part 1 now.",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! பயிற்சி 1.3-ல் உள்ள இந்த வினாவைப் பாருங்கள். f(x) = x² - 5x + 6 என்ற சார்பு கொடுக்கப்பட்டுள்ளது. நாம் f(-1) மற்றும் f(2a) ஆகிய இரண்டையும் கணக்கிட வேண்டும். அடைப்புக்குறிக்குள் என்ன இருக்கிறதோ, அதனை x இருக்கும் இடங்களில் பிரதியிட வேண்டும். இப்போது முதல் பகுதியைக் காண்போம்."
+              },
+              {
+                stepNum: 2,
+                badge: "② Part 1: Calculate f(-1)",
+                badgeEn: "② Part 1: Calculate f(-1)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Substitute x = -1 into f(x)</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      f(-1) = (-1)² - 5(-1) + 6
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      Let us simplify term by term:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • (-1)² = <b>+1</b> &nbsp;(negative times negative is positive)
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • -5(-1) = <b>+5</b> &nbsp;(minus into minus is plus)
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • + 6 remains unchanged
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:10px;">
+                      f(-1) = 1 + 5 + 6 = 12
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ f(-1) = 12
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Substitute x = -1 into f(x)</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      f(-1) = (-1)² - 5(-1) + 6
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      Let us simplify term by term:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • (-1)² = <b>+1</b> &nbsp;(negative times negative is positive)
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • -5(-1) = <b>+5</b> &nbsp;(minus into minus is plus)
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • + 6 remains unchanged
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:10px;">
+                      f(-1) = 1 + 5 + 6 = 12
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ f(-1) = 12
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Let us find f of minus 1. Replace x with minus 1. We get minus 1 squared, minus 5 times minus 1, plus 6. Watch the signs carefully! Minus 1 squared is positive 1. Minus 5 times minus 1 is positive 5. And plus 6. Adding them up: 1 plus 5 plus 6 gives 12! So our first answer is 12.",
+                audioScriptTa: "படி 2. f(-1) மதிப்பைக் காண்போம். x-க்கு பதிலாக -1 பிரதியிடுவோம். (-1) ஸ்கொயர் - 5(-1) + 6. குறிகளை கவனமாகப் பாருங்கள்! (-1) ஸ்கொயர் என்பது +1 ஆகும். மைனஸ் 5 பெருக்கல் மைனஸ் 1 என்பது +5 ஆகும். இவற்றுடன் 6-ஐக் கூட்டினால்: 1 + 5 + 6 = 12. எனவே f(-1) = 12 ஆகும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Part 2: Calculate f(2a)",
+                badgeEn: "③ Part 2: Calculate f(2a)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Substitute x = 2a into f(x)</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      f(2a) = (2a)² - 5(2a) + 6
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      Carefully expand each term:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • (2a)² = 2² × a² = <b>4a²</b> &nbsp;(Square both the coefficient and the variable!)
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • -5(2a) = -5 × 2 × a = <b>-10a</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • + 6 remains as a constant
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:10px;">
+                      f(2a) = 4a² - 10a + 6
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Substitute x = 2a into f(x)</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      f(2a) = (2a)² - 5(2a) + 6
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      Carefully expand each term:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • (2a)² = 2² × a² = <b>4a²</b> &nbsp;(Square both the coefficient and the variable!)
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • -5(2a) = -5 × 2 × a = <b>-10a</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">
+                      • + 6 remains as a constant
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:10px;">
+                      f(2a) = 4a² - 10a + 6
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Now let us find f of 2a. Replace x with 2a inside brackets. We get (2a) squared minus 5 times 2a plus 6. Remember, many students make a mistake here and write 2 a square! You must square 2 as well, which gives 4 a squared. Minus 5 into 2a gives minus 10a, plus 6. So f of 2a equals 4 a squared minus 10 a plus 6.",
+                audioScriptTa: "படி 3. இப்போது f(2a) மதிப்பைக் காண்போம். x உள்ள இடத்தில் அடைப்புக்குறிக்குள் 2a எனப் பிரதியிடுவோம். (2a) ஹோல் ஸ்கொயர் - 5(2a) + 6. இங்கு பல மாணவர்கள் 2a² என்று தவறாக எழுதுவார்கள். 2 மற்றும் a இரண்டையும் வர்க்கப்படுத்தினால் 4a² கிடைக்கும். -5 பெருக்கல் 2a என்பது -10a ஆகும். எனவே f(2a) = 4a² - 10a + 6 ஆகும்."
+              },
+              {
+                stepNum: 4,
+                badge: "④ Final Answers",
+                badgeEn: "④ Final Answers",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Summary of Final Answers</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac;">
+                      (1) f(-1) = 12
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:8px;">
+                      (2) f(2a) = 4a² - 10a + 6
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:10px;">
+                      ★ Tip: Both are in simplest standard algebraic form. Full 2 Marks guaranteed!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Summary of Final Answers</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac;">
+                      (1) f(-1) = 12
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:8px;">
+                      (2) f(2a) = 4a² - 10a + 6
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:10px;">
+                      ★ Tip: Both are in simplest standard algebraic form. Full 2 Marks guaranteed!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Excellent! Let us summarize our final answers. f of minus 1 equals 12, and f of 2a equals 4 a squared minus 10a plus 6. Write both clearly on your exam paper. Well done!",
+                audioScriptTa: "மிக அருமை! நமது இறுதி விடைகள்: f(-1) = 12 மற்றும் f(2a) = 4a² - 10a + 6. தேர்வில் இவ்விரண்டையும் தனித்தனியாகப் பெட்டியிட்டு எழுதினால் முழு மதிப்பெண் கிடைக்கும்!"
+              }
+            ]
+          },
           q: "A function f is defined by f(x) = x² - 5x + 6, calculate: (1) f(-1) and (2) f(2a).",
           ans: `<div style="line-height:1.8;">
             <b>Solution:</b><br>
@@ -1266,6 +2162,132 @@ const MATHS_EM_UNIT_1_DATA = {
           videoUrl: "https://youtu.be/Cu_Mqrp-9X0",
           type: "5m",
           mark: "5 Marks",
+          blackboard: {
+            title: "Exercise 1.3 (Q5): Evaluating Linear Function f(x) = 2x - 3",
+            engTitle: "Exercise 1.3 (Q5): Evaluating Linear Function f(x) = 2x - 3",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Part 1: [f(0) + f(1)] / 2",
+                badgeEn: "① Part 1: [f(0) + f(1)] / 2",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Part 1: Calculate [f(0) + f(1)] / 2</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Given Function: <b>f(x) = 2x - 3</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• f(0) = 2(0) - 3 = <b>-3</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:3px;">• f(1) = 2(1) - 3 = 2 - 3 = <b>-1</b></div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin-top:8px;">
+                      [f(0) + f(1)] / 2 = [-3 + (-1)] / 2 = -4 / 2 = <span style="color:#86efac; font-size:22px;">-2</span>
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Part 1: Calculate [f(0) + f(1)] / 2</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">Given Function: <b>f(x) = 2x - 3</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:6px;">• f(0) = 2(0) - 3 = <b>-3</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:3px;">• f(1) = 2(1) - 3 = 2 - 3 = <b>-1</b></div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#fde047; margin-top:8px;">
+                      [f(0) + f(1)] / 2 = [-3 + (-1)] / 2 = -4 / 2 = <span style="color:#86efac; font-size:22px;">-2</span>
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! Let us evaluate function f of x equals 2x minus 3. First, find f of 0: 2 into 0 minus 3 gives minus 3. Next, find f of 1: 2 into 1 minus 3 gives minus 1. Adding them: minus 3 plus minus 1 gives minus 4. Dividing by 2 gives minus 2! The answer for part 1 is minus 2.",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! f(x) = 2x - 3 என்ற சார்பைக் காண்போம். f(0) சமம் மைனஸ் 3. f(1) சமம் மைனஸ் 1. இரண்டையும் கூட்டி 2-ஆல் வகுத்தால் மைனஸ் 4 வகுத்தல் 2 சமம் மைனஸ் 2 ஆகும்!"
+              },
+              {
+                stepNum: 2,
+                badge: "② Part 2: Find x such that f(x) = 0",
+                badgeEn: "② Part 2: Find x such that f(x) = 0",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Part 2: Solve f(x) = 0 for x</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">Set f(x) equal to zero:</div>
+                    <div class="bb-line" style="font-size:18px; font-weight:700; color:#ffffff; margin-top:6px;">2x - 3 = 0</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2x = 3</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      x = 3 / 2
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Part 2: Solve f(x) = 0 for x</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">Set f(x) equal to zero:</div>
+                    <div class="bb-line" style="font-size:18px; font-weight:700; color:#ffffff; margin-top:6px;">2x - 3 = 0</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2x = 3</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      x = 3 / 2
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. In part 2, we are given f of x equals 0. So set 2x minus 3 equal to 0. Shifting minus 3 to the right gives 2x equals 3. Dividing by 2 gives x equals 3 over 2.",
+                audioScriptTa: "படி 2. f(x) சமம் 0 எனில் x-ன் மதிப்பைக் காண: 2x கழித்தல் 3 சமம் 0. மைனஸ் 3-ஐ வலது பக்கம் கொண்டு சென்றால் 2x சமம் 3. எனவே x சமம் 3 வகுத்தல் 2 ஆகும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Part 3: Find x such that f(x) = x",
+                badgeEn: "③ Part 3: Find x such that f(x) = x",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Part 3: Solve f(x) = x for x</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">Set f(x) equal to x:</div>
+                    <div class="bb-line" style="font-size:18px; font-weight:700; color:#ffffff; margin-top:6px;">2x - 3 = x</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2x - x = 3</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      x = 3
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Part 3: Solve f(x) = x for x</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">Set f(x) equal to x:</div>
+                    <div class="bb-line" style="font-size:18px; font-weight:700; color:#ffffff; margin-top:6px;">2x - 3 = x</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2x - x = 3</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      x = 3
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. In part 3, f of x equals x. So 2x minus 3 equals x. Shifting x to the left gives 2x minus x equals 3. So x equals 3!",
+                audioScriptTa: "படி 3. f(x) சமம் x எனில்: 2x கழித்தல் 3 சமம் x. x-ஐ இடது பக்கம் கொண்டு வர 2x கழித்தல் x சமம் 3, எனவே x சமம் 3 கிடைக்கிறது!"
+              },
+              {
+                stepNum: 4,
+                badge: "④ Part 4: Find x such that f(x) = f(1 - x)",
+                badgeEn: "④ Part 4: Find x such that f(x) = f(1 - x)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Part 4: Solve f(x) = f(1 - x)</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• f(x) = 2x - 3</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• f(1 - x) = 2(1 - x) - 3 = 2 - 2x - 3 = <b>-2x - 1</b></div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">Equate both sides:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#fde047; margin-top:4px;">2x - 3 = -2x - 1</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2x + 2x = -1 + 3 &nbsp;➔&nbsp; 4x = 2</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      x = 2 / 4 = 1 / 2
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Part 4: Solve f(x) = f(1 - x)</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• f(x) = 2x - 3</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• f(1 - x) = 2(1 - x) - 3 = 2 - 2x - 3 = <b>-2x - 1</b></div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">Equate both sides:</div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#fde047; margin-top:4px;">2x - 3 = -2x - 1</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2x + 2x = -1 + 3 &nbsp;➔&nbsp; 4x = 2</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      x = 2 / 4 = 1 / 2
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 4. In part 4, f of x equals f of 1 minus x. f of 1 minus x is 2 into (1 minus x) minus 3, which simplifies to minus 2x minus 1. Equating both sides: 2x minus 3 equals minus 2x minus 1. Adding 2x to both sides gives 4x equals 2. So x equals 2 over 4, which is half! Look at the chalkboard for all four verified answers. Excellent!",
+                audioScriptTa: "படி 4. f(x) சமம் f(1 - x) எனில்: 2x கழித்தல் 3 சமம் மைனஸ் 2x கழித்தல் 1. x உறுப்புகளை ஒரு பக்கம் கொண்டு வந்தால் 4x சமம் 2. எனவே x சமம் 2 வகுத்தல் 4, அதாவது இரண்டில் ஒன்று (அரை) ஆகும். நான்கு விடைகளும் மிகத் தெளிவாக உள்ளன!"
+              }
+            ]
+          },
           examYear: "2024",
           examTag: "2024*",
           isImportant: true,
@@ -1313,6 +2335,123 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_4_1",
           type: "2m",
           mark: "2 Marks",
+          blackboard: {
+            title: "Exercise 1.4 (Q1): The Vertical Line Test for Functions",
+            engTitle: "Exercise 1.4 (Q1): The Vertical Line Test for Functions",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Concept",
+                badgeEn: "① Concept",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: What makes a curve a Function?</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Core Definition:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      In a function, <b>every input x must have ONE and ONLY ONE output y</b>.
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      On a Cartesian graph, an input x represents a <b>vertical line</b> (x = c).
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: What makes a curve a Function?</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Core Definition:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      In a function, <b>every input x must have ONE and ONLY ONE output y</b>.
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      On a Cartesian graph, an input x represents a <b>vertical line</b> (x = c).
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! In Exercise 1.4, we learn graphical tests. How can you tell if a graph represents a function just by looking at it? Remember our fundamental definition: for every single input x, there must be only one output y. On a graph, an input x is represented by a vertical line. Let us see the formal statement.",
+                audioScriptTa: "வணக்கம் மாணவர்களே! பயிற்சி 1.4-ல் வரைபடச் சோதனைகளைப் பார்க்கிறோம். ஒரு வரைபடம் சார்பைக் குறிக்கிறதா இல்லையா என்பதை எப்படி எளிதாக அறிவது? சார்பின் அடிப்படை விதியின்படி, ஒவ்வொரு உள்ளீடு x-க்கும் ஒரே ஒரு வெளியீடு y மட்டுமே இருக்க வேண்டும். வரைபடத்தில் ஒரு x மதிப்பு என்பது செங்குத்துக் கோடாகும்."
+              },
+              {
+                stepNum: 2,
+                badge: "② Statement of the Test",
+                badgeEn: "② Statement of the Test",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Statement of Vertical Line Test</div>
+                  <div class="bb-box-green">
+                    <div class="bb-box-title" style="color:#86efac;">Official Textbook Statement:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; line-height:1.6;">
+                      "A curve on the coordinate plane represents a <b>function</b> if every vertical line intersects the curve in <b>at most one point</b>."
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; margin-top:8px;">
+                      • At most one point = 0 points or 1 point (never 2 or more points).
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Statement of Vertical Line Test</div>
+                  <div class="bb-box-green">
+                    <div class="bb-box-title" style="color:#86efac;">Official Textbook Statement:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; line-height:1.6;">
+                      "A curve on the coordinate plane represents a <b>function</b> if every vertical line intersects the curve in <b>at most one point</b>."
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; margin-top:8px;">
+                      • At most one point = 0 points or 1 point (never 2 or more points).
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Here is the exact statement you must write in your exam: A curve on the coordinate plane represents a function if every vertical line intersects the curve in at most one point. At most one point means either one point or zero points, but never two or more points!",
+                audioScriptTa: "படி 2. தேர்வில் எழுத வேண்டிய துல்லியமான கூற்று: ஒரு வளைவரை சார்பைக் குறிக்கும் எனில், தளத்தில் வரையப்படும் எந்தவொரு செங்குத்துக் கோடும் அந்த வளைவரையை அதிகபட்சமாக ஒரே ஒரு புள்ளியில் மட்டுமே வெட்ட வேண்டும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Graphical Illustration",
+                badgeEn: "③ Graphical Illustration",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Comparing Two Cases</div>
+                  <div style="display:flex; gap:10px; margin-top:8px;">
+                    <div class="bb-box-blue" style="flex:1;">
+                      <div class="bb-box-title" style="color:#67e8f9;">Case A: Function ✔</div>
+                      <div class="bb-line" style="font-size:14px; color:#ffffff;">Parabola y = x² or a straight line:</div>
+                      <div class="bb-line" style="font-size:14px; color:#86efac; font-weight:700; margin-top:4px;">
+                        Any vertical line cuts the curve at <b>exactly 1 point</b>.
+                      </div>
+                      <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:4px;">∴ It is a <b>Function</b>.</div>
+                    </div>
+                    <div class="bb-box-yellow" style="flex:1;">
+                      <div class="bb-box-title" style="color:#f87171;">Case B: NOT a Function ✘</div>
+                      <div class="bb-line" style="font-size:14px; color:#ffffff;">Circle x² + y² = r²:</div>
+                      <div class="bb-line" style="font-size:14px; color:#f87171; font-weight:700; margin-top:4px;">
+                        A vertical line cuts the circle at <b>2 points (P and Q)</b>.
+                      </div>
+                      <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:4px;">∴ It is <b>NOT a Function</b>.</div>
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Comparing Two Cases</div>
+                  <div style="display:flex; gap:10px; margin-top:8px;">
+                    <div class="bb-box-blue" style="flex:1;">
+                      <div class="bb-box-title" style="color:#67e8f9;">Case A: Function ✔</div>
+                      <div class="bb-line" style="font-size:14px; color:#ffffff;">Parabola y = x² or a straight line:</div>
+                      <div class="bb-line" style="font-size:14px; color:#86efac; font-weight:700; margin-top:4px;">
+                        Any vertical line cuts the curve at <b>exactly 1 point</b>.
+                      </div>
+                      <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:4px;">∴ It is a <b>Function</b>.</div>
+                    </div>
+                    <div class="bb-box-yellow" style="flex:1;">
+                      <div class="bb-box-title" style="color:#f87171;">Case B: NOT a Function ✘</div>
+                      <div class="bb-line" style="font-size:14px; color:#ffffff;">Circle x² + y² = r²:</div>
+                      <div class="bb-line" style="font-size:14px; color:#f87171; font-weight:700; margin-top:4px;">
+                        A vertical line cuts the circle at <b>2 points (P and Q)</b>.
+                      </div>
+                      <div class="bb-line" style="font-size:14px; color:#ffffff; margin-top:4px;">∴ It is <b>NOT a Function</b>.</div>
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Look at these two examples on the board. For a straight line or parabola y equals x square, any vertical line cuts the curve at exactly one point, so it is a function. But for a circle, a vertical line cuts at two points, P and Q! One x has two different y values, so a circle is NOT a function.",
+                audioScriptTa: "படி 3. கரும்பலகையில் உள்ள இரண்டு உதாரணங்களைப் பாருங்கள். நேர்க்கோடு அல்லது பரவளையத்தில் செங்குத்துக் கோடு ஒரே ஒரு புள்ளியில் மட்டுமே வெட்டுகிறது, எனவே அது சார்பாகும். ஆனால் ஒரு வட்டத்தில் செங்குத்துக் கோடு இரண்டு புள்ளிகளில் வெட்டுகிறது. அதனால் வட்டம் ஒரு சார்பு அல்ல!"
+              }
+            ]
+          },
           q: "State the Vertical Line Test for functions.",
           ans: `<div style="line-height:1.8;">
             <b>Statement:</b><br>
@@ -1393,6 +2532,129 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_4_2",
           type: "2m",
           mark: "2 Marks",
+          blackboard: {
+            title: "Exercise 1.4 (Q2): The Horizontal Line Test for One-to-One Functions",
+            engTitle: "Exercise 1.4 (Q2): The Horizontal Line Test for One-to-One Functions",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① One-to-One Definition",
+                badgeEn: "① One-to-One Definition",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: What is a One-to-One (Injective) Function?</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      A function f is <b>One-to-One</b> if distinct elements in the domain have distinct images in the co-domain:
+                    </div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#fde047; text-align:center; margin:8px 0;">
+                      If x₁ ≠ x₂, then f(x₁) ≠ f(x₂)
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1;">
+                      That means no two different inputs can produce the same output y!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: What is a One-to-One (Injective) Function?</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      A function f is <b>One-to-One</b> if distinct elements in the domain have distinct images in the co-domain:
+                    </div>
+                    <div class="bb-line" style="font-size:17px; font-weight:700; color:#fde047; text-align:center; margin:8px 0;">
+                      If x₁ ≠ x₂, then f(x₁) ≠ f(x₂)
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1;">
+                      That means no two different inputs can produce the same output y!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! Now let us learn the Horizontal Line Test. While the vertical line test checks if a curve is a function, the horizontal line test checks if a function is One-to-One. Remember, in a one-to-one function, two different inputs can never have the same output. Let us see the statement.",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! இப்போது கிடைமட்டக் கோட்டுச் சோதனையைப் பார்ப்போம். செங்குத்துக் கோட்டுச் சோதனை சார்பா என்று அறிய உதவும்; கிடைமட்டக் கோட்டுச் சோதனை அது ஒன்றுக்கு ஒன்றான சார்பா என்று அறிய உதவும். ஒன்றுக்கு ஒன்றான சார்பிற்கு வெவ்வேறு உள்ளீடுகளுக்கு ஒரே வெளியீடு கிடைக்காது."
+              },
+              {
+                stepNum: 2,
+                badge: "② Statement of the Test",
+                badgeEn: "② Statement of the Test",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Statement of Horizontal Line Test</div>
+                  <div class="bb-box-green">
+                    <div class="bb-box-title" style="color:#86efac;">Official Textbook Statement:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; line-height:1.6;">
+                      "A curve on the coordinate plane represents a <b>One-to-One function</b> if every horizontal line intersects the curve in <b>at most one point</b>."
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; margin-top:8px;">
+                      • If any horizontal line intersects the curve at <b>more than one point</b>, it is <b>many-to-one</b> (NOT one-to-one).
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Statement of Horizontal Line Test</div>
+                  <div class="bb-box-green">
+                    <div class="bb-box-title" style="color:#86efac;">Official Textbook Statement:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; line-height:1.6;">
+                      "A curve on the coordinate plane represents a <b>One-to-One function</b> if every horizontal line intersects the curve in <b>at most one point</b>."
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#fde047; margin-top:8px;">
+                      • If any horizontal line intersects the curve at <b>more than one point</b>, it is <b>many-to-one</b> (NOT one-to-one).
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. The statement is: A curve on the coordinate plane represents a One-to-One function if every horizontal line intersects the curve in at most one point. If any horizontal line intersects at two or more points, it means two different x-values share the same y-value, so it is many-to-one, not one-to-one.",
+                audioScriptTa: "படி 2. கிடைமட்டக் கோட்டுச் சோதனையின் கூற்று: ஒரு வளைவரை ஒன்றுக்கு ஒன்றான சார்பைக் குறிக்கும் எனில், தளத்தில் வரையப்படும் எந்தவொரு கிடைமட்டக் கோடும் அந்த வளைவரையை அதிகபட்சமாக ஒரே ஒரு புள்ளியில் மட்டுமே வெட்ட வேண்டும். ஒன்றுக்கு மேற்பட்ட புள்ளிகளில் வெட்டினால் அது பலவற்றிற்கு ஒன்று சார்பாகும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Vertical vs Horizontal Summary",
+                badgeEn: "③ Vertical vs Horizontal Summary",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Quick Memory Comparison for Exams</div>
+                  <div class="bb-box-yellow">
+                    <table style="width:100%; border-collapse:collapse; color:#ffffff; font-size:14px; text-align:left;">
+                      <tr style="border-bottom:1px solid #64748b; color:#fde047;">
+                        <th style="padding:6px;">Test</th>
+                        <th style="padding:6px;">Line Drawn</th>
+                        <th style="padding:6px;">What it Checks</th>
+                      </tr>
+                      <tr style="border-bottom:1px solid #334155;">
+                        <td style="padding:6px; font-weight:700;">Vertical Line Test</td>
+                        <td style="padding:6px;">Vertical (x = c)</td>
+                        <td style="padding:6px; color:#86efac;">Is it a <b>FUNCTION</b>?</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:6px; font-weight:700;">Horizontal Line Test</td>
+                        <td style="padding:6px;">Horizontal (y = k)</td>
+                        <td style="padding:6px; color:#67e8f9;">Is the function <b>ONE-TO-ONE</b>?</td>
+                      </tr>
+                    </table>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Quick Memory Comparison for Exams</div>
+                  <div class="bb-box-yellow">
+                    <table style="width:100%; border-collapse:collapse; color:#ffffff; font-size:14px; text-align:left;">
+                      <tr style="border-bottom:1px solid #64748b; color:#fde047;">
+                        <th style="padding:6px;">Test</th>
+                        <th style="padding:6px;">Line Drawn</th>
+                        <th style="padding:6px;">What it Checks</th>
+                      </tr>
+                      <tr style="border-bottom:1px solid #334155;">
+                        <td style="padding:6px; font-weight:700;">Vertical Line Test</td>
+                        <td style="padding:6px;">Vertical (x = c)</td>
+                        <td style="padding:6px; color:#86efac;">Is it a <b>FUNCTION</b>?</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:6px; font-weight:700;">Horizontal Line Test</td>
+                        <td style="padding:6px;">Horizontal (y = k)</td>
+                        <td style="padding:6px; color:#67e8f9;">Is the function <b>ONE-TO-ONE</b>?</td>
+                      </tr>
+                    </table>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Remember this golden comparison table: Vertical line test checks if a relation is a function. Horizontal line test checks if a function is one-to-one. Keep this in mind and you will score full marks in both questions!",
+                audioScriptTa: "படி 3. இந்த நினைவுக் குறிப்பைப் பாருங்கள்: செங்குத்துக் கோடு சார்பா என்று சோதிக்கும்; கிடைமட்டக் கோடு ஒன்றுக்கு ஒன்றா என்று சோதிக்கும். இவ்விரண்டையும் தெளிவாக நினைவில் வைத்துக்கொண்டால் தேர்வில் முழு மதிப்பெண் நிச்சயம்!"
+              }
+            ]
+          },
           q: "State the Horizontal Line Test for One-to-One functions.",
           ans: `<div style="line-height:1.8;">
             <b>Statement:</b><br>
@@ -1452,6 +2714,232 @@ const MATHS_EM_UNIT_1_DATA = {
           videoUrl: "https://youtu.be/oJXCaNbMQfE",
           type: "5m",
           mark: "5 Marks",
+          blackboard: {
+            title: "Exercise 1.4 (Q3): Representing f(x) = (x/2) - 1 in Four Forms",
+            engTitle: "Exercise 1.4 (Q3): Representing f(x) = (x/2) - 1 in Four Forms",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Calculate Images",
+                badgeEn: "① Calculate Images",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Calculate f(x) for each element in Domain A</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      Given: A = {2, 4, 6, 10, 12}, &nbsp; B = {0, 1, 2, 4, 5, 9}<br>
+                      Rule: <b>f(x) = (x / 2) - 1</b>
+                    </div>
+                  </div>
+                  <div class="bb-box-green" style="margin-top:8px;">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      • For x = 2 &nbsp;➔&nbsp; f(2) = (2 / 2) - 1 = 1 - 1 = <b>0</b> ∈ B<br>
+                      • For x = 4 &nbsp;➔&nbsp; f(4) = (4 / 2) - 1 = 2 - 1 = <b>1</b> ∈ B<br>
+                      • For x = 6 &nbsp;➔&nbsp; f(6) = (6 / 2) - 1 = 3 - 1 = <b>2</b> ∈ B<br>
+                      • For x = 10 ➔&nbsp; f(10) = (10 / 2) - 1 = 5 - 1 = <b>4</b> ∈ B<br>
+                      • For x = 12 ➔&nbsp; f(12) = (12 / 2) - 1 = 6 - 1 = <b>5</b> ∈ B
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Calculate f(x) for each element in Domain A</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      Given: A = {2, 4, 6, 10, 12}, &nbsp; B = {0, 1, 2, 4, 5, 9}<br>
+                      Rule: <b>f(x) = (x / 2) - 1</b>
+                    </div>
+                  </div>
+                  <div class="bb-box-green" style="margin-top:8px;">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      • For x = 2 &nbsp;➔&nbsp; f(2) = (2 / 2) - 1 = 1 - 1 = <b>0</b> ∈ B<br>
+                      • For x = 4 &nbsp;➔&nbsp; f(4) = (4 / 2) - 1 = 2 - 1 = <b>1</b> ∈ B<br>
+                      • For x = 6 &nbsp;➔&nbsp; f(6) = (6 / 2) - 1 = 3 - 1 = <b>2</b> ∈ B<br>
+                      • For x = 10 ➔&nbsp; f(10) = (10 / 2) - 1 = 5 - 1 = <b>4</b> ∈ B<br>
+                      • For x = 12 ➔&nbsp; f(12) = (12 / 2) - 1 = 6 - 1 = <b>5</b> ∈ B
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! This is one of the most important 5-mark questions in the public exam. We are given set A with elements 2, 4, 6, 10, 12, and set B with elements 0, 1, 2, 4, 5, 9. The rule is f of x equals x divided by 2 minus 1. Let us calculate the image for each number: 2 divided by 2 is 1 minus 1 gives 0. 4 divided by 2 is 2 minus 1 gives 1. 6 divided by 2 is 3 minus 1 gives 2. 10 divided by 2 is 5 minus 1 gives 4. And 12 divided by 2 is 6 minus 1 gives 5. Notice every output belongs to set B! Now we will represent this in four ways.",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! பொதுத்தேர்வில் அடிக்கடி கேட்கப்படும் மிக முக்கியமான 5 மதிப்பெண் வினா இது. A = {2, 4, 6, 10, 12} மற்றும் B = {0, 1, 2, 4, 5, 9}. விதி f(x) = (x / 2) - 1. ஒவ்வொரு எண்ணிற்கும் நிழலுருவைக் காண்போம்: 2/2 கழித்தல் 1 = 0, 4/2 கழித்தல் 1 = 1, 6/2 கழித்தல் 1 = 2, 10/2 கழித்தல் 1 = 4, 12/2 கழித்தல் 1 = 5. இவை அனைத்தும் B கணத்தில் உள்ளன!"
+              },
+              {
+                stepNum: 2,
+                badge: "② (1) Ordered Pairs & (2) Table",
+                badgeEn: "② (1) Ordered Pairs & (2) Table",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Ordered Pairs and Table Representation</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-box-title" style="color:#67e8f9;">(1) Set of Ordered Pairs:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#86efac; margin:6px 0;">
+                      f = {(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">(2) Table Representation:</div>
+                    <table style="width:100%; border-collapse:collapse; text-align:center; margin-top:6px; font-size:15px; color:#ffffff;">
+                      <tr style="background:#1e293b; color:#fde047; font-weight:700;">
+                        <th style="border:1px solid #475569; padding:6px;">x</th>
+                        <td style="border:1px solid #475569; padding:6px;">2</td>
+                        <td style="border:1px solid #475569; padding:6px;">4</td>
+                        <td style="border:1px solid #475569; padding:6px;">6</td>
+                        <td style="border:1px solid #475569; padding:6px;">10</td>
+                        <td style="border:1px solid #475569; padding:6px;">12</td>
+                      </tr>
+                      <tr style="background:#0f172a; color:#86efac; font-weight:800;">
+                        <th style="border:1px solid #475569; padding:6px; color:#67e8f9;">f(x)</th>
+                        <td style="border:1px solid #475569; padding:6px;">0</td>
+                        <td style="border:1px solid #475569; padding:6px;">1</td>
+                        <td style="border:1px solid #475569; padding:6px;">2</td>
+                        <td style="border:1px solid #475569; padding:6px;">4</td>
+                        <td style="border:1px solid #475569; padding:6px;">5</td>
+                      </tr>
+                    </table>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Ordered Pairs and Table Representation</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-box-title" style="color:#67e8f9;">(1) Set of Ordered Pairs:</div>
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#86efac; margin:6px 0;">
+                      f = {(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">(2) Table Representation:</div>
+                    <table style="width:100%; border-collapse:collapse; text-align:center; margin-top:6px; font-size:15px; color:#ffffff;">
+                      <tr style="background:#1e293b; color:#fde047; font-weight:700;">
+                        <th style="border:1px solid #475569; padding:6px;">x</th>
+                        <td style="border:1px solid #475569; padding:6px;">2</td>
+                        <td style="border:1px solid #475569; padding:6px;">4</td>
+                        <td style="border:1px solid #475569; padding:6px;">6</td>
+                        <td style="border:1px solid #475569; padding:6px;">10</td>
+                        <td style="border:1px solid #475569; padding:6px;">12</td>
+                      </tr>
+                      <tr style="background:#0f172a; color:#86efac; font-weight:800;">
+                        <th style="border:1px solid #475569; padding:6px; color:#67e8f9;">f(x)</th>
+                        <td style="border:1px solid #475569; padding:6px;">0</td>
+                        <td style="border:1px solid #475569; padding:6px;">1</td>
+                        <td style="border:1px solid #475569; padding:6px;">2</td>
+                        <td style="border:1px solid #475569; padding:6px;">4</td>
+                        <td style="border:1px solid #475569; padding:6px;">5</td>
+                      </tr>
+                    </table>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Part 1 is the set of ordered pairs: open a curly bracket and pair each input with its output: (2, 0), (4, 1), (6, 2), (10, 4), and (12, 5). Part 2 is the table: draw two rows, x on top and f of x on the bottom, with their corresponding values.",
+                audioScriptTa: "படி 2. முதல் பகுதி வரிசைச் சோடிகளின் கணம்: f = {(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}. இரண்டாம் பகுதி அட்டவணை: முதல் வரியில் x மதிப்புகளையும், இரண்டாம் வரியில் அதற்குரிய f(x) மதிப்புகளையும் தெளிவாக எழுதவும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ (3) Arrow Diagram",
+                badgeEn: "③ (3) Arrow Diagram",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: (3) Arrow Diagram</div>
+                  <div class="bb-box-cyan" style="text-align:center;">
+                    <div style="display:inline-flex; align-items:center; justify-content:center; gap:20px; margin:10px 0;">
+                      <div style="border:2px solid #38bdf8; border-radius:24px; padding:12px 18px; background:#0c4a6e;">
+                        <div style="font-weight:800; color:#38bdf8; margin-bottom:6px;">Set A</div>
+                        <div style="line-height:2; font-size:16px; font-weight:700; color:#ffffff;">
+                          2<br>4<br>6<br>10<br>12
+                        </div>
+                      </div>
+                      <div style="font-size:20px; line-height:1.8; color:#fde047; font-weight:bold;">
+                        ➔<br>➔<br>➔<br>➔<br>➔
+                      </div>
+                      <div style="border:2px solid #a855f7; border-radius:24px; padding:12px 18px; background:#581c87;">
+                        <div style="font-weight:800; color:#c084fc; margin-bottom:6px;">Set B</div>
+                        <div style="line-height:2; font-size:16px; font-weight:700; color:#ffffff;">
+                          0<br>1<br>2<br>4<br>5<br><span style="color:#94a3b8; font-weight:normal;">9</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:4px;">
+                      Note: The element <b>9 ∈ B</b> has no pre-image, which is completely valid in a function!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: (3) Arrow Diagram</div>
+                  <div class="bb-box-cyan" style="text-align:center;">
+                    <div style="display:inline-flex; align-items:center; justify-content:center; gap:20px; margin:10px 0;">
+                      <div style="border:2px solid #38bdf8; border-radius:24px; padding:12px 18px; background:#0c4a6e;">
+                        <div style="font-weight:800; color:#38bdf8; margin-bottom:6px;">Set A</div>
+                        <div style="line-height:2; font-size:16px; font-weight:700; color:#ffffff;">
+                          2<br>4<br>6<br>10<br>12
+                        </div>
+                      </div>
+                      <div style="font-size:20px; line-height:1.8; color:#fde047; font-weight:bold;">
+                        ➔<br>➔<br>➔<br>➔<br>➔
+                      </div>
+                      <div style="border:2px solid #a855f7; border-radius:24px; padding:12px 18px; background:#581c87;">
+                        <div style="font-weight:800; color:#c084fc; margin-bottom:6px;">Set B</div>
+                        <div style="line-height:2; font-size:16px; font-weight:700; color:#ffffff;">
+                          0<br>1<br>2<br>4<br>5<br><span style="color:#94a3b8; font-weight:normal;">9</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:4px;">
+                      Note: The element <b>9 ∈ B</b> has no pre-image, which is completely valid in a function!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Part 3 is the arrow diagram. Draw two ovals: Set A on the left with numbers 2, 4, 6, 10, 12. Set B on the right with numbers 0, 1, 2, 4, 5, 9. Draw straight arrows from 2 to 0, 4 to 1, 6 to 2, 10 to 4, and 12 to 5. Notice the number 9 in Set B has no arrow pointing to it, which is completely fine in a function!",
+                audioScriptTa: "படி 3. மூன்றாம் பகுதி அம்பு வரைபடம். இடதுபுறம் A கணத்திற்கான நீள்வட்டத்தையும், வலதுபுறம் B கணத்திற்கான நீள்வட்டத்தையும் வரைக. 2-லிருந்து 0-க்கும், 4-லிருந்து 1-க்கும், 6-லிருந்து 2-க்கும், 10-லிருந்து 4-க்கும், 12-லிருந்து 5-க்கும் நேர்க்கோட்டு அம்புக்குறிகளை வரையவும். B கணத்தில் உள்ள 9-க்கு முன்னுரு இல்லை என்பதை கவனிக்கவும்."
+              },
+              {
+                stepNum: 4,
+                badge: "④ (4) Cartesian Graph",
+                badgeEn: "④ (4) Cartesian Graph",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: (4) Cartesian Graph Representation</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      On graph paper or coordinate axes:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:4px;">
+                      • Draw X-axis (values 0 to 14) and Y-axis (values 0 to 6).<br>
+                      • Plot the five discrete points:
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#fde047; margin:8px 0;">
+                      (2, 0), &nbsp;(4, 1), &nbsp;(6, 2), &nbsp;(10, 4), &nbsp;(12, 5)
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#86efac;">
+                      ★ Exam Tip: Do NOT connect with a line, because domain A contains only discrete integers!
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#86efac;">
+                      All 4 representations completed with perfection! Full 5 Marks!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: (4) Cartesian Graph Representation</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      On graph paper or coordinate axes:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:4px;">
+                      • Draw X-axis (values 0 to 14) and Y-axis (values 0 to 6).<br>
+                      • Plot the five discrete points:
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#fde047; margin:8px 0;">
+                      (2, 0), &nbsp;(4, 1), &nbsp;(6, 2), &nbsp;(10, 4), &nbsp;(12, 5)
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#86efac;">
+                      ★ Exam Tip: Do NOT connect with a line, because domain A contains only discrete integers!
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#86efac;">
+                      All 4 representations completed with perfection! Full 5 Marks!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 4. Finally, part 4 is the Cartesian graph. On your coordinate plane, plot the points (2, 0) on the x-axis, (4, 1), (6, 2), (10, 4), and (12, 5). Important tip: do not connect the dots with a continuous line, because our domain A consists of specific separate numbers. All four representations are complete, and you have secured all 5 marks!",
+                audioScriptTa: "படி 4. நான்காவது பகுதி வரைபடம். ஆய அச்சுத் தளத்தில் (2, 0), (4, 1), (6, 2), (10, 4), (12, 5) ஆகிய ஐந்து புள்ளிகளைக் குறித்துக் காட்டவும். மதிப்பகத்தில் தனித்தனி எண்கள் மட்டுமே உள்ளதால் புள்ளிகளை கோட்டினால் இணைக்கக் கூடாது! இப்போது நான்கு பகுதிகளும் மிகத் தெளிவாக முடிந்துவிட்டன. முழு 5 மதிப்பெண்களும் உறுதி!"
+              }
+            ]
+          },
           examYear: "2022",
           examTag: "2022*",
           isImportant: true,
@@ -1650,6 +3138,159 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_5_1",
           type: "2m",
           mark: "2 Marks",
+          blackboard: {
+            title: "Exercise 1.5 (Q1): Composition of Functions f ∘ g and g ∘ f",
+            engTitle: "Exercise 1.5 (Q1): Composition of Functions f ∘ g and g ∘ f",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Calculate (f ∘ g)(x)",
+                badgeEn: "① Calculate (f ∘ g)(x)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Calculate (f ∘ g)(x)</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      Given: &nbsp; f(x) = x - 6 &nbsp;and&nbsp; g(x) = x²
+                    </div>
+                  </div>
+                  <div class="bb-box-green" style="margin-top:8px;">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      By definition: &nbsp; <b>(f ∘ g)(x) = f(g(x))</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Substitute g(x) = x² into f:
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      f(g(x)) = f(x²) = x² - 6
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ (f ∘ g)(x) = x² - 6 &nbsp;--- (1)
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Calculate (f ∘ g)(x)</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      Given: &nbsp; f(x) = x - 6 &nbsp;and&nbsp; g(x) = x²
+                    </div>
+                  </div>
+                  <div class="bb-box-green" style="margin-top:8px;">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      By definition: &nbsp; <b>(f ∘ g)(x) = f(g(x))</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Substitute g(x) = x² into f:
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      f(g(x)) = f(x²) = x² - 6
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ (f ∘ g)(x) = x² - 6 &nbsp;--- (1)
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! In Exercise 1.5, we learn composition of functions. We are given f of x equals x minus 6 and g of x equals x square. First, let us find f circle g. By definition, f circle g of x means f of g of x. Put the function g of x, which is x square, inside f. Since f subtracts 6 from its input, f of x square gives x square minus 6. This is equation 1.",
+                audioScriptTa: "வணக்கம் மாணவர்களே! பயிற்சி 1.5-ல் சார்புகளின் சேர்ப்பு பார்க்கிறோம். f(x) = x - 6 மற்றும் g(x) = x² கொடுக்கப்பட்டுள்ளது. முதலில் f circle g காண்போம். வரைவிலக்கணப்படி, (f ∘ g)(x) = f(g(x)). g(x)-ன் மதிப்பான x²-ஐ f-ல் பிரதியிட்டால் x² - 6 கிடைக்கும். இது சமன்பாடு 1 ஆகும்."
+              },
+              {
+                stepNum: 2,
+                badge: "② Calculate (g ∘ f)(x)",
+                badgeEn: "② Calculate (g ∘ f)(x)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Calculate (g ∘ f)(x)</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      By definition: &nbsp; <b>(g ∘ f)(x) = g(f(x))</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Substitute f(x) = x - 6 into g:
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      g(f(x)) = g(x - 6) = (x - 6)²
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Expand using (a - b)² = a² - 2ab + b²:
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:4px;">
+                      (x - 6)² = x² - 12x + 36
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ (g ∘ f)(x) = x² - 12x + 36 &nbsp;--- (2)
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Calculate (g ∘ f)(x)</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      By definition: &nbsp; <b>(g ∘ f)(x) = g(f(x))</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Substitute f(x) = x - 6 into g:
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      g(f(x)) = g(x - 6) = (x - 6)²
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Expand using (a - b)² = a² - 2ab + b²:
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:4px;">
+                      (x - 6)² = x² - 12x + 36
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ (g ∘ f)(x) = x² - 12x + 36 &nbsp;--- (2)
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Now let us find g circle f of x. That means g of f of x. Put the function f of x, which is x minus 6, inside g. Since function g squares its input, g of (x minus 6) is (x minus 6) whole squared. Expanding with formula gives x square minus 12x plus 36. This is equation 2.",
+                audioScriptTa: "படி 2. இப்போது (g ∘ f)(x) மதிப்பைக் காண்போம். இதன் பொருள் g(f(x)) ஆகும். f(x) மதிப்பான x - 6-ஐ g-ல் பிரதியிட (x - 6) ஹோல் ஸ்கொயர் கிடைக்கும். (a - b)² சூத்திரப்படி விரித்தெழுதினால்: x² - 12x + 36. இது சமன்பாடு 2 ஆகும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Compare (f ∘ g) and (g ∘ f)",
+                badgeEn: "③ Compare (f ∘ g) and (g ∘ f)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Checking if f ∘ g = g ∘ f</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      From (1): &nbsp; (f ∘ g)(x) = <b>x² - 6</b><br>
+                      From (2): &nbsp; (g ∘ f)(x) = <b>x² - 12x + 36</b>
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#f87171; margin-top:10px;">
+                      Clearly, x² - 6 ≠ x² - 12x + 36
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      ∴ f ∘ g ≠ g ∘ f
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:8px;">
+                      ★ Important Property: In general, composition of functions is <b>NOT commutative</b>!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Checking if f ∘ g = g ∘ f</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      From (1): &nbsp; (f ∘ g)(x) = <b>x² - 6</b><br>
+                      From (2): &nbsp; (g ∘ f)(x) = <b>x² - 12x + 36</b>
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#f87171; margin-top:10px;">
+                      Clearly, x² - 6 ≠ x² - 12x + 36
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      ∴ f ∘ g ≠ g ∘ f
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:8px;">
+                      ★ Important Property: In general, composition of functions is <b>NOT commutative</b>!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Look at both equations on our blackboard. Equation 1 gave x square minus 6. Equation 2 gave x square minus 12x plus 36. Are they equal? No, they are completely different! Therefore, f circle g is NOT equal to g circle f. Remember this important property: function composition is generally not commutative.",
+                audioScriptTa: "படி 3. கரும்பலகையில் சமன்பாடு 1 மற்றும் 2-ஐப் பாருங்கள். ஒன்று x² - 6, மற்றொன்று x² - 12x + 36. இரண்டும் சமமா? இல்லை, முற்றிலும் வெவ்வேறானவை! எனவே f ∘ g சமமல்ல g ∘ f ஆகும். பொதுவாக சார்புகளின் சேர்ப்பு பரிமாற்றுப் பண்பை நிறைவு செய்யாது என்பதை நினைவில் கொள்க."
+              }
+            ]
+          },
           q: "Find f ∘ g and g ∘ f when f(x) = x - 6 and g(x) = x². Check whether f ∘ g = g ∘ f.",
           ans: `<div style="line-height:1.8;">
             <b>Solution:</b><br>
@@ -1678,6 +3319,210 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_5_2",
           type: "2m",
           mark: "2 Marks",
+          blackboard: {
+            title: "Exercise 1.5 (Q2): Finding Unknown Parameter k when f ∘ g = g ∘ f",
+            engTitle: "Exercise 1.5 (Q2): Finding Unknown Parameter k when f ∘ g = g ∘ f",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Find (f ∘ g)(x)",
+                badgeEn: "① Find (f ∘ g)(x)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Compute (f ∘ g)(x)</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      Given: f(x) = 3x + 2, &nbsp; g(x) = 6x - k
+                    </div>
+                  </div>
+                  <div class="bb-box-green" style="margin-top:8px;">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      (f ∘ g)(x) = f(g(x)) = f(6x - k)
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#cbd5e1; margin-top:6px;">
+                      In f, replace x with (6x - k):
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      = 3(6x - k) + 2<br>
+                      = 18x - 3k + 2
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ (f ∘ g)(x) = 18x - 3k + 2 &nbsp;--- (1)
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Compute (f ∘ g)(x)</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      Given: f(x) = 3x + 2, &nbsp; g(x) = 6x - k
+                    </div>
+                  </div>
+                  <div class="bb-box-green" style="margin-top:8px;">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      (f ∘ g)(x) = f(g(x)) = f(6x - k)
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#cbd5e1; margin-top:6px;">
+                      In f, replace x with (6x - k):
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      = 3(6x - k) + 2<br>
+                      = 18x - 3k + 2
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ (f ∘ g)(x) = 18x - 3k + 2 &nbsp;--- (1)
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! This is a very frequent 2-mark board exam question. We are given f of x equals 3x plus 2, and g of x equals 6x minus k. We are told that f circle g equals g circle f, and we need to find the value of k. First, let us find f circle g: that is f of g of x, which is f of (6x minus k). Multiplying 3 inside gives 18x minus 3k plus 2. This is equation 1.",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! அரசுத் தேர்வில் அடிக்கடி கேட்கப்படும் மிக முக்கியமான 2 மதிப்பெண் வினா இது. f(x) = 3x + 2 மற்றும் g(x) = 6x - k. f ∘ g = g ∘ f எனில் k-ன் மதிப்பைக் காண வேண்டும். முதலில் (f ∘ g)(x) காண்போம்: f(6x - k) = 3(6x - k) + 2. அடைப்பை நீக்கினால் 18x - 3k + 2 கிடைக்கும். இது சமன்பாடு 1 ஆகும்."
+              },
+              {
+                stepNum: 2,
+                badge: "② Find (g ∘ f)(x)",
+                badgeEn: "② Find (g ∘ f)(x)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Compute (g ∘ f)(x)</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      (g ∘ f)(x) = g(f(x)) = g(3x + 2)
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#cbd5e1; margin-top:6px;">
+                      In g, replace x with (3x + 2):
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      = 6(3x + 2) - k<br>
+                      = 18x + 12 - k
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ (g ∘ f)(x) = 18x + 12 - k &nbsp;--- (2)
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Compute (g ∘ f)(x)</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      (g ∘ f)(x) = g(f(x)) = g(3x + 2)
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#cbd5e1; margin-top:6px;">
+                      In g, replace x with (3x + 2):
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      = 6(3x + 2) - k<br>
+                      = 18x + 12 - k
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:700; color:#fde047; margin-top:6px;">
+                      ∴ (g ∘ f)(x) = 18x + 12 - k &nbsp;--- (2)
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Next, let us find g circle f of x: that is g of f of x, which is g of (3x plus 2). Function g multiplies its input by 6 and subtracts k: so 6 into (3x plus 2) minus k gives 18x plus 12 minus k. This is equation 2.",
+                audioScriptTa: "படி 2. அடுத்து (g ∘ f)(x) மதிப்பைக் காண்போம்: g(f(x)) = g(3x + 2). g-ல் x உள்ள இடத்தில் (3x + 2) எனப் பிரதியிட: 6(3x + 2) - k. 6-ஐ உள்ளே பெருக்கினால் 18x + 12 - k கிடைக்கும். இது சமன்பாடு 2 ஆகும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Equate and Solve for k",
+                badgeEn: "③ Equate and Solve for k",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Equate (1) and (2) since f ∘ g = g ∘ f</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      18x - 3k + 2 = 18x + 12 - k
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Cancel 18x from both sides:
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">
+                      -3k + 2 = 12 - k
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Bring k terms to left and numbers to right:
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">
+                      -3k + k = 12 - 2<br>
+                      -2k = 10
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:8px;">
+                      k = 10 / (-2) = -5
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#fde047; margin-top:6px;">
+                      ∴ k = -5
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Equate (1) and (2) since f ∘ g = g ∘ f</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      18x - 3k + 2 = 18x + 12 - k
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Cancel 18x from both sides:
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">
+                      -3k + 2 = 12 - k
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      Bring k terms to left and numbers to right:
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">
+                      -3k + k = 12 - 2<br>
+                      -2k = 10
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:8px;">
+                      k = 10 / (-2) = -5
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#fde047; margin-top:6px;">
+                      ∴ k = -5
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Since f circle g equals g circle f, equate both expressions: 18x minus 3k plus 2 equals 18x plus 12 minus k. 18x cancels from both sides! Bringing k to the left: minus 3k plus k is minus 2k. Bringing numbers to the right: 12 minus 2 is 10. So minus 2k equals 10, which gives k equals 10 divided by minus 2, which is minus 5. The value of k is minus 5!",
+                audioScriptTa: "படி 3. f ∘ g = g ∘ f எனக் கொடுக்கப்பட்டுள்ளதால், சமன்பாடுகள் 1 மற்றும் 2-ஐ சமப்படுத்துவோம்: 18x - 3k + 2 = 18x + 12 - k. இருபுறமும் உள்ள 18x நீங்கிவிடும். -3k + k = 12 - 2, அதாவது -2k = 10. k = 10 வகுத்தல் -2, எனவே k = -5 ஆகும்!"
+              },
+              {
+                stepNum: 4,
+                badge: "④ Verification",
+                badgeEn: "④ Verification",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Teacher's Verification Check</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      Let us substitute <b>k = -5</b> back into equations (1) and (2):
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:6px;">
+                      • (f ∘ g)(x) = 18x - 3(-5) + 2 = 18x + 15 + 2 = <b>18x + 17</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:4px;">
+                      • (g ∘ f)(x) = 18x + 12 - (-5) = 18x + 12 + 5 = <b>18x + 17</b>
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#fde047; margin-top:8px;">
+                      Both sides equal 18x + 17! Our answer k = -5 is 100% correct!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Teacher's Verification Check</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      Let us substitute <b>k = -5</b> back into equations (1) and (2):
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:6px;">
+                      • (f ∘ g)(x) = 18x - 3(-5) + 2 = 18x + 15 + 2 = <b>18x + 17</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#86efac; margin-top:4px;">
+                      • (g ∘ f)(x) = 18x + 12 - (-5) = 18x + 12 + 5 = <b>18x + 17</b>
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#fde047; margin-top:8px;">
+                      Both sides equal 18x + 17! Our answer k = -5 is 100% correct!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 4. Let us quickly verify our result. If k is minus 5, then 18x minus 3 times minus 5 plus 2 gives 18x plus 17. And 18x plus 12 minus minus 5 gives 18x plus 17 as well! Both sides match exactly. Our answer k equals minus 5 is perfectly correct!",
+                audioScriptTa: "படி 4. நமது விடையைச் சரிபார்ப்போம்: k = -5 எனப் பிரதியிட்டால், இரு சமன்பாடுகளிலும் 18x + 17 என்றே கிடைக்கிறது. எனவே நமது விடையான k = -5 என்பது நூறு சதவீதம் சரியானது!"
+              }
+            ]
+          },
           examYear: "2023",
           examTag: "2023*",
           isImportant: true,
@@ -1975,6 +3820,158 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_u1_add_q1",
           type: "2m",
           mark: "2 Marks | Additional Practice (In-Text)",
+          blackboard: {
+            title: "Additional Practice: Calculating Function Values for f(x) = 3x - 5",
+            engTitle: "Additional Practice: Calculating Function Values for f(x) = 3x - 5",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Given Rule",
+                badgeEn: "① Given Rule",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand the Given Function</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Function Rule:</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#ffffff; text-align:center; margin:8px 0;">
+                      f(x) = 3x - 5
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1;">
+                      Multiply the input by 3, then subtract 5.
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">We need to calculate two values:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">1. <b>f(4)</b> &nbsp;➔&nbsp; substitute x = 4</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2. <b>f(-2)</b> &nbsp;➔&nbsp; substitute x = -2</div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand the Given Function</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Function Rule:</div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#ffffff; text-align:center; margin:8px 0;">
+                      f(x) = 3x - 5
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1;">
+                      Multiply the input by 3, then subtract 5.
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">We need to calculate two values:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">1. <b>f(4)</b> &nbsp;➔&nbsp; substitute x = 4</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:4px;">2. <b>f(-2)</b> &nbsp;➔&nbsp; substitute x = -2</div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! Let us solve this additional practice problem. We are given the linear function f of x equals 3x minus 5. We need to find the value of f of 4 and f of minus 2. It is direct substitution: replace x with each given value.",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! இந்த கூடுதல் பயிற்சி வினாவைப் பார்ப்போம். f(x) = 3x - 5 என்ற நேரிய சார்பு கொடுக்கப்பட்டுள்ளது. f(4) மற்றும் f(-2) ஆகியவற்றின் மதிப்புகளைக் காண வேண்டும். x இருக்கும் இடங்களில் கொடுக்கப்பட்ட மதிப்புகளைப் பிரதியிட வேண்டும்."
+              },
+              {
+                stepNum: 2,
+                badge: "② Calculate f(4)",
+                badgeEn: "② Calculate f(4)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Substitute x = 4</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      f(4) = 3(4) - 5
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      f(4) = 12 - 5
+                    </div>
+                    <div class="bb-line" style="font-size:20px; font-weight:800; color:#86efac; margin-top:8px;">
+                      f(4) = 7
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Substitute x = 4</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      f(4) = 3(4) - 5
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      f(4) = 12 - 5
+                    </div>
+                    <div class="bb-line" style="font-size:20px; font-weight:800; color:#86efac; margin-top:8px;">
+                      f(4) = 7
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Let us find f of 4. Replace x with 4 inside brackets. 3 times 4 gives 12. And 12 minus 5 gives 7! So f of 4 is 7.",
+                audioScriptTa: "படி 2. f(4) மதிப்பைக் காண்போம். x உள்ள இடத்தில் 4-ஐப் பிரதியிடுவோம். 3 பெருக்கல் 4 என்பது 12. 12 கழித்தல் 5 என்பது 7 ஆகும்! எனவே f(4) = 7."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Calculate f(-2)",
+                badgeEn: "③ Calculate f(-2)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Substitute x = -2</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      f(-2) = 3(-2) - 5
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      f(-2) = -6 - 5
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:4px;">
+                      Both numbers have negative signs, so add and keep negative sign:
+                    </div>
+                    <div class="bb-line" style="font-size:20px; font-weight:800; color:#86efac; margin-top:8px;">
+                      f(-2) = -11
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Substitute x = -2</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      f(-2) = 3(-2) - 5
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      f(-2) = -6 - 5
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:4px;">
+                      Both numbers have negative signs, so add and keep negative sign:
+                    </div>
+                    <div class="bb-line" style="font-size:20px; font-weight:800; color:#86efac; margin-top:8px;">
+                      f(-2) = -11
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Now let us find f of minus 2. Replace x with minus 2. 3 times minus 2 gives minus 6. Then we have minus 5. Minus 6 and minus 5 gives minus 11. Be careful with signs: two negative numbers add up to a bigger negative number!",
+                audioScriptTa: "படி 3. இப்போது f(-2) மதிப்பைக் காண்போம். x-க்கு பதிலாக -2 பிரதியிடுவோம். 3 பெருக்கல் -2 என்பது -6. அதனுடன் -5 ஐச் சேர்த்தால் -11 கிடைக்கும். குறிகளை கவனமாகப் பாருங்கள்: இரண்டு குறை எண்களைக் கூட்டும்போது விடை குறை எண்ணாகவே வரும்!"
+              },
+              {
+                stepNum: 4,
+                badge: "④ Final Answers",
+                badgeEn: "④ Final Answers",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Final Results</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac;">
+                      f(4) = 7
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:8px;">
+                      f(-2) = -11
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Final Results</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac;">
+                      f(4) = 7
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:8px;">
+                      f(-2) = -11
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Excellent! Our final answers are f of 4 equals 7 and f of minus 2 equals minus 11. Very simple and clear!",
+                audioScriptTa: "மிக நன்று! நமது இறுதி விடைகள் f(4) = 7 மற்றும் f(-2) = -11 ஆகும். மிக எளிமையாகவும் தெளிவாகவும் விடை கிடைத்துவிட்டது!"
+              }
+            ]
+          },
           sectionTag: "Additional Practice (In-Text)",
           isAdditionalPractice: true,
           subSectionId: "sec_math_em_u1_add_practice",
@@ -1997,6 +3994,111 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_u1_add_q2",
           type: "2m",
           mark: "2 Marks | Additional Practice (In-Text)",
+          blackboard: {
+            title: "Additional Practice: Finding the Range of f(x) = 2x",
+            engTitle: "Additional Practice: Finding the Range of f(x) = 2x",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Given Data",
+                badgeEn: "① Given Data",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand the Given Function and Sets</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      • Domain A = {1, 2, 3, 4}<br>
+                      • Co-domain B = {2, 4, 6, 8}<br>
+                      • Function Rule: <b>f(x) = 2x</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      To find the <b>Range</b>, we must compute the image of every element in Domain A!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand the Given Function and Sets</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      • Domain A = {1, 2, 3, 4}<br>
+                      • Co-domain B = {2, 4, 6, 8}<br>
+                      • Function Rule: <b>f(x) = 2x</b>
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      To find the <b>Range</b>, we must compute the image of every element in Domain A!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! In this question, domain A is {1, 2, 3, 4} and co-domain B is {2, 4, 6, 8}. The function rule is f of x equals 2x. We need to find the range. What is range? Range is simply the set of all outputs, or images, produced by the function. Let us find them one by one.",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! மதிப்பகம் A = {1, 2, 3, 4} மற்றும் துணை மதிப்பகம் B = {2, 4, 6, 8}. விதி f(x) = 2x. நாம் வீச்சகத்தைக் காண வேண்டும். வீச்சகம் என்பது மதிப்பக உறுப்புகளின் அனைத்து நிழலுருக்களின் கணமாகும். அவற்றை ஒவ்வொன்றாகக் காண்போம்."
+              },
+              {
+                stepNum: 2,
+                badge: "② Compute All Images",
+                badgeEn: "② Compute All Images",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Find Images for each element in Domain A</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      • For x = 1 &nbsp;➔&nbsp; f(1) = 2(1) = <b>2</b> ∈ B<br>
+                      • For x = 2 &nbsp;➔&nbsp; f(2) = 2(2) = <b>4</b> ∈ B<br>
+                      • For x = 3 &nbsp;➔&nbsp; f(3) = 2(3) = <b>6</b> ∈ B<br>
+                      • For x = 4 &nbsp;➔&nbsp; f(4) = 2(4) = <b>8</b> ∈ B
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Find Images for each element in Domain A</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      • For x = 1 &nbsp;➔&nbsp; f(1) = 2(1) = <b>2</b> ∈ B<br>
+                      • For x = 2 &nbsp;➔&nbsp; f(2) = 2(2) = <b>4</b> ∈ B<br>
+                      • For x = 3 &nbsp;➔&nbsp; f(3) = 2(3) = <b>6</b> ∈ B<br>
+                      • For x = 4 &nbsp;➔&nbsp; f(4) = 2(4) = <b>8</b> ∈ B
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Let us compute the outputs: 2 times 1 is 2. 2 times 2 is 4. 2 times 3 is 6. And 2 times 4 is 8. All four values belong to set B.",
+                audioScriptTa: "படி 2. நிழலுருக்களைக் கணக்கிடுவோம்: 2 பெருக்கல் 1 = 2, 2 பெருக்கல் 2 = 4, 2 பெருக்கல் 3 = 6, 2 பெருக்கல் 4 = 8. இந்நான்கு மதிப்புகளும் B கணத்தில் உள்ளன."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Write the Range Set",
+                badgeEn: "③ Write the Range Set",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Range Set and Special Property</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Range Definition:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      Range of f = {all images}
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin:8px 0;">
+                      Range of f = {2, 4, 6, 8}
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:6px;">
+                      ★ Notice: Range of f = Co-domain B. Therefore, f is an <b>Onto (Surjective) function</b>!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Range Set and Special Property</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Range Definition:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      Range of f = {all images}
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin:8px 0;">
+                      Range of f = {2, 4, 6, 8}
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:6px;">
+                      ★ Notice: Range of f = Co-domain B. Therefore, f is an <b>Onto (Surjective) function</b>!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Now collect all the images inside curly brackets: Range of f equals {2, 4, 6, 8}. Also notice that the range is exactly equal to the co-domain B, which means this is an onto function. Excellent!",
+                audioScriptTa: "படி 3. கிடைத்த நிழலுருக்களைக் கண அடைப்புக் குறிக்குள் எழுதினால்: f-ன் வீச்சகம் = {2, 4, 6, 8}. இங்கு வீச்சகமும் துணை மதிப்பகமும் சமமாக இருப்பதால், இது ஒரு மேல்சார்பாகும்!"
+              }
+            ]
+          },
           sectionTag: "Additional Practice (In-Text)",
           isAdditionalPractice: true,
           subSectionId: "sec_math_em_u1_add_practice",
@@ -2023,6 +4125,194 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_u1_add_q3",
           type: "2m",
           mark: "2 Marks | Additional Practice (In-Text)",
+          blackboard: {
+            title: "Additional Practice: Finding Roots of f(x) = x² + 2x - 3 = 0",
+            engTitle: "Additional Practice: Finding Roots of f(x) = x² + 2x - 3 = 0",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Set Equation f(x) = 0",
+                badgeEn: "① Set Equation f(x) = 0",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Set the Quadratic Equation to Zero</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      Given function: f(x) = x² + 2x - 3
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      We are given that <b>f(x) = 0</b>:
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; text-align:center; margin:8px 0;">
+                      x² + 2x - 3 = 0
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Factorisation Conditions:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• Product of two numbers must equal <b>-3</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• Sum of the two numbers must equal <b>+2</b></div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Set the Quadratic Equation to Zero</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#67e8f9;">
+                      Given function: f(x) = x² + 2x - 3
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      We are given that <b>f(x) = 0</b>:
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; text-align:center; margin:8px 0;">
+                      x² + 2x - 3 = 0
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">Factorisation Conditions:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">• Product of two numbers must equal <b>-3</b></div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; margin-top:4px;">• Sum of the two numbers must equal <b>+2</b></div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! In this question, we have f of x equals x square plus 2x minus 3, and we need to find the values of x for which f of x equals zero. So we set x square plus 2x minus 3 equal to zero. To factorise this quadratic equation, we need two numbers whose product is minus 3 and whose sum is plus 2. Let us find them slowly.",
+                audioScriptTa: "வணக்கம் மாணவர்களே! f(x) = x² + 2x - 3 என்ற சார்பு பூச்சியமாகும் x-ன் மதிப்புகளைக் காண வேண்டும். எனவே x² + 2x - 3 = 0 என அமைப்போம். இருபடிச் சமன்பாட்டை காரணிப்படுத்த, பெருக்குத்தொகை -3 ஆகவும் கூடுதல் +2 ஆகவும் இருக்கும் இரு எண்களைக் காண வேண்டும்."
+              },
+              {
+                stepNum: 2,
+                badge: "② Factor Pairs of -3",
+                badgeEn: "② Factor Pairs of -3",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Checking Factor Pairs of -3</div>
+                  <div class="bb-box-blue">
+                    <table style="width:100%; border-collapse:collapse; color:#ffffff; font-size:15px; text-align:center;">
+                      <tr style="background:#1e293b; color:#fde047;">
+                        <th style="padding:6px; border:1px solid #475569;">Pair</th>
+                        <th style="padding:6px; border:1px solid #475569;">Product</th>
+                        <th style="padding:6px; border:1px solid #475569;">Sum</th>
+                        <th style="padding:6px; border:1px solid #475569;">Sum = +2?</th>
+                      </tr>
+                      <tr>
+                        <td style="padding:6px; border:1px solid #475569;">1 and -3</td>
+                        <td style="padding:6px; border:1px solid #475569;">-3</td>
+                        <td style="padding:6px; border:1px solid #475569;">1 + (-3) = -2</td>
+                        <td style="padding:6px; border:1px solid #475569; color:#f87171; font-weight:700;">Incorrect</td>
+                      </tr>
+                      <tr style="background:#0f2e1a;">
+                        <td style="padding:6px; border:1px solid #475569; font-weight:bold; color:#86efac;">3 and -1</td>
+                        <td style="padding:6px; border:1px solid #475569; color:#86efac;">-3</td>
+                        <td style="padding:6px; border:1px solid #475569; color:#86efac;">3 + (-1) = +2</td>
+                        <td style="padding:6px; border:1px solid #475569; color:#86efac; font-weight:800;">Correct Pair! ✔</td>
+                      </tr>
+                    </table>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: Checking Factor Pairs of -3</div>
+                  <div class="bb-box-blue">
+                    <table style="width:100%; border-collapse:collapse; color:#ffffff; font-size:15px; text-align:center;">
+                      <tr style="background:#1e293b; color:#fde047;">
+                        <th style="padding:6px; border:1px solid #475569;">Pair</th>
+                        <th style="padding:6px; border:1px solid #475569;">Product</th>
+                        <th style="padding:6px; border:1px solid #475569;">Sum</th>
+                        <th style="padding:6px; border:1px solid #475569;">Sum = +2?</th>
+                      </tr>
+                      <tr>
+                        <td style="padding:6px; border:1px solid #475569;">1 and -3</td>
+                        <td style="padding:6px; border:1px solid #475569;">-3</td>
+                        <td style="padding:6px; border:1px solid #475569;">1 + (-3) = -2</td>
+                        <td style="padding:6px; border:1px solid #475569; color:#f87171; font-weight:700;">Incorrect</td>
+                      </tr>
+                      <tr style="background:#0f2e1a;">
+                        <td style="padding:6px; border:1px solid #475569; font-weight:bold; color:#86efac;">3 and -1</td>
+                        <td style="padding:6px; border:1px solid #475569; color:#86efac;">-3</td>
+                        <td style="padding:6px; border:1px solid #475569; color:#86efac;">3 + (-1) = +2</td>
+                        <td style="padding:6px; border:1px solid #475569; color:#86efac; font-weight:800;">Correct Pair! ✔</td>
+                      </tr>
+                    </table>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. Let us check the factor pairs of minus 3. First, 1 times minus 3 gives minus 3, but 1 plus minus 3 gives minus 2, which does not give plus 2. Next, 3 times minus 1 gives minus 3, and 3 plus minus 1 gives exactly plus 2! That is our correct pair: plus 3 and minus 1.",
+                audioScriptTa: "படி 2. -3-ன் காரணிகளைச் சோதிப்போம். 1 மற்றும் -3 ஆகியவற்றின் கூடுதல் -2, இது +2 அல்ல. ஆனால் +3 மற்றும் -1 ஆகியவற்றைப் பெருக்கினால் -3, கூட்டினால் துல்லியமாக +2 கிடைக்கிறது! எனவே நமது சரியான எண்கள் +3 மற்றும் -1 ஆகும்."
+              },
+              {
+                stepNum: 3,
+                badge: "③ Factorise and Solve",
+                badgeEn: "③ Factorise and Solve",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Split Middle Term & Solve</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      x² + 3x - x - 3 = 0
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      x(x + 3) - 1(x + 3) = 0
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      (x + 3)(x - 1) = 0
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:8px;">
+                      Therefore: &nbsp; x + 3 = 0 &nbsp;⇒&nbsp; <b>x = -3</b><br>
+                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x - 1 = 0 &nbsp;⇒&nbsp; <b>x = 1</b>
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#fde047; margin-top:10px;">
+                      Values of x = {-3, 1}
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: Split Middle Term & Solve</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      x² + 3x - x - 3 = 0
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      x(x + 3) - 1(x + 3) = 0
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#86efac; margin-top:6px;">
+                      (x + 3)(x - 1) = 0
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:8px;">
+                      Therefore: &nbsp; x + 3 = 0 &nbsp;⇒&nbsp; <b>x = -3</b><br>
+                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x - 1 = 0 &nbsp;⇒&nbsp; <b>x = 1</b>
+                    </div>
+                    <div class="bb-line" style="font-size:18px; font-weight:800; color:#fde047; margin-top:10px;">
+                      Values of x = {-3, 1}
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Now split 2x into 3x minus x. We get x square plus 3x minus x minus 3 equals zero. Factor by grouping: x into (x plus 3) minus 1 into (x plus 3) equals zero. This gives (x plus 3) times (x minus 1) equals zero. So x plus 3 equals zero gives x equals minus 3, and x minus 1 equals zero gives x equals 1. Our answers are minus 3 and 1.",
+                audioScriptTa: "படி 3. நடு உறுப்பான 2x-ஐ 3x - x எனப் பிரிப்போம். x² + 3x - x - 3 = 0. x(x + 3) - 1(x + 3) = 0. பொதுக் காரணியை எடுத்தால் (x + 3)(x - 1) = 0. இதிலிருந்து x = -3 அல்லது x = 1 கிடைக்கும். x-ன் மதிப்புகள் {-3, 1} ஆகும்."
+              },
+              {
+                stepNum: 4,
+                badge: "④ Verification",
+                badgeEn: "④ Verification",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Verification Check</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      • For x = -3: &nbsp; (-3)² + 2(-3) - 3 = 9 - 6 - 3 = <b>0</b> ✔<br>
+                      • For x = 1: &nbsp;&nbsp;&nbsp; (1)² + 2(1) - 3 = 1 + 2 - 3 = <b>0</b> ✔
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#86efac; margin-top:8px;">
+                      Both values satisfy f(x) = 0. Verified 100%!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: Verification Check</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      • For x = -3: &nbsp; (-3)² + 2(-3) - 3 = 9 - 6 - 3 = <b>0</b> ✔<br>
+                      • For x = 1: &nbsp;&nbsp;&nbsp; (1)² + 2(1) - 3 = 1 + 2 - 3 = <b>0</b> ✔
+                    </div>
+                    <div class="bb-line" style="font-size:16px; font-weight:800; color:#86efac; margin-top:8px;">
+                      Both values satisfy f(x) = 0. Verified 100%!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 4. Let us quickly verify both answers. When x is minus 3, 9 minus 6 minus 3 is zero. When x is 1, 1 plus 2 minus 3 is zero. Both give zero! Our answers minus 3 and 1 are verified and completely correct. Well done children!",
+                audioScriptTa: "படி 4. நமது விடைகளைச் சரிபார்ப்போம். x = -3 எனில் 9 - 6 - 3 = 0, மற்றும் x = 1 எனில் 1 + 2 - 3 = 0. இரண்டுமே பூச்சியத்தைத் தருகின்றன! எனவே -3 மற்றும் 1 ஆகிய இரண்டு விடைகளும் முற்றிலும் சரியானவை!"
+              }
+            ]
+          },
           sectionTag: "Additional Practice (In-Text)",
           isAdditionalPractice: true,
           subSectionId: "sec_math_em_u1_add_practice",
@@ -2049,6 +4339,180 @@ const MATHS_EM_UNIT_1_DATA = {
           id: "m_em_u1_add_q4",
           type: "5m",
           mark: "5 Marks | Additional Practice (In-Text)",
+          blackboard: {
+            title: "Additional Practice (5 Marks): Cartesian Products A × B, B × A and Cardinality",
+            engTitle: "Additional Practice (5 Marks): Cartesian Products A × B, B × A and Cardinality",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "① Given Sets & Cardinality",
+                badgeEn: "① Given Sets & Cardinality",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand the Sets and their Sizes</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Sets:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      • Set A = {1, 2, 3} &nbsp;➔&nbsp; Number of elements <b>n(A) = 3</b><br>
+                      • Set B = {2, 4} &nbsp;&nbsp;&nbsp;&nbsp;➔&nbsp; Number of elements <b>n(B) = 2</b>
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">We need to find three parts:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      (i) Cartesian Product <b>A × B</b><br>
+                      (ii) Cartesian Product <b>B × A</b><br>
+                      (iii) Total Number of elements <b>n(A × B)</b>
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 1: Understand the Sets and their Sizes</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-box-title" style="color:#67e8f9;">Given Sets:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      • Set A = {1, 2, 3} &nbsp;➔&nbsp; Number of elements <b>n(A) = 3</b><br>
+                      • Set B = {2, 4} &nbsp;&nbsp;&nbsp;&nbsp;➔&nbsp; Number of elements <b>n(B) = 2</b>
+                    </div>
+                  </div>
+                  <div class="bb-box-yellow" style="margin-top:10px;">
+                    <div class="bb-box-title" style="color:#fde047;">We need to find three parts:</div>
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      (i) Cartesian Product <b>A × B</b><br>
+                      (ii) Cartesian Product <b>B × A</b><br>
+                      (iii) Total Number of elements <b>n(A × B)</b>
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hello children! This 5-mark question tests our core understanding of Cartesian products. We have set A with 3 elements: 1, 2, 3. And set B with 2 elements: 2, 4. We need to find A cross B, B cross A, and the number of elements in A cross B. Let us do each part systematically.",
+                audioScriptTa: "வணக்கம் மாணவச் செல்வங்களே! கார்டீசியன் பெருக்கலின் அடிப்படைக் கருத்துக்களைப் புரிந்து கொள்ள உதவும் 5 மதிப்பெண் வினா இது. A கணத்தில் 1, 2, 3 ஆகிய 3 உறுப்புகளும், B கணத்தில் 2, 4 ஆகிய 2 உறுப்புகளும் உள்ளன. A பெருக்கல் B, B பெருக்கல் A மற்றும் n(A பெருக்கல் B) ஆகியவற்றைக் காண வேண்டும்."
+              },
+              {
+                stepNum: 2,
+                badge: "② (i) Find A × B",
+                badgeEn: "② (i) Find A × B",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: (i) Cartesian Product A × B</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      Pair each element of A = {1, 2, 3} with each element of B = {2, 4}:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      • From 1: &nbsp;(1, 2), (1, 4)<br>
+                      • From 2: &nbsp;(2, 2), (2, 4)<br>
+                      • From 3: &nbsp;(3, 2), (3, 4)
+                    </div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:10px;">
+                      A × B = {(1, 2), (1, 4), (2, 2), (2, 4), (3, 2), (3, 4)}
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 2: (i) Cartesian Product A × B</div>
+                  <div class="bb-box-green">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      Pair each element of A = {1, 2, 3} with each element of B = {2, 4}:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      • From 1: &nbsp;(1, 2), (1, 4)<br>
+                      • From 2: &nbsp;(2, 2), (2, 4)<br>
+                      • From 3: &nbsp;(3, 2), (3, 4)
+                    </div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:10px;">
+                      A × B = {(1, 2), (1, 4), (2, 2), (2, 4), (3, 2), (3, 4)}
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 2. To find A cross B, start with elements of set A as the first component: 1 pairs with 2 and 4 to make (1, 2) and (1, 4). 2 pairs with 2 and 4 to make (2, 2) and (2, 4). 3 pairs with 2 and 4 to make (3, 2) and (3, 4). So A cross B contains 6 ordered pairs.",
+                audioScriptTa: "படி 2. A பெருக்கல் B-ல் முதல் உறுப்பு A-யிலும், இரண்டாம் உறுப்பு B-யிலும் இருக்க வேண்டும். 1 உடன் சோடிகள் (1, 2), (1, 4). 2 உடன் সোடிகள் (2, 2), (2, 4). 3 உடன் சோடிகள் (3, 2), (3, 4). மொத்தம் 6 வரிசைச் சோடிகள் உள்ளன."
+              },
+              {
+                stepNum: 3,
+                badge: "③ (ii) Find B × A",
+                badgeEn: "③ (ii) Find B × A",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: (ii) Cartesian Product B × A</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      Pair each element of B = {2, 4} with each element of A = {1, 2, 3}:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      • From 2: &nbsp;(2, 1), (2, 2), (2, 3)<br>
+                      • From 4: &nbsp;(4, 1), (4, 2), (4, 3)
+                    </div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:10px;">
+                      B × A = {(2, 1), (2, 2), (2, 3), (4, 1), (4, 2), (4, 3)}
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:6px;">
+                      Notice that (1, 2) ≠ (2, 1), so <b>A × B ≠ B × A</b>!
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 3: (ii) Cartesian Product B × A</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff;">
+                      Pair each element of B = {2, 4} with each element of A = {1, 2, 3}:
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:6px;">
+                      • From 2: &nbsp;(2, 1), (2, 2), (2, 3)<br>
+                      • From 4: &nbsp;(4, 1), (4, 2), (4, 3)
+                    </div>
+                    <div class="bb-line" style="font-size:17px; font-weight:800; color:#86efac; margin-top:10px;">
+                      B × A = {(2, 1), (2, 2), (2, 3), (4, 1), (4, 2), (4, 3)}
+                    </div>
+                    <div class="bb-line" style="font-size:14px; color:#cbd5e1; margin-top:6px;">
+                      Notice that (1, 2) ≠ (2, 1), so <b>A × B ≠ B × A</b>!
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 3. Now let us find B cross A. Here, the first component must come from set B, and the second from set A. 2 pairs with 1, 2, and 3 to give (2, 1), (2, 2), (2, 3). 4 pairs with 1, 2, and 3 to give (4, 1), (4, 2), (4, 3). Notice carefully: (1, 2) is not equal to (2, 1), so A cross B is not equal to B cross A!",
+                audioScriptTa: "படி 3. இப்போது B பெருக்கல் A-ஐக் காண்போம். முதல் உறுப்பு B-யிலும், இரண்டாம் உறுப்பு A-யிலும் இருக்க வேண்டும். 2 உடன் சோடிகள் (2, 1), (2, 2), (2, 3). 4 உடன் சோடிகள் (4, 1), (4, 2), (4, 3). வரிசைச் சோடியில் உறுப்புகளின் வரிசை முக்கியம் என்பதால் (1, 2) மற்றும் (2, 1) சமமல்ல! எனவே A பெருக்கல் B சமமல்ல B பெருக்கல் A."
+              },
+              {
+                stepNum: 4,
+                badge: "④ (iii) Cardinality n(A × B)",
+                badgeEn: "④ (iii) Cardinality n(A × B)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: (iii) Number of Elements n(A × B)</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Formula for Number of Elements:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      <b>n(A × B) = n(A) × n(B)</b>
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      Substitute n(A) = 3 and n(B) = 2:
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      n(A × B) = 3 × 2 = 6
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      ★ Notice: Even though A × B ≠ B × A, their counts are always equal: <b>n(A × B) = n(B × A) = 6</b>.
+                    </div>
+                  </div>
+                `,
+                chalkHtmlEn: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800;">Step 4: (iii) Number of Elements n(A × B)</div>
+                  <div class="bb-box-yellow">
+                    <div class="bb-box-title" style="color:#fde047;">Formula for Number of Elements:</div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff;">
+                      <b>n(A × B) = n(A) × n(B)</b>
+                    </div>
+                    <div class="bb-line" style="font-size:16px; color:#ffffff; margin-top:6px;">
+                      Substitute n(A) = 3 and n(B) = 2:
+                    </div>
+                    <div class="bb-line" style="font-size:22px; font-weight:800; color:#86efac; margin-top:6px;">
+                      n(A × B) = 3 × 2 = 6
+                    </div>
+                    <div class="bb-line" style="font-size:15px; color:#cbd5e1; margin-top:8px;">
+                      ★ Notice: Even though A × B ≠ B × A, their counts are always equal: <b>n(A × B) = n(B × A) = 6</b>.
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Step 4. Finally, part 3 asks for n of A cross B. Our formula states that n of A cross B equals n of A multiplied by n of B. 3 multiplied by 2 gives 6! If you count the pairs we listed on the blackboard, there are exactly 6 pairs. Even though A cross B is not equal to B cross A, both contain exactly 6 elements. Excellent work, all three parts are solved with full 5 marks!",
+                audioScriptTa: "படி 4. இறுதியாக n(A பெருக்கல் B)-ஐக் காண்போம். சூத்திரம்: n(A பெருக்கல் B) = n(A) பெருக்கல் n(B). 3 பெருக்கல் 2 = 6 ஆகும்! கரும்பலகையில் நாம் எழுதியுள்ள சோடிகளை எண்ணினாலும் சரியாக 6 சோடிகள் உள்ளன. A பெருக்கல் B மற்றும் B பெருக்கல் A ஆகிய இரண்டும் வெவ்வேறு கணங்களாக இருந்தாலும் அவற்றின் உறுப்புகளின் எண்ணிக்கை சமமாகவே இருக்கும். முழு 5 மதிப்பெண்களும் உறுதி!"
+              }
+            ]
+          },
           sectionTag: "Additional Practice (In-Text)",
           isAdditionalPractice: true,
           subSectionId: "sec_math_em_u1_add_practice",

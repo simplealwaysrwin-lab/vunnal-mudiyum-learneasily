@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👨‍🏫 AI Maths Teacher - Interactive Blackboard Classroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chalkboard+SE&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chalk-white: #f8fafc;
+      --chalk-yellow: #fef08a;
+      --chalk-cyan: #67e8f9;
+      --chalk-green: #86efac;
+      --chalk-orange: #fdba74;
+      --chalk-pink: #f472b6;
+      --board-green: #143324;
+      --board-green-dark: #0b1f15;
+      --board-frame: #6c3c1e;
+      --board-frame-outer: #42220f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 960px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      font-size: 32px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #3b82f6;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Blackboard Frame & Surface */
+    .blackboard-frame {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(145deg, #78350f, #451a03);
+      padding: 16px;
+      border-radius: 20px;
+      box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .blackboard-slate {
+      background: radial-gradient(circle at 50% 30%, #173827 0%, #0d2318 100%);
+      border-radius: 12px;
+      padding: 24px 28px;
+      min-height: 520px;
+      box-shadow: 
+        inset 0 0 40px rgba(0, 0, 0, 0.8),
+        inset 0 1px 3px rgba(0, 0, 0, 0.9);
+      border: 2px solid #091a11;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Caveat', 'Chalkboard SE', 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Subtle Chalkboard Dust Background Texture */
+    .blackboard-slate::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 24px 24px, 12px 12px;
+      background-position: 0 0, 12px 12px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .chalk-tray {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #381b0a 0%, #200e05 100%);
+      height: 14px;
+      border-radius: 4px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.5);
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      gap: 16px;
+    }
+
+    .chalk-piece {
+      height: 8px;
+      width: 32px;
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+    .chalk-white { background: #f8fafc; }
+    .chalk-yel { background: #fde047; }
+    .chalk-blu { background: #38bdf8; }
+    .chalk-duster {
+      width: 50px;
+      height: 10px;
+      background: #854d0e;
+      border-radius: 3px;
+      border-top: 2px solid #ca8a04;
+      margin-left: auto;
+    }
+
+    /* Teacher Presence Badge */
+    .teacher-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(254, 240, 138, 0.3);
+      padding: 8px 14px;
+      border-radius: 30px;
+      width: fit-content;
+      margin-bottom: 18px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .teacher-avatar {
+      font-size: 22px;
+      animation: gentle-bob 3s ease-in-out infinite;
+    }
+
+    @keyframes gentle-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .teacher-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--chalk-yellow);
+      letter-spacing: 0.02em;
+    }
+
+    .teacher-speaking-waves {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 6px;
+    }
+
+    .wave-bar {
+      width: 3px;
+      height: 12px;
+      background: var(--chalk-green);
+      border-radius: 2px;
+      animation: pulse-wave 1s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; height: 16px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.4s; height: 10px; }
+
+    @keyframes pulse-wave {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+      50% { transform: scaleY(1.2); opacity: 1; }
+    }
+
+    .wave-bar.paused {
+      animation: none !important;
+      transform: scaleY(0.4);
+      opacity: 0.4;
+    }
+
+    /* Question Banner on Slate */
+    .slate-question-box {
+      border: 2px dashed rgba(103, 232, 249, 0.6);
+      background: rgba(6, 44, 30, 0.4);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .slate-question-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--chalk-cyan);
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slate-question-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--chalk-white);
+      line-height: 1.4;
+      text-shadow: 0 0 3px rgba(255,255,255,0.4);
+    }
+
+    /* Chalkboard Steps Container */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chalk-step {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      display: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.15);
+      border-left: 4px solid var(--chalk-yellow);
+    }
+
+    .chalk-step.visible {
+      opacity: 1;
+      transform: translateY(0);
+      display: block;
+    }
+
+    .chalk-step.current {
+      background: rgba(254, 240, 138, 0.08);
+      border-left: 4px solid #fde047;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .step-header {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--chalk-yellow);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-equation {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--chalk-white);
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      text-shadow: 0 0 2px rgba(255,255,255,0.4);
+    }
+
+    .step-note {
+      font-size: 18px;
+      color: var(--chalk-cyan);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Final Answer Highlight Box */
+    .final-highlight-box {
+      margin-top: 24px;
+      border: 3px double #fde047;
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.2) 0%, rgba(20, 83, 45, 0.4) 100%);
+      padding: 20px 24px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 
+        0 0 30px rgba(253, 224, 71, 0.3),
+        inset 0 0 20px rgba(253, 224, 71, 0.15);
+      transform: scale(0.95);
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: none;
+    }
+
+    .final-highlight-box.show {
+      opacity: 1;
+      transform: scale(1);
+      display: block;
+      animation: glow-pulse 2s infinite alternate;
+    }
+
+    @keyframes glow-pulse {
+      from { box-shadow: 0 0 25px rgba(253, 224, 71, 0.3); }
+      to { box-shadow: 0 0 45px rgba(253, 224, 71, 0.6); }
+    }
+
+    .final-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fef08a;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .final-text {
+      font-size: 40px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 
+        0 0 10px rgba(253, 224, 71, 0.8),
+        0 0 20px rgba(253, 224, 71, 0.4);
+      letter-spacing: 0.04em;
+    }
+
+    /* Blackboard Player Controls Bar */
+    .controls-panel {
+      width: 100%;
+      max-width: 960px;
+      margin-top: 18px;
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-row-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-group-playback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .ctrl-btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+      min-width: 140px;
+    }
+
+    .ctrl-btn-primary:hover {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn-secondary {
+      background: #334155;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+    }
+
+    .ctrl-btn-secondary:hover {
+      background: #475569;
+      color: #ffffff;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .step-navigator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px;
+    }
+
+    .step-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #475569;
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .step-pill.active {
+      border-color: #fde047;
+      background: #854d0e;
+      color: #fef08a;
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.4);
+    }
+
+    .step-pill.done {
+      border-color: #10b981;
+      background: #064e3b;
+      color: #a7f3d0;
+    }
+
+    .controls-row-settings {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .setting-item select, .setting-item input[type="range"] {
+      accent-color: #10b981;
+    }
+
+    .setting-select {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      outline: none;
+      max-width: 260px;
+    }
+
+    /* Explanation & Architecture Card */
+    .info-card {
+      width: 100%;
+      max-width: 960px;
+      margin-top: 20px;
+      margin-bottom: 40px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .info-card h2 {
+      font-size: 18px;
+      color: #38bdf8;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .comparison-box {
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #334155;
+    }
+
+    .comparison-box.bad {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .comparison-box.good {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .comparison-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .comparison-box.bad .comparison-title { color: #f87171; }
+    .comparison-box.good .comparison-title { color: #34d399; }
+
+    .comparison-box ul {
+      list-style-type: none;
+      font-size: 13px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .comparison-box ul li::before {
+      margin-right: 6px;
+    }
+    .comparison-box.bad ul li::before { content: "❌"; }
+    .comparison-box.good ul li::before { content: "✅"; }
+
+    @media (max-width: 640px) {
+      .blackboard-slate {
+        padding: 16px 14px;
+        min-height: 480px;
+      }
+      .slate-question-text {
+        font-size: 20px;
+      }
+      .step-equation {
+        font-size: 22px;
+      }
+      .final-text {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">👨‍🏫</div>
+      <div class="brand-text">
+        <h1>AI Maths Teacher Blackboard</h1>
+        <p>Pedagogical Voice with Animated Step-by-Step Blackboard Demonstration</p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="lang-toggle">
+        <button type="button" class="lang-btn active" id="btnLangEn" onclick="setLanguage('en')">English (Teacher)</button>
+        <button type="button" class="lang-btn" id="btnLangTa" onclick="setLanguage('ta')">தமிழ் (ஆசிரியர்)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Blackboard Frame -->
+  <div class="blackboard-frame">
+    <div class="blackboard-slate" id="chalkSlate">
+      
+      <!-- Teacher Status Badge -->
+      <div class="teacher-badge">
+        <span class="teacher-avatar">👨‍🏫</span>
+        <span class="teacher-status" id="teacherStatusText">Teacher Ready</span>
+        <div class="teacher-speaking-waves" id="speakingWaves">
+          <div class="wave-bar paused"></div>
+          <div class="wave-bar paused"></div>
+          <div class="wave-bar paused"></div>
+        </div>
+      </div>
+
+      <!-- Problem Statement -->
+      <div class="slate-question-box">
+        <div class="slate-question-title">
+          <span>📋</span> <span id="qTitleLabel">Problem Statement (Word Problem)</span>
+        </div>
+        <div class="slate-question-text" id="qStatement">
+          "The sum of two numbers is 15 and their product is 54. Find the numbers."
+        </div>
+      </div>
+
+      <!-- Sequential Chalk Steps -->
+      <div class="steps-container" id="chalkStepsList">
+        
+        <!-- Step 1 -->
+        <div class="chalk-step" id="stepCard1">
+          <div class="step-header">
+            <span>①</span> <span id="s1Title">Step 1: Assign Unknown Variables</span>
+          </div>
+          <div class="step-equation">
+            Let the two numbers be <span style="color:var(--chalk-yellow);">x</span> and <span style="color:var(--chalk-cyan);">y</span>.
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="chalk-step" id="stepCard2">
+          <div class="step-header">
+            <span>②</span> <span id="s2Title">Step 2: Form Equations from Given Conditions</span>
+          </div>
+          <div class="step-equation">
+            Condition 1 (Sum): &nbsp;<span style="color:var(--chalk-yellow);">x + y = 15</span><br>
+            Condition 2 (Product): &nbsp;<span style="color:var(--chalk-cyan);">x · y = 54</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="chalk-step" id="stepCard3">
+          <div class="step-header">
+            <span>③</span> <span id="s3Title">Step 3: Express y & Substitute</span>
+          </div>
+          <div class="step-equation">
+            From (1): &nbsp;<span style="color:var(--chalk-orange);">y = 15 - x</span><br>
+            Substitute in (2): &nbsp;<span style="color:var(--chalk-yellow);">x(15 - x) = 54</span>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="chalk-step" id="stepCard4">
+          <div class="step-header">
+            <span>④</span> <span id="s4Title">Step 4: Expand to Standard Quadratic Equation</span>
+          </div>
+          <div class="step-equation">
+            15x - x² = 54 &nbsp;⇒&nbsp; <span style="color:var(--chalk-green); font-size:32px;">x² - 15x + 54 = 0</span>
+          </div>
+          <div class="step-note" id="s4Note">
+            • Need factors with Product = +54 and Sum = -15 &nbsp;➔&nbsp; (-6) and (-9)
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="chalk-step" id="stepCard5">
+          <div class="step-header">
+            <span>⑤</span> <span id="s5Title">Step 5: Factorise & Solve for x</span>
+          </div>
+          <div class="step-equation">
+            (x - 6)(x - 9) = 0<br>
+            <span style="color:var(--chalk-yellow);">x = 6</span> &nbsp; or &nbsp; <span style="color:var(--chalk-cyan);">x = 9</span>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="chalk-step" id="stepCard6">
+          <div class="step-header">
+            <span>⑥</span> <span id="s6Title">Step 6: Determine Both Numbers</span>
+          </div>
+          <div class="step-equation">
+            If x = 6, &nbsp;y = 15 - 6 = 9<br>
+            If x = 9, &nbsp;y = 15 - 9 = 6<br>
+            <span style="color:var(--chalk-white);">The two numbers are <b style="color:var(--chalk-yellow);">6</b> and <b style="color:var(--chalk-cyan);">9</b>.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Glowing Final Answer Box -->
+      <div class="final-highlight-box" id="finalAnswerBox">
+        <div class="final-badge">⭐ <span id="finalBadgeText">VERIFIED CONCLUSION</span> ⭐</div>
+        <div class="final-text">FINAL ANSWER: 6 AND 9</div>
+      </div>
+
+    </div>
+
+    <!-- Chalk Tray with Chalk Pieces -->
+    <div class="chalk-tray">
+      <div class="chalk-piece chalk-white"></div>
+      <div class="chalk-piece chalk-yel"></div>
+      <div class="chalk-piece chalk-blu"></div>
+      <div class="chalk-duster"></div>
+    </div>
+  </div>
+
+  <!-- Player Controls Panel -->
+  <div class="controls-panel">
+    <div class="controls-row-main">
+      <div class="btn-group-playback">
+        <button type="button" class="ctrl-btn ctrl-btn-primary" id="btnPlayMaster" onclick="togglePlayMaster()">
+          <span id="playIcon">▶</span> <span id="playLabel">Start Teaching</span>
+        </button>
+        <button type="button" class="ctrl-btn ctrl-btn-secondary" id="btnPrev" onclick="stepPrevious()" title="Previous Step">
+          ⏮️ Previous
+        </button>
+        <button type="button" class="ctrl-btn ctrl-btn-secondary" id="btnNext" onclick="stepNext()" title="Next Step">
+          Next ⏭️
+        </button>
+        <button type="button" class="ctrl-btn ctrl-btn-secondary" id="btnReset" onclick="resetBoard()" title="Replay from Beginning">
+          🔄 Restart
+        </button>
+      </div>
+
+      <div class="step-navigator" id="stepNavDots">
+        <button type="button" class="step-pill" onclick="goToStep(0)" title="Problem Statement">📋</button>
+        <button type="button" class="step-pill" onclick="goToStep(1)" title="Step 1">1</button>
+        <button type="button" class="step-pill" onclick="goToStep(2)" title="Step 2">2</button>
+        <button type="button" class="step-pill" onclick="goToStep(3)" title="Step 3">3</button>
+        <button type="button" class="step-pill" onclick="goToStep(4)" title="Step 4">4</button>
+        <button type="button" class="step-pill" onclick="goToStep(5)" title="Step 5">5</button>
+        <button type="button" class="step-pill" onclick="goToStep(6)" title="Step 6">6</button>
+      </div>
+    </div>
+
+    <div class="controls-row-settings">
+      <div class="setting-item">
+        <label for="voiceSelect">🗣️ AI Teacher Voice:</label>
+        <select id="voiceSelect" class="setting-select" onchange="onVoiceSelected()"></select>
+      </div>
+      <div class="setting-item">
+        <label for="speedRange">⏱️ Teacher Speed (<span id="speedVal">0.82x</span>):</label>
+        <input type="range" id="speedRange" min="0.65" max="1.05" step="0.02" value="0.82" oninput="onSpeedChange(this.value)">
+      </div>
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="chkChalkFx" checked onchange="toggleChalkSound(this.checked)">
+          🖍️ Chalk Sound Effects
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Educational & Architectural Note -->
+  <div class="info-card">
+    <h2>💡 How AI Teacher Voice Works (Pedagogical vs. Robotic)</h2>
+    <p>
+      Standard text-to-speech engines read code and raw text in a flat, monotone recital (e.g. <em>"x plus y equals fifteen, x y equals fifty four"</em>).
+      An <strong>AI Teacher Engine</strong> transforms this into true classroom instruction:
+    </p>
+
+    <div class="comparison-grid">
+      <div class="comparison-box bad">
+        <div class="comparison-title">❌ Ordinary Robotic Reader (What we had)</div>
+        <ul>
+          <li>Rushes through math symbols without pauses</li>
+          <li>Cold, emotionless text dump</li>
+          <li>Reads equations like variable code</li>
+          <li>No board synchronization</li>
+          <li>Student loses attention quickly</li>
+        </ul>
+      </div>
+      <div class="comparison-box good">
+        <div class="comparison-title">✅ Pedagogical AI Teacher (What we built)</div>
+        <ul>
+          <li>Warm, natural Indian English conversational delivery</li>
+          <li>1.5s natural breath pauses while equations appear</li>
+          <li>Explains <em>why</em> each mathematical step is taken</li>
+          <li>Step-by-step chalk writing synchronised with narration</li>
+          <li>Grand finale emphasis on <strong>FINAL ANSWER: 6 AND 9</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Pedagogical Teacher Scripts (English & Tamil)
+    const LESSON_DATA = {
+      en: {
+        title: "The sum of two numbers is 15 and their product is 54. Find the numbers.",
+        qTitle: "Problem Statement (Word Problem)",
+        steps: [
+          {
+            stepNum: 0,
+            badge: "📋 Problem Introduction",
+            teacherSpeech: "Hello students! Welcome to our Algebra class. Let us solve this interesting word problem: The sum of two numbers is 15, and their product is 54. We need to find the two numbers. Let us write this down step-by-step on our blackboard.",
+            pauseAfter: 1200
+          },
+          {
+            stepNum: 1,
+            badge: "Step 1: Assign Variables",
+            teacherSpeech: "Step 1. First, let us assign variables for our two unknown numbers. Let the two numbers be x and y.",
+            pauseAfter: 1500
+          },
+          {
+            stepNum: 2,
+            badge: "Step 2: Form Equations",
+            teacherSpeech: "Step 2. Let us convert the problem conditions into mathematical equations. Condition 1: Their sum is 15. So, x plus y equals 15. Condition 2: Their product is 54. That means, x multiplied by y equals 54.",
+            pauseAfter: 1500
+          },
+          {
+            stepNum: 3,
+            badge: "Step 3: Express y & Substitute",
+            teacherSpeech: "Step 3. From our first equation, let us express y in terms of x. y equals 15 minus x. Now, substitute this value of y into our second equation. We get: x into 15 minus x equals 54.",
+            pauseAfter: 1500
+          },
+          {
+            stepNum: 4,
+            badge: "Step 4: Standard Quadratic Equation",
+            teacherSpeech: "Step 4. Let us expand the brackets: 15x minus x squared equals 54. Shifting all terms to one side, we get: x squared minus 15x plus 54 equals 0. Notice students, this is a quadratic equation in standard form!",
+            pauseAfter: 1600
+          },
+          {
+            stepNum: 5,
+            badge: "Step 5: Factorise & Solve",
+            teacherSpeech: "Step 5. Now, let us factorise. We need two numbers whose product is 54, and whose sum is minus 15. Those numbers are minus 6 and minus 9. So, factoring gives: x minus 6 into x minus 9 equals 0. Therefore, x equals 6, or x equals 9.",
+            pauseAfter: 1500
+          },
+          {
+            stepNum: 6,
+            badge: "Step 6: Find Both Numbers",
+            teacherSpeech: "Step 6. If x is 6, then y equals 15 minus 6, which is 9. If x is 9, then y equals 15 minus 9, which is 6. In both cases, the two numbers are 6 and 9.",
+            pauseAfter: 1000
+          },
+          {
+            stepNum: 7,
+            badge: "Final Answer Highlight",
+            teacherSpeech: "Look at the blackboard! Highlighted in glowing chalk: FINAL ANSWER: 6 AND 9! Excellent job students, we have solved the problem successfully!",
+            pauseAfter: 1500
+          }
+        ]
+      },
+      ta: {
+        title: "இரு எண்களின் கூடுதல் 15 மற்றும் அவற்றின் பெருக்கற்பலன் 54 எனில், அந்த எண்களைக் காண்க.",
+        qTitle: "கொடுக்கப்பட்ட வினா (செயல்முறை வினா)",
+        steps: [
+          {
+            stepNum: 0,
+            badge: "📋 வினா அறிமுகம்",
+            teacherSpeech: "வணக்கம் மாணவச் செல்வங்களே! இன்றைய இயற்கணித வகுப்பில் இந்த வினாவைத் தீர்ப்போம். இரு எண்களின் கூடுதல் 15 மற்றும் அவற்றின் பெருக்கற்பலன் 54 எனில், அந்த எண்களைக் காண்க. இதனை கரும்பலகையில் படிப் படியாகக் காண்போம்.",
+            pauseAfter: 1200
+          },
+          {
+            stepNum: 1,
+            badge: "படி 1: மாறிகளை அமைத்தல்",
+            teacherSpeech: "படி 1. முதலில், நமக்குத் தெரியாத தேவையான இரு எண்களை x மற்றும் y என எடுத்துக் கொள்வோம்.",
+            pauseAfter: 1500
+          },
+          {
+            stepNum: 2,
+            badge: "படி 2: சமன்பாடுகளை அமைத்தல்",
+            teacherSpeech: "படி 2. கொடுக்கப்பட்ட நிபந்தனைகளைச் சமன்பாடுகளாக அமைப்போம். முதல் நிபந்தனை: கூடுதல் 15. எனவே x கூட்டல் y சமம் 15. இரண்டாம் நிபந்தனை: பெருக்கற்பலன் 54. எனவே x பெருக்கல் y சமம் 54.",
+            pauseAfter: 1500
+          },
+          {
+            stepNum: 3,
+            badge: "படி 3: y-ன் மதிப்பை பிரதியிடல்",
+            teacherSpeech: "படி 3. முதல் சமன்பாட்டிலிருந்து y-ஐ x-ல் எழுதினால், y சமம் 15 கழித்தல் x. இதனை இரண்டாம் சமன்பாட்டில் பிரதியிட x பெருக்கல் 15 கழித்தல் x சமம் 54 எனக் கிடைக்கிறது.",
+            pauseAfter: 1500
+          },
+          {
+            stepNum: 4,
+            badge: "படி 4: இருபடிச் சமன்பாடு அமைத்தல்",
+            teacherSpeech: "படி 4. அடைப்புக் குறியை நீக்கி வரிசைப்படுத்தினால்: x squared minus 15x plus 54 சமம் 0 என்ற இருபடிச் சமன்பாடு கிடைக்கிறது.",
+            pauseAfter: 1600
+          },
+          {
+            stepNum: 5,
+            badge: "படி 5: காரணிப்படுத்துதல்",
+            teacherSpeech: "படி 5. பெருக்கற்பலன் 54, கூடுதல் மைனஸ் 15 தரும் காரணிகள் மைனஸ் 6 மற்றும் மைனஸ் 9. எனவே x minus 6 பெருக்கல் x minus 9 சமம் 0. இதனால் x சமம் 6 அல்லது x சமம் 9.",
+            pauseAfter: 1500
+          },
+          {
+            stepNum: 6,
+            badge: "படி 6: எண்களைக் கண்டறிதல்",
+            teacherSpeech: "படி 6. x சமம் 6 எனில் y சமம் 9. x சமம் 9 எனில் y சமம் 6. எனவே தேவையான இரண்டு எண்கள் 6 மற்றும் 9 ஆகும்.",
+            pauseAfter: 1000
+          },
+          {
+            stepNum: 7,
+            badge: "முடிவு",
+            teacherSpeech: "கரும்பலகையைக் கவனியுங்கள்! இறுதி விடை: 6 மற்றும் 9! மிகச் சிறப்பு மாணவர்களே!",
+            pauseAfter: 1500
+          }
+        ]
+      }
+    };
+
+    // State Variables
+    let currentLang = 'en';
+    let currentStepIndex = -1; // -1: Not started, 0: Intro, 1..6: steps, 7: final
+    let isPlaying = false;
+    let isPaused = false;
+    let teacherSpeed = 0.82;
+    let chalkSoundEnabled = true;
+    let stepTimer = null;
+    let audioCtx = null;
+
+    // Web Audio Synthesizer for Chalk Scratch Sound
+    function playChalkSound() {
+      if (!chalkSoundEnabled) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const bufferSize = audioCtx.sampleRate * 0.18; // 180ms chalk scratch
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * 0.08; // subtle white noise
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 2400; // Chalk scratching slate frequency
+        filter.Q.value = 3.0;
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.17);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {
+        // AudioContext not allowed before user gesture
+      }
+    }
+
+    // Populate Available TTS Voices
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voiceSelect = document.getElementById('voiceSelect');
+      const voices = window.speechSynthesis.getVoices();
+      voiceSelect.innerHTML = '';
+
+      // Prefer Indian English (en-IN) voices
+      let indianVoices = voices.filter(v => v.lang === 'en-IN' || v.lang.startsWith('en_IN'));
+      let tamilVoices = voices.filter(v => v.lang.startsWith('ta'));
+      let generalEnglishVoices = voices.filter(v => v.lang.startsWith('en') && v.lang !== 'en-IN');
+
+      let combined = [...indianVoices, ...tamilVoices, ...generalEnglishVoices];
+      if (combined.length === 0) combined = voices;
+
+      combined.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        let prefix = '';
+        if (v.lang === 'en-IN') prefix = '🇮🇳 [Indian English] ';
+        else if (v.lang.startsWith('ta')) prefix = '🇮🇳 [Tamil] ';
+        else prefix = '🌐 ';
+        opt.textContent = `${prefix}${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      // Auto-select best voice
+      selectBestVoice();
+    }
+
+    function selectBestVoice() {
+      const voiceSelect = document.getElementById('voiceSelect');
+      const voices = window.speechSynthesis.getVoices();
+      let targetLang = currentLang === 'en' ? 'en-IN' : 'ta';
+      
+      let best = voices.find(v => (v.lang === targetLang || v.lang.startsWith(targetLang)) && (v.name.includes('Natural') || v.name.includes('Neerja') || v.name.includes('Prabhat') || v.name.includes('Google') || v.name.includes('Valluvar')));
+      if (!best) {
+        best = voices.find(v => v.lang === targetLang || v.lang.startsWith(targetLang));
+      }
+      if (!best && currentLang === 'en') {
+        best = voices.find(v => v.lang.startsWith('en'));
+      }
+
+      if (best) {
+        voiceSelect.value = best.name;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = initVoices;
+      setTimeout(initVoices, 300);
+    }
+
+    function onVoiceSelected() {
+      if (isPlaying) {
+        // Voice will take effect on next step
+      }
+    }
+
+    function onSpeedChange(val) {
+      teacherSpeed = parseFloat(val);
+      document.getElementById('speedVal').textContent = teacherSpeed.toFixed(2) + 'x';
+    }
+
+    function toggleChalkSound(enabled) {
+      chalkSoundEnabled = enabled;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnLangTa').classList.toggle('active', lang === 'ta');
+      
+      const qText = LESSON_DATA[lang].title;
+      const qTitle = LESSON_DATA[lang].qTitle;
+      document.getElementById('qStatement').textContent = `"${qText}"`;
+      document.getElementById('qTitleLabel').textContent = qTitle;
+
+      selectBestVoice();
+      resetBoard();
+    }
+
+    // Visual Slate Updates
+    function updateSlateUI() {
+      // Hide all steps first
+      for (let i = 1; i <= 6; i++) {
+        const card = document.getElementById('stepCard' + i);
+        if (card) {
+          card.classList.remove('visible', 'current');
+          if (currentStepIndex >= i) {
+            card.classList.add('visible');
+            if (currentStepIndex === i) {
+              card.classList.add('current');
+            }
+          }
+        }
+      }
+
+      // Final Answer Box
+      const finalBox = document.getElementById('finalAnswerBox');
+      if (currentStepIndex >= 7) {
+        finalBox.classList.add('show');
+        finalBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        finalBox.classList.remove('show');
+      }
+
+      // Update Nav Dots
+      const dots = document.getElementById('stepNavDots').children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].classList.remove('active', 'done');
+        if (i === currentStepIndex) {
+          dots[i].classList.add('active');
+        } else if (i < currentStepIndex) {
+          dots[i].classList.add('done');
+        }
+      }
+
+      // Update Teacher Status Text
+      const statusEl = document.getElementById('teacherStatusText');
+      const waves = document.getElementById('speakingWaves');
+      const waveBars = waves.querySelectorAll('.wave-bar');
+
+      if (isPlaying && !isPaused) {
+        const stepData = LESSON_DATA[currentLang].steps[currentStepIndex];
+        statusEl.textContent = stepData ? `Teaching: ${stepData.badge}` : 'Teacher Explaining...';
+        waveBars.forEach(b => b.classList.remove('paused'));
+      } else if (isPaused) {
+        statusEl.textContent = 'Teacher Paused (Click Play to continue)';
+        waveBars.forEach(b => b.classList.add('paused'));
+      } else {
+        statusEl.textContent = currentStepIndex >= 7 ? 'Lesson Completed! ⭐' : 'Teacher Ready';
+        waveBars.forEach(b => b.classList.add('paused'));
+      }
+
+      // Update Play Button
+      const playIcon = document.getElementById('playIcon');
+      const playLabel = document.getElementById('playLabel');
+      if (isPlaying && !isPaused) {
+        playIcon.textContent = '⏸';
+        playLabel.textContent = 'Pause Teaching';
+      } else if (isPaused) {
+        playIcon.textContent = '▶';
+        playLabel.textContent = 'Resume Teaching';
+      } else {
+        playIcon.textContent = '▶';
+        playLabel.textContent = currentStepIndex >= 7 ? 'Replay Lesson' : 'Start Teaching';
+      }
+    }
+
+    // Playback Controller
+    function togglePlayMaster() {
+      if (!('speechSynthesis' in window)) {
+        alert('Web Speech API is not supported in this browser.');
+        return;
+      }
+
+      if (isPlaying && !isPaused) {
+        // Pause
+        isPaused = true;
+        window.speechSynthesis.pause();
+        if (stepTimer) clearTimeout(stepTimer);
+        updateSlateUI();
+      } else if (isPaused) {
+        // Resume
+        isPaused = false;
+        window.speechSynthesis.resume();
+        updateSlateUI();
+      } else {
+        // Start or Replay
+        if (currentStepIndex >= 7 || currentStepIndex < 0) {
+          currentStepIndex = 0;
+        }
+        isPlaying = true;
+        isPaused = false;
+        playStep(currentStepIndex);
+      }
+    }
+
+    function playStep(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= LESSON_DATA[currentLang].steps.length) {
+        isPlaying = false;
+        isPaused = false;
+        updateSlateUI();
+        return;
+      }
+
+      currentStepIndex = idx;
+      updateSlateUI();
+
+      // Play chalk scratch sound when a step appears
+      if (idx >= 1 && idx <= 6) {
+        playChalkSound();
+        setTimeout(playChalkSound, 400);
+      }
+
+      const stepData = LESSON_DATA[currentLang].steps[idx];
+      const speechText = stepData.teacherSpeech;
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(speechText);
+
+      // Selected voice
+      const voiceSelect = document.getElementById('voiceSelect');
+      const voices = window.speechSynthesis.getVoices();
+      const selectedVoice = voices.find(v => v.name === voiceSelect.value);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice.lang;
+      } else {
+        utterance.lang = currentLang === 'en' ? 'en-IN' : 'ta-IN';
+      }
+
+      utterance.rate = teacherSpeed;
+      utterance.pitch = currentLang === 'ta' ? 1.0 : 1.02;
+
+      utterance.onend = () => {
+        if (!isPlaying || isPaused) return;
+
+        // Pedagogical breath pause before next step
+        const pauseTime = stepData.pauseAfter || 1400;
+        stepTimer = setTimeout(() => {
+          if (!isPlaying || isPaused) return;
+          if (currentStepIndex < LESSON_DATA[currentLang].steps.length - 1) {
+            playStep(currentStepIndex + 1);
+          } else {
+            isPlaying = false;
+            updateSlateUI();
+          }
+        }, pauseTime);
+      };
+
+      utterance.onerror = (e) => {
+        console.warn('Speech synthesis error:', e);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stepNext() {
+      if (currentStepIndex < LESSON_DATA[currentLang].steps.length - 1) {
+        playStep(currentStepIndex + 1);
+      }
+    }
+
+    function stepPrevious() {
+      if (currentStepIndex > 0) {
+        playStep(currentStepIndex - 1);
+      }
+    }
+
+    function goToStep(idx) {
+      isPlaying = true;
+      isPaused = false;
+      playStep(idx);
+    }
+
+    function resetBoard() {
+      if (stepTimer) clearTimeout(stepTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      currentStepIndex = -1;
+      isPlaying = false;
+      isPaused = false;
+      updateSlateUI();
+    }
+
+    // Auto initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+    });
+  </script>
+</body>
+</html>

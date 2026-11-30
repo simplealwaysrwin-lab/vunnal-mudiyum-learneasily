@@ -1563,14 +1563,28 @@
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   }
   .bb-question-banner {
-    background: rgba(0, 0, 0, 0.38);
-    border-left: 4px solid #fef08a;
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-bottom: 16px;
+    background: rgba(0, 0, 0, 0.45);
+    border-left: 3px solid #fef08a;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin-bottom: 8px;
     color: #e2e8f0;
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: 13px;
+    line-height: 1.4;
+    max-height: 38px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: max-height 0.25s ease, background 0.2s ease;
+  }
+  .bb-question-banner:hover {
+    background: rgba(0, 0, 0, 0.65);
+  }
+  .bb-question-banner.expanded {
+    max-height: 300px;
+    white-space: normal;
+    overflow-y: auto;
   }
   .bb-stage {
     color: #f8fafc;
@@ -11709,14 +11723,27 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     text = text.replace(/(\b\d{4}|\b\d{1,3})\s*[-−–—]\s*(\b\d{4}|\b\d{1,3}\b)/g, ' $1 முதல் $2 வரை ');
   }
 
+  // Ordered pairs BEFORE stripping minus (e.g. (2, 6), (-1, 1), (-2, 3))
+  text = text.replace(/\(\s*([-−]?\s*[a-zA-Z0-9\.]+)\s*,\s*([-−]?\s*[a-zA-Z0-9\.]+)\s*\)/g, (match, p1, p2) => {
+    let clean1 = p1.trim();
+    let clean2 = p2.trim();
+    if (clean1.startsWith('-') || clean1.startsWith('−')) {
+      clean1 = (isEnglish ? 'minus ' : 'மைனஸ் ') + clean1.replace(/^[-−]\s*/, '');
+    }
+    if (clean2.startsWith('-') || clean2.startsWith('−')) {
+      clean2 = (isEnglish ? 'minus ' : 'மைனஸ் ') + clean2.replace(/^[-−]\s*/, '');
+    }
+    return isEnglish ? ` ordered pair ${clean1} comma ${clean2} ` : ` வரிசைச் சோடி ${clean1} கமா ${clean2} `;
+  });
+
   // 7. Mathematical minus / negative numbers:
-  // ONLY for genuine mathematics (when isMathSubject)
-  if (isMathSubject) {
-    // Negative numbers (e.g. -5, -18, (-2))
-    text = text.replace(/(?:^|[\s\(=+,])\s*[-−]\s*(\d+(?:\.\d+)?|[a-zA-Z])(?!\s*[\u0B80-\u0BFF])/g, isEnglish ? ' minus $1 ' : ' மைனஸ் $1 ');
-    // Subtraction between numeric terms or algebraic variables: e.g. "67 - 18", "L - S", "(a - b)"
-    text = text.replace(/([a-zA-Z\d\)]+)\s*[-−]\s*([a-zA-Z\d\(]+)/g, isEnglish ? ' $1 minus $2 ' : ' $1 மைனஸ் $2 ');
-  }
+  // Negative numbers: e.g. -1, -5, -18, (-2), {-1, 1}, [-1], = -2, 0, -1
+  text = text.replace(/(^|[\s\(=+,\[{=])\s*[-−]\s*(\d+(?:\.\d+)?|[a-zA-Z])(?![0-9\u0B80-\u0BFF])/g, (match, prefix, val) => {
+    return prefix + (isEnglish ? ' minus ' : ' மைனஸ் ') + val + ' ';
+  });
+
+  // Subtraction between numeric terms or algebraic variables: e.g. "67 - 18", "L - S", "(a - b)"
+  text = text.replace(/([a-zA-Z\d\)]+)\s*[-−]\s*([a-zA-Z\d\(]+)/g, isEnglish ? ' $1 minus $2 ' : ' $1 மைனஸ் $2 ');
 
   // 8. FINAL PASS: Strip ALL remaining stray hyphens, dashes, en-dashes, em-dashes completely!
   // This guarantees that SpeechSynthesis NEVER receives a bare "-" character that would be spoken as "minus"!
@@ -11736,13 +11763,6 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
   // Multiplication symbol (×)
   text = text.replace(/×/g, isEnglish ? ' multiplied by ' : ' பெருக்கல் ');
-
-  // Ordered pairs (e.g. (2, 6), (-2, 3))
-  if (isEnglish) {
-    text = text.replace(/\(\s*([a-zA-Z0-9\-\+]+)\s*,\s*([a-zA-Z0-9\-\+]+)\s*\)/g, ' ordered pair $1 comma $2. ');
-  } else {
-    text = text.replace(/\(\s*([a-zA-Z0-9\-\+]+)\s*,\s*([a-zA-Z0-9\-\+]+)\s*\)/g, ' வரிசைச் சோடி $1 கமா $2 . ');
-  }
 
   // Set operators
   text = text.replace(/∪/g, isEnglish ? ' union ' : ' சேர்ப்பு ')
@@ -13244,10 +13264,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               </div>
             </div>
           `,
-          audioScriptEn: `Question: ${phoneticQ}. Let us understand and solve this step by step.`,
-          audioScriptTa: (currentSubject && currentSubject.id.startsWith('maths'))
-            ? `வினா: ${phoneticQ}. இதற்கான விளக்கத்தைப் படிப் படியாகக் காண்போம்.`
-            : `வினா: ${phoneticQ}. இதற்கான விடைக் குறிப்புகளை வரிசையாகக் காண்போம்.`
+          audioScriptEn: `Question: ${phoneticQ}. Let us see what is given and what we need to find.`,
+          audioScriptTa: `வினா: ${phoneticQ}. இங்கு கொடுக்கப்பட்டது என்ன, கண்டுபிடிக்க வேண்டியது என்ன என்பதைப் பார்ப்போம்.`
         };
 
         item.blackboard.steps.unshift(questionStep);
@@ -13297,7 +13315,12 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
 
       if (qEl) {
-        qEl.innerHTML = `<span style="color:#fef08a; font-weight:800;">${isEm ? 'Question: ' : 'வினா: '}</span>${item.q}`;
+        const cleanQ = this.cleanText(item.q);
+        qEl.innerHTML = `<span style="color:#fef08a; font-weight:800;">📋 ${isEm ? 'Q: ' : 'வினா: '}</span>${cleanQ}`;
+        qEl.title = `${cleanQ} (தொட்டு விரிக்கலாம் / Click to expand)`;
+        qEl.onclick = function() {
+          this.classList.toggle('expanded');
+        };
       }
 
       // Configure View Tabs for ALL blackboard questions
@@ -13462,6 +13485,29 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               }
 
               if (tableSteps.length >= 2) {
+      if (steps.length > 0) {
+        const lastStep = steps[steps.length - 1];
+        const shortAppBox = isEm
+          ? '<div style="margin-top:10px; padding:10px; background:rgba(30,58,138,0.25); border:1px dashed #60a5fa; border-radius:8px; text-align:center;"><div style="color:#fde047; font-weight:800; font-size:13.5px;">★ Best Wishes! Download \'Vunnal Mudiyum\' App ★</div></div>'
+          : '<div style="margin-top:10px; padding:10px; background:rgba(30,58,138,0.25); border:1px dashed #60a5fa; border-radius:8px; text-align:center;"><div style="color:#fde047; font-weight:800; font-size:13.5px;">★ வாழ்த்துகள்! \'உன்னால் முடியும்\' ஆப் டவுன்லோட் செய்து பயிலுங்கள் ★</div></div>';
+        const shortAppVoice = isEm
+          ? " Congratulations! Download 'Vunnal Mudiyum' app and continue learning. All the best!"
+          : " வாழ்த்துகள்! 'உன்னால் முடியும்' ஆப் டவுன்லோட் செய்து தொடர்ந்து பயிலுங்கள். ஆல் தி பெஸ்ட்!";
+
+        if (lastStep.chalkHtml && !lastStep.chalkHtml.includes('Vunnal Mudiyum') && !lastStep.chalkHtml.includes('உன்னால் முடியும்')) {
+          lastStep.chalkHtml += shortAppBox;
+        }
+        if (lastStep.chalkHtmlEn && !lastStep.chalkHtmlEn.includes('Vunnal Mudiyum')) {
+          lastStep.chalkHtmlEn += shortAppBox;
+        }
+        if (lastStep.audioScriptTa && !lastStep.audioScriptTa.includes('உன்னால் முடியும்') && !lastStep.audioScriptTa.includes('வாழ்த்துகள்')) {
+          lastStep.audioScriptTa += shortAppVoice;
+        }
+        if (lastStep.audioScriptEn && !lastStep.audioScriptEn.includes('Vunnal Mudiyum') && !lastStep.audioScriptEn.includes('Congratulations')) {
+          lastStep.audioScriptEn += shortAppVoice;
+        }
+      }
+
                 const qSummary = cleanText(item.q).substring(0, 45);
                 return {
                   title: isEm ? `Blackboard: ${qSummary}...` : `\u0B95\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BB2\u0B95\u0BC8 \u0BB5\u0BBF\u0BB3\u0B95\u0BCD\u0B95\u0BAE\u0BCD: ${qSummary}...`,
@@ -13966,7 +14012,24 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       const lang = isEm ? 'en-IN' : 'ta-IN';
       let textToSpeak = isEm ? (curStep.audioScriptEn || curStep.audioScript) : (curStep.audioScriptTa || curStep.audioScript);
 
+      // Fallback: If voice script is missing, extract clean text from chalkboard HTML so steps NEVER skip without voice!
+      if (!textToSpeak || !textToSpeak.trim()) {
+        const fallbackSource = isEm ? (curStep.chalkHtmlEn || curStep.chalkHtml) : (curStep.chalkHtml || curStep.chalkHtmlEn);
+        const badgeLabel = curStep.badge ? (isEm ? (curStep.badgeEn || curStep.badge) : curStep.badge) : '';
+        textToSpeak = (badgeLabel ? badgeLabel + '. ' : '') + fallbackSource;
+      }
+
       textToSpeak = this.phoneticMath(this.cleanText(textToSpeak), isEm);
+
+      // On the final step, ensure short congratulatory closing & app promotion is spoken if not already included
+      if (this.currentStepIdx === steps.length - 1) {
+        const finalOutro = isEm
+          ? " Congratulations! Download 'Vunnal Mudiyum' app and continue learning. All the best!"
+          : " வாழ்த்துகள்! 'உன்னால் முடியும்' ஆப் டவுன்லோட் செய்து தொடர்ந்து பயிலுங்கள். ஆல் தி பெஸ்ட்!";
+        if (!textToSpeak.includes('வாழ்த்துகள்') && !textToSpeak.includes('Congratulations') && !textToSpeak.includes('உன்னால் முடியும்')) {
+          textToSpeak += finalOutro;
+        }
+      }
 
       let voice = null;
       if (window.teacherAudioPlayer && window.teacherAudioPlayer.getBestVoice) {

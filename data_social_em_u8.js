@@ -119,68 +119,6 @@ const SOCIAL_EM_UNIT_8_DATA = {
           "examTag": "Public Exam",
           "q": "Differentiate between Internal Trade and International Trade.",
           "ans": "<div style=\"line-height:1.7;\">\n            • <b>Internal Trade:</b> Buying and selling of goods and services conducted strictly within the political boundaries of a single nation (e.g., trade between Tamil Nadu and Maharashtra). Domestic currency is used.<br>\n            • <b>International Trade:</b> Trade carried on between two or more sovereign independent nations across national borders. Foreign currency (exchange) is used.\n          </div>"
-        },
-        {
-          "id": "soc_em_8_9",
-          "type": "2m",
-          "mark": "2 Marks",
-          "examTag": "Board Exam 2M",
-          "isImportant": true,
-          "q": "Name the three stages of Globalization.",
-          "ans": "<div style=\"line-height:1.7;\">\n    1. <b>Archaic Globalization:</b> Early trade links between ancient civilizations like the Indus Valley, Mesopotamia, and Rome (Silk Route).<br>\n    2. <b>Proto Globalization:</b> Trade expansion during the 16th and 17th centuries led by European maritime empires (Portuguese, Dutch, British).<br>\n    3. <b>Modern Globalization:</b> Rapid global integration after the 19th century driven by industrialization, multinational corporations (MNCs), and digital technology.\n  </div>",
-          "audioScript": "Question: Name the three stages of Globalization. Answer: Stage 1. Archaic Globalization: Early trade links between ancient civilizations like the Indus Valley, Mesopotamia, and Rome along the Silk Route. Stage 2. Proto Globalization: Trade expansion during the 16th and 17th centuries led by European maritime empires like the Portuguese, Dutch, and British. Stage 3. Modern Globalization: Rapid global integration after the 19th century driven by industrialization, multinational corporations, and digital technology."
-        },
-        {
-          "id": "soc_em_8_10",
-          "type": "2m",
-          "mark": "2 Marks",
-          "examTag": "High Yield 2M",
-          "isImportant": true,
-          "q": "Distinguish between FERA and FEMA.",
-          "ans": "<div style=\"line-height:1.7;\">\n    • <b>FERA (Foreign Exchange Regulation Act, 1973):</b> Passed to strictly <b>regulate and conserve</b> foreign exchange in India; violations were treated as criminal offenses.<br>\n    • <b>FEMA (Foreign Exchange Management Act, 1999):</b> Replaced FERA to <b>facilitate external trade and payments</b> and promote the orderly development of the foreign exchange market; violations became civil offenses.\n  </div>",
-          "audioScript": "Question: Distinguish between FERA and FEMA. Answer: Point 1. FERA, the Foreign Exchange Regulation Act of 1973: Passed to strictly regulate and conserve foreign exchange in India; violations were treated as criminal offenses. Point 2. FEMA, the Foreign Exchange Management Act of 1999: Replaced FERA to facilitate external trade and payments and promote orderly development of foreign exchange markets; violations became civil offenses."
-        },
-        {
-          "id": "soc_em_8_11",
-          "type": "2m",
-          "mark": "2 Marks",
-          "examTag": "Board Exam 2M",
-          "isImportant": true,
-          "q": "State any two major objectives of the World Trade Organization (WTO).",
-          "ans": "<div style=\"line-height:1.7;\">\n    1. To set and enforce <b>rules for international trade</b> among member countries.<br>\n    2. To provide a forum for <b>negotiating trade liberalization</b> (reducing tariffs and trade barriers) and resolving trade disputes peacefully.\n  </div>",
-          "audioScript": "Question: State any two major objectives of the World Trade Organization. Answer: Point 1. To set and enforce rules for international trade among member countries. Point 2. To provide a forum for negotiating trade liberalization by reducing tariffs and trade barriers, and resolving trade disputes peacefully."
-        },
-        {
-          "id": "soc_em_8_12",
-          "type": "8m",
-          "mark": "5 Marks",
-          "examTag": "Board Exam 5M High Yield",
-          "isImportant": true,
-          "q": "Explain the three pillars of the New Economic Policy (1991) in India.",
-          "ans": "<div style=\"line-height:1.7;\">\n    In 1991, India introduced major economic reforms popularly known as <b>LPG</b>:<br><br>\n    1. <b>Liberalization:</b><br>\n    • Removing unnecessary government restrictions, industrial licensing (dismantling the 'License Raj'), and controls on private businesses so industries can expand freely.<br><br>\n    2. <b>Privatization:</b><br>\n    • Transferring ownership or management of public sector (government) enterprises to the private sector to improve efficiency and reduce fiscal deficit.<br><br>\n    3. <b>Globalization:</b><br>\n    • Integrating the Indian economy with the world economy by reducing import tariffs, removing quantitative trade barriers, and allowing Foreign Direct Investment (FDI) and Multinational Corporations (MNCs) into India.\n  </div>",
-          "audioScript": "Question: Explain the three pillars of the New Economic Policy (1991) in India. Answer: In 1991, India introduced major economic reforms popularly known as LPG. Point 1. Liberalization: Removing unnecessary government restrictions, industrial licensing, and controls on private businesses so industries can expand freely. Point 2. Privatization: Transferring ownership or management of public sector enterprises to the private sector to improve efficiency and reduce government losses. Point 3. Globalization: Integrating the Indian economy with the world economy by reducing import tariffs and allowing Foreign Direct Investment and Multinational Corporations into India.",
-          "checkpoints": [
-            {
-              "pt": 1,
-              "text": "Background: 1991 balance of payments crisis prompted New Economic Policy reforms under LPG model."
-            },
-            {
-              "pt": 2,
-              "text": "Liberalization: Abolished license raj, dismantled bureaucratic quotas, and deregulated private industry."
-            },
-            {
-              "pt": 3,
-              "text": "Privatization: Disinvestment in public sector undertakings (PSUs) and encouragement of private capital."
-            },
-            {
-              "pt": 4,
-              "text": "Globalization: Reduced import tariffs, opened doors to FDI, and enabled MNC operations in India."
-            },
-            {
-              "pt": 5,
-              "text": "Economic impact: Accelerated India's GDP growth, expanded service sector, and augmented foreign reserves."
-            }
-          ]
         }
       ]
     },
@@ -201,6 +139,70 @@ const SOCIAL_EM_UNIT_8_DATA = {
           "explanation": "Prime gateways of India's maritime international trade and economic globalization.",
           "diagramImg": "images/soc_ports_map.jpg",
           "diagramCaption": "India Map: Major Sea Ports of India (Gateways of International Trade)"
+        }
+      ]
+    },
+    {
+      "id": "sec_soc_em_8_extra",
+      "title": "Additional Practice Questions (SSLC Public Exam High-Yield Q&A)",
+      "author": "Economics Unit 2: Globalization and Trade - Additional Practice Guide",
+      "isAdditionalPractice": true,
+      "questions": [
+        {
+          "id": "soc_em_8_extra_2m_1",
+          "subSectionId": "sec_soc_em_8_extra",
+          "type": "2m",
+          "mark": "2 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (2M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "Name the three stages of Globalization.",
+          "ans": "<div style=\"line-height:1.7;\">\n    1. <b>Archaic Globalization:</b> Early trade links between ancient civilizations like the Indus Valley, Mesopotamia, and Rome (Silk Route).<br>\n    2. <b>Proto Globalization:</b> Trade expansion during the 16th and 17th centuries led by European maritime empires (Portuguese, Dutch, British).<br>\n    3. <b>Modern Globalization:</b> Rapid global integration after the 19th century driven by industrialization, multinational corporations (MNCs), and digital technology.\n  </div>",
+          "audioScript": "Question: Name the three stages of Globalization. Answer: Stage 1. Archaic Globalization: Early trade links between ancient civilizations like the Indus Valley, Mesopotamia, and Rome along the Silk Route. Stage 2. Proto Globalization: Trade expansion during the 16th and 17th centuries led by European maritime empires like the Portuguese, Dutch, and British. Stage 3. Modern Globalization: Rapid global integration after the 19th century driven by industrialization, multinational corporations, and digital technology."
+        },
+        {
+          "id": "soc_em_8_extra_2m_2",
+          "subSectionId": "sec_soc_em_8_extra",
+          "type": "2m",
+          "mark": "2 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (2M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "Distinguish between FERA and FEMA.",
+          "ans": "<div style=\"line-height:1.7;\">\n    • <b>FERA (Foreign Exchange Regulation Act, 1973):</b> Passed to strictly <b>regulate and conserve</b> foreign exchange in India; violations were treated as criminal offenses.<br>\n    • <b>FEMA (Foreign Exchange Management Act, 1999):</b> Replaced FERA to <b>facilitate external trade and payments</b> and promote the orderly development of the foreign exchange market; violations became civil offenses.\n  </div>",
+          "audioScript": "Question: Distinguish between FERA and FEMA. Answer: Point 1. FERA, the Foreign Exchange Regulation Act of 1973: Passed to strictly regulate and conserve foreign exchange in India; violations were treated as criminal offenses. Point 2. FEMA, the Foreign Exchange Management Act of 1999: Replaced FERA to facilitate external trade and payments and promote orderly development of foreign exchange markets; violations became civil offenses."
+        },
+        {
+          "id": "soc_em_8_extra_2m_3",
+          "subSectionId": "sec_soc_em_8_extra",
+          "type": "2m",
+          "mark": "2 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (2M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "State any two major objectives of the World Trade Organization (WTO).",
+          "ans": "<div style=\"line-height:1.7;\">\n    1. To set and enforce <b>rules for international trade</b> among member countries.<br>\n    2. To provide a forum for <b>negotiating trade liberalization</b> (reducing tariffs and trade barriers) and resolving trade disputes peacefully.\n  </div>",
+          "audioScript": "Question: State any two major objectives of the World Trade Organization. Answer: Point 1. To set and enforce rules for international trade among member countries. Point 2. To provide a forum for negotiating trade liberalization by reducing tariffs and trade barriers, and resolving trade disputes peacefully."
+        },
+        {
+          "id": "soc_em_8_extra_5m_1",
+          "subSectionId": "sec_soc_em_8_extra",
+          "type": "5m",
+          "mark": "5 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (5M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "Explain the three pillars of the New Economic Policy (1991) in India.",
+          "ans": "<div style=\"line-height:1.7;\">\n    In 1991, India introduced major economic reforms popularly known as <b>LPG</b>:<br><br>\n    1. <b>Liberalization:</b><br>\n    • Removing unnecessary government restrictions, industrial licensing (dismantling the 'License Raj'), and controls on private businesses so industries can expand freely.<br><br>\n    2. <b>Privatization:</b><br>\n    • Transferring ownership or management of public sector (government) enterprises to the private sector to improve efficiency and reduce fiscal deficit.<br><br>\n    3. <b>Globalization:</b><br>\n    • Integrating the Indian economy with the world economy by reducing import tariffs, removing quantitative trade barriers, and allowing Foreign Direct Investment (FDI) and Multinational Corporations (MNCs) into India.\n  </div>",
+          "audioScript": "Question: Explain the three pillars of the New Economic Policy (1991) in India. Answer: In 1991, India introduced major economic reforms popularly known as LPG. Point 1. Liberalization: Removing unnecessary government restrictions, industrial licensing, and controls on private businesses so industries can expand freely. Point 2. Privatization: Transferring ownership or management of public sector enterprises to the private sector to improve efficiency and reduce government losses. Point 3. Globalization: Integrating the Indian economy with the world economy by reducing import tariffs and allowing Foreign Direct Investment and Multinational Corporations into India."
         }
       ]
     }

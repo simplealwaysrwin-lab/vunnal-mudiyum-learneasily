@@ -123,26 +123,6 @@ const SOCIAL_EM_UNIT_6_DATA = {
               "text": "Retreating transition: Weakens by September, paving the way for the Northeast monsoon."
             }
           ]
-        },
-        {
-          "id": "soc_em_6_7",
-          "type": "2m",
-          "mark": "2 Marks",
-          "examTag": "Board Exam 2M",
-          "isImportant": true,
-          "q": "What is 'Burst of Monsoon'?",
-          "ans": "<div style=\"line-height:1.7;\">\n    • The sudden approach of monsoon winds over South India accompanied by <b>thunder and lightning</b> is called the <b>'Burst of Monsoon'</b>.<br>\n    • It usually strikes the southern tip of India (Kerala coast) during the <b>first week of June</b>, bringing heavy rainfall.\n  </div>",
-          "audioScript": "Question: What is Burst of Monsoon? Answer: The sudden approach of monsoon winds over South India accompanied by thunder and lightning is called the Burst of Monsoon. It usually strikes the southern tip of India, that is the Kerala coast, during the first week of June, bringing heavy rainfall."
-        },
-        {
-          "id": "soc_em_6_8",
-          "type": "2m",
-          "mark": "2 Marks",
-          "examTag": "High Yield 2M",
-          "isImportant": true,
-          "q": "Write a short note on 'Loo' and 'Mango Showers'.",
-          "ans": "<div style=\"line-height:1.7;\">\n    1. <b>Loo:</b> Strong, hot, and dry winds that blow during the afternoon over the <b>Northern Plains</b> (Punjab, Haryana, Uttar Pradesh) in summer.<br>\n    2. <b>Mango Showers:</b> Pre-monsoon thunderstorms occurring along the coasts of <b>Kerala and Karnataka</b> in May, which help in the quick ripening of mangoes.\n  </div>",
-          "audioScript": "Question: Write a short note on Loo and Mango Showers. Answer: Point 1. Loo: Strong, hot, and dry winds that blow during the afternoon over the Northern Plains such as Punjab, Haryana, and Uttar Pradesh in summer. Point 2. Mango Showers: Pre-monsoon thunderstorms occurring along the coasts of Kerala and Karnataka in May, which help in the quick ripening of mangoes."
         }
       ]
     },
@@ -208,48 +188,6 @@ const SOCIAL_EM_UNIT_6_DATA = {
               "text": "Biosphere reserves: 18 designated reserves conserve biodiversity (Nilgiri, Gulf of Mannar)."
             }
           ]
-        },
-        {
-          "id": "soc_em_6_9",
-          "type": "2m",
-          "mark": "2 Marks",
-          "examTag": "Board Exam 2M",
-          "isImportant": true,
-          "q": "Why is Project Tiger launched? Mention any two Tiger Reserves in Tamil Nadu.",
-          "ans": "<div style=\"line-height:1.7;\">\n    • <b>Objective:</b> Project Tiger was launched in <b>April 1973</b> by the Government of India to conserve the dwindling tiger population and protect their natural habitats.<br>\n    • <b>Tiger Reserves in Tamil Nadu:</b> Mudumalai Tiger Reserve and Anamalai Tiger Reserve (also Kalakad Mundanthurai and Sathyamangalam).\n  </div>",
-          "audioScript": "Question: Why is Project Tiger launched? Mention any two Tiger Reserves in Tamil Nadu. Answer: Objective: Project Tiger was launched in April 1973 by the Government of India to conserve the dwindling tiger population and protect their natural habitats. Tiger Reserves in Tamil Nadu: Mudumalai Tiger Reserve and Anamalai Tiger Reserve."
-        },
-        {
-          "id": "soc_em_6_10",
-          "type": "8m",
-          "mark": "5 Marks",
-          "examTag": "Board Exam 5M High Yield",
-          "isImportant": true,
-          "q": "Compare Tropical Evergreen Forests and Tropical Deciduous Forests.",
-          "ans": "<div style=\"line-height:1.7; overflow-x:auto;\">\n    <table style=\"width:100%; border-collapse:collapse; margin-top:8px; font-size:14px;\">\n      <thead>\n        <tr style=\"background:#1e3a8a; color:#f8fafc;\">\n          <th style=\"border:1px solid #94a3b8; padding:8px;\">Feature</th>\n          <th style=\"border:1px solid #94a3b8; padding:8px;\">Tropical Evergreen Forests</th>\n          <th style=\"border:1px solid #94a3b8; padding:8px;\">Tropical Deciduous Forests</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr style=\"background:rgba(255,255,255,0.05);\">\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">1. Annual Rainfall</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">More than <b>200 cm</b>.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\"><b>100 cm to 200 cm</b>.</td>\n        </tr>\n        <tr>\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">2. Leaf Shedding</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Trees do <b>not</b> shed leaves simultaneously; remain green all year.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Trees shed leaves during <b>spring and early summer</b> to save water.</td>\n        </tr>\n        <tr style=\"background:rgba(255,255,255,0.05);\">\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">3. Main Trees</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Rubber, Mahogany, Ebony, Rosewood, Bamboo.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Teak, Sal, Sandalwood, Bamboo, Padauk.</td>\n        </tr>\n        <tr>\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">4. Regions</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Western Ghats, Assam, Andaman & Nicobar.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Sub-Himalayan region, Central India, Tamil Nadu.</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>",
-          "audioScript": "Question: Compare Tropical Evergreen Forests and Tropical Deciduous Forests. Answer: Point 1. Annual Rainfall: Evergreen forests receive more than 200 centimeters of rainfall, whereas Deciduous forests receive 100 to 200 centimeters. Point 2. Leaf Shedding: Evergreen trees do not shed leaves simultaneously and remain green all year, while Deciduous trees shed their leaves during spring and early summer to conserve water. Point 3. Main Trees: Evergreen forests comprise Rubber, Mahogany, Ebony, and Rosewood; Deciduous forests contain Teak, Sal, Sandalwood, and Bamboo. Point 4. Regions: Evergreen forests are located in the Western Ghats, Assam, and Andaman and Nicobar Islands; Deciduous forests are found in the Sub-Himalayan belt, Central India, and Tamil Nadu.",
-          "checkpoints": [
-            {
-              "pt": 1,
-              "text": "Rainfall: Evergreen receives > 200 cm, Deciduous receives 100-200 cm."
-            },
-            {
-              "pt": 2,
-              "text": "Foliage behavior: Evergreen trees remain green year-round; Deciduous trees shed leaves during spring/summer."
-            },
-            {
-              "pt": 3,
-              "text": "Characteristic timber: Evergreen has Rubber, Mahogany, Ebony; Deciduous has Teak, Sal, Sandalwood."
-            },
-            {
-              "pt": 4,
-              "text": "Distribution: Evergreen in Western Ghats, Assam, Andamans; Deciduous across Central India, Tamil Nadu."
-            },
-            {
-              "pt": 5,
-              "text": "Economic value: Teak and Sal from deciduous forests are most commercial; Evergreen yields dense hardwood."
-            }
-          ]
         }
       ]
     },
@@ -270,6 +208,70 @@ const SOCIAL_EM_UNIT_6_DATA = {
           "explanation": "Accurate cartographic distribution of high-rainfall zones, monsoon wind branches, biosphere reserves, and natural forest ecosystems in India.",
           "diagramImg": "images/soc_climate_map.jpg",
           "diagramCaption": "India Map: Climate, Rainfall Zones, Monsoon Branches and Natural Vegetation of India"
+        }
+      ]
+    },
+    {
+      "id": "sec_soc_em_6_extra",
+      "title": "Additional Practice Questions (SSLC Public Exam High-Yield Q&A)",
+      "author": "Geography Unit 2: India - Climate and Natural Vegetation - Additional Practice Guide",
+      "isAdditionalPractice": true,
+      "questions": [
+        {
+          "id": "soc_em_6_extra_2m_1",
+          "subSectionId": "sec_soc_em_6_extra",
+          "type": "2m",
+          "mark": "2 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (2M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "What is 'Burst of Monsoon'?",
+          "ans": "<div style=\"line-height:1.7;\">\n    • The sudden approach of monsoon winds over South India accompanied by <b>thunder and lightning</b> is called the <b>'Burst of Monsoon'</b>.<br>\n    • It usually strikes the southern tip of India (Kerala coast) during the <b>first week of June</b>, bringing heavy rainfall.\n  </div>",
+          "audioScript": "Question: What is Burst of Monsoon? Answer: The sudden approach of monsoon winds over South India accompanied by thunder and lightning is called the Burst of Monsoon. It usually strikes the southern tip of India, that is the Kerala coast, during the first week of June, bringing heavy rainfall."
+        },
+        {
+          "id": "soc_em_6_extra_2m_2",
+          "subSectionId": "sec_soc_em_6_extra",
+          "type": "2m",
+          "mark": "2 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (2M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "Write a short note on 'Loo' and 'Mango Showers'.",
+          "ans": "<div style=\"line-height:1.7;\">\n    1. <b>Loo:</b> Strong, hot, and dry winds that blow during the afternoon over the <b>Northern Plains</b> (Punjab, Haryana, Uttar Pradesh) in summer.<br>\n    2. <b>Mango Showers:</b> Pre-monsoon thunderstorms occurring along the coasts of <b>Kerala and Karnataka</b> in May, which help in the quick ripening of mangoes.\n  </div>",
+          "audioScript": "Question: Write a short note on Loo and Mango Showers. Answer: Point 1. Loo: Strong, hot, and dry winds that blow during the afternoon over the Northern Plains such as Punjab, Haryana, and Uttar Pradesh in summer. Point 2. Mango Showers: Pre-monsoon thunderstorms occurring along the coasts of Kerala and Karnataka in May, which help in the quick ripening of mangoes."
+        },
+        {
+          "id": "soc_em_6_extra_2m_3",
+          "subSectionId": "sec_soc_em_6_extra",
+          "type": "2m",
+          "mark": "2 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (2M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "Why is Project Tiger launched? Mention any two Tiger Reserves in Tamil Nadu.",
+          "ans": "<div style=\"line-height:1.7;\">\n    • <b>Objective:</b> Project Tiger was launched in <b>April 1973</b> by the Government of India to conserve the dwindling tiger population and protect their natural habitats.<br>\n    • <b>Tiger Reserves in Tamil Nadu:</b> Mudumalai Tiger Reserve and Anamalai Tiger Reserve (also Kalakad Mundanthurai and Sathyamangalam).\n  </div>",
+          "audioScript": "Question: Why is Project Tiger launched? Mention any two Tiger Reserves in Tamil Nadu. Answer: Objective: Project Tiger was launched in April 1973 by the Government of India to conserve the dwindling tiger population and protect their natural habitats. Tiger Reserves in Tamil Nadu: Mudumalai Tiger Reserve and Anamalai Tiger Reserve."
+        },
+        {
+          "id": "soc_em_6_extra_5m_1",
+          "subSectionId": "sec_soc_em_6_extra",
+          "type": "5m",
+          "mark": "5 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (5M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "Compare Tropical Evergreen Forests and Tropical Deciduous Forests.",
+          "ans": "<div style=\"line-height:1.7; overflow-x:auto;\">\n    <table style=\"width:100%; border-collapse:collapse; margin-top:8px; font-size:14px;\">\n      <thead>\n        <tr style=\"background:#1e3a8a; color:#f8fafc;\">\n          <th style=\"border:1px solid #94a3b8; padding:8px;\">Feature</th>\n          <th style=\"border:1px solid #94a3b8; padding:8px;\">Tropical Evergreen Forests</th>\n          <th style=\"border:1px solid #94a3b8; padding:8px;\">Tropical Deciduous Forests</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr style=\"background:rgba(255,255,255,0.05);\">\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">1. Annual Rainfall</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">More than <b>200 cm</b>.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\"><b>100 cm to 200 cm</b>.</td>\n        </tr>\n        <tr>\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">2. Leaf Shedding</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Trees do <b>not</b> shed leaves simultaneously; remain green all year.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Trees shed leaves during <b>spring and early summer</b> to save water.</td>\n        </tr>\n        <tr style=\"background:rgba(255,255,255,0.05);\">\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">3. Main Trees</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Rubber, Mahogany, Ebony, Rosewood, Bamboo.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Teak, Sal, Sandalwood, Bamboo, Padauk.</td>\n        </tr>\n        <tr>\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">4. Regions</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Western Ghats, Assam, Andaman & Nicobar.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">Sub-Himalayan region, Central India, Tamil Nadu.</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>",
+          "audioScript": "Question: Compare Tropical Evergreen Forests and Tropical Deciduous Forests. Answer: Point 1. Annual Rainfall: Evergreen forests receive more than 200 centimeters of rainfall, whereas Deciduous forests receive 100 to 200 centimeters. Point 2. Leaf Shedding: Evergreen trees do not shed leaves simultaneously and remain green all year, while Deciduous trees shed their leaves during spring and early summer to conserve water. Point 3. Main Trees: Evergreen forests comprise Rubber, Mahogany, Ebony, and Rosewood; Deciduous forests contain Teak, Sal, Sandalwood, and Bamboo. Point 4. Regions: Evergreen forests are located in the Western Ghats, Assam, and Andaman and Nicobar Islands; Deciduous forests are found in the Sub-Himalayan belt, Central India, and Tamil Nadu."
         }
       ]
     }

@@ -124,68 +124,6 @@ const SOCIAL_EM_UNIT_7_DATA = {
           "examTag": "Public Exam",
           "q": "What are the three types of emergencies provided in the Indian Constitution?",
           "ans": "<div style=\"line-height:1.7;\">\n            1. <b>National Emergency (Article 352):</b> In case of war, external aggression, or armed rebellion.<br>\n            2. <b>State Emergency / President's Rule (Article 356):</b> Failure of constitutional machinery in a State.<br>\n            3. <b>Financial Emergency (Article 360):</b> When the financial stability or credit of India is threatened.\n          </div>"
-        },
-        {
-          "id": "soc_em_7_9",
-          "type": "2m",
-          "mark": "2 Marks",
-          "examTag": "Board Exam 2M",
-          "isImportant": true,
-          "q": "What is 'Impeachment'? How can the President of India be removed?",
-          "ans": "<div style=\"line-height:1.7;\">\n    • <b>Impeachment</b> is the formal constitutional process to remove the President of India for <b>violation of the Constitution</b> (Article 61).<br>\n    • The charge can be initiated in either House of Parliament by <b>one-fourth (1/4)</b> of its members, and it must be passed by a <b>two-thirds (2/3) majority</b> in both Houses.\n  </div>",
-          "audioScript": "Question: What is Impeachment? How can the President of India be removed? Answer: Impeachment is the formal constitutional process to remove the President of India for violation of the Constitution under Article 61. The charge can be initiated in either House of Parliament by one-fourth of its members, and it must be passed by a two-thirds majority in both Houses."
-        },
-        {
-          "id": "soc_em_7_10",
-          "type": "2m",
-          "mark": "2 Marks",
-          "examTag": "High Yield 2M",
-          "isImportant": true,
-          "q": "State the qualifications required to become the Vice-President of India.",
-          "ans": "<div style=\"line-height:1.7;\">\n    1. Must be a <b>citizen of India</b>.<br>\n    2. Must have completed the age of <b>35 years</b>.<br>\n    3. Must not hold any office of profit under the Union, State, or local government.<br>\n    4. Must be qualified for election as a member of the <b>Rajya Sabha</b> (Council of States).\n  </div>",
-          "audioScript": "Question: State the qualifications required to become the Vice-President of India. Answer: Point 1. Must be a citizen of India. Point 2. Must have completed the age of 35 years. Point 3. Must not hold any office of profit under the Union, State, or local government. Point 4. Must be qualified for election as a member of the Rajya Sabha."
-        },
-        {
-          "id": "soc_em_7_11",
-          "type": "2m",
-          "mark": "2 Marks",
-          "examTag": "Board Exam 2M",
-          "isImportant": true,
-          "q": "What is 'Quorum' in the Indian Parliament?",
-          "ans": "<div style=\"line-height:1.7;\">\n    • <b>Quorum</b> is the minimum number of members required to be present in a House of Parliament before it can legally transact any business.<br>\n    • It is <b>one-tenth (1/10)</b> of the total membership of the House, including the Presiding Officer (Speaker/Chairman).\n  </div>",
-          "audioScript": "Question: What is Quorum in the Indian Parliament? Answer: Quorum is the minimum number of members required to be present in a House of Parliament before it can legally transact any business. It is one-tenth of the total membership of the House, including the Presiding Officer, that is the Speaker or Chairman."
-        },
-        {
-          "id": "soc_em_7_12",
-          "type": "8m",
-          "mark": "5 Marks",
-          "examTag": "Board Exam 5M High Yield",
-          "isImportant": true,
-          "q": "Explain the 'Judicial Review' power of the Supreme Court.",
-          "ans": "<div style=\"line-height:1.7;\">\n    1. <b>Meaning:</b> Judicial Review is the power of the Supreme Court to examine the constitutionality of laws passed by Parliament and executive orders of the government.<br><br>\n    2. <b>Declaring Laws Void:</b> If any law violates the provisions of the Indian Constitution, the Supreme Court can declare that law <b>unconstitutional and null and void</b>.<br><br>\n    3. <b>Protector of Fundamental Rights:</b> It ensures that the Legislature and Executive do not take away the Fundamental Rights of citizens (Article 32).<br><br>\n    4. <b>Maintaining Federal Balance:</b> It resolves disputes between the Central and State governments and protects the supremacy of the Constitution.\n  </div>",
-          "audioScript": "Question: Explain the Judicial Review power of the Supreme Court. Answer: Point 1. Meaning: Judicial Review is the power of the Supreme Court to examine the constitutionality of laws passed by Parliament and executive orders of the government. Point 2. Declaring Laws Void: If any law violates the provisions of the Indian Constitution, the Supreme Court can declare that law unconstitutional and null and void. Point 3. Protector of Fundamental Rights: It ensures that the Legislature and Executive do not take away the Fundamental Rights of citizens. Point 4. Maintaining Federal Balance: It resolves disputes between the Central and State governments and protects the supremacy of the Constitution.",
-          "checkpoints": [
-            {
-              "pt": 1,
-              "text": "Definition: Power to examine the constitutional validity of legislative acts and executive orders."
-            },
-            {
-              "pt": 2,
-              "text": "Declaring laws void: Ultra vires or unconstitutional laws are struck down as null and void."
-            },
-            {
-              "pt": 3,
-              "text": "Fundamental rights guardian: Safeguards basic citizen rights from legislative encroachment under Article 32."
-            },
-            {
-              "pt": 4,
-              "text": "Federal umpire: Settles constitutional disputes between Union and State governments."
-            },
-            {
-              "pt": 5,
-              "text": "Constitutional supremacy: Ensures that no governmental authority acts above the Indian Constitution."
-            }
-          ]
         }
       ]
     },
@@ -206,6 +144,70 @@ const SOCIAL_EM_UNIT_7_DATA = {
           "explanation": "Constitutional administrative capitals of the Union of India, all 8 Union Territories, and post-2019 reorganization boundaries.",
           "diagramImg": "images/soc_union_map.jpg",
           "diagramCaption": "India Map: Central Government Administrative Centers & 8 Union Territories (UTs)"
+        }
+      ]
+    },
+    {
+      "id": "sec_soc_em_7_extra",
+      "title": "Additional Practice Questions (SSLC Public Exam High-Yield Q&A)",
+      "author": "Civics Unit 2: Central Government - Additional Practice Guide",
+      "isAdditionalPractice": true,
+      "questions": [
+        {
+          "id": "soc_em_7_extra_2m_1",
+          "subSectionId": "sec_soc_em_7_extra",
+          "type": "2m",
+          "mark": "2 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (2M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "What is 'Impeachment'? How can the President of India be removed?",
+          "ans": "<div style=\"line-height:1.7;\">\n    • <b>Impeachment</b> is the formal constitutional process to remove the President of India for <b>violation of the Constitution</b> (Article 61).<br>\n    • The charge can be initiated in either House of Parliament by <b>one-fourth (1/4)</b> of its members, and it must be passed by a <b>two-thirds (2/3) majority</b> in both Houses.\n  </div>",
+          "audioScript": "Question: What is Impeachment? How can the President of India be removed? Answer: Impeachment is the formal constitutional process to remove the President of India for violation of the Constitution under Article 61. The charge can be initiated in either House of Parliament by one-fourth of its members, and it must be passed by a two-thirds majority in both Houses."
+        },
+        {
+          "id": "soc_em_7_extra_2m_2",
+          "subSectionId": "sec_soc_em_7_extra",
+          "type": "2m",
+          "mark": "2 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (2M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "State the qualifications required to become the Vice-President of India.",
+          "ans": "<div style=\"line-height:1.7;\">\n    1. Must be a <b>citizen of India</b>.<br>\n    2. Must have completed the age of <b>35 years</b>.<br>\n    3. Must not hold any office of profit under the Union, State, or local government.<br>\n    4. Must be qualified for election as a member of the <b>Rajya Sabha</b> (Council of States).\n  </div>",
+          "audioScript": "Question: State the qualifications required to become the Vice-President of India. Answer: Point 1. Must be a citizen of India. Point 2. Must have completed the age of 35 years. Point 3. Must not hold any office of profit under the Union, State, or local government. Point 4. Must be qualified for election as a member of the Rajya Sabha."
+        },
+        {
+          "id": "soc_em_7_extra_2m_3",
+          "subSectionId": "sec_soc_em_7_extra",
+          "type": "2m",
+          "mark": "2 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (2M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "What is 'Quorum' in the Indian Parliament?",
+          "ans": "<div style=\"line-height:1.7;\">\n    • <b>Quorum</b> is the minimum number of members required to be present in a House of Parliament before it can legally transact any business.<br>\n    • It is <b>one-tenth (1/10)</b> of the total membership of the House, including the Presiding Officer (Speaker/Chairman).\n  </div>",
+          "audioScript": "Question: What is Quorum in the Indian Parliament? Answer: Quorum is the minimum number of members required to be present in a House of Parliament before it can legally transact any business. It is one-tenth of the total membership of the House, including the Presiding Officer, that is the Speaker or Chairman."
+        },
+        {
+          "id": "soc_em_7_extra_5m_1",
+          "subSectionId": "sec_soc_em_7_extra",
+          "type": "5m",
+          "mark": "5 Marks",
+          "examYear": "2025/2026",
+          "examTag": "Extra Question (5M)",
+          "sectionTag": "Additional Practice Questions",
+          "isImportant": true,
+          "isAdditionalPractice": true,
+          "q": "Explain the 'Judicial Review' power of the Supreme Court.",
+          "ans": "<div style=\"line-height:1.7;\">\n    1. <b>Meaning:</b> Judicial Review is the power of the Supreme Court to examine the constitutionality of laws passed by Parliament and executive orders of the government.<br><br>\n    2. <b>Declaring Laws Void:</b> If any law violates the provisions of the Indian Constitution, the Supreme Court can declare that law <b>unconstitutional and null and void</b>.<br><br>\n    3. <b>Protector of Fundamental Rights:</b> It ensures that the Legislature and Executive do not take away the Fundamental Rights of citizens (Article 32).<br><br>\n    4. <b>Maintaining Federal Balance:</b> It resolves disputes between the Central and State governments and protects the supremacy of the Constitution.\n  </div>",
+          "audioScript": "Question: Explain the Judicial Review power of the Supreme Court. Answer: Point 1. Meaning: Judicial Review is the power of the Supreme Court to examine the constitutionality of laws passed by Parliament and executive orders of the government. Point 2. Declaring Laws Void: If any law violates the provisions of the Indian Constitution, the Supreme Court can declare that law unconstitutional and null and void. Point 3. Protector of Fundamental Rights: It ensures that the Legislature and Executive do not take away the Fundamental Rights of citizens. Point 4. Maintaining Federal Balance: It resolves disputes between the Central and State governments and protects the supremacy of the Constitution."
         }
       ]
     }

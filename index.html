@@ -11138,10 +11138,7 @@ function resumeLastVisitedLesson() {
           if (session.isStopped) return;
           if (session.isPaused) return; // Prevent advancing chunk on cancel during pause!
           session.index++;
-          const nextChunk = session.chunks[session.index] || '';
-          const isNextOutro = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily/i.test(nextChunk);
-          const pauseDelay = isNextOutro ? 750 : 80;
-          setTimeout(speakNextChunk, pauseDelay);
+          setTimeout(speakNextChunk, 40);
         };
 
         utt.onerror = (e) => {
@@ -11149,10 +11146,7 @@ function resumeLastVisitedLesson() {
           if (session.isPaused) return; // Prevent advancing chunk on cancel during pause!
           console.warn('[SpeechQueue] Chunk error, moving to next:', e);
           session.index++;
-          const nextChunk = session.chunks[session.index] || '';
-          const isNextOutro = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily/i.test(nextChunk);
-          const pauseDelay = isNextOutro ? 750 : 80;
-          setTimeout(speakNextChunk, pauseDelay);
+          setTimeout(speakNextChunk, 40);
         };
 
         try {
@@ -11163,10 +11157,7 @@ function resumeLastVisitedLesson() {
         } catch(err) {
           console.warn('[SpeechQueue] speak error:', err);
           session.index++;
-          const nextChunk = session.chunks[session.index] || '';
-          const isNextOutro = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily/i.test(nextChunk);
-          const pauseDelay = isNextOutro ? 750 : 80;
-          setTimeout(speakNextChunk, pauseDelay);
+          setTimeout(speakNextChunk, 40);
         }
       };
 
@@ -12150,7 +12141,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       const outroText = isEnglish ? englishClosing : tamilClosing;
 
       // Ensure closing comment is separated cleanly by a full stop and space
-      if (!speechText.includes("வாழ்த்துகள்") && !speechText.includes("All the best") && !speechText.includes("Learn Easily")) {
+      if (isMajorQ && !speechText.includes("வாழ்த்துகள்") && !speechText.includes("All the best") && !speechText.includes("Learn Easily")) {
         speechText = `${speechText} ${outroText}`;
       }
       speechText = speechText.replace(/\.{2,}/g, '.').replace(/\s*\.\s*/g, '. ').trim();
@@ -13439,8 +13430,12 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               </div>
             </div>
           `,
-          audioScriptEn: `Question: ${phoneticQ}. Let us see what is given and what we need to find.`,
-          audioScriptTa: `வினா: ${phoneticQ}. இங்கு கொடுக்கப்பட்டது என்ன, கண்டுபிடிக்க வேண்டியது என்ன என்பதைப் பார்ப்போம்.`
+          audioScriptEn: (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
+            ? `Question: ${phoneticQ}. Let us see what is given and what we need to find.`
+            : `Question: ${phoneticQ}. Let us learn the answer step by step.`,
+          audioScriptTa: (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
+            ? `வினா: ${phoneticQ}. இங்கு கொடுக்கப்பட்டது என்ன, கண்டுபிடிக்க வேண்டியது என்ன என்பதைப் பார்ப்போம்.`
+            : `வினா: ${phoneticQ}. விடையை படிப்படியாகப் பார்ப்போம்.`
         };
 
         item.blackboard.steps.unshift(questionStep);
@@ -15573,7 +15568,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261201_v157')
+        navigator.serviceWorker.register('./sw.js?v=20261201_v158')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

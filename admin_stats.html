@@ -291,7 +291,7 @@
   <div class="secret-link-box">
     <div>
       <div style="font-size:11px; color:#94a3b8; font-weight:700; text-transform:uppercase;">நிர்வாகப் பக்க நேரடி முகவரி (Admin Private Link):</div>
-      <div class="secret-url" id="adminUrlText">https://vunnalmudiyum.dharsanganesh90.workers.dev/admin_stats</div>
+      <div class="secret-url" id="adminUrlText">https://simplealwaysrwin-lab.github.io/vunnal-mudiyum-learneasily/admin_stats.html</div>
     </div>
     <button class="copy-btn" onclick="copyAdminLink()" id="btnCopyAdmin">📋 லிங்கை நகலெடு</button>
   </div>
@@ -325,28 +325,28 @@
     <button class="btn-refresh" onclick="fetchLiveStats()">🔄 புதுப்பி (Refresh)</button>
   </div>
 
-  <!-- User Details & Claims Inbox Section -->
+  <!-- Student Feedback & Support Hub Section -->
   <div class="user-details-card">
     <div class="card-title">
       <span>📬</span>
-      <span>மாணவர் விவரங்கள் & வவுச்சர் விண்ணப்பங்கள் (User Details & Claims Inbox)</span>
+      <span>மாணவர் தொடர்பு & கருத்து மையம் (Student Feedback & Support Inbox)</span>
     </div>
     <p style="font-size:13px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
-      மாணவர்கள் மாதிரித் தேர்வு முடித்து தினசரி ₹100 பரிசு வவுச்சருக்கு விண்ணப்பிக்கும் போதும், அதிக பகிர்வுகள் செய்யும் போதும் அவர்களின் முழு விவரங்கள் நிர்வாக மின்னஞ்சலுக்கு (<strong style="color:#93c5fd;">simplealwaysrwin@gmail.com</strong>) சமர்ப்பிக்கப்படுகின்றன:
+      மாணவர்கள் மாதிரித் தேர்வு முடித்துப் பெறும் டிஜிட்டல் சான்றிதழ்கள், பாடச் சந்தேகங்கள் மற்றும் செயலியின் கருத்துகளை நிர்வாக மின்னஞ்சலுக்கு (<strong style="color:#93c5fd;">simplealwaysrwin@gmail.com</strong>) அனுப்பலாம்:
     </p>
 
     <div class="info-list">
       <div class="info-item">👤 <strong>மாணவர் பெயர்:</strong> Student Name</div>
       <div class="info-item">🏫 <strong>பள்ளி / ஊர்:</strong> School & Town</div>
-      <div class="info-item">📧 <strong>மின்னஞ்சல்:</strong> Student / Parent Email</div>
-      <div class="info-item">📱 <strong>வாட்ஸ்அப் எண்:</strong> Mobile Number</div>
-      <div class="info-item">🎯 <strong>தேர்வு மதிப்பெண்:</strong> Score & Accuracy %</div>
-      <div class="info-item">📤 <strong>பகிர்வுகள்:</strong> Live Today's Shares Count</div>
+      <div class="info-item">🎯 <strong>மாதிரித் தேர்வு மதிப்பெண்:</strong> Mock Test Score & Accuracy %</div>
+      <div class="info-item">🏅 <strong>டிஜிட்டல் சான்றிதழ்:</strong> Printable Merit Certificate</div>
+      <div class="info-item">💬 <strong>பாடச் சந்தேகம் / கருத்து:</strong> Feedback & Questions</div>
+      <div class="info-item">📤 <strong>பகிர்வு நிலை:</strong> App Share Counter</div>
     </div>
 
     <div class="action-buttons">
       <a href="https://mail.google.com/mail/u/0/#search/simplealwaysrwin%40gmail.com+உன்னால்+முடியும்" target="_blank" class="action-btn btn-gmail">
-        <span>✉️ Gmail-ல் விண்ணப்பங்களைப் பார்க்க</span>
+        <span>✉️ Gmail-ல் மாணவர் செய்திகளைப் பார்க்க</span>
       </a>
       <a href="https://wa.me/" target="_blank" class="action-btn btn-whatsapp">
         <span>📲 வாட்ஸ்அப் உதவி மையம் திறக்க</span>
@@ -354,16 +354,16 @@
     </div>
   </div>
 
-  <!-- Anti-Cheat Verification Tool -->
+  <!-- Certificate Verification Tool -->
   <div class="verifier-box">
     <div style="font-size:13.5px; font-weight:800; color:#f8fafc; margin-bottom:4px;">
-      🔍 மாணவர் சரிபார்ப்புக் குறியீடு சோதனை (Verify Anti-Tamper Hash)
+      🔍 மாதிரித் தேர்வு சான்றிதழ் சரிபார்ப்பு (Verify Mock Test Certificate ID)
     </div>
     <div style="font-size:12px; color:#94a3b8; line-height:1.4;">
-      மாணவர் மின்னஞ்சலில் அனுப்பிய குறியீட்டை (எ.கா: VM-MOCK-... அல்லது VM-SHR-...) உள்ளிட்டு அது உண்மையானதா எனச் சரிபார்க்கலாம்:
+      மாணவர் மாதிரித் தேர்வு முடித்துப் பெற்ற சான்றிதழ் குறியீட்டை (எ.கா: VM-MOCK-...) உள்ளிட்டு அதன் மதிப்பெண் விவரங்களைச் சரிபார்க்கலாம்:
     </div>
     <div class="verifier-input-group">
-      <input type="text" id="hashInput" class="verifier-input" placeholder="VM-MOCK-20261024-10-8-56-STU-ABCD">
+      <input type="text" id="hashInput" class="verifier-input" placeholder="VM-MOCK-20261201-10-8-56-STU-ABCD">
       <button class="btn-refresh" onclick="verifyStudentHash()">சரிபார் (Verify)</button>
     </div>
     <div id="hashResult" style="margin-top:10px; font-size:12.5px; font-weight:700; display:none;"></div>

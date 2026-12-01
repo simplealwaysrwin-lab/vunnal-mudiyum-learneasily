@@ -3412,7 +3412,7 @@
   }
 
   /* ============================================================= */
-  /* Competition Manual & Amazon Voucher Scholarship Styles        */
+  /* Competition & Study Manual Styles */
   /* ============================================================= */
   .manual-modal-frame {
     max-width: 740px;
@@ -4491,7 +4491,7 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
     </div>
   </div>
 
-  <!-- Competition & Daily Amazon Voucher Scholarship Manual Modal -->
+  <!-- Self-Study & Mock Test Digital Guide Manual Modal -->
   <div id="competitionManualModal" class="modal-overlay" onclick="closeCompetitionManualModal()">
     <div class="modal-content manual-modal-frame" onclick="event.stopPropagation()">
       <div class="modal-header" style="background:var(--bg-card); border-bottom:1px solid var(--border); padding:14px 20px;">
@@ -4514,10 +4514,10 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
         <div style="background:linear-gradient(135deg, #fffbeb, #fef3c7); border:2px dashed #f59e0b; border-radius:14px; padding:16px; margin-bottom:18px; text-align:center;">
           <div style="font-size:36px; margin-bottom:6px;">🎁</div>
           <h2 style="font-size:18px; font-weight:800; color:#78350f; margin-bottom:4px;">
-            தினசரி ₹100 அமேசான் கல்வி கிஃப்ட் வவுச்சர் திட்டம்
+            10-ஆம் வகுப்பு சுயபயிற்சி & மாதிரித் தேர்வு வழிகாட்டி
           </h2>
           <div style="font-size:13px; color:#92400e; font-weight:600;">
-            10-ஆம் வகுப்பு மாணவர்கள் விளையாட்டு போலப் படித்து பொதுத்தேர்வில் 450+ மதிப்பெண்கள் பெற உதவும் விசேஷ அறிவுத் திட்டம்! (நேரம்: மாலை 6:00 PM - இரவு 9:00 PM)
+            10-ஆம் வகுப்பு மாணவர்கள் விளையாட்டு போலப் படித்து பொதுத்தேர்வில் 450+ மதிப்பெண்கள் பெற உதவும் இலவச டிஜிட்டல் பயிற்சித் திட்டம்!
           </div>
         </div>
 
@@ -4588,7 +4588,7 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
   </div>
 
 
-  <!-- Share App & Daily ₹100 Reward Modal (Exclusively For 10th Standard Students) -->
+  <!-- Share App Modal (Exclusively For 10th Standard Students) -->
   <div id="shareRewardModal" class="modal-overlay" onclick="closeShareRewardModal()">
     <div class="modal-content" onclick="event.stopPropagation()" style="max-width:540px; border-radius:18px; border:2px solid #2563eb; overflow:hidden;">
       <div class="modal-header" style="background:linear-gradient(135deg, #eff6ff, #dbeafe); border-bottom:1px solid #bfdbfe; padding:16px 20px;">
@@ -15583,7 +15583,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261201_v160')
+        navigator.serviceWorker.register('./sw.js?v=20261201_v161')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 
@@ -15872,7 +15872,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
   // =========================================================================
   // SHARE REWARD MANAGER (Exclusively for 10th Standard Students)
-  // Daily ₹100 Amazon Voucher for Most Shared Student via simplealwaysrwin@gmail.com
+  // Student Study & Share Analytics
   // =========================================================================
   const ShareRewardManager = {
     getTodayKey() {
@@ -16109,7 +16109,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
       if (!email || !email.includes('@')) {
         email = prompt(
-          '₹100 அமேசான் கல்வி வவுச்சரைப் பெற உங்கள் மின்னஞ்சல் முகவரியை (Email ID) உள்ளிடவும்:\n(கூப்பன் குறியீடு உங்கள் மின்னஞ்சலுக்கு நேரடியாக அனுப்பி வைக்கப்படும்)',
+          'உங்கள் மின்னஞ்சல் முகவரியை (Email ID) உள்ளிடவும்:',
           email
         );
         if (!email || !email.trim() || !email.includes('@')) {
@@ -16122,13 +16122,13 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
       const hash = this.generateVerificationHash(count);
       const recipient = window.ADMIN_EMAIL || 'simplealwaysrwin@gmail.com';
-      const subject = `🏆 [உன்னால் முடியும்] 10-ஆம் வகுப்பு தினசரி அதிக பகிர்வு வவுச்சர் விண்ணப்பம் - ${name || 'மாணவர்'} (${count} Shares) - ${hash}`;
+      const subject = `🏆 [உன்னால் முடியும்] 10-ஆம் வகுப்பு பகிர்வு & பயிற்சி விவரம் - ${name || 'மாணவர்'} (${count} Shares) - ${hash}`;
       const phone = localStorage.getItem('vm_student_phone') || 'விருப்பத்தேர்வு';
 
       const body = 
 `மதிப்பிற்குரிய உன்னால் முடியும் ஆசிரியர் குழுவிற்கு வணக்கம்,
 
-நான் தமிழ்நாடு 10-ஆம் வகுப்பு சமச்சீர் கல்வி பயிலும் மாணவர். "உன்னால் முடியும்" 10-ஆம் வகுப்பு டிஜிட்டல் வழிகாட்டி செயலியை எனது பள்ளி நண்பர்கள் மற்றும் வாட்ஸ்அப் குழுக்களில் இன்று பகிர்ந்துள்ளேன். தினசரி அதிக பகிர்வு மாணவருக்கான ₹100 அமேசான் கல்வி கிஃப்ட் வவுச்சருக்காக எனது விண்ணப்ப விவரங்களைச் சமர்ப்பிக்கிறேன்:
+நான் தமிழ்நாடு 10-ஆம் வகுப்பு சமச்சீர் கல்வி பயிலும் மாணவர். "உன்னால் முடியும்" 10-ஆம் வகுப்பு டிஜிட்டல் வழிகாட்டி செயலியை எனது பள்ளி நண்பர்கள் மற்றும் வாட்ஸ்அப் குழுக்களில் இன்று பகிர்ந்துள்ளேன். எனது பகிர்வு மற்றும் பயிற்சி விவரங்களைச் சமர்ப்பிக்கிறேன்:
 
 --------------------------------------------------
 👤 மாணவர் பெயர்: ${name || '10-ஆம் வகுப்பு மாணவர்'}
@@ -16136,12 +16136,12 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 ✉️ மாணவர் / பெற்றோர் மின்னஞ்சல்: ${email}
 📱 தொடர்பு மொபைல் எண்: ${phone}
 📤 இன்றைய பகிர்வுகள் எண்ணிக்கை: ${count} Shares
-🎁 பரிசு முறை: தினசரி ₹100 அமேசான் கல்வி கிஃப்ட் வவுச்சர் (Amazon Book & Study Voucher)
+🏅 சான்றிதழ்: டிஜிட்டல் பாராட்டுச் சான்றிதழ்
 🔐 சரிபார்ப்புக் குறியீடு: ${hash}
 --------------------------------------------------
 
 🛡️ 10-ஆம் வகுப்பு மாணவர் உறுதிமொழி:
-நான் தற்போது 10-ஆம் வகுப்பு பயின்று வருகிறேன். இச்செயலியை எனது 10-ஆம் வகுப்பு வகுப்புத் தோழர்கள் மற்றும் கல்வி வாட்ஸ்அப் குழுக்களில் உண்மையாகப் பகிர்ந்துள்ளேன். என் விண்ணப்பத்தைப் பரிசீலித்து, ₹100 அமேசான் கல்வி கிஃப்ட் வவுச்சர் கூப்பன் குறியீட்டை எனது மின்னஞ்சல் முகவரிக்கு அனுப்பி வைக்குமாறு அன்புடன் வேண்டுகிறேன்.
+நான் தற்போது 10-ஆம் வகுப்பு பயின்று வருகிறேன். இச்செயலியை எனது 10-ஆம் வகுப்பு வகுப்புத் தோழர்கள் மற்றும் கல்வி வாட்ஸ்அப் குழுக்களில் உண்மையாகப் பகிர்ந்துள்ளேன். என் விண்ணப்பத்தைப் பரிசீலித்து, எனது தேர்வு மதிப்பெண் மற்றும் சான்றிதழைப் பதிவு செய்யுமாறு அன்புடன் வேண்டுகிறேன்.
 
 நன்றி,
 ${name || '10-ஆம் வகுப்பு மாணவர்'}`;
@@ -17332,14 +17332,14 @@ ${name || '10-ஆம் வகுப்பு மாணவர்'}`;
 
       const previewText = 
 `🎯 பெறுநர்: ${window.ADMIN_EMAIL || 'simplealwaysrwin@gmail.com'}
-📌 தலைப்பு: 🏆 [உன்னால் முடியும்] தினசரி ₹100 அமேசான் வவுச்சர் விண்ணப்பம் - ${this.studentName || 'மாணவர்'} (${d.points} Pts)
+📌 தலைப்பு: 🏆 [உன்னால் முடியும்] மாதிரித் தேர்வு மதிப்பெண் அறிக்கை - ${this.studentName || 'மாணவர்'} (${d.points} Pts)
 
 --------------------------------------------------
 👤 மாணவர் பெயர்: ${this.studentName || 'மாணவர்'}
 🏫 பள்ளி / ஊர்: ${this.studentSchool || '10-ஆம் வகுப்பு சமச்சீர் கல்வி'}
 ✉️ மாணவர் / பெற்றோர் மின்னஞ்சல்: ${email}
 📱 தொடர்பு எண்: ${phone}
-🎁 பரிசுத் திட்டம்: தினசரி ₹100 அமேசான் கல்வி கிஃப்ட் வவுச்சர்
+🏅 சான்றிதழ்: டிஜிட்டல் மதிப்பெண் சான்றிதழ்
 📘 பாடம்: ${d.subject} • ${d.lesson}
 ⭐ வினா மதிப்பெண்: ${d.score} / ${d.total} (${d.accuracy}%)
 ⚡ வேக போனஸ்: +${d.speedBonus} Points (${d.speedTierName})
@@ -17347,7 +17347,7 @@ ${name || '10-ஆம் வகுப்பு மாணவர்'}`;
 ⏱️ மொத்த நேரம்: ${d.timeStr} (சராசரி: ${d.avgTime} வினாடி / கேள்வி)
 🔐 சரிபார்ப்புக் குறியீடு: ${d.hash}
 --------------------------------------------------
-இன்றைய தினசரி கல்வி ஊக்கத்தொகை வெற்றியாளர் பரிசீலனைக்குச் சமர்ப்பிக்கிறேன்! ₹100 அமேசான் வவுச்சர் கூப்பன் குறியீட்டை எனது மின்னஞ்சல் முகவரிக்கு அனுப்பி வைக்குமாறு பணிவன்புடன் கேட்டுக்கொள்கிறேன்.`;
+எனது தேர்வு மதிப்பெண் மற்றும் சான்றிதழைப் பதிவு செய்யுமாறு பணிவன்புடன் கேட்டுக்கொள்கிறேன்.`;
 
       previewBox.textContent = previewText;
     },
@@ -17359,7 +17359,7 @@ ${name || '10-ஆம் வகுப்பு மாணவர்'}`;
       let phone = phoneInput ? phoneInput.value.trim() : '';
 
       if (!email || !email.includes('@') || !email.includes('.')) {
-        alert(this.isEm ? 'Please enter a valid Email ID to receive the voucher.' : 'அமேசான் வவுச்சர் பெற சரியான மின்னஞ்சல் முகவரியை (Email ID) உள்ளிடவும்.');
+        alert(this.isEm ? 'Please enter a valid Email ID.' : 'சரியான மின்னஞ்சல் முகவரியை (Email ID) உள்ளிடவும்.');
         if (emailInput) emailInput.focus();
         return null;
       }
@@ -17382,18 +17382,18 @@ ${name || '10-ஆம் வகுப்பு மாணவர்'}`;
       };
 
       const recipient = window.ADMIN_EMAIL || 'simplealwaysrwin@gmail.com';
-      const subject = `🏆 [உன்னால் முடியும்] தினசரி ₹100 அமேசான் வவுச்சர் விண்ணப்பம் - ${this.studentName || 'மாணவர்'} (${d.points} Pts) - ${d.hash}`;
+      const subject = `🏆 [உன்னால் முடியும்] மாதிரித் தேர்வு மதிப்பெண் அறிக்கை - ${this.studentName || 'மாணவர்'} (${d.points} Pts) - ${d.hash}`;
       const body = 
 `மதிப்பிற்குரிய உன்னால் முடியும் ஆசிரியர் குழுவிற்கு வணக்கம்,
 
-10-ஆம் வகுப்பு மாதிரித் தேர்வில் (மாணவர் அறிவுப் போட்டி) நான் பெற்ற மதிப்பெண், மொத்த நேரம் மற்றும் புள்ளிகளின் அடிப்படையில், தினசரி ₹100 அமேசான் கல்வி கிஃப்ட் வவுச்சருக்கான விண்ணப்பத்தை சமர்ப்பிக்கிறேன்:
+10-ஆம் வகுப்பு மாதிரித் தேர்வில் (மாணவர் அறிவுப் போட்டி) நான் பெற்ற மதிப்பெண், மொத்த நேரம் மற்றும் புள்ளிகளின் அடிப்படையில், எனது மாதிரித் தேர்வு மதிப்பெண் அறிக்கையைச் சமர்ப்பிக்கிறேன்:
 
 --------------------------------------------------
 👤 மாணவர் பெயர்: ${this.studentName || 'மாணவர்'}
 🏫 பள்ளி / ஊர்: ${this.studentSchool || '10-ஆம் வகுப்பு சமச்சீர் கல்வி'}
 ✉️ மாணவர் / பெற்றோர் மின்னஞ்சல்: ${email}
 📱 தொடர்பு மொபைல் எண்: ${phone || 'குறிப்பிடப்படவில்லை'}
-🎁 பரிசு முறை: ₹100 அமேசான் கல்வி கிஃப்ட் வவுச்சர் (Amazon Book & Study Supplies Voucher)
+🏅 சான்றிதழ்: டிஜிட்டல் மதிப்பெண் சான்றிதழ்
 📘 பாடம்: ${d.subject} • ${d.lesson}
 ⭐ வினா மதிப்பெண்: ${d.score} / ${d.total} (${d.accuracy}%)
 ⚡ மொத்த நேர வேக போனஸ்: +${d.speedBonus} Points (${d.speedTierName})
@@ -17403,7 +17403,7 @@ ${name || '10-ஆம் வகுப்பு மாணவர்'}`;
 --------------------------------------------------
 
 🛡️ உறுதிமொழி:
-நான் நேர்மையான முறையில் மாதிரித் தேர்வை எழுதி இப்புள்ளிகளைப் பெற்றுள்ளேன். வினாக்களுக்கு அவசரப்படாமல் நிதானமாக விடையளித்து, ஒட்டுமொத்த தேர்வை விரைவாக முடித்ததற்கான வேக போனஸ் உட்பட இப்புள்ளிகள் சரிபார்க்கப்பட்டுள்ளன. ₹100 அமேசான் கல்வி கிஃப்ட் வவுச்சர் கூப்பன் குறியீட்டை எனது மின்னஞ்சல் முகவரிக்கு அனுப்பி வைக்குமாறு அன்புடன் வேண்டுகிறேன்.
+நான் நேர்மையான முறையில் மாதிரித் தேர்வை எழுதி இப்புள்ளிகளைப் பெற்றுள்ளேன். வினாக்களுக்கு அவசரப்படாமல் நிதானமாக விடையளித்து, ஒட்டுமொத்த தேர்வை விரைவாக முடித்ததற்கான வேக போனஸ் உட்பட இப்புள்ளிகள் சரிபார்க்கப்பட்டுள்ளன. எனது தேர்வு மதிப்பெண் மற்றும் சான்றிதழைப் பதிவு செய்யுமாறு அன்புடன் வேண்டுகிறேன்.
 
 நன்றி,
 ${this.studentName || 'மாணவர்'}`;

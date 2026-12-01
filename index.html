@@ -165,16 +165,16 @@
 <script src="data_english_u6.js?v=20261124_v125"></script>
 <script src="data_english_u7.js?v=20261124_v125"></script>
 <script src="data_english_writing.js?v=20261116_v84"></script>
-  <script src="data_maths_tm_u1.js?v=20261129_v151"></script>
-<script src="data_maths_tm_u2.js?v=20261126_v135"></script>
+  <script src="data_maths_tm_u1.js?v=20261201_v154"></script>
+<script src="data_maths_tm_u2.js?v=20261201_v154"></script>
 <script src="data_maths_tm_u3.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u4.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u5.js?v=20261126_v139"></script>
 <script src="data_maths_tm_u6.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u7.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u8.js?v=20261126_v135"></script>
-  <script src="data_maths_em_u1.js?v=20261129_v151"></script>
-<script src="data_maths_em_u2.js?v=20261126_v135"></script>
+  <script src="data_maths_em_u1.js?v=20261201_v154"></script>
+<script src="data_maths_em_u2.js?v=20261201_v154"></script>
 <script src="data_maths_em_u3.js?v=20261126_v137"></script>
 <script src="data_maths_em_u4.js?v=20261126_v135"></script>
 <script src="data_maths_em_u5.js?v=20261126_v139"></script>
@@ -10261,6 +10261,9 @@ function resumeLastVisitedLesson() {
 
   function openImageModalFromWrap(wrapEl) {
     if (!wrapEl) return;
+    if (typeof window !== 'undefined' && window.event && window.event.stopPropagation) {
+      window.event.stopPropagation();
+    }
     const card = wrapEl.closest('.qa-card') || wrapEl.closest('[id^="card_"]');
     if (card) {
       lastViewedQuestionCardId = card.id;
@@ -10270,12 +10273,44 @@ function resumeLastVisitedLesson() {
       openImageModal(img.currentSrc || img.getAttribute('src') || img.src, img.alt);
       return;
     }
-    const svg = (wrapEl.tagName === 'svg' || wrapEl.tagName === 'SVG') ? wrapEl : (wrapEl.querySelector('svg') || wrapEl.closest('.diagram-box')?.querySelector('svg') || wrapEl.closest('.ai-svg-diagram-wrapper')?.querySelector('svg'));
-    if (svg) {
-      const caption = wrapEl.closest('.diagram-box')?.querySelector('.diagram-caption')?.textContent ||
-                      wrapEl.closest('.ai-svg-diagram-wrapper')?.querySelector('span')?.textContent ||
-                      'வரைபடம் (Diagram)';
-      openSvgModal(svg.outerHTML, caption);
+
+    const evtTarget = (typeof window !== 'undefined' && window.event && window.event.target) ? window.event.target : null;
+    const clickedSvg = (evtTarget && evtTarget.closest) ? evtTarget.closest('svg') : null;
+    const imgWrap = wrapEl.classList.contains('diagram-img-wrap')
+      ? wrapEl
+      : (wrapEl.closest('.diagram-img-wrap') || wrapEl.closest('.diagram-box')?.querySelector('.diagram-img-wrap') || wrapEl.closest('.ai-svg-diagram-wrapper'));
+
+    const caption = wrapEl.closest('.diagram-box')?.querySelector('.diagram-caption')?.textContent ||
+                    wrapEl.closest('.ai-svg-diagram-wrapper')?.querySelector('span')?.textContent ||
+                    'வரைபடம் (Diagram)';
+
+    if (wrapEl.tagName === 'svg' || wrapEl.tagName === 'SVG') {
+      openSvgModal(wrapEl.outerHTML, caption);
+      return;
+    }
+
+    if (clickedSvg) {
+      const panelTitle = clickedSvg.parentElement?.querySelector('div')?.textContent?.trim();
+      openSvgModal(clickedSvg.outerHTML, panelTitle ? (panelTitle + ' — ' + caption) : caption);
+      return;
+    }
+
+    if (imgWrap) {
+      const svgs = imgWrap.querySelectorAll('svg');
+      if (svgs.length > 1) {
+        const clone = imgWrap.cloneNode(true);
+        clone.querySelectorAll('.diagram-zoom-hint, .zoom-btn').forEach(el => el.remove());
+        openSvgModal(clone.innerHTML, caption);
+        return;
+      } else if (svgs.length === 1) {
+        openSvgModal(svgs[0].outerHTML, caption);
+        return;
+      }
+    }
+
+    const fallbackSvg = wrapEl.querySelector('svg') || wrapEl.closest('.diagram-box')?.querySelector('svg') || wrapEl.closest('.ai-svg-diagram-wrapper')?.querySelector('svg');
+    if (fallbackSvg) {
+      openSvgModal(fallbackSvg.outerHTML, caption);
     }
   }
 
@@ -10305,15 +10340,15 @@ function resumeLastVisitedLesson() {
     if (svgWrap) {
       svgWrap.style.display = 'block';
       svgWrap.innerHTML = svgHtml;
-      const innerSvg = svgWrap.querySelector('svg');
-      if (innerSvg) {
+      const innerSvgs = svgWrap.querySelectorAll('svg');
+      innerSvgs.forEach(innerSvg => {
         innerSvg.style.maxWidth = '100%';
         innerSvg.style.height = 'auto';
         innerSvg.style.display = 'inline-block';
         innerSvg.style.margin = '0 auto';
         innerSvg.style.borderRadius = '8px';
         innerSvg.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
-      }
+      });
     }
 
     resetModalZoom();
@@ -10417,7 +10452,8 @@ function resumeLastVisitedLesson() {
       body.scrollTop = 0;
     }
     const isSvg = svgWrap && svgWrap.style.display !== 'none';
-    const targetEl = isSvg ? svgWrap.querySelector('svg') : img;
+    const svgList = isSvg ? Array.from(svgWrap.querySelectorAll('svg')) : [];
+    const targetEl = isSvg ? svgList[0] : img;
 
     if (img && !isSvg) {
       img.style.maxWidth = '100%';
@@ -10431,14 +10467,16 @@ function resumeLastVisitedLesson() {
         }
       }, 50);
     }
-    if (isSvg && targetEl) {
-      targetEl.style.maxWidth = '100%';
-      targetEl.style.maxHeight = '72vh';
-      targetEl.style.width = 'auto';
-      targetEl.style.height = 'auto';
-      targetEl.style.cursor = 'zoom-in';
+    if (isSvg && svgList.length > 0) {
+      svgList.forEach(s => {
+        s.style.maxWidth = '100%';
+        s.style.maxHeight = svgList.length > 1 ? '60vh' : '72vh';
+        s.style.width = 'auto';
+        s.style.height = 'auto';
+        s.style.cursor = 'zoom-in';
+      });
       setTimeout(() => {
-        if (modalZoomLevel === 1.0 && targetEl.clientWidth > 0) {
+        if (modalZoomLevel === 1.0 && targetEl && targetEl.clientWidth > 0) {
           baseFitWidth = targetEl.clientWidth;
         }
       }, 50);
@@ -10462,15 +10500,18 @@ function resumeLastVisitedLesson() {
     }
     
     const isSvg = svgWrap && svgWrap.style.display !== 'none';
-    const targetEl = isSvg ? svgWrap.querySelector('svg') : img;
+    const svgList = isSvg ? Array.from(svgWrap.querySelectorAll('svg')) : [];
+    const targets = isSvg ? svgList : (img ? [img] : []);
 
-    if (targetEl) {
+    if (targets.length > 0) {
       const referenceWidth = baseFitWidth || (isSvg ? svgWrap.clientWidth : img.clientWidth) || 360;
-      targetEl.style.maxWidth = 'none';
-      targetEl.style.maxHeight = 'none';
-      targetEl.style.width = Math.round(referenceWidth * modalZoomLevel) + 'px';
-      targetEl.style.height = 'auto';
-      targetEl.style.cursor = modalZoomLevel > 1.05 ? 'zoom-out' : 'zoom-in';
+      targets.forEach(t => {
+        t.style.maxWidth = 'none';
+        t.style.maxHeight = 'none';
+        t.style.width = Math.round(referenceWidth * modalZoomLevel) + 'px';
+        t.style.height = 'auto';
+        t.style.cursor = modalZoomLevel > 1.05 ? 'zoom-out' : 'zoom-in';
+      });
       if (body) {
         body.style.cursor = modalZoomLevel > 1.05 ? 'grab' : 'default';
       }
@@ -11516,6 +11557,27 @@ if (isEnglish) {
              .replace(/\bVedaranyam\b/gi, 'Veda-raanyam');
 }
 
+  // 0.059 LHS / RHS pronunciation fix (supports L.H.S, L.H.S., LHS, R.H.S, R.H.S., RHS)
+  if (isEnglish) {
+    text = text.replace(/\bLeft[\s-]+Hand\s+Side\s*\(\s*L\.?\s*H\.?\s*S\.?\s*\)/gi, ' Left Hand Side ')
+               .replace(/\bRight[\s-]+Hand\s+Side\s*\(\s*R\.?\s*H\.?\s*S\.?\s*\)/gi, ' Right Hand Side ')
+               .replace(/\bL\.?\s*H\.?\s*S(\.?)(?=\s|$|[^a-zA-Z0-9])/gi, (m, dot, offset, str) => {
+                 const after = str.slice(offset + m.length);
+                 return (dot && !/^\s*(?:=|equals|and|to)\b/i.test(after)) ? ' Left Hand Side. ' : ' Left Hand Side ';
+               })
+               .replace(/\bR\.?\s*H\.?\s*S(\.?)(?!\s*(?:congruence|similarity|criterion|rule))(?=\s|$|[^a-zA-Z0-9])/gi, (m, dot, offset, str) => {
+                 const after = str.slice(offset + m.length);
+                 return (dot && !/^\s*(?:=|equals|and|to)\b/i.test(after)) ? ' Right Hand Side. ' : ' Right Hand Side ';
+               });
+  } else {
+    text = text.replace(/(?:இடது\s*பக்கம்|இடப்பக்கம்)\s*\(\s*L\.?\s*H\.?\s*S\.?\s*\)/gi, ' இடதுபக்கம் ')
+               .replace(/(?:வலது\s*பக்கம்|வலப்பக்கம்)\s*\(\s*R\.?\s*H\.?\s*S\.?\s*\)/gi, ' வலதுபக்கம் ')
+               .replace(/\bLeft[\s-]+Hand\s+Side\s*\(\s*L\.?\s*H\.?\s*S\.?\s*\)/gi, ' இடதுபக்கம் ')
+               .replace(/\bRight[\s-]+Hand\s+Side\s*\(\s*R\.?\s*H\.?\s*S\.?\s*\)/gi, ' வலதுபக்கம் ')
+               .replace(/\bL\.?\s*H\.?\s*S\.?(?=\s|$|[^a-zA-Z0-9])/gi, ' இடதுபக்கம் ')
+               .replace(/\bR\.?\s*H\.?\s*S\.?(?!\s*(?:விதி|congruence|similarity|criterion|rule))(?=\s|$|[^a-zA-Z0-9])/gi, ' வலதுபக்கம் ');
+  }
+
 // 0.06 Physics formulas: F = ma (Force = mass x acceleration) -> NEVER pronounce as "maa" / "மா"!
 text = text.replace(/\bF\s*=\s*ma\b/gi, isEnglish ? ' F equals m into a ' : ' F சமம் m பெருக்கல் a ')
            .replace(/\bF\s*=\s*m\s*[×·*]\s*a\b/gi, isEnglish ? ' F equals m into a ' : ' F சமம் m பெருக்கல் a ')
@@ -11805,14 +11867,17 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   // Multiplication symbol (×)
   text = text.replace(/×/g, isEnglish ? ' multiplied by ' : ' பெருக்கல் ');
 
-  // Set operators
+  // Set & Number Theory operators
   text = text.replace(/∪/g, isEnglish ? ' union ' : ' சேர்ப்பு ')
              .replace(/∩/g, isEnglish ? ' intersection ' : ' வெட்டு ')
              .replace(/⊆/g, isEnglish ? ' subset of ' : ' உட்கணம் ')
              .replace(/∈/g, isEnglish ? ' belongs to ' : ' உறுப்பு ')
              .replace(/∉/g, isEnglish ? ' does not belong to ' : ' உறுப்பல்ல ')
              .replace(/≤/g, isEnglish ? ' less than or equal to ' : ' குறைவு அல்லது சமம் ')
-             .replace(/≥/g, isEnglish ? ' greater than or equal to ' : ' அதிகம் அல்லது சமம் ');
+             .replace(/≥/g, isEnglish ? ' greater than or equal to ' : ' அதிகம் அல்லது சமம் ')
+             .replace(/≡/g, isEnglish ? ' is congruent to ' : ' ஒருங்கிசைவாகும் ')
+             .replace(/Σ/g, isEnglish ? ' summation of ' : ' கூடுதல் ')
+             .replace(/\(\s*mod\s+(\d+)\s*\)/gi, isEnglish ? ' modulo $1 ' : ' மட்டு $1 ').replace(/\bmod\s+(\d+)/gi, isEnglish ? ' modulo $1 ' : ' மட்டு $1 ');
 
   if (!isEnglish) {
     // Tamil numbers & measurements
@@ -13227,7 +13292,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     cleanText: function(str) {
       if (!str) return '';
-      return str.replace(/<[^>]+>/g, ' ')
+      return str.replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+                .replace(/<[^>]+>/g, ' ')
                 .replace(/&nbsp;/g, ' ')
                 .replace(/&lt;/g, '<')
                 .replace(/&gt;/g, '>')
@@ -13244,6 +13310,74 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         return teacherAudioPlayer.formatMathForSpeech(str, isEm ? 'en-IN' : 'ta-IN');
       }
       return str;
+    },
+
+    buildDiagramHtml: function(q, isEm) {
+      if (!q) return '';
+      if (typeof q.diagramSvg === 'string' && q.diagramSvg.trim()) {
+        return `
+          <div class="diagram-box" style="margin: 14px 0; background: rgba(255,255,255,0.98); border-radius: 12px; padding: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); text-align:center;">
+            <div style="font-size:13px; font-weight:800; color:#0369a1; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <span>🎨 ${isEm ? 'Graph / Visual Diagram' : 'பாட விளக்க வரைபடம்'}</span>
+              <button type="button" class="zoom-btn" onclick="openImageModalFromWrap(this.closest('.diagram-box').querySelector('.diagram-img-wrap'))" style="padding:4px 12px; font-size:11.5px; font-weight:800; background:rgba(2,132,199,0.12); color:#0284c7; border:1px solid #0284c7; border-radius:12px; cursor:pointer;" title="${isEm ? 'Tap to Zoom Fullscreen' : 'முழுத்திரையில் பெரிதாக்குக'}">
+                🔍 ${isEm ? 'Tap to Zoom' : 'தொட்டுப் பெரிதாக்குக'}
+              </button>
+            </div>
+            <div class="diagram-img-wrap" onclick="openImageModalFromWrap(this)" style="cursor:zoom-in;">
+              ${cleanMathEncoding(q.diagramSvg)}
+              <div class="diagram-zoom-hint" onclick="openImageModalFromWrap(this)">
+                <span>🔍 ${isEm ? 'Tap to Zoom Fullscreen' : 'தொட்டுப் பெரிதாகக் காண்க'}</span>
+              </div>
+            </div>
+            <div class="diagram-caption" style="color: #0f172a; font-weight: 700; margin-top: 8px; font-size:13px; text-align:center;">${q.diagramCaption || (isEm ? 'Diagram' : 'வரைபடம்')}</div>
+          </div>
+        `;
+      }
+      if (q.diagramImg) {
+        const imgSrc = (isEm && q.diagramImg === 'images/math_bb_ex1_4.png') ? 'images/math_bb_ex1_4_en.png' : q.diagramImg;
+        return `
+          <div class="diagram-box" style="margin: 14px 0; background: rgba(255,255,255,0.98); border-radius: 12px; padding: 12px; text-align:center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            <div style="font-size:13px; font-weight:800; color:#0369a1; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <span>🎨 ${isEm ? 'Graph / Visual Diagram' : 'பாட விளக்க வரைபடம்'}</span>
+              <button type="button" class="zoom-btn" onclick="openImageModalFromWrap(this.closest('.diagram-box').querySelector('.diagram-img-wrap'))" style="padding:4px 12px; font-size:11.5px; font-weight:800; background:rgba(2,132,199,0.12); color:#0284c7; border:1px solid #0284c7; border-radius:12px; cursor:pointer;" title="${isEm ? 'Tap to Zoom Fullscreen' : 'முழுத்திரையில் பெரிதாக்குக'}">
+                🔍 ${isEm ? 'Tap to Zoom' : 'தொட்டுப் பெரிதாக்குக'}
+              </button>
+            </div>
+            <div class="diagram-img-wrap" onclick="openImageModalFromWrap(this)" style="cursor:zoom-in;">
+              <img src="${imgSrc}" alt="${(q.diagramCaption || (isEm ? 'Diagram' : 'வரைபடம்')).replace(/"/g, '&quot;')}" style="max-width:100%; max-height:55vh; border-radius:8px;" onerror="handleDiagramImgError(this)" />
+              <div class="diagram-zoom-hint" onclick="openImageModalFromWrap(this)">
+                <span>🔍 ${isEm ? 'Tap to Zoom Fullscreen' : 'தொட்டுப் பெரிதாகக் காண்க'}</span>
+              </div>
+            </div>
+            <div class="diagram-caption" style="color: #0f172a; font-weight: 700; margin-top: 8px; font-size:13px; text-align:center;">${q.diagramCaption || (isEm ? 'Diagram' : 'வரைபடம்')}</div>
+          </div>
+        `;
+      }
+      return '';
+    },
+
+    stepsHaveVisual: function(steps) {
+      if (!Array.isArray(steps)) return false;
+      return steps.some(s => {
+        const c1 = (s.chalkHtml || '');
+        const c2 = (s.chalkHtmlEn || '');
+        return c1.includes('<svg') || c1.includes('<img') || c2.includes('<svg') || c2.includes('<img');
+      });
+    },
+
+    getDiagramStepIndex: function(steps) {
+      if (!Array.isArray(steps) || steps.length === 0) return -1;
+      let bestIdx = -1;
+      for (let i = 0; i < steps.length; i++) {
+        const s = steps[i];
+        if (s.isQuestion || s.stepNum === 'Q') continue;
+        const text = ((s.badge || '') + ' ' + (s.badgeEn || '')).toLowerCase();
+        if (/(graph|diagram|arrow|illustration|figure|chart|map|வரைபடம்|அம்பு|படம்)/.test(text)) {
+          bestIdx = i;
+        }
+      }
+      if (bestIdx >= 0) return bestIdx;
+      return steps.length - 1;
     },
 
     open: function(qId, initialView) {
@@ -13424,7 +13558,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
       const cleanText = (str) => {
         if (!str) return '';
-        return str.replace(/<[^>]+>/g, ' ')
+        return str.replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+                  .replace(/<[^>]+>/g, ' ')
                   .replace(/&nbsp;/g, ' ')
                   .replace(/&lt;/g, '<')
                   .replace(/&gt;/g, '>')
@@ -13569,11 +13704,16 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         }
       }
 
-      // Strategy 2: <b>Heading:</b> or <b>Heading</b>
+      // Strategy 2: Block-level <b>Heading:</b> (do NOT split inline <b>(-4, 0)</b> or inside <svg>)
       if (rawSteps.length < 2 && rawAns.includes('<b>')) {
-        const parts = rawAns.split(/(?=<b>)/gi).map(s => s.trim()).filter(s => cleanText(s).length > 3);
-        if (parts.length >= 2) {
-          rawSteps = parts;
+        const blockParts = rawAns.split(/(?=(?:^|<br\s*\/?>|<\/div>|<\/p>|<\/table>|\n)\s*<b>)/gi).map(s => s.trim()).filter(s => cleanText(s).length > 3 || s.includes('<svg'));
+        if (blockParts.length >= 2) {
+          rawSteps = blockParts;
+        } else {
+          const parts = rawAns.split(/(?=<b>)/gi).map(s => s.trim()).filter(s => cleanText(s).length > 3 || s.includes('<svg'));
+          if (parts.length >= 2) {
+            rawSteps = parts;
+          }
         }
       }
 
@@ -13610,7 +13750,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
 
       // Ensure every step has genuine content
-      rawSteps = rawSteps.filter(s => cleanText(s).length > 3);
+      rawSteps = rawSteps.filter(s => cleanText(s).length > 3 || s.includes('<svg') || s.includes('<img'));
 
       // Pacing constraint: maximum 7 steps
       if (rawSteps.length > 7) {
@@ -13799,6 +13939,9 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
                 </div>
               `;
             }
+            if (!this.stepsHaveVisual(this.currentQ.blackboard.steps)) {
+              fullHtml += this.buildDiagramHtml(this.currentQ, isEm);
+            }
             fullBoardView.innerHTML = fullHtml;
           } else {
             const ansHtml = cleanMathEncoding(this.currentQ.ans || '');
@@ -13956,6 +14099,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           </div>
           <div id="activeStepContent" class="bb-collapsible-body">
             ${chalkHtml}
+            ${(!this.stepsHaveVisual(steps) && this.currentStepIdx === this.getDiagramStepIndex(steps)) ? this.buildDiagramHtml(this.currentQ, isEm) : ''}
           </div>
         </div>
       `;
@@ -15429,7 +15573,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261130_v153')
+        navigator.serviceWorker.register('./sw.js?v=20261201_v155')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

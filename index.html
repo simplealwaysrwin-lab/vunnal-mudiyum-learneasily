@@ -219,17 +219,17 @@
 <script src="data_science_em_u9.js?v=20261114_v74"></script>
 <script src="data_science_em_u10.js?v=20261103_v50"></script>
 <script src="data_social_u9.js?v=20261127_v140"></script>
-<script src="data_social_u10.js?v=20261110_v65"></script>
+<script src="data_social_u10.js?v=20261201_v157"></script>
 <script src="data_social_em_u9.js?v=20261127_v140"></script>
-<script src="data_social_em_u10.js?v=20261110_v65"></script>
+<script src="data_social_em_u10.js?v=20261201_v157"></script>
 <script src="data_science_u11.js?v=20261105_v57"></script>
 <script src="data_science_u12.js?v=20261105_v57"></script>
 <script src="data_science_em_u11.js?v=20261105_v57"></script>
 <script src="data_science_em_u12.js?v=20261105_v57"></script>
-<script src="data_social_u11.js?v=20261111_v67"></script>
-<script src="data_social_u12.js?v=20261111_v67"></script>
-<script src="data_social_em_u11.js?v=20261111_v67"></script>
-<script src="data_social_em_u12.js?v=20261111_v67"></script>
+<script src="data_social_u11.js?v=20261201_v157"></script>
+<script src="data_social_u12.js?v=20261201_v157"></script>
+<script src="data_social_em_u11.js?v=20261201_v157"></script>
+<script src="data_social_em_u12.js?v=20261201_v157"></script>
   <script src="data_science_u13.js?v=20261114_v73"></script>
   <script src="data_science_u14.js?v=20261114_v73"></script>
   <script src="data_science_em_u13.js?v=20261114_v73"></script>
@@ -8870,7 +8870,7 @@ function resumeLastVisitedLesson() {
                          is4M ? (isEm || isEnglish ? "4-Mark Question" : "4-\u0BAE\u0BA4\u0BBF\u0BAA\u0BCD\u0BA4\u0BC6\u0BA3\u0BCD \u0BB5\u0BBF\u0BA9\u0BBE") :
                          is8M ? (isEm || isEnglish ? "8-Mark Long Question" : "8-\u0BAE\u0BA4\u0BBF\u0BAA\u0BCD\u0BA4\u0BC6\u0BA3\u0BCD \u0BA8\u0BC6\u0B9F\u0BC1\u0BB5\u0BBF\u0BA9\u0BBE") :
                          (isEm || isEnglish ? "5-Mark Detailed Question" : "\u0B90\u0BA8\u0BCD\u0BA4\u0BC1 \u0BAE\u0BA4\u0BBF\u0BAA\u0BCD\u0BA4\u0BC6\u0BA3\u0BCD \u0BB5\u0BBF\u0BB0\u0BBF\u0BB5\u0BBE\u0BA9 \u0BB5\u0BBF\u0BA9\u0BBE (5M)");
-    const effectivePerPage = isScienceExtraOrDiag ? 1 : (isExtraView ? 2 : (isLongAnswerView ? 1 : ((isCheckpointsView || isDiagramView) ? Math.max(filteredQ.length, 1) : QUESTIONS_PER_PAGE)));
+    const effectivePerPage = (isScienceExtraOrDiag || isDiagramView || isLongAnswerView) ? 1 : (isExtraView ? 2 : (isCheckpointsView ? Math.max(filteredQ.length, 1) : QUESTIONS_PER_PAGE));
     const totalQuestions = filteredQ.length;
     window.currentFilteredQuestions = filteredQ;
     window.currentEffectivePerPage = effectivePerPage;
@@ -15573,7 +15573,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261201_v155')
+        navigator.serviceWorker.register('./sw.js?v=20261201_v157')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

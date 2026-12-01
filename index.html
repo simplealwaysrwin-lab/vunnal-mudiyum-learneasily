@@ -11047,7 +11047,7 @@ function resumeLastVisitedLesson() {
     // This strictly prevents bare "." or ".." from ever being sent to TTS (which would speak "dot")
     // Merge tiny trailing clauses into previous chunk UNLESS it is an outro/closing wish!
     const isOutroChunk = (str) => {
-      return /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily/i.test(str);
+      return /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்கில்/i.test(str);
     };
 
     const finalMerged = [];
@@ -11138,7 +11138,11 @@ function resumeLastVisitedLesson() {
           if (session.isStopped) return;
           if (session.isPaused) return; // Prevent advancing chunk on cancel during pause!
           session.index++;
-          setTimeout(speakNextChunk, 40);
+          const outroRe = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்கில்/i;
+          const curChunk = session.chunks[session.index - 1] || '';
+          const nextChunk = session.chunks[session.index] || '';
+          const pauseDelay = (!outroRe.test(curChunk) && outroRe.test(nextChunk)) ? 900 : 80;
+          setTimeout(speakNextChunk, pauseDelay);
         };
 
         utt.onerror = (e) => {
@@ -11146,7 +11150,11 @@ function resumeLastVisitedLesson() {
           if (session.isPaused) return; // Prevent advancing chunk on cancel during pause!
           console.warn('[SpeechQueue] Chunk error, moving to next:', e);
           session.index++;
-          setTimeout(speakNextChunk, 40);
+          const outroRe = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்கில்/i;
+          const curChunk = session.chunks[session.index - 1] || '';
+          const nextChunk = session.chunks[session.index] || '';
+          const pauseDelay = (!outroRe.test(curChunk) && outroRe.test(nextChunk)) ? 900 : 80;
+          setTimeout(speakNextChunk, pauseDelay);
         };
 
         try {
@@ -11157,7 +11165,11 @@ function resumeLastVisitedLesson() {
         } catch(err) {
           console.warn('[SpeechQueue] speak error:', err);
           session.index++;
-          setTimeout(speakNextChunk, 40);
+          const outroRe = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்கில்/i;
+          const curChunk = session.chunks[session.index - 1] || '';
+          const nextChunk = session.chunks[session.index] || '';
+          const pauseDelay = (!outroRe.test(curChunk) && outroRe.test(nextChunk)) ? 900 : 80;
+          setTimeout(speakNextChunk, pauseDelay);
         }
       };
 
@@ -14199,7 +14211,10 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         textToSpeak = (badgeLabel ? badgeLabel + '. ' : '') + fallbackSource;
       }
 
-      textToSpeak = this.phoneticMath(this.cleanText(textToSpeak), isEm);
+      textToSpeak = this.phoneticMath(this.cleanText(textToSpeak), isEm).trim();
+      if (textToSpeak && !/[.!?]$/.test(textToSpeak)) {
+        textToSpeak = textToSpeak.replace(/[,:;\s]+$/, '') + '.';
+      }
 
       // On the final step, ensure short congratulatory closing & app promotion is spoken if not already included
       if (this.currentStepIdx === steps.length - 1) {
@@ -15568,7 +15583,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261201_v158')
+        navigator.serviceWorker.register('./sw.js?v=20261201_v160')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

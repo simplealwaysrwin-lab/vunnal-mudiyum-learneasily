@@ -166,7 +166,7 @@
 <script src="data_english_u7.js?v=20261124_v125"></script>
 <script src="data_english_writing.js?v=20261116_v84"></script>
   <script src="data_maths_tm_u1.js?v=20261201_v154"></script>
-<script src="data_maths_tm_u2.js?v=20261201_v154"></script>
+<script src="data_maths_tm_u2.js?v=20261201_v162"></script>
 <script src="data_maths_tm_u3.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u4.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u5.js?v=20261126_v139"></script>
@@ -174,7 +174,7 @@
 <script src="data_maths_tm_u7.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u8.js?v=20261126_v135"></script>
   <script src="data_maths_em_u1.js?v=20261201_v154"></script>
-<script src="data_maths_em_u2.js?v=20261201_v154"></script>
+<script src="data_maths_em_u2.js?v=20261201_v162"></script>
 <script src="data_maths_em_u3.js?v=20261126_v137"></script>
 <script src="data_maths_em_u4.js?v=20261126_v135"></script>
 <script src="data_maths_em_u5.js?v=20261126_v139"></script>
@@ -1488,41 +1488,44 @@
   }
 
   /* Blackboard Modal Aesthetics */
+  #blackboardModal {
+    padding: 6px !important;
+  }
   .blackboard-frame {
-    max-width: 840px !important;
-    width: 95% !important;
+    max-width: 1060px !important;
+    width: 97% !important;
+    height: 95vh !important;
+    max-height: 96vh !important;
     background: #0f2417 !important;
-    border: 8px solid #5a3110 !important;
-    border-radius: 18px !important;
+    border: 6px solid #5a3110 !important;
+    border-radius: 16px !important;
     box-shadow: 0 25px 60px rgba(0,0,0,0.7), inset 0 0 30px rgba(0,0,0,0.9) !important;
     padding: 0 !important;
     overflow: hidden !important;
     display: flex !important;
     flex-direction: column !important;
-    max-height: 92vh !important;
   }
   .bb-header {
     background: linear-gradient(180deg, #4d280c 0%, #381d08 100%);
-    padding: 12px 18px;
-    border-bottom: 3px solid #2d1606;
+    padding: 8px 14px;
+    border-bottom: 2px solid #2d1606;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     color: #fef3c7;
     flex-shrink: 0;
   }
   .bb-title-text {
     margin: 0;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     color: #fef3c7;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
+    line-height: 1.25;
   }
   .bb-sub-text {
-    font-size: 11.5px;
-    color: #fde68a;
-    opacity: 0.85;
-    margin-top: 2px;
+    display: none !important;
   }
   .bb-sound-btn {
     background: rgba(255,255,255,0.12);
@@ -1550,46 +1553,36 @@
   }
   .bb-board {
     background: #133020;
-    background-image: 
+    background-image:
       radial-gradient(ellipse at 50% 30%, rgba(28, 77, 50, 0.5) 0%, rgba(13, 33, 22, 0.95) 100%),
       repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 5px);
     flex: 1 1 auto;
-    min-height: 180px;
+    min-height: 220px;
     max-height: none;
     overflow-y: auto;
-    padding: 18px 20px;
+    padding: 16px 20px;
     box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
     position: relative;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+  #bbStepsView {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  #bbFullBoardView {
+    flex: 1 1 auto;
   }
   .bb-question-banner {
-    background: rgba(0, 0, 0, 0.45);
-    border-left: 3px solid #fef08a;
-    border-radius: 6px;
-    padding: 6px 12px;
-    margin-bottom: 8px;
-    color: #e2e8f0;
-    font-size: 13px;
-    line-height: 1.4;
-    max-height: 38px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
-    transition: max-height 0.25s ease, background 0.2s ease;
-  }
-  .bb-question-banner:hover {
-    background: rgba(0, 0, 0, 0.65);
-  }
-  .bb-question-banner.expanded {
-    max-height: 300px;
-    white-space: normal;
-    overflow-y: auto;
+    display: none !important;
   }
   .bb-stage {
     color: #f8fafc;
     line-height: 1.85;
-    font-size: 15.5px;
+    font-size: 16.5px;
+    flex: 1 1 auto;
   }
   /* Safeguard: Ensure high-contrast dark text on any light container inside chalkboard / blackboard */
   .bb-board [style*="background:#e"],
@@ -2111,7 +2104,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 6px 14px;
     background: rgba(0,0,0,0.3);
     border-bottom: 1px solid rgba(255,255,255,0.1);
     flex-shrink: 0;
@@ -2128,7 +2121,7 @@
     color: #cbd5e1;
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 8px;
-    padding: 8px 10px;
+    padding: 6px 10px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -2243,30 +2236,36 @@
   .chalk-cyan { background: #67e8f9; }
   .bb-duster { font-size: 17px; margin-left: 4px; }
   @media (max-width: 600px) {
-    .blackboard-frame { width: 98% !important; border-width: 5px !important; max-height: 96vh !important; }
-    .bb-header { padding: 8px 12px !important; }
-    .bb-title-text { font-size: 13px !important; }
-    .bb-sub-text { font-size: 10.5px !important; }
-    .bb-view-tabs { padding: 6px 8px !important; gap: 6px !important; }
-    .bb-tab-btn { font-size: 12px !important; padding: 7px 4px !important; border-radius: 6px !important; }
+    #blackboardModal { padding: 2px !important; }
+    .blackboard-frame { width: 99% !important; height: 97vh !important; height: 97dvh !important; max-height: 98vh !important; border-width: 4px !important; border-radius: 12px !important; }
+    .bb-header { padding: 6px 10px !important; }
+    .bb-title-text { font-size: 13.5px !important; }
+    .bb-sub-text { display: none !important; }
+    .bb-view-tabs { padding: 5px 8px !important; gap: 6px !important; }
+    .bb-tab-btn { font-size: 12px !important; padding: 6px 4px !important; border-radius: 6px !important; }
     .bb-board { padding: 10px 10px !important; }
+    .bb-stage { font-size: 15.5px !important; }
+    .bb-step-card.active { padding: 14px 12px !important; }
+    .bb-step-card.active .bb-line { font-size: 15.5px !important; line-height: 1.8 !important; }
     .bb-tray {
-      padding: 8px 10px !important;
+      padding: 6px 8px !important;
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
-      gap: 8px !important;
+      gap: 6px !important;
     }
     .bb-controls {
       display: flex !important;
       align-items: center !important;
-      justify-content: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
       width: 100% !important;
-      gap: 6px !important;
+      gap: 4px !important;
       order: 1 !important;
     }
-    .bb-ctrl-btn { padding: 6px 10px !important; font-size: 12px !important; }
-    .bb-ctrl-play { padding: 7px 18px !important; font-size: 13.5px !important; }
+    .bb-ctrl-btn { padding: 6px 6px !important; font-size: 11.5px !important; white-space: nowrap !important; flex: 1 1 auto !important; justify-content: center !important; }
+    .bb-ctrl-play { padding: 6px 10px !important; font-size: 12.5px !important; flex: 1.25 1 auto !important; }
+    .bb-step-dot { width: 28px !important; height: 28px !important; font-size: 12px !important; }
     .bb-step-nav {
       display: flex !important;
       align-items: center !important;
@@ -4340,14 +4339,14 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
   <div id="blackboardModal" class="modal-overlay" onclick="closeBlackboardModal()">
     <div class="modal-content blackboard-frame" onclick="event.stopPropagation()">
       <div class="bb-header">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:24px;">👨‍🏫</span>
-          <div>
+        <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+          <span style="font-size:20px; flex-shrink:0;">👨‍🏫</span>
+          <div style="min-width:0; flex:1;">
             <h3 id="bbModalTitle" class="bb-title-text">கரும்பலகை நேரடி விளக்கம்</h3>
-            <div id="bbModalSubtitle" class="bb-sub-text">கரும்பலகை நேரடி விளக்கம்</div>
+            <div id="bbModalSubtitle" class="bb-sub-text" style="display:none;"></div>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
           <button type="button" class="bb-sound-btn" id="bbSoundToggle" onclick="toggleBlackboardSound()" title="ஒலி இயக்கம் / இடைநிறுத்தம் (Toggle Sound)">
             <span id="bbSoundIcon">🔊</span>
           </button>
@@ -4366,9 +4365,6 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
 
       <div class="bb-board" id="bbBoardArea">
         <div id="bbStepsView">
-          <div class="bb-question-banner" id="bbQuestionText">
-            <!-- Question rendered here -->
-          </div>
           <div class="bb-stage" id="bbStage">
             <!-- Active and previous steps rendered here -->
           </div>
@@ -6354,7 +6350,12 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
   function getDetailedSolutionSections(ds, isEm) {
     if (!ds) return [];
     if (Array.isArray(ds.sections) && ds.sections.length > 0) {
-      return ds.sections;
+      return ds.sections.map(sec => ({
+        ...sec,
+        title: cleanMathEncoding(sec.title || ''),
+        badge: cleanMathEncoding(sec.badge || ''),
+        html: cleanMathEncoding(sec.html || '')
+      }));
     }
     if (Array.isArray(ds.steps) && ds.steps.length > 0) {
       return ds.steps.map((st, idx) => ({
@@ -13420,8 +13421,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           isQuestion: true,
           stepNum: 'Q',
           audioFile: (item.blackboard && item.blackboard.introAudio) || null,
-          badge: isEm ? '📋 Question / Problem Statement' : '📋 வினா (Question Statement)',
-          badgeEn: '📋 Question / Problem Statement',
+          badge: isEm ? '📋 Question' : '📋 வினா',
+          badgeEn: '📋 Question',
           chalkHtml: `
             <div class="bb-box-cyan" style="border: 2px solid #fde047; box-shadow: 0 4px 15px rgba(253,224,71,0.18);">
               <div class="bb-box-title" style="color:#fde047; font-size:16px; font-weight:800; margin-bottom:8px;">
@@ -13497,12 +13498,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
 
       if (qEl) {
-        const cleanQ = this.cleanText(item.q);
-        qEl.innerHTML = `<span style="color:#fef08a; font-weight:800;">📋 ${isEm ? 'Q: ' : 'வினா: '}</span>${cleanQ}`;
-        qEl.title = `${cleanQ} (தொட்டு விரிக்கலாம் / Click to expand)`;
-        qEl.onclick = function() {
-          this.classList.toggle('expanded');
-        };
+        qEl.innerHTML = '';
+        qEl.style.display = 'none';
       }
 
       // Configure View Tabs for ALL blackboard questions
@@ -15583,7 +15580,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261201_v161')
+        navigator.serviceWorker.register('./sw.js?v=20261201_v162')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

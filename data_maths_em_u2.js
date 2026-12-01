@@ -532,7 +532,7 @@ const MATHS_EM_UNIT_2_DATA = {
                 "stepNum": 1,
                 "title": "Finding AP Boundaries Divisible by 7",
                 "badge": "Step 1",
-                "html": "\n                  <div style=\"margin-bottom:8px;\"><b>1.1 Finding First Term (a):</b><br>\n                  Dividing 300 by 7: <b>300 Ã· 7 = 42</b>, remainder = <b>6</b>.<br>\n                  Therefore, first number after 300 divisible by 7: <b>a = 300 + (7 - 6) = 301</b>.</div>\n                  <div style=\"margin-bottom:8px;\"><b>1.2 Finding Last Term (l):</b><br>\n                  Dividing 600 by 7: <b>600 Ã· 7 = 85</b>, remainder = <b>5</b>.<br>\n                  Therefore, last number before 600 divisible by 7: <b>l = 600 - 5 = 595</b>.</div>\n                  <div style=\"background:#eff6ff; padding:8px 12px; border-radius:8px; border-left:3px solid #2563eb; color:#1e40af; font-weight:700;\">\n                    Arithmetic Progression (A.P.): 301, 308, 315, ..., 595<br>\n                    (First term a = 301, Common difference d = 7, Last term l = 595)\n                  </div>\n                "
+                "html": "\n                  <div style=\"margin-bottom:8px;\"><b>1.1 Finding First Term (a):</b><br>\n                  Dividing 300 by 7: <b>300 ÷ 7 = 42</b>, remainder = <b>6</b>.<br>\n                  Therefore, first number after 300 divisible by 7: <b>a = 300 + (7 - 6) = 301</b>.</div>\n                  <div style=\"margin-bottom:8px;\"><b>1.2 Finding Last Term (l):</b><br>\n                  Dividing 600 by 7: <b>600 ÷ 7 = 85</b>, remainder = <b>5</b>.<br>\n                  Therefore, last number before 600 divisible by 7: <b>l = 600 - 5 = 595</b>.</div>\n                  <div style=\"background:#eff6ff; padding:8px 12px; border-radius:8px; border-left:3px solid #2563eb; color:#1e40af; font-weight:700;\">\n                    Arithmetic Progression (A.P.): 301, 308, 315, ..., 595<br>\n                    (First term a = 301, Common difference d = 7, Last term l = 595)\n                  </div>\n                "
               },
               {
                 "stepNum": 2,
@@ -542,15 +542,15 @@ const MATHS_EM_UNIT_2_DATA = {
               },
               {
                 "stepNum": 3,
-                "title": "Calculating Sum Sâ‚„â‚ƒ",
+                "title": "Calculating Sum S₄₃",
                 "badge": "Step 3",
-                "html": "\n                  <div style=\"background:#f0fdf4; padding:8px 12px; border-radius:8px; border:1px solid #86efac; margin-bottom:8px; color:#166534;\">\n                    <b>Sum Formula:</b> Sâ‚™ = (n / 2) [a + l]\n                  </div>\n                  <div style=\"line-height:1.9;\">\n                    Sâ‚„â‚ƒ = (43 / 2) [301 + 595]<br>\n                    Sâ‚„â‚ƒ = (43 / 2) [896]<br>\n                    Sâ‚„â‚ƒ = 43 Ã— 448<br>\n                    <div style=\"margin:8px 0; background:#f8fafc; padding:8px 12px; border-radius:6px; border:1px dashed #cbd5e1; font-size:13px;\">\n                      âœï¸ <b>Rough Working:</b> 448 Ã— 40 = 17,920; 448 Ã— 3 = 1,344 âž” 17,920 + 1,344 = <b>19,264</b>\n                    </div>\n                    <div style=\"font-size:16px; font-weight:800; color:#15803d; background:#dcfce7; padding:8px 14px; border-radius:8px; display:inline-block; border:1px solid #86efac;\">\n                      Answer: Sum Sâ‚„â‚ƒ = 19,264\n                    </div>\n                  </div>\n                "
+                "html": "\n                  <div style=\"background:#f0fdf4; padding:8px 12px; border-radius:8px; border:1px solid #86efac; margin-bottom:8px; color:#166534;\">\n                    <b>Sum Formula:</b> Sₙ = (n / 2) [a + l]\n                  </div>\n                  <div style=\"line-height:1.9;\">\n                    S₄₃ = (43 / 2) [301 + 595]<br>\n                    S₄₃ = (43 / 2) [896]<br>\n                    S₄₃ = 43 × 448<br>\n                    <div style=\"margin:8px 0; background:#f8fafc; padding:8px 12px; border-radius:6px; border:1px dashed #cbd5e1; font-size:13px;\">\n                      ✍️ <b>Rough Working:</b> 448 × 40 = 17,920; 448 × 3 = 1,344 ➔ 17,920 + 1,344 = <b>19,264</b>\n                    </div>\n                    <div style=\"font-size:16px; font-weight:800; color:#15803d; background:#dcfce7; padding:8px 14px; border-radius:8px; display:inline-block; border:1px solid #86efac;\">\n                      Answer: Sum S₄₃ = 19,264\n                    </div>\n                  </div>\n                "
               },
               {
                 "stepNum": 4,
                 "title": "Board Exam Mark Allocation Guide",
                 "badge": "Exam Guide",
-                "html": "\n                  <ul style=\"margin:4px 0 4px 18px; line-height:1.7; font-size:13px; color:#475569;\">\n                    <li>Finding first term a=301 and last term l=595: <b>1 Mark</b></li>\n                    <li>Formula n = [(l-a)/d]+1 and computing n=43: <b>1.5 Marks</b></li>\n                    <li>Formula Sâ‚™ = (n/2)[a+l] and substitution: <b>1.5 Marks</b></li>\n                    <li>Correct final answer 19,264: <b>1 Mark</b></li>\n                  </ul>\n                "
+                "html": "\n                  <ul style=\"margin:4px 0 4px 18px; line-height:1.7; font-size:13px; color:#475569;\">\n                    <li>Finding first term a=301 and last term l=595: <b>1 Mark</b></li>\n                    <li>Formula n = [(l-a)/d]+1 and computing n=43: <b>1.5 Marks</b></li>\n                    <li>Formula Sₙ = (n/2)[a+l] and substitution: <b>1.5 Marks</b></li>\n                    <li>Correct final answer 19,264: <b>1 Mark</b></li>\n                  </ul>\n                "
               }
             ]
           },
@@ -654,25 +654,25 @@ const MATHS_EM_UNIT_2_DATA = {
                 "stepNum": 1,
                 "title": "Factoring 5 and Multiplying/Dividing by 9",
                 "badge": "Step 1",
-                "html": "\n                  <div style=\"line-height:1.8;\">\n                    Given series: Sâ‚™ = 5 + 55 + 555 + ... to n terms<br>\n                    <b>Take 5 as common factor:</b><br>\n                    Sâ‚™ = 5 [1 + 11 + 111 + ... to n terms]<br>\n                    <b>Multiply and divide by 9 to form G.P.:</b><br>\n                    <b style=\"color:#2563eb;\">Sâ‚™ = (5/9) [9 + 99 + 999 + ... to n terms]</b>\n                  </div>\n                "
+                "html": "\n                  <div style=\"line-height:1.8;\">\n                    Given series: Sₙ = 5 + 55 + 555 + ... to n terms<br>\n                    <b>Take 5 as common factor:</b><br>\n                    Sₙ = 5 [1 + 11 + 111 + ... to n terms]<br>\n                    <b>Multiply and divide by 9 to form G.P.:</b><br>\n                    <b style=\"color:#2563eb;\">Sₙ = (5/9) [9 + 99 + 999 + ... to n terms]</b>\n                  </div>\n                "
               },
               {
                 "stepNum": 2,
                 "title": "Expressing in Powers of 10 and Splitting into Two Series",
                 "badge": "Step 2",
-                "html": "\n                  <div style=\"line-height:1.8;\">\n                    Write 9 = (10 - 1), 99 = (10Â² - 1), 999 = (10Â³ - 1):<br>\n                    Sâ‚™ = (5/9) [ (10 - 1) + (10Â² - 1) + (10Â³ - 1) + ... to n terms ]<br>\n                    Split into two separate series:<br>\n                    <b style=\"color:#15803d;\">Sâ‚™ = (5/9) [ (10 + 10Â² + 10Â³ + ... to n terms) - (1 + 1 + 1 + ... n times) ]</b>\n                  </div>\n                "
+                "html": "\n                  <div style=\"line-height:1.8;\">\n                    Write 9 = (10 - 1), 99 = (10² - 1), 999 = (10³ - 1):<br>\n                    Sₙ = (5/9) [ (10 - 1) + (10² - 1) + (10³ - 1) + ... to n terms ]<br>\n                    Split into two separate series:<br>\n                    <b style=\"color:#15803d;\">Sₙ = (5/9) [ (10 + 10² + 10³ + ... to n terms) - (1 + 1 + 1 + ... n times) ]</b>\n                  </div>\n                "
               },
               {
                 "stepNum": 3,
                 "title": "Applying G.P. Sum Formula & Final Simplification",
                 "badge": "Step 3",
-                "html": "\n                  <div style=\"line-height:1.8;\">\n                    (10 + 10Â² + ... to n terms) is a G.P. with a = 10, r = 10.<br>\n                    G.P. Sum formula: <b>Sâ‚™ = a(râ¿ - 1) / (r - 1)</b><br>\n                    = 10(10â¿ - 1) / (10 - 1) = <b>10(10â¿ - 1) / 9</b><br>\n                    And (1 + 1 + ... n times) = <b>n</b>.<br><br>\n                    Substituting back:<br>\n                    <b>Sâ‚™ = (5/9) [ {10(10â¿ - 1) / 9} - n ]</b><br><br>\n                    Multiplying through:<br>\n                    <div style=\"font-size:16px; font-weight:800; color:#15803d; background:#dcfce7; padding:8px 14px; border-radius:8px; display:inline-block; border:1px solid #86efac;\">\n                      Sâ‚™ = [ 50(10â¿ - 1) / 81 ] - (5n / 9)\n                    </div>\n                  </div>\n                "
+                "html": "\n                  <div style=\"line-height:1.8;\">\n                    (10 + 10² + ... to n terms) is a G.P. with a = 10, r = 10.<br>\n                    G.P. Sum formula: <b>Sₙ = a(rⁿ - 1) / (r - 1)</b><br>\n                    = 10(10ⁿ - 1) / (10 - 1) = <b>10(10ⁿ - 1) / 9</b><br>\n                    And (1 + 1 + ... n times) = <b>n</b>.<br><br>\n                    Substituting back:<br>\n                    <b>Sₙ = (5/9) [ {10(10ⁿ - 1) / 9} - n ]</b><br><br>\n                    Multiplying through:<br>\n                    <div style=\"font-size:16px; font-weight:800; color:#15803d; background:#dcfce7; padding:8px 14px; border-radius:8px; display:inline-block; border:1px solid #86efac;\">\n                      Sₙ = [ 50(10ⁿ - 1) / 81 ] - (5n / 9)\n                    </div>\n                  </div>\n                "
               },
               {
                 "stepNum": 4,
                 "title": "Board Exam Mark Allocation Guide",
                 "badge": "Exam Guide",
-                "html": "\n                  <ul style=\"margin:4px 0 4px 18px; line-height:1.7; font-size:13px; color:#475569;\">\n                    <li>Factoring out 5 and writing (5/9)[9+99+999+...]: <b>1 Mark</b></li>\n                    <li>Converting to (10-1)+(10Â²-1) and separating series: <b>1 Mark</b></li>\n                    <li>Applying G.P. sum formula for 10(10â¿-1)/9 and n: <b>1.5 Marks</b></li>\n                    <li>Final simplified expression Sâ‚™ = 50(10â¿-1)/81 - 5n/9: <b>1.5 Marks</b></li>\n                  </ul>\n                "
+                "html": "\n                  <ul style=\"margin:4px 0 4px 18px; line-height:1.7; font-size:13px; color:#475569;\">\n                    <li>Factoring out 5 and writing (5/9)[9+99+999+...]: <b>1 Mark</b></li>\n                    <li>Converting to (10-1)+(10²-1) and separating series: <b>1 Mark</b></li>\n                    <li>Applying G.P. sum formula for 10(10ⁿ-1)/9 and n: <b>1.5 Marks</b></li>\n                    <li>Final simplified expression Sₙ = 50(10ⁿ-1)/81 - 5n/9: <b>1.5 Marks</b></li>\n                  </ul>\n                "
               }
             ]
           },
@@ -830,13 +830,13 @@ const MATHS_EM_UNIT_2_DATA = {
                 "stepNum": 1,
                 "title": "Splitting into Difference of Two Sums of Squares",
                 "badge": "Step 1",
-                "html": "\n                  <div style=\"line-height:1.8;\">\n                    Question: 16Â² + 17Â² + 18Â² + ... + 30Â²<br>\n                    Since the series does not start from 1, we rewrite it as:<br>\n                    <b style=\"color:#2563eb; font-size:14.5px;\">16Â² + 17Â² + ... + 30Â² = (1Â² + 2Â² + ... + 30Â²) - (1Â² + 2Â² + ... + 15Â²)</b>\n                  </div>\n                "
+                "html": "\n                  <div style=\"line-height:1.8;\">\n                    Question: 16² + 17² + 18² + ... + 30²<br>\n                    Since the series does not start from 1, we rewrite it as:<br>\n                    <b style=\"color:#2563eb; font-size:14.5px;\">16² + 17² + ... + 30² = (1² + 2² + ... + 30²) - (1² + 2² + ... + 15²)</b>\n                  </div>\n                "
               },
               {
                 "stepNum": 2,
                 "title": "Formula & Individual Sum Calculations",
                 "badge": "Step 2",
-                "html": "\n                  <div style=\"background:#fefce8; padding:8px 12px; border-radius:8px; border:1px solid #facc15; margin-bottom:8px; color:#854d0e;\">\n                    <b>Formula:</b> Sum of squares of first n natural numbers: Î£nÂ² = n(n + 1)(2n + 1) / 6\n                  </div>\n                  <div style=\"margin-bottom:10px;\">\n                    <b>Part 1: For n = 30:</b><br>\n                    = [30 Ã— (30 + 1) Ã— (2(30) + 1)] / 6<br>\n                    = [30 Ã— 31 Ã— 61] / 6<br>\n                    = 5 Ã— 31 Ã— 61<br>\n                    = 155 Ã— 61 = <b>9,455</b>\n                  </div>\n                  <div>\n                    <b>Part 2: For n = 15:</b><br>\n                    = [15 Ã— (15 + 1) Ã— (2(15) + 1)] / 6<br>\n                    = [15 Ã— 16 Ã— 31] / 6<br>\n                    = 5 Ã— 8 Ã— 31<br>\n                    = 40 Ã— 31 = <b>1,240</b>\n                  </div>\n                "
+                "html": "\n                  <div style=\"background:#fefce8; padding:8px 12px; border-radius:8px; border:1px solid #facc15; margin-bottom:8px; color:#854d0e;\">\n                    <b>Formula:</b> Sum of squares of first n natural numbers: Σn² = n(n + 1)(2n + 1) / 6\n                  </div>\n                  <div style=\"margin-bottom:10px;\">\n                    <b>Part 1: For n = 30:</b><br>\n                    = [30 × (30 + 1) × (2(30) + 1)] / 6<br>\n                    = [30 × 31 × 61] / 6<br>\n                    = 5 × 31 × 61<br>\n                    = 155 × 61 = <b>9,455</b>\n                  </div>\n                  <div>\n                    <b>Part 2: For n = 15:</b><br>\n                    = [15 × (15 + 1) × (2(15) + 1)] / 6<br>\n                    = [15 × 16 × 31] / 6<br>\n                    = 5 × 8 × 31<br>\n                    = 40 × 31 = <b>1,240</b>\n                  </div>\n                "
               },
               {
                 "stepNum": 3,
@@ -848,7 +848,7 @@ const MATHS_EM_UNIT_2_DATA = {
                 "stepNum": 4,
                 "title": "Board Exam Mark Allocation Guide",
                 "badge": "Exam Guide",
-                "html": "\n                  <ul style=\"margin:4px 0 4px 18px; line-height:1.7; font-size:13px; color:#475569;\">\n                    <li>Writing series as (1Â²+...+30Â²) - (1Â²+...+15Â²): <b>1 Mark</b></li>\n                    <li>Stating formula Î£nÂ² = n(n+1)(2n+1)/6: <b>1 Mark</b></li>\n                    <li>Evaluating first part = 9455: <b>1.5 Marks</b></li>\n                    <li>Evaluating second part = 1240 and subtracting for 8215: <b>1.5 Marks</b></li>\n                  </ul>\n                "
+                "html": "\n                  <ul style=\"margin:4px 0 4px 18px; line-height:1.7; font-size:13px; color:#475569;\">\n                    <li>Writing series as (1²+...+30²) - (1²+...+15²): <b>1 Mark</b></li>\n                    <li>Stating formula Σn² = n(n+1)(2n+1)/6: <b>1 Mark</b></li>\n                    <li>Evaluating first part = 9455: <b>1.5 Marks</b></li>\n                    <li>Evaluating second part = 1240 and subtracting for 8215: <b>1.5 Marks</b></li>\n                  </ul>\n                "
               }
             ]
           },

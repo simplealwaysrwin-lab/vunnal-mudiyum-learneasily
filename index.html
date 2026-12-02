@@ -258,10 +258,10 @@
   <script src="data_science_em_u22.js?v=20261119_v99"></script>
   <script src="data_science_em_u23.js?v=20261119_v99"></script>
   <!-- Social Lessons 15-27 (TM & EM) -->
-  <script src="data_social_u15.js?v=20261119_v99"></script>
-  <script src="data_social_u16.js?v=20261119_v99"></script>
+  <script src="data_social_u15.js?v=20261202_v165"></script>
+  <script src="data_social_u16.js?v=20261202_v165"></script>
   <script src="data_social_u17.js?v=20261128_v145"></script>
-  <script src="data_social_u18.js?v=20261128_v145"></script>
+  <script src="data_social_u18.js?v=20261202_v165"></script>
   <script src="data_social_u19.js?v=20261119_v99"></script>
   <script src="data_social_u20.js?v=20261119_v99"></script>
   <script src="data_social_u21.js?v=20261128_v145"></script>
@@ -271,10 +271,10 @@
   <script src="data_social_u25.js?v=20261119_v99"></script>
   <script src="data_social_u26.js?v=20261119_v99"></script>
   <script src="data_social_u27.js?v=20261119_v99"></script>
-  <script src="data_social_em_u15.js?v=20261119_v99"></script>
-  <script src="data_social_em_u16.js?v=20261119_v99"></script>
+  <script src="data_social_em_u15.js?v=20261202_v165"></script>
+  <script src="data_social_em_u16.js?v=20261202_v165"></script>
   <script src="data_social_em_u17.js?v=20261128_v145"></script>
-  <script src="data_social_em_u18.js?v=20261128_v145"></script>
+  <script src="data_social_em_u18.js?v=20261202_v165"></script>
   <script src="data_social_em_u19.js?v=20261119_v99"></script>
   <script src="data_social_em_u20.js?v=20261119_v99"></script>
   <script src="data_social_em_u21.js?v=20261128_v145"></script>
@@ -9842,7 +9842,7 @@ function resumeLastVisitedLesson() {
                       <span>${isSocial && ((item.mark && (item.mark.includes('Map') || item.mark.includes('வரைபடம்'))) || (item.id && item.id.includes('map'))) ? (isEm || isEnglish ? 'Practice & Evaluate Map' : 'வரைபடம் பயிற்சி & திருத்து') : (isEm || isEnglish ? 'Evaluate' : 'விடை திருத்து')}</span>
                     </button>
                     ` : ''}
-                    ${(item.type !== '1m' && !item.noVoice && (!(currentSubject && currentSubject.id.startsWith('maths')) || item.audioScript)) ? `
+                    ${(item.type !== '1m' && !item.noVoice) ? `
                     <button type="button" class="audio-btn ${(typeof teacherAudioPlayer !== 'undefined' && teacherAudioPlayer.currentId === item.id) ? (teacherAudioPlayer.isPaused ? 'paused' : 'playing') : ''}" id="audioBtn_${item.id}" onclick="teacherAudioPlayer.toggle('${item.id}')" title="${isEm || isEnglish ? 'Listen Answer' : 'பதிலைக் கேட்க'}">
                       <span id="audioIcon_${item.id}">${(typeof teacherAudioPlayer !== 'undefined' && teacherAudioPlayer.currentId === item.id) ? (teacherAudioPlayer.isPaused ? '▶️' : '⏸️') : '🎧'}</span>
                       <span id="audioText_${item.id}">${(typeof teacherAudioPlayer !== 'undefined' && teacherAudioPlayer.currentId === item.id) ? (teacherAudioPlayer.isPaused ? (isEm || isEnglish ? 'Resume' : 'தொடர்க') : (isEm || isEnglish ? 'Pause' : 'இடைநிறுத்து')) : (isEm || isEnglish ? 'Listen Answer' : 'பதிலைக் கேட்க')}</span>
@@ -11426,13 +11426,31 @@ function resumeLastVisitedLesson() {
   text = text.replace(/<\/tr>/gi, '. ');
   text = text.replace(/<br\s*[\/]?>/gi, '. ');
   text = text.replace(/<\/(p|div|li|h1|h2|h3|h4|h5|h6|table)>/gi, '. ');
+  text = text.replace(/<sub>([^<]+)<\/sub>/gi, ' $1 ');
+  text = text.replace(/<sup>\s*(st|nd|rd|th)\s*<\/sup>/gi, '$1');
+  text = text.replace(/(\([^)]+\)|\[[^\]]+\]|[a-zA-Z\d]+)\s*<sup>([^<]+)<\/sup>/gi, (m, base, exp) => {
+    const cleanExp = exp.trim();
+    if (cleanExp === '2') return ` ${base} squared `;
+    if (cleanExp === '3') return ` ${base} cubed `;
+    if (/^[-\u2212]/.test(cleanExp)) {
+      const rest = cleanExp.replace(/^[-\u2212]\s*/, '');
+      return isEnglish ? ` ${base} to the power of minus ${rest} ` : ` ${base} \u0B87\u0BA9\u0BCD \u0B85\u0B9F\u0BC1\u0B95\u0BCD\u0B95\u0BC1 \u0BAE\u0BC8\u0BA9\u0BB8\u0BCD ${rest} `;
+    }
+    return isEnglish ? ` ${base} to the power of ${cleanExp} ` : ` ${base} \u0B87\u0BA9\u0BCD \u0B85\u0B9F\u0BC1\u0B95\u0BCD\u0B95\u0BC1 ${cleanExp} `;
+  });
   text = text.replace(/<[^>]+>/g, ' ');
   text = text.replace(/&nbsp;/g, ' ')
              .replace(/&amp;/g, '&')
              .replace(/&lt;/g, '<')
              .replace(/&gt;/g, '>')
-             .replace(/&times;/g, '×');
-
+             .replace(/&times;/g, '\u00D7')
+             .replace(/&divide;/g, '\u00F7')
+             .replace(/&minus;/g, '\u2212')
+             .replace(/&ne;/g, '\u2260')
+             .replace(/&le;/g, '\u2264')
+             .replace(/&ge;/g, '\u2265')
+             .replace(/&sup2;/g, '\u00B2')
+             .replace(/&sup3;/g, '\u00B3');
     // 0. Strip LaTeX delimiter dollars ($) completely
 text = text.replace(/\$/g, ' ');
 
@@ -11672,74 +11690,151 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
                .replace(/\bcm³(?!\w)/g, ' கன சென்டிமீட்டர் ');
   }
 
-  // 0.095 Exponents & Powers (e.g. 10⁻¹¹, 10⁻⁴, 10⁸, x⁻², etc.)
-  const parseSuperscriptDigits = (supStr) => {
-    const isNeg = supStr.includes('⁻') || supStr.includes('-');
-    const digits = supStr.replace(/[^⁰¹²³⁴⁵⁶⁷⁸⁹0-9]/g, '')
-      .replace(/⁰/g, '0').replace(/¹/g, '1').replace(/²/g, '2').replace(/³/g, '3').replace(/⁴/g, '4')
-      .replace(/⁵/g, '5').replace(/⁶/g, '6').replace(/⁷/g, '7').replace(/⁸/g, '8').replace(/⁹/g, '9');
-    return { isNeg, digits };
+  // 0.095 Exponents & Powers (e.g. 10^-11, 10^-4, 2^4, 2^a, 3^b, a^n, x^-2, 2^(mn), r^(n-1))
+  const supCharMap = {
+    '\u2070': '0', '\u00B9': '1', '\u00B2': '2', '\u00B3': '3', '\u2074': '4',
+    '\u2075': '5', '\u2076': '6', '\u2077': '7', '\u2078': '8', '\u2079': '9',
+    '\u207B': '-', '\u207A': '+', '\u207D': '(', '\u207E': ')',
+    '\u1D43': 'a', '\u1D47': 'b', '\u1D9C': 'c', '\u1D48': 'd', '\u1D49': 'e', '\u1DA0': 'f', '\u1D4D': 'g',
+    '\u02B0': 'h', '\u2071': 'i', '\u02B2': 'j', '\u1D4F': 'k', '\u02E1': 'l', '\u1D50': 'm', '\u207F': 'n',
+    '\u1D52': 'o', '\u1D56': 'p', '\u02B3': 'r', '\u02E2': 's', '\u1D57': 't', '\u1D58': 'u', '\u1D5B': 'v',
+    '\u02B7': 'w', '\u02E3': 'x', '\u02B8': 'y', '\u1DBB': 'z',
+    '\u1D2C': 'A', '\u1D2E': 'B', '\u1D30': 'D', '\u1D31': 'E', '\u1D33': 'G', '\u1D34': 'H', '\u1D35': 'I',
+    '\u1D36': 'J', '\u1D37': 'K', '\u1D38': 'L', '\u1D39': 'M', '\u1D3A': 'N', '\u1D3C': 'O', '\u1D3E': 'P',
+    '\u1D3F': 'R', '\u1D40': 'T', '\u1D41': 'U', '\u2C7D': 'V', '\u1D42': 'W'
+  };
+  const parseSuperscriptExpr = (supStr) => {
+    return supStr.split('').map(ch => supCharMap[ch] !== undefined ? supCharMap[ch] : ch).join('');
+  };
+  const formatPowerSpeech = (base, rawExp) => {
+    const exp = parseSuperscriptExpr(rawExp).trim();
+    if (!exp) return base;
+    if (exp === '2') return ` ${base} squared `;
+    if (exp === '3') return ` ${base} cubed `;
+    if (exp.startsWith('-')) {
+      const rest = exp.slice(1).trim();
+      const restSpoken = rest
+        .replace(/\+/g, isEnglish ? ' plus ' : ' \u0B95\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD ')
+        .replace(/-/g, isEnglish ? ' minus ' : ' \u0BAE\u0BC8\u0BA9\u0BB8\u0BCD ');
+      return isEnglish ? ` ${base} to the power of minus ${restSpoken} ` : ` ${base} \u0B87\u0BA9\u0BCD \u0B85\u0B9F\u0BC1\u0B95\u0BCD\u0B95\u0BC1 \u0BAE\u0BC8\u0BA9\u0BB8\u0BCD ${restSpoken} `;
+    }
+    const expSpoken = exp
+      .replace(/\+/g, isEnglish ? ' plus ' : ' \u0B95\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD ')
+      .replace(/-/g, isEnglish ? ' minus ' : ' \u0BAE\u0BC8\u0BA9\u0BB8\u0BCD ');
+    return isEnglish ? ` ${base} to the power of ${expSpoken} ` : ` ${base} \u0B87\u0BA9\u0BCD \u0B85\u0B9F\u0BC1\u0B95\u0BCD\u0B95\u0BC1 ${expSpoken} `;
   };
 
-  // Powers of 10 (e.g. 10⁻¹¹, 10⁻⁴, 10⁻¹⁴, 10⁸, 10⁶)
-  text = text.replace(/10\s*([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (match, p1) => {
-    const { isNeg, digits } = parseSuperscriptDigits(p1);
-    if (isEnglish) {
-      return isNeg ? ` 10 to the power of minus ${digits} ` : ` 10 to the power of ${digits} `;
-    } else {
-      return isNeg ? ` 10 இன் அடுக்கு மைனஸ் ${digits} ` : ` 10 இன் அடுக்கு ${digits} `;
-    }
-  });
+  // Caret transpose (e.g. A^T, (AB)^T) and caret exponents (e.g. 2^a, 2^4, 2^(mn), r^(n-1))
+  text = text.replace(/(\([^)]+\)|\[[^\]]+\]|[a-zA-Z\d]+)\^T(?![a-zA-Z0-9])/g, isEnglish ? ' $1 transpose ' : ' $1 \u0B9F\u0BBF\u0BB0\u0BBE\u0BA9\u0BCD\u0BB8\u0BCD\u0BAA\u0BCB\u0BB8\u0BCD ');
+  text = text.replace(/(\([^)]+\)|\[[^\]]+\]|[a-zA-Z\d]+)\^\(([^)]+)\)/g, (m, base, exp) => formatPowerSpeech(base, exp));
+  text = text.replace(/(\([^)]+\)|\[[^\]]+\]|[a-zA-Z\d]+)\^([\u207B-]?[a-zA-Z\d]+)/g, (m, base, exp) => formatPowerSpeech(base, exp));
 
-  // Base variable or number with negative power (e.g. kg⁻², r⁻¹, x⁻²)
-  text = text.replace(/([a-zA-Z\d\)]+)\s*([⁻][⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (match, base, p1) => {
-    const { digits } = parseSuperscriptDigits(p1);
-    if (isEnglish) {
-      return ` ${base} to the power of minus ${digits} `;
-    } else {
-      return ` ${base} இன் அடுக்கு மைனஸ் ${digits} `;
-    }
-  });
+  // Unicode superscripts attached to a base (digits, negative sign, and superscript letters)
+  const supSeqRe = /(\([^)]+\)|\[[^\]]+\]|[a-zA-Z\d\u0391-\u03C9]+)\s*([\u207B\u207A\u207D\u207E\u2070\u00B9\u00B2\u00B3\u2074-\u2079\u1D43\u1D47\u1D9C\u1D48\u1D49\u1DA0\u1D4D\u02B0\u2071\u02B2\u1D4F\u02E1\u1D50\u207F\u1D52\u1D56\u02B3\u02E2\u1D57\u1D58\u1D5B\u02B7\u02E3\u02B8\u1DBB\u1D2C\u1D2E\u1D30\u1D31\u1D33-\u1D3A\u1D3C\u1D3E-\u1D42\u2C7D]+)/g;
+  text = text.replace(supSeqRe, (match, base, supStr) => formatPowerSpeech(base, supStr));
 
-  // Base variable or number with positive power of 2+ digits (e.g. 2¹⁰, a¹²)
-  text = text.replace(/([a-zA-Z\d\)]+)\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]{2,})/g, (match, base, p1) => {
-    const { digits } = parseSuperscriptDigits(p1);
-    if (isEnglish) {
-      return ` ${base} to the power of ${digits} `;
-    } else {
-      return ` ${base} இன் அடுக்கு ${digits} `;
-    }
-  });
-
-  // 0.1 Convert Unicode subscripts & superscripts
-  text = text.replace(/₀/g, ' 0 ').replace(/₁/g, ' 1 ').replace(/₂/g, ' 2 ').replace(/₃/g, ' 3 ').replace(/₄/g, ' 4 ')
-             .replace(/₅/g, ' 5 ').replace(/₆/g, ' 6 ').replace(/₇/g, ' 7 ').replace(/₈/g, ' 8 ').replace(/₉/g, ' 9 ')
-             .replace(/⁰/g, ' 0 ').replace(/¹/g, ' 1 ').replace(/²/g, ' squared ').replace(/³/g, ' cubed ')
-             .replace(/⁴/g, ' 4 ').replace(/⁵/g, ' 5 ').replace(/⁶/g, ' 6 ').replace(/⁷/g, ' 7 ').replace(/⁸/g, ' 8 ').replace(/⁹/g, ' 9 ')
-             .replace(/⁻/g, isEnglish ? ' minus ' : ' மைனஸ் ')
-             .replace(/⁺/g, isEnglish ? ' plus ' : ' கூட்டல் ');
+  // 0.1 Convert remaining standalone Unicode subscripts & superscripts (grouped so t15 -> t 15)
+  const subCharMap = {
+    '\u2080': '0', '\u2081': '1', '\u2082': '2', '\u2083': '3', '\u2084': '4',
+    '\u2085': '5', '\u2086': '6', '\u2087': '7', '\u2088': '8', '\u2089': '9',
+    '\u2090': 'a', '\u2091': 'e', '\u2092': 'o', '\u2093': 'x', '\u2099': 'n',
+    '\u2096': 'k', '\u2098': 'm', '\u209A': 'p', '\u209B': 's', '\u209C': 't', '\u1D62': 'i', '\u1D63': 'r'
+  };
+  text = text.replace(/[\u2080-\u2089\u2090-\u209C\u1D62\u1D63]+/g, m => ' ' + m.split('').map(c => subCharMap[c] || c).join('') + ' ');
+  text = text.replace(/\u00B2/g, ' squared ').replace(/\u00B3/g, ' cubed ')
+             .replace(/\u207B/g, isEnglish ? ' minus ' : ' \u0BAE\u0BC8\u0BA9\u0BB8\u0BCD ')
+             .replace(/\u207A/g, isEnglish ? ' plus ' : ' \u0B95\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD ')
+             .replace(/[\u2070\u00B9\u2074-\u2079\u1D43\u1D47\u1D9C\u1D48\u1D49\u1DA0\u1D4D\u02B0\u2071\u02B2\u1D4F\u02E1\u1D50\u207F\u1D52\u1D56\u02B3\u02E2\u1D57\u1D58\u1D5B\u02B7\u02E3\u02B8\u1DBB\u1D2C\u1D2E\u1D30\u1D31\u1D33-\u1D3A\u1D3C\u1D3E-\u1D42\u2C7D]/g, m => ' ' + (supCharMap[m] || m) + ' ');
 
   // 0.2 LaTeX math commands
-  text = text.replace(/\\times\b/g, ' × ')
-             .replace(/\\cdot\b/g, ' · ')
-             .replace(/\\approx\b/g, ' ≈ ')
-             .replace(/\\pm\b/g, isEnglish ? ' plus or minus ' : ' கூட்டல் அல்லது கழித்தல் ')
-             .replace(/\\sqrt\{([^}]+)\}/g, isEnglish ? ' square root of $1 ' : ' ஸ்கொயர் ரூட் $1 ')
-             .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, isEnglish ? ' $1 by $2 ' : ' $1 கீழ் $2 ')
+  text = text.replace(/\\times\b/g, ' \u00D7 ')
+             .replace(/\\cdot\b/g, ' \u00B7 ')
+             .replace(/\\approx\b/g, ' \u2248 ')
+             .replace(/\\pm\b/g, isEnglish ? ' plus or minus ' : ' \u0B95\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0B95\u0BB4\u0BBF\u0BA4\u0BCD\u0BA4\u0BB2\u0BCD ')
+             .replace(/\\sqrt\{([^}]+)\}/g, isEnglish ? ' square root of $1 ' : ' \u0BB8\u0BCD\u0B95\u0BCA\u0BAF\u0BB0\u0BCD \u0BB0\u0BC2\u0B9F\u0BCD $1 ')
+             .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, isEnglish ? ' $1 by $2 ' : ' $1 \u0B95\u0BC0\u0BB4\u0BCD $2 ')
              .replace(/\\[a-zA-Z]+/g, ' ')
              .replace(/[{}]/g, ' ');
 
   // 1. Strip ALL Unicode Emojis
   text = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F900}-\u{1F9FF}\u{FE00}-\u{FE0F}]/gu, '');
 
-  // 2. Remove commas inside numbers (e.g. 2,695 -> 2695, 1,690 -> 1690)
-  text = text.replace(/(\d+),(\d+)/g, '$1$2');
+  // 2. Remove ALL commas inside numbers (e.g. 2,695 -> 2695, 1,05,625 -> 105625, 3,600,000 -> 3600000)
+  text = text.replace(/(\d),(?=\d)/g, '$1');
+
+  // 2.1 Convert Indian large numbers (>= 1,00,000 up to 99,99,99,999) to spoken words (Lakhs / Crores)
+  const indianNumberToWords = (num) => {
+    if (!Number.isFinite(num) || num < 100000 || num > 999999999) return String(num);
+    if (isEnglish) {
+      const ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+        'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+      const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+      const twoDigits = (n) => n < 20 ? ones[n] : (tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : ''));
+      const threeDigits = (n) => {
+        const h = Math.floor(n / 100), r = n % 100;
+        return (h > 0 ? ones[h] + ' hundred' : '') + (r > 0 ? (h > 0 ? ' ' : '') + twoDigits(r) : '');
+      };
+      const parts = [];
+      const crore = Math.floor(num / 10000000); num %= 10000000;
+      const lakh = Math.floor(num / 100000); num %= 100000;
+      const thousand = Math.floor(num / 1000);
+      const rest = num % 1000;
+      if (crore > 0) parts.push(twoDigits(crore) + ' crore');
+      if (lakh > 0) parts.push(twoDigits(lakh) + ' lakh');
+      if (thousand > 0) parts.push(twoDigits(thousand) + ' thousand');
+      if (rest > 0) parts.push(threeDigits(rest));
+      return parts.join(' ');
+    } else {
+      const ones = ['', '\u0B92\u0BA9\u0BCD\u0BB1\u0BC1', '\u0B87\u0BB0\u0BA3\u0BCD\u0B9F\u0BC1', '\u0BAE\u0BC2\u0BA9\u0BCD\u0BB1\u0BC1', '\u0BA8\u0BBE\u0BA9\u0BCD\u0B95\u0BC1', '\u0B90\u0BA8\u0BCD\u0BA4\u0BC1', '\u0B86\u0BB1\u0BC1', '\u0B8F\u0BB4\u0BC1', '\u0B8E\u0B9F\u0BCD\u0B9F\u0BC1', '\u0B92\u0BA9\u0BCD\u0BAA\u0BA4\u0BC1',
+        '\u0BAA\u0BA4\u0BCD\u0BA4\u0BC1', '\u0BAA\u0BA4\u0BBF\u0BA9\u0BCA\u0BA9\u0BCD\u0BB1\u0BC1', '\u0BAA\u0BA9\u0BCD\u0BA9\u0BBF\u0BB0\u0BA3\u0BCD\u0B9F\u0BC1', '\u0BAA\u0BA4\u0BBF\u0BA9\u0BCD\u0BAE\u0BC2\u0BA9\u0BCD\u0BB1\u0BC1', '\u0BAA\u0BA4\u0BBF\u0BA9\u0BBE\u0BA9\u0BCD\u0B95\u0BC1', '\u0BAA\u0BA4\u0BBF\u0BA9\u0BC8\u0BA8\u0BCD\u0BA4\u0BC1', '\u0BAA\u0BA4\u0BBF\u0BA9\u0BBE\u0BB1\u0BC1', '\u0BAA\u0BA4\u0BBF\u0BA9\u0BC7\u0BB4\u0BC1', '\u0BAA\u0BA4\u0BBF\u0BA9\u0BC6\u0B9F\u0BCD\u0B9F\u0BC1', '\u0BAA\u0BA4\u0BCD\u0BA4\u0BCA\u0BA9\u0BCD\u0BAA\u0BA4\u0BC1'];
+      const tensExact = ['', '', '\u0B87\u0BB0\u0BC1\u0BAA\u0BA4\u0BC1', '\u0BAE\u0BC1\u0BAA\u0BCD\u0BAA\u0BA4\u0BC1', '\u0BA8\u0BBE\u0BB1\u0BCD\u0BAA\u0BA4\u0BC1', '\u0B90\u0BAE\u0BCD\u0BAA\u0BA4\u0BC1', '\u0B85\u0BB1\u0BC1\u0BAA\u0BA4\u0BC1', '\u0B8E\u0BB4\u0BC1\u0BAA\u0BA4\u0BC1', '\u0B8E\u0BA3\u0BCD\u0BAA\u0BA4\u0BC1', '\u0BA4\u0BCA\u0BA3\u0BCD\u0BA3\u0BC2\u0BB1\u0BC1'];
+      const tensPrefix = ['', '', '\u0B87\u0BB0\u0BC1\u0BAA\u0BA4\u0BCD\u0BA4\u0BC1', '\u0BAE\u0BC1\u0BAA\u0BCD\u0BAA\u0BA4\u0BCD\u0BA4\u0BC1', '\u0BA8\u0BBE\u0BB1\u0BCD\u0BAA\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B90\u0BAE\u0BCD\u0BAA\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B85\u0BB1\u0BC1\u0BAA\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B8E\u0BB4\u0BC1\u0BAA\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B8E\u0BA3\u0BCD\u0BAA\u0BA4\u0BCD\u0BA4\u0BC1', '\u0BA4\u0BCA\u0BA3\u0BCD\u0BA3\u0BC2\u0BB1\u0BCD\u0BB1\u0BC1'];
+      const hundExact = ['', '\u0BA8\u0BC2\u0BB1\u0BC1', '\u0B87\u0BB0\u0BC1\u0BA8\u0BC2\u0BB1\u0BC1', '\u0BAE\u0BC1\u0BA8\u0BCD\u0BA8\u0BC2\u0BB1\u0BC1', '\u0BA8\u0BBE\u0BA9\u0BC2\u0BB1\u0BC1', '\u0B90\u0BA8\u0BC2\u0BB1\u0BC1', '\u0B85\u0BB1\u0BC1\u0BA8\u0BC2\u0BB1\u0BC1', '\u0B8E\u0BB4\u0BC1\u0BA8\u0BC2\u0BB1\u0BC1', '\u0B8E\u0BA3\u0BCD\u0BA8\u0BC2\u0BB1\u0BC1', '\u0BA4\u0BCA\u0BB3\u0BCD\u0BB3\u0BBE\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD'];
+      const hundPrefix = ['', '\u0BA8\u0BC2\u0BB1\u0BCD\u0BB1\u0BC1', '\u0B87\u0BB0\u0BC1\u0BA8\u0BC2\u0BB1\u0BCD\u0BB1\u0BC1', '\u0BAE\u0BC1\u0BA8\u0BCD\u0BA8\u0BC2\u0BB1\u0BCD\u0BB1\u0BC1', '\u0BA8\u0BBE\u0BA9\u0BC2\u0BB1\u0BCD\u0BB1\u0BC1', '\u0B90\u0BA8\u0BC2\u0BB1\u0BCD\u0BB1\u0BC1', '\u0B85\u0BB1\u0BC1\u0BA8\u0BC2\u0BB1\u0BCD\u0BB1\u0BC1', '\u0B8E\u0BB4\u0BC1\u0BA8\u0BC2\u0BB1\u0BCD\u0BB1\u0BC1', '\u0B8E\u0BA3\u0BCD\u0BA8\u0BC2\u0BB1\u0BCD\u0BB1\u0BC1', '\u0BA4\u0BCA\u0BB3\u0BCD\u0BB3\u0BBE\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1'];
+      const thouSingleExact = ['', '\u0B86\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD', '\u0B87\u0BB0\u0BA3\u0BCD\u0B9F\u0BBE\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD', '\u0BAE\u0BC2\u0BB5\u0BBE\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD', '\u0BA8\u0BBE\u0BA9\u0BCD\u0B95\u0BBE\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD', '\u0B90\u0BAF\u0BBE\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD', '\u0B86\u0BB1\u0BBE\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD', '\u0B8F\u0BB4\u0BBE\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD', '\u0B8E\u0B9F\u0BCD\u0B9F\u0BBE\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD', '\u0B92\u0BA9\u0BCD\u0BAA\u0BA4\u0BBE\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD'];
+      const thouSinglePrefix = ['', '\u0B86\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B87\u0BB0\u0BA3\u0BCD\u0B9F\u0BBE\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1', '\u0BAE\u0BC2\u0BB5\u0BBE\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1', '\u0BA8\u0BBE\u0BA9\u0BCD\u0B95\u0BBE\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B90\u0BAF\u0BBE\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B86\u0BB1\u0BBE\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B8F\u0BB4\u0BBE\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B8E\u0B9F\u0BCD\u0B9F\u0BBE\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1', '\u0B92\u0BA9\u0BCD\u0BAA\u0BA4\u0BBE\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1'];
+      const twoDigitsTa = (n) => n < 20 ? ones[n] : (n % 10 === 0 ? tensExact[n / 10] : tensPrefix[Math.floor(n / 10)] + ' ' + ones[n % 10]);
+      const threeDigitsTa = (n) => {
+        const h = Math.floor(n / 100), r = n % 100;
+        if (h === 0) return twoDigitsTa(r);
+        return r === 0 ? hundExact[h] : (hundPrefix[h] + ' ' + twoDigitsTa(r));
+      };
+      const parts = [];
+      const crore = Math.floor(num / 10000000); num %= 10000000;
+      const lakh = Math.floor(num / 100000); num %= 100000;
+      const thousand = Math.floor(num / 1000);
+      const rest = num % 1000;
+      if (crore > 0) {
+        const hasMore = (lakh + thousand + rest) > 0;
+        parts.push((crore === 1 ? '\u0B92\u0BB0\u0BC1' : twoDigitsTa(crore)) + (hasMore ? ' \u0B95\u0BCB\u0B9F\u0BBF\u0BAF\u0BC7' : ' \u0B95\u0BCB\u0B9F\u0BBF'));
+      }
+      if (lakh > 0) {
+        const hasMore = (thousand + rest) > 0;
+        parts.push((lakh === 1 ? '\u0B92\u0BB0\u0BC1' : twoDigitsTa(lakh)) + (hasMore ? ' \u0BB2\u0B9F\u0BCD\u0B9A\u0BA4\u0BCD\u0BA4\u0BC1' : ' \u0BB2\u0B9F\u0BCD\u0B9A\u0BAE\u0BCD'));
+      }
+      if (thousand > 0) {
+        if (thousand < 10) {
+          parts.push(rest > 0 ? thouSinglePrefix[thousand] : thouSingleExact[thousand]);
+        } else {
+          parts.push(twoDigitsTa(thousand) + (rest > 0 ? ' \u0B86\u0BAF\u0BBF\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1' : ' \u0B86\u0BAF\u0BBF\u0BB0\u0BAE\u0BCD'));
+        }
+      }
+      if (rest > 0) parts.push(threeDigitsTa(rest));
+      return parts.join(' ');
+    }
+  };
+  text = text.replace(/(?<![.\d])\b(\d{6,9})\b(?!\.\d)/g, (m, d) => indianNumberToWords(Number(d)));
 
   // Math symbols: Math symbols must be converted BEFORE generic punctuation!
-  // Math Equal Sign:
-  text = text.replace(/\s*=\s*/g, isEnglish ? ' equals ' : ' சமம் ');
-  text = text.replace(/\s*≈\s*/g, isEnglish ? ' approximately equals ' : ' தோராயமாக சமம் ');
-
+  // Math Equal, Comparison & Division Symbols:
+  text = text.replace(/\s*=\s*/g, isEnglish ? ' equals ' : ' \u0B9A\u0BAE\u0BAE\u0BCD ');
+  text = text.replace(/\s*\u2248\s*/g, isEnglish ? ' approximately equals ' : ' \u0BA4\u0BCB\u0BB0\u0BBE\u0BAF\u0BAE\u0BBE\u0B95 \u0B9A\u0BAE\u0BAE\u0BCD ');
+  text = text.replace(/\s*\u2260\s*/g, isEnglish ? ' not equal to ' : ' \u0B9A\u0BAE\u0BAE\u0BB2\u0BCD\u0BB2 ');
+  text = text.replace(/\s*\u2264\s*/g, isEnglish ? ' less than or equal to ' : ' \u0B95\u0BC1\u0BB1\u0BC8\u0BB5\u0BC1 \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0B9A\u0BAE\u0BAE\u0BCD ');
+  text = text.replace(/\s*\u2265\s*/g, isEnglish ? ' greater than or equal to ' : ' \u0B85\u0BA4\u0BBF\u0B95\u0BAE\u0BCD \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0B9A\u0BAE\u0BAE\u0BCD ');
+  text = text.replace(/\s*<\s*/g, isEnglish ? ' is less than ' : ' \u0BB5\u0BBF\u0B9F\u0B95\u0BCD \u0B95\u0BC1\u0BB1\u0BC8\u0BB5\u0BC1 ');
+  text = text.replace(/\s*>\s*/g, isEnglish ? ' is greater than ' : ' \u0BB5\u0BBF\u0B9F\u0BAA\u0BCD \u0BAA\u0BC6\u0BB0\u0BBF\u0BAF\u0BA4\u0BC1 ');
+  text = text.replace(/\s*\u00F7\s*/g, isEnglish ? ' divided by ' : ' \u0BB5\u0B95\u0BC1\u0BA4\u0BCD\u0BA4\u0BB2\u0BCD ');
   // Units with slash (e.g. m/s, km/h, cm/s, மீ/வி)
   if (isEnglish) {
     text = text.replace(/\b(\d+)\s*m\/s\b/gi, ' $1 meters per second ')
@@ -11814,60 +11909,73 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   // 2. Tamil numeric suffixes with hyphen: e.g. "2-க்கு 2", "10-ஆம்", "1-இல்", "3-ஆவது", "28-வது" -> "$1 $2"
   text = text.replace(/(\d+)\s*[-−–—]\s*([\u0B80-\u0BFF]+)/g, '$1 $2');
 
-  // 3. Tamil words connected by hyphen: e.g. "வினா-விடை", "கல்வி-சமூகம்" -> "$1 $2"
-  text = text.replace(/([\u0B80-\u0BFF]+)\s*[-−–—]\s*([\u0B80-\u0BFF]+)/g, '$1 $2');
+  // 3. Tamil words connected by hyphen (lookahead handles 3+ words cleanly)
+  text = text.replace(/([\u0B80-\u0BFF]+)\s*[-\u2212\u2013\u2014]\s*(?=[\u0B80-\u0BFF]+)/g, '$1 ');
 
-  // 4. English hyphenated compound words: e.g. "step-by-step", "well-known", "short-sightedness", "four-chambered" -> "$1 $2"
-  text = text.replace(/([a-zA-Z]+)\s*[-−–—]\s*([a-zA-Z]+)/g, '$1 $2');
+  // 4. English hyphenated compound words (NO spaces around hyphen):
+  // Supports multi-hyphen words like "step-by-step", "Step-Step", "one-to-one", "x-axis", "5-mark", "24-hour"
+  text = text.replace(/(\d+(?:st|nd|rd|th)?)[-\u2212\u2013\u2014]([a-zA-Z]{2,})/gi, '$1 $2');
+  text = text.replace(/([a-zA-Z]{2,})[-\u2212\u2013\u2014](?=[a-zA-Z])/g, '$1 ');
+  text = text.replace(/([a-zA-Z])[-\u2212\u2013\u2014](?=[a-zA-Z]{2,})/g, '$1 ');
 
-  // 5. Title / phrase separator dashes: e.g. "Society - Key to Success - Conclusion" -> "Society, Key to Success, Conclusion"
-  text = text.replace(/\s+[-−–—]+\s+/g, ', ');
-
-  // 6. Year and Page Ranges: e.g. "1914-1918", "1-5", "1920-1940" -> "to" / "முதல் ... வரை"
-  if (isEnglish) {
-    text = text.replace(/(\b\d{4}|\b\d{1,3})\s*[-−–—]\s*(\b\d{4}|\b\d{1,3}\b)/g, '$1 to $2');
-  } else {
-    text = text.replace(/(\b\d{4}|\b\d{1,3})\s*[-−–—]\s*(\b\d{4}|\b\d{1,3}\b)/g, ' $1 முதல் $2 வரை ');
+  // 5. Title / phrase separator dashes (ONLY prose separators; NEVER touch math expressions like "18 - k", "36 - 4", "t 2 - t 1")
+  text = text.replace(/\s+[-\u2212\u2013\u2014]{2,}\s+/g, ', ');
+  text = text.replace(/\s+[\u2013\u2014]+\s+/g, ', ');
+  text = text.replace(/(\b(?!(?:sin|cos|tan|cot|sec|csc|cosec|log|mod|GCD|LCM|HCF|LHS|RHS|Side)\b)[a-zA-Z\u0B80-\u0BFF]{3,})\s+-\s+(?=(?!(?:sin|cos|tan|cot|sec|csc|cosec|log|mod|GCD|LCM|HCF|LHS|RHS)\b)[a-zA-Z\u0B80-\u0BFF]{3,})/g, '$1, ');
+  text = text.replace(/(\)|\b\d+)\s+-\s+(?=[A-Z][a-zA-Z]{2,}\b)/g, '$1, ');
+  if (!isMathSubject) {
+    text = text.replace(/(\)|\b\d+)\s+-\s+(?=[a-zA-Z\u0B80-\u0BFF]{2,})/g, '$1, ');
   }
 
-  // Ordered pairs BEFORE stripping minus (e.g. (2, 6), (-1, 1), (-2, 3))
-  text = text.replace(/\(\s*([-−]?\s*[a-zA-Z0-9\.]+)\s*,\s*([-−]?\s*[a-zA-Z0-9\.]+)\s*\)/g, (match, p1, p2) => {
+  // 6. Year and Page Ranges: e.g. "1914-1918", "1920-1940" -> "to" / "à®®à¯à®¤à®²à¯ ... à®µà®°à¯ˆ"
+  // Note: Numeric subtraction in Maths (e.g. "36 - 4", "1-4") must NEVER become a range!
+  if (isEnglish) {
+    text = text.replace(/\b(1[5-9]\d{2}|20\d{2})\s*[-\u2013\u2014]\s*(1[5-9]\d{2}|20\d{2})\b/g, '$1 to $2');
+    if (!isMathSubject) {
+      text = text.replace(/\b(\d{1,3})[-\u2013\u2014](\d{1,3})\b/g, (m, a, b) => Number(a) < Number(b) ? `${a} to ${b}` : m);
+    }
+  } else {
+    text = text.replace(/\b(1[5-9]\d{2}|20\d{2})\s*[-\u2013\u2014]\s*(1[5-9]\d{2}|20\d{2})\b/g, ' $1 \u0BAE\u0BC1\u0BA4\u0BB2\u0BCD $2 \u0BB5\u0BB0\u0BC8 ');
+    if (!isMathSubject) {
+      text = text.replace(/\b(\d{1,3})[-\u2013\u2014](\d{1,3})\b/g, (m, a, b) => Number(a) < Number(b) ? ` ${a} \u0BAE\u0BC1\u0BA4\u0BB2\u0BCD ${b} \u0BB5\u0BB0\u0BC8 ` : m);
+    }
+  }
+
+  // Ordered pairs BEFORE stripping minus (e.g. (2, 6), (-1, 1), (-2, 3)), skipping GCD(16, 24) / HCF / LCM
+  text = text.replace(/(?<!(?:GCD|HCF|LCM|gcd|hcf|lcm)\s*)\(\s*([-\u2212]?\s*[a-zA-Z0-9\.]+)\s*,\s*([-\u2212]?\s*[a-zA-Z0-9\.]+)\s*\)/g, (match, p1, p2) => {
     let clean1 = p1.trim();
     let clean2 = p2.trim();
-    if (clean1.startsWith('-') || clean1.startsWith('−')) {
-      clean1 = (isEnglish ? 'minus ' : 'மைனஸ் ') + clean1.replace(/^[-−]\s*/, '');
+    if (clean1.startsWith('-') || clean1.startsWith('\u2212')) {
+      clean1 = (isEnglish ? 'minus ' : '\u0BAE\u0BC8\u0BA9\u0BB8\u0BCD ') + clean1.replace(/^[-\u2212]\s*/, '');
     }
-    if (clean2.startsWith('-') || clean2.startsWith('−')) {
-      clean2 = (isEnglish ? 'minus ' : 'மைனஸ் ') + clean2.replace(/^[-−]\s*/, '');
+    if (clean2.startsWith('-') || clean2.startsWith('\u2212')) {
+      clean2 = (isEnglish ? 'minus ' : '\u0BAE\u0BC8\u0BA9\u0BB8\u0BCD ') + clean2.replace(/^[-\u2212]\s*/, '');
     }
-    return isEnglish ? ` ordered pair ${clean1} comma ${clean2} ` : ` வரிசைச் சோடி ${clean1} கமா ${clean2} `;
+    return isEnglish ? ` ordered pair ${clean1} comma ${clean2} ` : ` \u0BB5\u0BB0\u0BBF\u0B9A\u0BC8\u0B9A\u0BCD \u0B9A\u0BCB\u0B9F\u0BBF ${clean1} \u0B95\u0BAE\u0BBE ${clean2} `;
   });
 
   // 7. Mathematical minus / negative numbers:
-  // Negative numbers: e.g. -1, -5, -18, (-2), {-1, 1}, [-1], = -2, 0, -1
-  text = text.replace(/(^|[\s\(=+,\[{=])\s*[-−]\s*(\d+(?:\.\d+)?|[a-zA-Z])(?![0-9\u0B80-\u0BFF])/g, (match, prefix, val) => {
-    return prefix + (isEnglish ? ' minus ' : ' மைனஸ் ') + val + ' ';
+  // Negative numbers / single-letter variables: e.g. -1, -5, -18, (-2), {-1, 1}, [-1], = -2, 18 - k, 36 - 4
+  text = text.replace(/(^|[\s\(=+,\[{])\s*[-\u2212]\s*(\d+(?:\.\d+)?|[a-zA-Z](?![a-zA-Z]))(?![0-9\u0B80-\u0BFF])/g, (match, prefix, val) => {
+    return prefix + (isEnglish ? ' minus ' : ' \u0BAE\u0BC8\u0BA9\u0BB8\u0BCD ') + val + ' ';
   });
 
-  // Subtraction between numeric terms or algebraic variables: e.g. "67 - 18", "L - S", "(a - b)"
-  text = text.replace(/([a-zA-Z\d\)]+)\s*[-−]\s*([a-zA-Z\d\(]+)/g, isEnglish ? ' $1 minus $2 ' : ' $1 மைனஸ் $2 ');
+  // Subtraction between numeric terms or algebraic expressions (chained lookahead supports a - b - c)
+  text = text.replace(/([a-zA-Z\d\)\]]+)\s*[-\u2212]\s*(?=[a-zA-Z\d\(\[])/g, isEnglish ? '$1 minus ' : '$1 \u0BAE\u0BC8\u0BA9\u0BB8\u0BCD ');
 
   // 8. FINAL PASS: Strip ALL remaining stray hyphens, dashes, en-dashes, em-dashes completely!
   // This guarantees that SpeechSynthesis NEVER receives a bare "-" character that would be spoken as "minus"!
-  text = text.replace(/[-−–—]/g, ' ');
+  text = text.replace(/[-\u2212\u2013\u2014]/g, ' ');
 
   // Decimals (e.g. 0.576, 0.556, 36.67, 6.05)
-  // Pronounce each decimal digit individually so "0.576" is spoken as "0 point 5 7 6" / "பூஜ்ஜியம் புள்ளி 5 7 6"
+  // Pronounce each decimal digit individually so "0.576" is spoken as "0 point 5 7 6"
   text = text.replace(/(\d+)\.(\d+)/g, (match, intPart, decPart) => {
     const spacedDigits = decPart.split('').join(' ');
-    if (isEnglish) {
-      return `${intPart} point ${spacedDigits}`;
-    } else {
-      const spokenInt = (intPart === '0') ? 'பூஜ்ஜியம்' : intPart;
-      return `${spokenInt} புள்ளி ${spacedDigits}`;
-    }
+    const spokenInt = (intPart.length >= 6 && intPart.length <= 9)
+      ? indianNumberToWords(Number(intPart))
+      : ((!isEnglish && intPart === '0') ? '\u0BAA\u0BC2\u0B9C\u0BCD\u0B9C\u0BBF\u0BAF\u0BAE\u0BCD' : intPart);
+    return isEnglish ? `${spokenInt} point ${spacedDigits}` : `${spokenInt} \u0BAA\u0BC1\u0BB3\u0BCD\u0BB3\u0BBF ${spacedDigits}`;
   });
-
   // Multiplication symbol (×)
   text = text.replace(/×/g, isEnglish ? ' multiplied by ' : ' பெருக்கல் ');
 
@@ -12134,6 +12242,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       // USER REQUIREMENT:
       // Closing conclusion ONLY for 5M, 7M, 8M (& 2M Continuous Voice)
       // NOT for individual 1M, 2M, 3M questions to avoid repetitive fatigue!
+      const isMathSubject = (typeof currentSubject !== 'undefined' && currentSubject && currentSubject.id.startsWith('maths'));
       const isMajorQ = this.isMajorOutroQuestion(item);
 
       const hasIntro = this.hasQuestionInScript(item, formattedQ, formattedAns);
@@ -12154,7 +12263,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       const outroText = isEnglish ? englishClosing : tamilClosing;
 
       // Ensure closing comment is separated cleanly by a full stop and space
-      if (isMajorQ && !speechText.includes("வாழ்த்துகள்") && !speechText.includes("All the best") && !speechText.includes("Learn Easily")) {
+      if (isMajorQ && !isMathSubject && !speechText.includes("வாழ்த்துகள்") && !speechText.includes("All the best") && !speechText.includes("Learn Easily")) {
         speechText = `${speechText} ${outroText}`;
       }
       speechText = speechText.replace(/\.{2,}/g, '.').replace(/\s*\.\s*/g, '. ').trim();
@@ -13303,7 +13412,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
                 .replace(/&gt;/g, '>')
                 .replace(/&amp;/g, '&')
                 .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F900}-\u{1F9FF}\u{FE00}-\u{FE0F}]/gu, '')
-                .replace(/(\d+),(\d+)/g, '$1$2')
+                .replace(/(\d),(?=\d)/g, '$1')
                 .replace(/\s+/g, ' ')
                 .trim();
     },
@@ -15580,7 +15689,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261201_v163')
+        navigator.serviceWorker.register('./sw.js?v=20261202_v165')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 
@@ -19316,8 +19425,8 @@ Important:
     // 8. Markdown links [text](url) -> text
     text = text.replace(/\[([^\]]+)\]\([^)]+\)/g, ' $1 ');
 
-    // 9. Remove commas inside numbers (e.g. 1,000 -> 1000) so numbers are spoken smoothly
-    text = text.replace(/(\d+),(\d+)/g, '$1$2');
+    // 9. Remove ALL commas inside numbers (e.g. 1,000 -> 1000, 1,05,625 -> 105625) so numbers are spoken smoothly
+    text = text.replace(/(\d),(?=\d)/g, '$1');
 
     // 10. Intelligent Language Detection:
     const tamilChars = (text.match(/[\u0B80-\u0BFF]/g) || []).length;

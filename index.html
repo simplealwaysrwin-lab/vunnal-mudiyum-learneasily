@@ -167,7 +167,7 @@
 <script src="data_english_writing.js?v=20261116_v84"></script>
   <script src="data_maths_tm_u1.js?v=20261201_v154"></script>
 <script src="data_maths_tm_u2.js?v=20261201_v163"></script>
-<script src="data_maths_tm_u3.js?v=20261126_v135"></script>
+<script src="data_maths_tm_u3.js?v=20261202_v167"></script>
 <script src="data_maths_tm_u4.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u5.js?v=20261126_v139"></script>
 <script src="data_maths_tm_u6.js?v=20261126_v135"></script>
@@ -175,7 +175,7 @@
 <script src="data_maths_tm_u8.js?v=20261126_v135"></script>
   <script src="data_maths_em_u1.js?v=20261201_v154"></script>
 <script src="data_maths_em_u2.js?v=20261201_v163"></script>
-<script src="data_maths_em_u3.js?v=20261126_v137"></script>
+<script src="data_maths_em_u3.js?v=20261202_v167"></script>
 <script src="data_maths_em_u4.js?v=20261126_v135"></script>
 <script src="data_maths_em_u5.js?v=20261126_v139"></script>
 <script src="data_maths_em_u6.js?v=20261126_v135"></script>
@@ -13686,8 +13686,31 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
       const phoneticMath = (str) => this.phoneticMath(str, isEm);
 
-      let rawSteps = [];
+      const appendClosingBox = (targetSteps) => {
+        if (!targetSteps || targetSteps.length === 0) return;
+        const lastStep = targetSteps[targetSteps.length - 1];
+        const shortAppBox = isEm
+          ? '<div style="margin-top:10px; padding:10px; background:rgba(30,58,138,0.25); border:1px dashed #60a5fa; border-radius:8px; text-align:center;"><div style="color:#fde047; font-weight:800; font-size:13.5px;">\u2605 Best Wishes! Download \'Vunnal Mudiyum\' App \u2605</div></div>'
+          : '<div style="margin-top:10px; padding:10px; background:rgba(30,58,138,0.25); border:1px dashed #60a5fa; border-radius:8px; text-align:center;"><div style="color:#fde047; font-weight:800; font-size:13.5px;">\u2605 \u0BB5\u0BBE\u0BB4\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BB3\u0BCD! \'\u0B89\u0BA9\u0BCD\u0BA9\u0BBE\u0BB2\u0BCD \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD\' \u0B86\u0BAA\u0BCD \u0B9F\u0BB5\u0BC1\u0BA9\u0BCD\u0BB2\u0BCB\u0B9F\u0BC1 \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BC1 \u0BAA\u0BAF\u0BBF\u0BB2\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u2605</div></div>';
+        const shortAppVoice = isEm
+          ? " Congratulations! Download 'Vunnal Mudiyum' app and continue learning. All the best!"
+          : " \u0BB5\u0BBE\u0BB4\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BB3\u0BCD! '\u0B89\u0BA9\u0BCD\u0BA9\u0BBE\u0BB2\u0BCD \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD' \u0B86\u0BAA\u0BCD \u0B9F\u0BB5\u0BC1\u0BA9\u0BCD\u0BB2\u0BCB\u0B9F\u0BC1 \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BC1 \u0BA4\u0BCA\u0B9F\u0BB0\u0BCD\u0BA8\u0BCD\u0BA4\u0BC1 \u0BAA\u0BAF\u0BBF\u0BB2\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD. \u0B86\u0BB2\u0BCD \u0BA4\u0BBF \u0BAA\u0BC6\u0BB8\u0BCD\u0B9F\u0BCD!";
 
+        if (lastStep.chalkHtml && !lastStep.chalkHtml.includes('Vunnal Mudiyum') && !lastStep.chalkHtml.includes('\u0B89\u0BA9\u0BCD\u0BA9\u0BBE\u0BB2\u0BCD \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD')) {
+          lastStep.chalkHtml += shortAppBox;
+        }
+        if (lastStep.chalkHtmlEn && !lastStep.chalkHtmlEn.includes('Vunnal Mudiyum')) {
+          lastStep.chalkHtmlEn += shortAppBox;
+        }
+        if (lastStep.audioScriptTa && !lastStep.audioScriptTa.includes('\u0B89\u0BA9\u0BCD\u0BA9\u0BBE\u0BB2\u0BCD \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD') && !lastStep.audioScriptTa.includes('\u0BB5\u0BBE\u0BB4\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BB3\u0BCD')) {
+          lastStep.audioScriptTa += shortAppVoice;
+        }
+        if (lastStep.audioScriptEn && !lastStep.audioScriptEn.includes('Vunnal Mudiyum') && !lastStep.audioScriptEn.includes('Congratulations')) {
+          lastStep.audioScriptEn += shortAppVoice;
+        }
+      };
+
+      let rawSteps = [];
       // Strategy 0: Comparative Table Parsing (Differentiate Questions)
       if (rawAns.includes('<table')) {
         const tableMatches = rawAns.match(/<table[\s\S]*?<\/table>/gi);
@@ -13774,31 +13797,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               }
 
               if (tableSteps.length >= 2) {
-      if (steps.length > 0) {
-        const lastStep = steps[steps.length - 1];
-        const shortAppBox = isEm
-          ? '<div style="margin-top:10px; padding:10px; background:rgba(30,58,138,0.25); border:1px dashed #60a5fa; border-radius:8px; text-align:center;"><div style="color:#fde047; font-weight:800; font-size:13.5px;">★ Best Wishes! Download \'Vunnal Mudiyum\' App ★</div></div>'
-          : '<div style="margin-top:10px; padding:10px; background:rgba(30,58,138,0.25); border:1px dashed #60a5fa; border-radius:8px; text-align:center;"><div style="color:#fde047; font-weight:800; font-size:13.5px;">★ வாழ்த்துகள்! \'உன்னால் முடியும்\' ஆப் டவுன்லோட் செய்து பயிலுங்கள் ★</div></div>';
-        const shortAppVoice = isEm
-          ? " Congratulations! Download 'Vunnal Mudiyum' app and continue learning. All the best!"
-          : " வாழ்த்துகள்! 'உன்னால் முடியும்' ஆப் டவுன்லோட் செய்து தொடர்ந்து பயிலுங்கள். ஆல் தி பெஸ்ட்!";
-
-        if (lastStep.chalkHtml && !lastStep.chalkHtml.includes('Vunnal Mudiyum') && !lastStep.chalkHtml.includes('உன்னால் முடியும்')) {
-          lastStep.chalkHtml += shortAppBox;
-        }
-        if (lastStep.chalkHtmlEn && !lastStep.chalkHtmlEn.includes('Vunnal Mudiyum')) {
-          lastStep.chalkHtmlEn += shortAppBox;
-        }
-        if (lastStep.audioScriptTa && !lastStep.audioScriptTa.includes('உன்னால் முடியும்') && !lastStep.audioScriptTa.includes('வாழ்த்துகள்')) {
-          lastStep.audioScriptTa += shortAppVoice;
-        }
-        if (lastStep.audioScriptEn && !lastStep.audioScriptEn.includes('Vunnal Mudiyum') && !lastStep.audioScriptEn.includes('Congratulations')) {
-          lastStep.audioScriptEn += shortAppVoice;
-        }
-      }
-
-                const qSummary = cleanText(item.q).substring(0, 45);
-                return {
+                appendClosingBox(tableSteps);
+                const qSummary = cleanText(item.q).substring(0, 45);                return {
                   title: isEm ? `Blackboard: ${qSummary}...` : `\u0B95\u0BB0\u0BC1\u0BAE\u0BCD\u0BAA\u0BB2\u0B95\u0BC8 \u0BB5\u0BBF\u0BB3\u0B95\u0BCD\u0B95\u0BAE\u0BCD: ${qSummary}...`,
                   engTitle: `Blackboard: ${qSummary}...`,
                   steps: tableSteps
@@ -13924,8 +13924,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         };
       });
 
-      const qSummary = cleanText(item.q).substring(0, 45);
-      return {
+      appendClosingBox(steps);
+      const qSummary = cleanText(item.q).substring(0, 45);      return {
         title: isEm ? `Blackboard: ${qSummary}...` : `கரும்பலகை விளக்கம்: ${qSummary}...`,
         engTitle: `Blackboard: ${qSummary}...`,
         steps
@@ -15689,7 +15689,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261202_v165')
+        navigator.serviceWorker.register('./sw.js?v=20261202_v167')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

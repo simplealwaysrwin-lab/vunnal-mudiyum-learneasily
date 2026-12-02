@@ -4303,8 +4303,11 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
   <footer>
     <strong style="font-size:15px;">உன்னால் முடியும் (Vunnal Mudiyum)</strong> — 10th Standard Digital Guide & Question Bank<br>
     <div style="font-size:12px; margin-top:4px; color:var(--text-muted);">மாணவர்களின் வெற்றிக்குத் துணை நிற்கும் எளிய டிஜிட்டல் வழிகாட்டி.</div>
-    <div style="margin-top:10px; display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; font-size:13px; font-weight:700;">
+    <div style="margin-top:10px; display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; font-size:13px; font-weight:700;">
       <span>📧 தொடர்பு / Contact: <a href="mailto:simplealwaysrwin@gmail.com" style="color:var(--primary); text-decoration:none; font-weight:800;">simplealwaysrwin@gmail.com</a></span>
+      <button type="button" onclick="openPWAInstallModal(true)" style="background:#ecfdf5; border:1px solid #10b981; color:#065f46; border-radius:999px; padding:4px 12px; font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px;" title="QR குறியீடு மூலம் செயலியை நிறுவ / துண்டுப்பிரசுரத்திற்கு பதிவிறக்க">
+        📷 <span>QR மூலம் நிறுவுக / Pamphlet QR</span>
+      </button>
     </div>
   </footer>
 
@@ -4710,7 +4713,14 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
         <button class="modal-close-btn" onclick="closePWAInstallModal()" title="மூடுக (Close)">✕</button>
       </div>
 
-      <div class="modal-body" style="padding:20px; overflow-y:auto; max-height:calc(85vh - 70px);">
+      <div class="modal-body" id="pwaModalBody" style="padding:20px; overflow-y:auto; max-height:calc(85vh - 70px);">
+        <!-- QR Scan Arrival Banner (?install=1) -->
+        <div id="pwaQrArrivalNote" style="display:none; background:linear-gradient(135deg,#eff6ff,#dbeafe); border:1.5px solid #3b82f6; border-radius:12px; padding:12px 14px; margin-bottom:14px; text-align:center;">
+          <div style="font-size:14px; font-weight:800; color:#1e3a8a;">📲 QR குறியீடு மூலம் வரவேற்கிறோம்!</div>
+          <div style="font-size:12px; color:#1e40af; margin-top:3px; line-height:1.5;">
+            கீழே உள்ள <strong>"உடனடியாக போனில் நிறுவுக"</strong> பொத்தானை (அல்லது Chrome/Safari வழிகாட்டியை) பயன்படுத்தி உங்கள் மொபைலில் செயலியை நிறுவிக் கொள்ளுங்கள்.
+          </div>
+        </div>
         <!-- Standalone / Installed Notice -->
         <div id="pwaAlreadyInstalledCard" style="display:none; background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:14px; margin-bottom:16px; text-align:center;">
           <div style="font-size:28px; margin-bottom:4px;">✅</div>
@@ -4774,11 +4784,36 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
         </div>
 
         <!-- Advantages Card -->
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px; font-size:12px; color:#334155; line-height:1.5;">
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px; font-size:12px; color:#334155; line-height:1.5; margin-bottom:16px;">
           <strong style="color:#0f172a;">✨ செயலியாக நிறுவுவதன் நன்மைகள்:</strong><br>
           • 📶 100% இணையம் இல்லாமலும் (Offline) இயங்கும்.<br>
           • ⚡ 0.05 விநாடியில் மின்னல் வேகத்தில் திறக்கும்.<br>
           • 🛡️ விளம்பரங்கள் மற்றும் தேவையில்லாத இணைய திசைதிருப்பல்கள் இல்லை.
+        </div>
+
+        <!-- Additional Option: QR Code Install & Pamphlet Print Section -->
+        <div id="pwaQrInstallSection" style="background:linear-gradient(180deg,#f0fdf4 0%,#ffffff 100%); border:1.5px solid #10b981; border-radius:14px; padding:14px; text-align:center;">
+          <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:4px;">
+            📷 QR குறியீடு மூலம் நிறுவுக / துண்டுப்பிரசுரம் (Pamphlet QR)
+          </div>
+          <div style="font-size:11.5px; color:#047857; margin-bottom:10px; line-height:1.45;">
+            மாணவர்கள் தங்கள் போன் கேமராவில் இந்த QR-ஐ ஸ்கேன் செய்தால் செயலி நேரடியாகத் திறந்து நிறுவும் வழிகாட்டி காட்டும்.
+          </div>
+          <div id="pwaQrBox" style="display:inline-block; background:#ffffff; padding:10px; border-radius:12px; border:1px solid #d1fae5; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+            <!-- Offline SVG QR rendered here -->
+          </div>
+          <div id="pwaQrUrlLabel" style="font-size:10.5px; color:#475569; word-break:break-all; margin:8px 0 10px 0; font-family:monospace;"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+            <button type="button" onclick="downloadPamphletQR('poster')" style="background:#059669; color:#fff; border:none; border-radius:8px; padding:8px 12px; font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+              🖨️ துண்டுப்பிரசுர QR (Poster PNG)
+            </button>
+            <button type="button" onclick="downloadPamphletQR('raw')" style="background:#ecfdf5; color:#065f46; border:1px solid #10b981; border-radius:8px; padding:8px 12px; font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+              📐 QR மட்டும் (Plain PNG)
+            </button>
+            <button type="button" id="pwaCopyQrBtn" onclick="copyInstallQrLink()" style="background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; border-radius:8px; padding:8px 12px; font-size:12px; font-weight:700; cursor:pointer;">
+              🔗 இணைப்பு நகல்
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -7055,6 +7090,9 @@ function resumeLastVisitedLesson() {
         <div style="display:flex; align-items:center; gap:6px;">
           <button type="button" onclick="triggerPWAInstall()" style="background:#059669; color:#fff; border:none; font-weight:800; padding:5px 12px; font-size:11.5px; border-radius:6px; cursor:pointer;">
             நிறுவுக
+          </button>
+          <button type="button" onclick="openPWAInstallModal(true)" title="QR குறியீடு மூலம் நிறுவுக (Install via QR)" style="background:#ffffff; color:#065f46; border:1px solid #10b981; font-weight:800; padding:5px 9px; font-size:11.5px; border-radius:6px; cursor:pointer;">
+            📷 QR
           </button>
           <button type="button" onclick="dismissPwaBanner(event)" title="Close" style="background:none; border:none; color:#047857; font-size:18px; font-weight:800; cursor:pointer; padding:2px 6px; line-height:1;">
             &times;
@@ -15689,7 +15727,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261202_v167')
+        navigator.serviceWorker.register('./sw.js?v=20261202_v168')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 
@@ -15933,19 +15971,367 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     }
   }
 
-  window.openPWAInstallModal = function() {
+  window.openPWAInstallModal = function(scrollToQr) {
     updatePWAInstallUI();
+    renderInstallQR();
     const modal = document.getElementById('pwaInstallModal');
     if (modal) modal.classList.add('open');
+    if (scrollToQr) {
+      setTimeout(function() {
+        const sec = document.getElementById('pwaQrInstallSection');
+        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+    }
   };
 
   window.closePWAInstallModal = function() {
     const modal = document.getElementById('pwaInstallModal');
     if (modal) modal.classList.remove('open');
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('install') && window.history && window.history.replaceState) {
+        params.delete('install');
+        const qs = params.toString();
+        window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      }
+    } catch (e) {}
   };
 
-  // Run initial PWA status check
-  setTimeout(updatePWAInstallUI, 100);
+  function getAppInstallUrl() {
+    const FALLBACK = 'https://vunnalmudiyum.dharsanganesh90.workers.dev/?install=1';
+    try {
+      const proto = window.location.protocol;
+      const host = window.location.hostname;
+      if ((proto === 'https:' || proto === 'http:') && host && host !== 'localhost' && host !== '127.0.0.1') {
+        const base = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '/');
+        return base + '?install=1';
+      }
+    } catch (e) {}
+    return FALLBACK;
+  }
+
+  // Self-contained Offline ISO/IEC 18004 QR Code Matrix Encoder (Byte Mode, EC Level M, v1-v10)
+  function encodeOfflineQRMatrix(text) {
+    const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x; LOG[x] = i; x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+    function rsComputeEC(data, ecCount) {
+      let poly = [1];
+      for (let i = 0; i < ecCount; i++) {
+        const next = new Array(poly.length + 1).fill(0), factor = EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], factor);
+        }
+        poly = next;
+      }
+      const msg = data.slice();
+      for (let i = 0; i < ecCount; i++) msg.push(0);
+      for (let i = 0; i < data.length; i++) {
+        const coef = msg[i];
+        if (coef !== 0) for (let j = 0; j < poly.length; j++) msg[i + j] ^= gfMul(poly[j], coef);
+      }
+      return msg.slice(data.length);
+    }
+    const SPECS_M = {
+      1: [16, 10, 1, 16, 0, 0, []],
+      2: [28, 16, 1, 28, 0, 0, [6, 18]],
+      3: [44, 26, 1, 44, 0, 0, [6, 22]],
+      4: [64, 18, 2, 32, 0, 0, [6, 26]],
+      5: [86, 24, 2, 43, 0, 0, [6, 30]],
+      6: [108, 16, 4, 27, 0, 0, [6, 34]],
+      7: [124, 18, 4, 31, 0, 0, [6, 22, 38]],
+      8: [154, 22, 2, 38, 2, 39, [6, 24, 42]],
+      9: [182, 22, 3, 36, 2, 37, [6, 26, 46]],
+      10: [216, 26, 4, 43, 1, 44, [6, 28, 50]]
+    };
+    const bytes = [];
+    if (typeof TextEncoder !== 'undefined') {
+      const arr = new TextEncoder().encode(text);
+      for (let i = 0; i < arr.length; i++) bytes.push(arr[i]);
+    } else {
+      for (let i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i) & 0xff);
+    }
+    let ver = 1;
+    while (ver <= 10) {
+      const cap = SPECS_M[ver][0], lenBits = ver <= 9 ? 8 : 16;
+      if (Math.ceil((4 + lenBits + bytes.length * 8) / 8) <= cap) break;
+      ver++;
+    }
+    if (ver > 10) ver = 10;
+    const [totalDataCW, ecPerBlock, g1B, g1D, g2B, g2D, align] = SPECS_M[ver];
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(4, 4);
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    const totalBits = totalDataCW * 8;
+    for (let i = 0; i < 4 && bits.length < totalBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const dataCW = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataCW.push(b);
+    }
+    const pad = [0xec, 0x11]; let p = 0;
+    while (dataCW.length < totalDataCW) dataCW.push(pad[p++ % 2]);
+    const dBlocks = [], eBlocks = []; let off = 0;
+    for (let b = 0; b < g1B; b++) { const blk = dataCW.slice(off, off + g1D); off += g1D; dBlocks.push(blk); eBlocks.push(rsComputeEC(blk, ecPerBlock)); }
+    for (let b = 0; b < g2B; b++) { const blk = dataCW.slice(off, off + g2D); off += g2D; dBlocks.push(blk); eBlocks.push(rsComputeEC(blk, ecPerBlock)); }
+    const finalCW = [], maxD = Math.max(g1D, g2D);
+    for (let i = 0; i < maxD; i++) for (let b = 0; b < dBlocks.length; b++) if (i < dBlocks[b].length) finalCW.push(dBlocks[b][i]);
+    for (let i = 0; i < ecPerBlock; i++) for (let b = 0; b < eBlocks.length; b++) if (i < eBlocks[b].length) finalCW.push(eBlocks[b][i]);
+    const stream = [];
+    for (let c = 0; c < finalCW.length; c++) for (let i = 7; i >= 0; i--) stream.push((finalCW[c] >> i) & 1);
+    const size = ver * 4 + 17;
+    const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    const setMod = (r, c, val, fn = true) => { grid[r][c] = val ? 1 : 0; if (fn) isFunc[r][c] = 1; };
+    const placeFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+        const r = r0 + dr, c = c0 + dc;
+        if (r < 0 || r >= size || c < 0 || c >= size) continue;
+        const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+        const dark = inBox && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+        setMod(r, c, dark ? 1 : 0, true);
+      }
+    };
+    placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+    for (let ri = 0; ri < align.length; ri++) for (let ci = 0; ci < align.length; ci++) {
+      const r = align[ri], c = align[ci];
+      if ((r < 9 && c < 9) || (r < 9 && c > size - 9) || (r > size - 9 && c < 9)) continue;
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setMod(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0, true);
+    }
+    for (let i = 8; i < size - 8; i++) {
+      if (!isFunc[6][i]) setMod(6, i, (i % 2 === 0) ? 1 : 0, true);
+      if (!isFunc[i][6]) setMod(i, 6, (i % 2 === 0) ? 1 : 0, true);
+    }
+    setMod(4 * ver + 9, 8, 1, true);
+    for (let i = 0; i < 9; i++) { if (!isFunc[8][i]) setMod(8, i, 0, true); if (!isFunc[i][8]) setMod(i, 8, 0, true); }
+    for (let i = 0; i < 8; i++) { if (!isFunc[8][size - 1 - i]) setMod(8, size - 1 - i, 0, true); if (!isFunc[size - 1 - i][8]) setMod(size - 1 - i, 8, 0, true); }
+    if (ver >= 7) {
+      let rem = ver; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+      const vBits = (ver << 12) | rem;
+      for (let i = 0; i < 18; i++) { const bit = (vBits >> i) & 1, a = Math.floor(i / 3), b = size - 11 + (i % 3); setMod(a, b, bit, true); setMod(b, a, bit, true); }
+    }
+    let bitIdx = 0, upward = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let s = 0; s < size; s++) {
+        const r = upward ? (size - 1 - s) : s;
+        for (let k = 0; k < 2; k++) {
+          const c = right - k;
+          if (!isFunc[r][c]) grid[r][c] = bitIdx < stream.length ? stream[bitIdx++] : 0;
+        }
+      }
+      upward = !upward;
+    }
+    const applyMask = (maskId) => {
+      const m = grid.map(row => row.slice());
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+        if (isFunc[r][c]) continue;
+        let inv = false;
+        if (maskId === 0) inv = (r + c) % 2 === 0;
+        else if (maskId === 1) inv = r % 2 === 0;
+        else if (maskId === 2) inv = c % 3 === 0;
+        else if (maskId === 3) inv = (r + c) % 3 === 0;
+        else if (maskId === 4) inv = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+        else if (maskId === 5) inv = ((r * c) % 2 + (r * c) % 3) === 0;
+        else if (maskId === 6) inv = (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+        else if (maskId === 7) inv = (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+        if (inv) m[r][c] ^= 1;
+      }
+      const data5 = (0b00 << 3) | maskId;
+      let rem = data5; for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const fmt = ((data5 << 10) | rem) ^ 0x5412;
+      for (let i = 0; i <= 5; i++) m[8][i] = (fmt >> (14 - i)) & 1;
+      m[8][7] = (fmt >> 8) & 1; m[8][8] = (fmt >> 7) & 1; m[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i <= 14; i++) m[14 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) m[8][size - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i < 7; i++) m[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+      return m;
+    };
+    const penalty = (m) => {
+      let score = 0, darkCount = 0;
+      for (let r = 0; r < size; r++) {
+        let runR = 1, runC = 1;
+        for (let c = 1; c < size; c++) {
+          if (m[r][c] === m[r][c - 1]) { runR++; if (runR === 5) score += 3; else if (runR > 5) score++; } else runR = 1;
+          if (m[c][r] === m[c - 1][r]) { runC++; if (runC === 5) score += 3; else if (runC > 5) score++; } else runC = 1;
+        }
+      }
+      for (let r = 0; r < size - 1; r++) for (let c = 0; c < size - 1; c++) {
+        const v = m[r][c]; if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
+      }
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+        if (m[r][c]) darkCount++;
+        if (c <= size - 11) {
+          if ((m[r][c]===1 && !m[r][c+1] && m[r][c+2] && m[r][c+3] && m[r][c+4] && !m[r][c+5] && m[r][c+6] && !m[r][c+7] && !m[r][c+8] && !m[r][c+9] && !m[r][c+10]) ||
+              (!m[r][c] && !m[r][c+1] && !m[r][c+2] && !m[r][c+3] && m[r][c+4] && !m[r][c+5] && m[r][c+6] && m[r][c+7] && m[r][c+8] && !m[r][c+9] && m[r][c+10]===1)) score += 40;
+        }
+        if (r <= size - 11) {
+          if ((m[r][c]===1 && !m[r+1][c] && m[r+2][c] && m[r+3][c] && m[r+4][c] && !m[r+5][c] && m[r+6][c] && !m[r+7][c] && !m[r+8][c] && !m[r+9][c] && !m[r+10][c]) ||
+              (!m[r][c] && !m[r+1][c] && !m[r+2][c] && !m[r+3][c] && m[r+4][c] && !m[r+5][c] && m[r+6][c] && m[r+7][c] && m[r+8][c] && !m[r+9][c] && m[r+10][c]===1)) score += 40;
+        }
+      }
+      score += Math.floor(Math.abs((darkCount * 100) / (size * size) - 50) / 5) * 10;
+      return score;
+    };
+    let bestMat = null, bestScore = Infinity;
+    for (let id = 0; id < 8; id++) {
+      const m = applyMask(id), sc = penalty(m);
+      if (sc < bestScore) { bestScore = sc; bestMat = m; }
+    }
+    return { size, matrix: bestMat };
+  }
+  window.encodeOfflineQRMatrix = encodeOfflineQRMatrix;
+
+  window.renderInstallQR = function() {
+    const box = document.getElementById('pwaQrBox');
+    const urlLabel = document.getElementById('pwaQrUrlLabel');
+    if (!box) return;
+    const url = getAppInstallUrl();
+    if (urlLabel) urlLabel.textContent = url;
+    try {
+      const qr = encodeOfflineQRMatrix(url);
+      let rects = '';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.matrix[r][c]) rects += '<rect x="' + (c + 4) + '" y="' + (r + 4) + '" width="1" height="1"/>';
+        }
+      }
+      const vb = qr.size + 8;
+      box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + ' ' + vb + '" width="176" height="176" shape-rendering="crispEdges" aria-label="QR Code to Install Vunnal Mudiyum"><rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/><g fill="#0f172a">' + rects + '</g></svg>';
+    } catch (e) {
+      box.innerHTML = '<div style="font-size:12px;color:#b91c1c;">QR render error</div>';
+    }
+  };
+
+  window.downloadPamphletQR = function(mode) {
+    const url = getAppInstallUrl();
+    const qr = encodeOfflineQRMatrix(url);
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (mode === 'raw') {
+      const scale = 24;
+      const totalMod = qr.size + 8;
+      canvas.width = totalMod * scale;
+      canvas.height = totalMod * scale;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#000000';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.matrix[r][c]) ctx.fillRect((c + 4) * scale, (r + 4) * scale, scale, scale);
+        }
+      }
+    } else {
+      canvas.width = 1200;
+      canvas.height = 1540;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 1200, 1540);
+      // Border frame
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(24, 24, 1152, 1492);
+      // Header bar
+      const grad = ctx.createLinearGradient(24, 24, 1176, 250);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(24, 24, 1152, 230);
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 58px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('உன்னால் முடியும் (Vunnal Mudiyum)', 600, 118);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 34px "Segoe UI", sans-serif';
+      ctx.fillText('10th Standard Free Digital Guide App', 600, 185);
+      ctx.font = '26px "Segoe UI", sans-serif';
+      ctx.fillStyle = '#86efac';
+      ctx.fillText('Tamil & English Medium • Samacheer Syllabus', 600, 228);
+
+      // Draw crisp QR centered
+      const qrBoxSize = 820;
+      const totalMod = qr.size + 8;
+      const modPx = Math.floor(qrBoxSize / totalMod);
+      const actualSize = totalMod * modPx;
+      const startX = Math.floor((1200 - actualSize) / 2);
+      const startY = 305;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(startX, startY, actualSize, actualSize);
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.matrix[r][c]) ctx.fillRect(startX + (c + 4) * modPx, startY + (r + 4) * modPx, modPx, modPx);
+        }
+      }
+
+      // Scan prompt box
+      ctx.fillStyle = '#ecfdf5';
+      ctx.fillRect(90, 1160, 1020, 145);
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(90, 1160, 1020, 145);
+      ctx.fillStyle = '#065f46';
+      ctx.font = 'bold 36px "Segoe UI", sans-serif';
+      ctx.fillText('📲 Scan QR Code to Install on Your Phone!', 600, 1220);
+      ctx.font = 'bold 28px "Segoe UI", sans-serif';
+      ctx.fillStyle = '#047857';
+      ctx.fillText('கேமராவில் ஸ்கேன் செய்து போனில் நிறுவுங்கள் (No Play Store Needed)', 600, 1272);
+
+      // Feature highlights & URL footer
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 26px "Segoe UI", sans-serif';
+      ctx.fillText('📶 100% Offline  •  🎧 Voice Answers  •  🎨 Blackboard  •  📝 Mock Tests', 600, 1378);
+      ctx.fillStyle = '#475569';
+      ctx.font = '24px monospace';
+      ctx.fillText(url.replace(/^https?:\/\//, ''), 600, 1445);
+    }
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = mode === 'raw' ? 'Vunnal_Mudiyum_QR_Only.png' : 'Vunnal_Mudiyum_Pamphlet_QR.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  window.copyInstallQrLink = function() {
+    const url = getAppInstallUrl();
+    const btn = document.getElementById('pwaCopyQrBtn');
+    const done = () => {
+      if (btn) {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '✅ நகலெடுக்கப்பட்டது!';
+        setTimeout(() => { btn.innerHTML = orig; }, 1800);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(() => {
+        window.prompt('Copy Install Link:', url);
+      });
+    } else {
+      window.prompt('Copy Install Link:', url);
+    }
+  };
+
+  // Run initial PWA status check & handle ?install=1 from Pamphlet QR scan
+  setTimeout(function() {
+    updatePWAInstallUI();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('install') && !isRunningStandalone()) {
+        const note = document.getElementById('pwaQrArrivalNote');
+        if (note) note.style.display = 'block';
+        openPWAInstallModal(false);
+      }
+    } catch (e) {}
+  }, 650);
 
   // =========================================================================
   // COMPETITION MANUAL & MOCK TEST ENGINE

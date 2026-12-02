@@ -236,6 +236,432 @@ const SOCIAL_EM_UNIT_18_DATA = {
           ansTamil: "1. வீடு தேடி வரும் சேவை: ஏற்று இறக்கும் செலவைக் குறைக்கிறது. 2. கடின நிலப்பரப்பிலும் சாலை அமைக்கலாம்: மலைப்பகுதிகளில் இரயில் விட சாலை எளிது. 3. குறைந்த செலவு: இரயில் பாதையை விட சாலை அமைக்க குறைந்த மூலதனம் போதும். 4. குறுகிய தூரப் போக்குவரத்து: பால், பழங்கள், காய்கறிகள் போன்ற அழுகும் பொருட்களுக்கு விரைவானது. 5. இணைப்பு சேவை: கிராமங்களை இரயில் மற்றும் விமான நிலையங்களுடன் இணைக்கிறது."
         }
       ]
+    },
+    {
+      id: "sec_soc_em_18_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "Geography Unit 5: India - Population, Transport, Communication and Trade - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_18_extra_1m_1",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is population density measured in?",
+          ans: `<div style="line-height:1.8;"><b>Persons per square kilometre</b>.</div>`,
+          explanation: "Persons per square kilometre.",
+          audioScript: "Question: What is population density measured in? Answer: Persons per square kilometre."
+        },
+        {
+          id: "soc_em_18_extra_1m_2",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Which is the fastest means of transport?",
+          ans: `<div style="line-height:1.8;"><b>Airways</b>.</div>`,
+          explanation: "Airways.",
+          audioScript: "Question: Which is the fastest means of transport? Answer: Airways."
+        },
+        {
+          id: "soc_em_18_extra_1m_3",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is buying goods from other countries called?",
+          ans: `<div style="line-height:1.8;"><b>Import</b>.</div>`,
+          explanation: "Import.",
+          audioScript: "Question: What is buying goods from other countries called? Answer: Import."
+        },
+        {
+          id: "soc_em_18_extra_1m_4",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is selling goods to other countries called?",
+          ans: `<div style="line-height:1.8;"><b>Export</b>.</div>`,
+          explanation: "Export.",
+          audioScript: "Question: What is selling goods to other countries called? Answer: Export."
+        },
+        {
+          id: "soc_em_18_extra_1m_5",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Give one example of mass communication.",
+          ans: `<div style="line-height:1.8;"><b>Television</b>.</div>`,
+          explanation: "Television.",
+          audioScript: "Question: Give one example of mass communication. Answer: Television."
+        },
+        {
+          id: "soc_em_18_extra_1m_6",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the movement of people called?",
+          ans: `<div style="line-height:1.8;"><b>Migration</b>.</div>`,
+          explanation: "Migration.",
+          audioScript: "Question: What is the movement of people called? Answer: Migration."
+        },
+        {
+          id: "soc_em_18_extra_2m_1",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is population density?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Population density is the number of people living in one square kilometre.<br>
+            <b>2.</b> It helps us understand how crowded a place is.<br>
+            <b>3.</b> It is calculated by dividing the total population by the total area.
+          </div>`,
+          ansTamil: "ஒரு சதுர கிலோமீட்டரில் வாழும் மக்களின் எண்ணிக்கை மக்கள் தொகை அடர்த்தி ஆகும்."
+        },
+        {
+          id: "soc_em_18_extra_2m_2",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is population growth?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Population growth means an increase in the number of people living in a country.<br>
+            <b>2.</b> It depends on birth rate, death rate and migration.
+          </div>`,
+          ansTamil: "ஒரு நாட்டில் மக்களின் எண்ணிக்கை அதிகரிப்பது மக்கள் தொகை வளர்ச்சி ஆகும்; இது பிறப்பு, இறப்பு மற்றும் குடிபெயர்வைச் சார்ந்தது."
+        },
+        {
+          id: "soc_em_18_extra_2m_3",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is migration?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Migration means the movement of people from one place to another.<br>
+            <b>2.</b> People migrate for jobs, education, marriage and better living conditions.
+          </div>`,
+          ansTamil: "வேலை, கல்வி, திருமணம் மற்றும் சிறந்த வாழ்க்கை வசதிகளுக்காக மக்கள் ஓரிடத்திலிருந்து மற்றொரு இடத்திற்குச் செல்வது குடிபெயர்தல் ஆகும்."
+        },
+        {
+          id: "soc_em_18_extra_2m_4",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is urbanisation?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Urbanisation means the growth of towns and cities.<br>
+            <b>2.</b> It happens when people move from villages to towns and cities.<br>
+            <b>3.</b> Industries and employment opportunities encourage urbanisation.
+          </div>`,
+          ansTamil: "மக்கள் கிராமங்களிலிருந்து நகரங்களுக்குக் குடிபெயர்வதால் நகரங்கள் வளர்ச்சியடைவது நகரமயமாதல் ஆகும்."
+        },
+        {
+          id: "soc_em_18_extra_2m_5",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the importance of road transport?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Road transport connects villages, towns and cities.<br>
+            <b>2.</b> It helps transport people and goods.<br>
+            <b>3.</b> It is useful for short-distance travel.
+          </div>`,
+          ansTamil: "சாலைப் போக்குவரத்து கிராமம் மற்றும் நகரங்களை இணைத்து, குறுகிய தூரப் பயணத்திற்கும் சரக்குப் போக்குவரத்திற்கும் உதவுகிறது."
+        },
+        {
+          id: "soc_em_18_extra_2m_6",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the importance of rail transport in India?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Railways carry a large number of passengers.<br>
+            <b>2.</b> They transport goods over long distances.<br>
+            <b>3.</b> They connect important cities and industrial areas.
+          </div>`,
+          ansTamil: "ரயில் போக்குவரத்து அதிக பயணிகளையும் பொருட்களையும் நீண்ட தொலைவிற்குக் கொண்டு சென்று நகரங்களை இணைக்கிறது."
+        },
+        {
+          id: "soc_em_18_extra_2m_7",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is mass communication?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Mass communication means sharing information with a large number of people.<br>
+            <b>2.</b> Newspapers, radio, television and the internet are examples.<br>
+            <b>3.</b> It helps people know about current events.
+          </div>`,
+          ansTamil: "செய்தித்தாள், வானொலி, தொலைக்காட்சி மற்றும் இணையம் மூலம் ஒரே நேரத்தில் பலருக்குத் தகவல்களைத் தருவது மக்கள் தகவல் தொடர்பு ஆகும்."
+        },
+        {
+          id: "soc_em_18_extra_2m_8",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Differentiate between imports and exports.",
+          ans: `<div style="line-height:1.8;">
+            <b>• Imports:</b> Buying goods and services from other countries.<br>
+            <b>• Exports:</b> Selling goods and services to other countries.
+          </div>`,
+          ansTamil: "இறக்குமதி: பிற நாடுகளிலிருந்து பொருட்கள் வாங்குவது. ஏற்றுமதி: பிற நாடுகளுக்குப் பொருட்கள் விற்பது."
+        },
+        {
+          id: "soc_em_18_extra_2m_9",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is international trade?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> International trade means the exchange of goods and services between countries.<br>
+            <b>2.</b> It includes imports and exports.<br>
+            <b>3.</b> It helps countries develop their economies.
+          </div>`,
+          ansTamil: "நாடுகளுக்கிடையே நடைபெறும் இறக்குமதி மற்றும் ஏற்றுமதி பரிமாற்றமே பன்னாட்டு வாணிபம் ஆகும்."
+        },
+        {
+          id: "soc_em_18_extra_2m_10",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the importance of air transport?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Air transport is the fastest means of transport.<br>
+            <b>2.</b> It connects distant places quickly.<br>
+            <b>3.</b> It is useful for international travel and transporting valuable goods.
+          </div>`,
+          ansTamil: "வான்வழிப் போக்குவரத்து மிக வேகமானது; தொலைதூரப் பயணத்திற்கும் பன்னாட்டுப் போக்குவரத்திற்கும் உதவுகிறது."
+        },
+        {
+          id: "soc_em_18_extra_5m_1",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the factors influencing the distribution of population in India.",
+          ans: `<div style="line-height:1.8;">
+            The distribution of population is influenced by the following factors:<br><br>
+            <b>1. Climate:</b> People prefer areas with a comfortable climate.<br>
+            <b>2. Water:</b> Areas with sufficient water attract more people.<br>
+            <b>3. Landforms:</b> Plains are more suitable for human settlement than mountains.<br>
+            <b>4. Industries:</b> Industrial areas provide employment opportunities.<br>
+            <b>5. Transport:</b> Places with good transport facilities attract people.<br>
+            <b>6. Education and health:</b> Areas with better schools and hospitals attract more people.
+          </div>`,
+          ansTamil: "காலநிலை, நீர்வளம், நில அமைப்பு, தொழில்கள், போக்குவரத்து மற்றும் கல்வி-மருத்துவ வசதிகள் மக்கள் தொகைப் பரவலைத் தீர்மானிக்கின்றன."
+        },
+        {
+          id: "soc_em_18_extra_5m_2",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the problems caused by rapid population growth.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> It increases pressure on natural resources.<br>
+            <b>2.</b> It creates unemployment problems.<br>
+            <b>3.</b> It increases the demand for food and water.<br>
+            <b>4.</b> It causes a shortage of houses.<br>
+            <b>5.</b> It increases pressure on schools and hospitals.<br>
+            <b>6.</b> It may lead to environmental pollution.
+          </div>`,
+          ansTamil: "இயற்கை வள நெருக்கடி, வேலைவாய்ப்பின்மை, உணவு-குடிநீர் பற்றாக்குறை, வீட்டுத் தேவை, சுற்றுச்சூழல் மாசுபாடு."
+        },
+        {
+          id: "soc_em_18_extra_5m_3",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of transport in India's economic development.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Transport connects villages, towns and cities.<br>
+            <b>2.</b> It helps farmers carry agricultural products to markets.<br>
+            <b>3.</b> It supports the growth of industries.<br>
+            <b>4.</b> It helps people travel for education and employment.<br>
+            <b>5.</b> It promotes internal and international trade.<br>
+            <b>6.</b> It encourages tourism and economic development.
+          </div>`,
+          ansTamil: "கிராமம்-நகரம் இணைப்பு, விவசாயப் பொருள் சந்தைப்படுத்தல், தொழில் வளர்ச்சி, கல்வி-வேலை பயணம், வாணிபம் மற்றும் சுற்றுலா வளர்ச்சி."
+        },
+        {
+          id: "soc_em_18_extra_5m_4",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the different types of transport in India.",
+          ans: `<div style="line-height:1.8;">
+            India has four major types of transport:<br><br>
+            <b>1. Roadways:</b> They connect villages, towns and cities.<br>
+            <b>2. Railways:</b> They carry passengers and goods over long distances.<br>
+            <b>3. Waterways:</b> They are useful for transporting heavy goods at a lower cost.<br>
+            <b>4. Airways:</b> They provide the fastest transport for passengers and goods.<br><br>
+            All these transport systems help the development of the country.
+          </div>`,
+          ansTamil: "சாலைப் போக்குவரத்து, ரயில் போக்குவரத்து, நீர்வழிப் போக்குவரத்து மற்றும் வான்வழிப் போக்குவரத்து."
+        },
+        {
+          id: "soc_em_18_extra_5m_5",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of communication in India.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Communication helps people exchange information.<br>
+            <b>2.</b> It connects people living in different places.<br>
+            <b>3.</b> It supports education and business activities.<br>
+            <b>4.</b> It helps farmers get information about weather and markets.<br>
+            <b>5.</b> It helps the government share important announcements.<br>
+            <b>6.</b> It promotes national integration.
+          </div>`,
+          ansTamil: "தகவல் பரிமாற்றம், மக்கள் இணைப்பு, கல்வி மற்றும் வணிக வளர்ச்சி, விவசாய வானிலை தகவல், அரசு அறிவிப்புகள் மற்றும் தேசிய ஒருமைப்பாடு."
+        },
+        {
+          id: "soc_em_18_extra_5m_6",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of international trade for India.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> International trade helps India sell its products to other countries.<br>
+            <b>2.</b> It provides foreign exchange earnings.<br>
+            <b>3.</b> It supports the growth of industries.<br>
+            <b>4.</b> It creates employment opportunities.<br>
+            <b>5.</b> It helps India obtain goods that are not easily available domestically.<br>
+            <b>6.</b> It improves economic relations with other countries.
+          </div>`,
+          ansTamil: "பொருட்கள் விற்பனை, அந்நியச் செலாவணி, தொழில் வளர்ச்சி, வேலைவாய்ப்பு, கிடைக்காத பொருட்களைப் பெறுதல் மற்றும் பொருளாதார உறவு மேம்பாடு."
+        },
+        {
+          id: "soc_em_18_extra_5m_7",
+          subSectionId: "sec_soc_em_18_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Differentiate between personal communication and mass communication.",
+          ans: `<div style="line-height:1.7;">
+            <div class="chalk-table-responsive">
+              <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+                <thead>
+                  <tr style="background:#0284c7; color:#fff;">
+                    <th style="padding:6px; border:1px solid #cbd5e1;">Personal Communication</th>
+                    <th style="padding:6px; border:1px solid #cbd5e1;">Mass Communication</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">It takes place between individuals.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">It reaches a large number of people.</td>
+                  </tr>
+                  <tr style="background:#f8fafc;">
+                    <td style="padding:6px; border:1px solid #cbd5e1;">It is usually meant for a limited number of people.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">It is meant for the general public.</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">It may be two-way communication.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">It may be one-way or interactive.</td>
+                  </tr>
+                  <tr style="background:#f8fafc;">
+                    <td style="padding:6px; border:1px solid #cbd5e1;">It is often used for personal matters.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">It is used to share public information.</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Example: Telephone call.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Example: Television and newspapers.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>`,
+          ansTamil: "தனிநபர் தகவல் தொடர்பு தனிநபர்களுக்கிடையே நடைபெறும் (எ.கா: தொலைபேசி); மக்கள் தகவல் தொடர்பு பொதுமக்களைச் சென்றடையும் (எ.கா: தொலைக்காட்சி, செய்தித்தாள்)."
+        }
+      ]
     }
   ]
 };

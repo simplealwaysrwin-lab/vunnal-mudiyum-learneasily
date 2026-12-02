@@ -163,6 +163,265 @@ const SOCIAL_EM_UNIT_16_DATA = {
           ansTamil: "அரசின் பணிகள்: பாதுகாப்பு, நீதி நிர்வாகம், உள்கட்டமைப்பு, சமூக நலம்; வரிகள் நாட்டின் வளர்ச்சிக்கு முதன்மை வருவாயாகும்."
         }
       ]
+    },
+    {
+      id: "sec_soc_em_16_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "Economics Unit 4: Government and Taxes - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_16_extra_1m_1",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "When was GST introduced in India?",
+          ans: `<div style="line-height:1.8;"><b>1 July 2017</b>.</div>`,
+          explanation: "1 July 2017.",
+          audioScript: "Question: When was GST introduced in India? Answer: 1 July 2017."
+        },
+        {
+          id: "soc_em_16_extra_1m_2",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Give one example of direct tax.",
+          ans: `<div style="line-height:1.8;"><b>Income tax</b>.</div>`,
+          explanation: "Income tax.",
+          audioScript: "Question: Give one example of direct tax. Answer: Income tax."
+        },
+        {
+          id: "soc_em_16_extra_1m_3",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Give one example of indirect tax.",
+          ans: `<div style="line-height:1.8;"><b>GST</b>.</div>`,
+          explanation: "GST.",
+          audioScript: "Question: Give one example of indirect tax. Answer: GST."
+        },
+        {
+          id: "soc_em_16_extra_2m_1",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Why does the government collect taxes?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> The government collects taxes to earn revenue.<br>
+            <b>2.</b> It uses this money to provide public services.<br>
+            <b>3.</b> Taxes help in building roads, schools and hospitals.
+          </div>`,
+          ansTamil: "அரசு வருவாய் ஈட்டவும், சாலை, பள்ளி, மருத்துவமனை போன்ற பொதுச் சேவைகளை வழங்கவும் வரிகளை வசூலிக்கிறது."
+        },
+        {
+          id: "soc_em_16_extra_2m_2",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is direct tax? Give examples.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> A direct tax is paid directly by a person or organisation to the government.<br>
+            <b>2.</b> The burden of this tax cannot normally be shifted to another person.<br>
+            <b>3. Examples:</b> Income tax and corporate tax.
+          </div>`,
+          ansTamil: "ஒரு நபர் அல்லது நிறுவனம் நேரடியாக அரசுக்குச் செலுத்தும் வரி நேர்முக வரி (எ.கா: வருமான வரி, நிறுவன வரி)."
+        },
+        {
+          id: "soc_em_16_extra_2m_3",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is indirect tax? Give examples.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> An indirect tax is collected through the sale of goods and services.<br>
+            <b>2.</b> The seller collects the tax from the buyer and pays it to the government.<br>
+            <b>3. Examples:</b> GST and customs duty.
+          </div>`,
+          ansTamil: "பொருட்கள் மற்றும் சேவைகளின் விற்பனை மூலம் வசூலிக்கப்படும் வரி மறைமுக வரி (எ.கா: GST, சுங்க வரி)."
+        },
+        {
+          id: "soc_em_16_extra_2m_4",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is tax evasion?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Tax evasion means illegally avoiding the payment of taxes.<br>
+            <b>2.</b> It includes hiding income or giving false information.<br>
+            <b>3.</b> It is punishable under law.
+          </div>`,
+          ansTamil: "வருமானத்தை மறைத்து சட்டத்திற்குப் புறம்பாக வரி செலுத்தாமல் தவிர்ப்பது வரி ஏய்ப்பு ஆகும்; இது தண்டனைக்குரியது."
+        },
+        {
+          id: "soc_em_16_extra_2m_5",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is meant by tax revenue?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Tax revenue is the money collected by the government through taxes.<br>
+            <b>2.</b> It is an important source of government income.<br>
+            <b>3.</b> It is used for public welfare and development.
+          </div>`,
+          ansTamil: "அரசு வரிகள் மூலம் திரட்டும் வருமானமே வரி வருவாய் ஆகும்; இது மக்கள் நலன் மற்றும் வளர்ச்சிக்குப் பயன்படுகிறது."
+        },
+        {
+          id: "soc_em_16_extra_2m_6",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is GST?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> GST means Goods and Services Tax.<br>
+            <b>2.</b> It is an indirect tax.<br>
+            <b>3.</b> It is charged on the supply of goods and services.<br>
+            <b>4.</b> GST was introduced in India on 1 July 2017.
+          </div>`,
+          ansTamil: "GST என்பது சரக்கு மற்றும் சேவை வரி; இது ஒரு மறைமுக வரி (1 ஜூலை 2017 அன்று அறிமுகமானது)."
+        },
+        {
+          id: "soc_em_16_extra_5m_1",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the differences between direct and indirect taxes.",
+          ans: `<div style="line-height:1.7;">
+            <div class="chalk-table-responsive">
+              <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+                <thead>
+                  <tr style="background:#0284c7; color:#fff;">
+                    <th style="padding:6px; border:1px solid #cbd5e1;">Direct Tax</th>
+                    <th style="padding:6px; border:1px solid #cbd5e1;">Indirect Tax</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Paid directly to the government.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Collected through goods and services.</td>
+                  </tr>
+                  <tr style="background:#f8fafc;">
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Burden cannot normally be shifted.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Burden can be shifted to consumers.</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Based on income or profits.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Based on purchases or transactions.</td>
+                  </tr>
+                  <tr style="background:#f8fafc;">
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Paid by the person on whom it is imposed.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Usually paid by the final consumer.</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Example: Income tax.</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1;">Example: GST.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>`,
+          ansTamil: "நேர்முக வரி நேரடியாகச் செலுத்தப்படுகிறது, சுமையை மாற்ற முடியாது (எ.கா: வருமான வரி); மறைமுக வரி பொருட்கள்/சேவைகள் மூலம் நுகர்வோரால் செலுத்தப்படுகிறது (எ.கா: GST)."
+        },
+        {
+          id: "soc_em_16_extra_5m_2",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of taxes in a country.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Taxes are an important source of government income.<br>
+            <b>2.</b> They help build roads, bridges and public buildings.<br>
+            <b>3.</b> They provide money for schools and hospitals.<br>
+            <b>4.</b> They help provide drinking water and other basic facilities.<br>
+            <b>5.</b> They support defence and national security.<br>
+            <b>6.</b> They help reduce economic inequality through welfare programmes.
+          </div>`,
+          ansTamil: "வரிகள் அரசின் வருமானம்; சாலை, பாலம், பள்ளி, மருத்துவமனை, குடிநீர், பாதுகாப்பு மற்றும் நலத்திட்டங்களுக்கு உதவுகின்றன."
+        },
+        {
+          id: "soc_em_16_extra_5m_3",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What are the effects of tax evasion on society?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> The government loses its income.<br>
+            <b>2.</b> Public development activities may be affected.<br>
+            <b>3.</b> Honest taxpayers face an unfair burden.<br>
+            <b>4.</b> Black money may increase.<br>
+            <b>5.</b> Economic development is affected.<br>
+            <b>6.</b> Therefore, everyone should pay taxes honestly.
+          </div>`,
+          ansTamil: "அரசு வருமான இழப்பு, வளர்ச்சித் திட்டங்கள் பாதிப்பு, நேர்மையான வரி செலுத்துபவர்களுக்குச் சுமை, கறுப்புப் பணம் அதிகரிப்பு."
+        },
+        {
+          id: "soc_em_16_extra_5m_4",
+          subSectionId: "sec_soc_em_16_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the role of GST in the Indian economy.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> GST brought many indirect taxes under one tax system.<br>
+            <b>2.</b> It helps create a common national market.<br>
+            <b>3.</b> It makes tax administration more organised.<br>
+            <b>4.</b> It reduces the cascading effect of taxes.<br>
+            <b>5.</b> It improves transparency in tax collection.<br>
+            <b>6.</b> It helps the government collect revenue.
+          </div>`,
+          ansTamil: "பல மறைமுக வரிகளை ஒரே அமைப்பின் கீழ் கொண்டுவந்து, பொது தேசிய சந்தையை உருவாக்கி, வெளிப்படைத்தன்மையை அதிகரிக்கிறது."
+        }
+      ]
     }
   ]
 };

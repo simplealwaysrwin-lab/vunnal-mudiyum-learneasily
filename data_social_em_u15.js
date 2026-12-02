@@ -145,6 +145,203 @@ const SOCIAL_EM_UNIT_15_DATA = {
           ansTamil: "வெளியுறவுக் கொள்கை: பஞ்சசீலம், அணிசேராமை, காலனியாதிக்க எதிர்ப்பு, ஆயுதக் குறைப்பு, தேசிய பாதுகாப்பு மற்றும் பொருளாதார வளர்ச்சி."
         }
       ]
+    },
+    {
+      id: "sec_soc_em_15_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "Civics Unit 4: India's Foreign Policy - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_15_extra_1m_1",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who was one of the main founders of NAM?",
+          ans: `<div style="line-height:1.8;"><b>Jawaharlal Nehru</b>.</div>`,
+          explanation: "Jawaharlal Nehru.",
+          audioScript: "Question: Who was one of the main founders of NAM? Answer: Jawaharlal Nehru."
+        },
+        {
+          id: "soc_em_15_extra_1m_2",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "When was Panchsheel signed?",
+          ans: `<div style="line-height:1.8;"><b>1954</b>.</div>`,
+          explanation: "1954.",
+          audioScript: "Question: When was Panchsheel signed? Answer: 1954."
+        },
+        {
+          id: "soc_em_15_extra_1m_3",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "1m",
+          mark: "1 Mark",
+          examTag: "Extra Practice (1M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "When was SAARC established?",
+          ans: `<div style="line-height:1.8;"><b>1985</b>.</div>`,
+          explanation: "1985.",
+          audioScript: "Question: When was SAARC established? Answer: 1985."
+        },
+        {
+          id: "soc_em_15_extra_2m_1",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What are the main objectives of India's foreign policy?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> To protect the freedom and independence of India.<br>
+            <b>2.</b> To maintain friendly relations with other countries.<br>
+            <b>3.</b> To promote world peace.<br>
+            <b>4.</b> To protect India's national interests.
+          </div>`,
+          ansTamil: "1. இந்தியாவின் சுதந்திரத்தைப் பாதுகாத்தல். 2. பிற நாடுகளுடன் நட்புறவைப் பேணுதல். 3. உலக அமைதியை ஊக்குவித்தல். 4. தேசிய நலன்களைப் பாதுகாத்தல்."
+        },
+        {
+          id: "soc_em_15_extra_2m_2",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is meant by peaceful coexistence?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> It means living together peacefully.<br>
+            <b>2.</b> Countries should respect each other's independence.<br>
+            <b>3.</b> They should solve problems through peaceful talks.<br>
+            <b>4.</b> They should avoid war and conflict.
+          </div>`,
+          ansTamil: "நாடுகள் ஒன்றுக்கொன்று சுதந்திரத்தை மதித்து, போரைத் தவிர்த்து, பேச்சுவார்த்தை மூலம் அமைதியாக வாழ்வதே அமைதியான சக வாழ்வு ஆகும்."
+        },
+        {
+          id: "soc_em_15_extra_2m_3",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the Non-Aligned Movement?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> It is a movement of countries that do not join any military power group.<br>
+            <b>2.</b> It helps countries maintain their independence in foreign affairs.<br>
+            <b>3.</b> India played an important role in this movement.
+          </div>`,
+          ansTamil: "எந்தவொரு இராணுவக் கூட்டணியிலும் சேராமல் சுதந்திரமான வெளியுறவுக் கொள்கையைப் பின்பற்றும் நாடுகளின் இயக்கமே அணிசேரா இயக்கம் ஆகும்."
+        },
+        {
+          id: "soc_em_15_extra_2m_4",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the importance of the Panchsheel principles?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> They promote peace between countries.<br>
+            <b>2.</b> They support mutual respect and cooperation.<br>
+            <b>3.</b> They help countries avoid conflicts.
+          </div>`,
+          ansTamil: "பஞ்சசீலக் கொள்கைகள் நாடுகளிடையே அமைதி, பரஸ்பர மரியாதை மற்றும் ஒத்துழைப்பை வளர்த்து மோதல்களைத் தவிர்க்க உதவுகின்றன."
+        },
+        {
+          id: "soc_em_15_extra_2m_5",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is SAARC?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> SAARC stands for South Asian Association for Regional Cooperation.<br>
+            <b>2.</b> It was established in 1985.<br>
+            <b>3.</b> It promotes cooperation among South Asian countries.
+          </div>`,
+          ansTamil: "சார்க் என்பது தெற்காசிய பிராந்திய ஒத்துழைப்பு அமைப்பு (1985). இது தெற்காசிய நாடுகளிடையே ஒத்துழைப்பை வளர்க்கிறது."
+        },
+        {
+          id: "soc_em_15_extra_5m_1",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the five principles of Panchsheel.",
+          ans: `<div style="line-height:1.8;">
+            The five principles of Panchsheel are:<br><br>
+            <b>1.</b> Mutual respect for each other's territorial integrity and sovereignty.<br>
+            <b>2.</b> Mutual non-aggression.<br>
+            <b>3.</b> Mutual non-interference in internal affairs.<br>
+            <b>4.</b> Equality and mutual benefit.<br>
+            <b>5.</b> Peaceful coexistence.<br><br>
+            These principles help countries maintain peace and friendship.
+          </div>`,
+          ansTamil: "பஞ்சசீலக் கொள்கையின் 5 கோட்பாடுகள்: இறையாண்மை மதித்தல், ஆக்கிரமிப்பாமை, உள்நாட்டு விவகாரங்களில் தலையிடாமை, சமத்துவம், அமைதியான சக வாழ்வு."
+        },
+        {
+          id: "soc_em_15_extra_5m_2",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the important factors that determine India's foreign policy.",
+          ans: `<div style="line-height:1.8;">
+            The following factors influence India's foreign policy:<br><br>
+            <b>1. Geography:</b> India's location influences its relations with neighbouring countries.<br>
+            <b>2. History:</b> India's freedom struggle influenced its support for independence.<br>
+            <b>3. Economic needs:</b> India needs trade and economic cooperation with other countries.<br>
+            <b>4. National security:</b> India must protect its borders and people.<br>
+            <b>5. International situation:</b> Changes in world politics influence foreign policy.
+          </div>`,
+          ansTamil: "புவியியல் அமைப்பு, வரலாறு, பொருளாதாரத் தேவை, தேசிய பாதுகாப்பு மற்றும் சர்வதேசச் சூழல் ஆகியவை இந்தியாவின் வெளியுறவுக் கொள்கையைத் தீர்மானிக்கின்றன."
+        },
+        {
+          id: "soc_em_15_extra_5m_3",
+          subSectionId: "sec_soc_em_15_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write a note on India's role in the Non-Aligned Movement.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> India played an important role in starting the Non-Aligned Movement.<br>
+            <b>2.</b> Jawaharlal Nehru was one of its main founders.<br>
+            <b>3.</b> India did not join either the American or Soviet military blocs during the Cold War.<br>
+            <b>4.</b> India supported world peace and independence of nations.<br>
+            <b>5.</b> India encouraged cooperation among developing countries.
+          </div>`,
+          ansTamil: "அணிசேரா இயக்கத்தை உருவாக்குவதில் இந்தியா (ஜவஹர்லால் நேரு) முக்கியப் பங்கு வகித்தது; பனிப்போர் காலத்தில் எந்த இராணுவக் கூட்டணியிலும் சேராமல் உலக அமைதியை ஆதரித்தது."
+        }
+      ]
     }
   ]
 };

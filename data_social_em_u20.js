@@ -1,4 +1,4 @@
-﻿// Class 10 Social Science - Economics Unit 5: Industrial Clusters in Tamil Nadu
+// Class 10 Social Science - Economics Unit 5: Industrial Clusters in Tamil Nadu
 // Tamil Nadu Samacheer Kalvi Q&A Guide (English Medium)
 
 const SOCIAL_EM_UNIT_20_DATA = {
@@ -164,6 +164,235 @@ const SOCIAL_EM_UNIT_20_DATA = {
 • Expand all five agency acronyms (SIPCOT, TANSIDCO, TIDCO, TIIC, DIC) accurately.
 • State the respective year of founding for each agency (TIIC-1949, TIDCO-1965, TANSIDCO-1970, SIPCOT-1971).`,
           ansTamil: "சிப்காட், டான்சிடோ, டிட்கோ மற்றும் டி.ஐ.ஐ.சி ஆகியவை தொழில்துறை உள்கட்டமைப்பு மற்றும் நிதியுதவிகளை வழங்குகின்றன."
+        }
+      ]
+    },
+    {
+      id: "sec_soc_em_20_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "Economics Unit 5: Industrial Clusters in Tamil Nadu - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_20_extra_2m_1",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is an industrial cluster?",
+          ans: `<div style="line-height:1.8;">An industrial cluster is a group of industries located in a particular area. They produce similar or related products.</div>`,
+          ansTamil: "ஒரே பகுதியில் ஒரே மாதிரியான அல்லது தொடர்புடைய பொருட்களை உற்பத்தி செய்யும் பல தொழிற்சாலைகள் அமைந்திருப்பது தொழில்துறை தொகுப்பு எனப்படும்.",
+          audioScript: "Question: What is an industrial cluster? Answer: An industrial cluster is a group of industries located in a particular area. They produce similar or related products."
+        },
+        {
+          id: "soc_em_20_extra_2m_2",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is industrialisation?",
+          ans: `<div style="line-height:1.8;">Industrialisation is the process of developing industries in a country or region.</div>`,
+          ansTamil: "ஒரு நாட்டில் அல்லது மாநிலத்தில் தொழிற்சாலைகள் மற்றும் தொழில்களை வளர்க்கும் செயல்முறை தொழில்மயமாக்கல் எனப்படும்.",
+          audioScript: "Question: What is industrialisation? Answer: Industrialisation is the process of developing industries in a country or region."
+        },
+        {
+          id: "soc_em_20_extra_2m_3",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is meant by MSME?",
+          ans: `<div style="line-height:1.8;">MSME means Micro, Small and Medium Enterprises. These industries require comparatively less investment and provide employment.</div>`,
+          ansTamil: "MSME என்பது குறு, சிறு மற்றும் நடுத்தரத் தொழில் நிறுவனங்களைக் குறிக்கும்.",
+          audioScript: "Question: What is meant by MSME? Answer: MSME means Micro, Small and Medium Enterprises. These industries require comparatively less investment and provide employment."
+        },
+        {
+          id: "soc_em_20_extra_2m_4",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Name any four important industrial clusters in Tamil Nadu.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Coimbatore – Textile and engineering industries.<br>
+            <b>2.</b> Tiruppur – Knitwear industries.<br>
+            <b>3.</b> Sivakasi – Match, fireworks and printing industries.<br>
+            <b>4.</b> Chennai – Automobile industries.
+          </div>`,
+          ansTamil: "கோயம்புத்தூர் (ஜவுளி, பொறியியல்), திருப்பூர் (பின்னலாடை), சிவகாசி (தீப்பெட்டி, பட்டாசு, அச்சு), சென்னை (வாகன உற்பத்தி).",
+          audioScript: "Question: Name any four important industrial clusters in Tamil Nadu. Answer: 1. Coimbatore – Textile and engineering industries. 2. Tiruppur – Knitwear industries. 3. Sivakasi – Match, fireworks and printing industries. 4. Chennai – Automobile industries."
+        },
+        {
+          id: "soc_em_20_extra_2m_5",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is an entrepreneur?",
+          ans: `<div style="line-height:1.8;">An entrepreneur is a person who starts and manages a business by taking risks to earn profit.</div>`,
+          ansTamil: "புதிய தொழிலைத் தொடங்கி, முதலீடு செய்து, இடர்களை ஏற்று தொழிலை நடத்துபவர் தொழில்முனைவோர் எனப்படுகிறார்.",
+          audioScript: "Question: What is an entrepreneur? Answer: An entrepreneur is a person who starts and manages a business by taking risks to earn profit."
+        },
+        {
+          id: "soc_em_20_extra_2m_6",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the main advantage of industrial clusters?",
+          ans: `<div style="line-height:1.8;">Industrial clusters create employment and help industries grow through shared facilities and resources.</div>`,
+          ansTamil: "தொழில்துறை தொகுப்பு வேலைவாய்ப்புகளை உருவாக்கி, தொழில்களின் வளர்ச்சிக்கு உதவுகிறது.",
+          audioScript: "Question: What is the main advantage of industrial clusters? Answer: Industrial clusters create employment and help industries grow through shared facilities and resources."
+        },
+        {
+          id: "soc_em_20_extra_3m_1",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write any three advantages of industrial clusters.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> They create more employment opportunities.<br>
+            <b>2.</b> They encourage small and medium industries.<br>
+            <b>3.</b> They reduce production and transportation costs.
+          </div>`,
+          ansTamil: "1. அதிக வேலைவாய்ப்புகள். 2. சிறு மற்றும் நடுத்தரத் தொழில் வளர்ச்சி. 3. உற்பத்தி மற்றும் போக்குவரத்துச் செலவு குறைப்பு.",
+          audioScript: "Question: Write any three advantages of industrial clusters. Answer: 1. They create more employment opportunities. 2. They encourage small and medium industries. 3. They reduce production and transportation costs."
+        },
+        {
+          id: "soc_em_20_extra_3m_2",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of industrialisation in Tamil Nadu.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> It increases the income of the state.<br>
+            <b>2.</b> It provides jobs to people.<br>
+            <b>3.</b> It improves the standard of living.
+          </div>`,
+          ansTamil: "1. மாநில வருமான உயர்வு. 2. வேலைவாய்ப்பு வழங்குதல். 3. மக்களின் வாழ்க்கைத் தர உயர்வு.",
+          audioScript: "Question: Explain the importance of industrialisation in Tamil Nadu. Answer: 1. It increases the income of the state. 2. It provides jobs to people. 3. It improves the standard of living."
+        },
+        {
+          id: "soc_em_20_extra_3m_3",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Name three important industrial clusters in Tamil Nadu and their specialities.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Tiruppur – Knitwear and garment industries.<br>
+            <b>2.</b> Coimbatore – Textile machinery and engineering industries.<br>
+            <b>3.</b> Sivakasi – Printing, matches and fireworks industries.
+          </div>`,
+          ansTamil: "1. திருப்பூர் (பின்னலாடை), 2. கோயம்புத்தூர் (ஜவுளி இயந்திரம் மற்றும் பொறியியல்), 3. சிவகாசி (அச்சு, தீப்பெட்டி, பட்டாசு).",
+          audioScript: "Question: Name three important industrial clusters in Tamil Nadu and their specialities. Answer: 1. Tiruppur – Knitwear and garment industries. 2. Coimbatore – Textile machinery and engineering industries. 3. Sivakasi – Printing, matches and fireworks industries."
+        },
+        {
+          id: "soc_em_20_extra_3m_4",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What are the factors that help industrial development in Tamil Nadu?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Good transport facilities.<br>
+            <b>2.</b> Skilled workers.<br>
+            <b>3.</b> Availability of electricity and other infrastructure.
+          </div>`,
+          ansTamil: "1. சிறந்த போக்குவரத்து வசதிகள். 2. திறமையான தொழிலாளர்கள். 3. மின்சாரம் மற்றும் அடிப்படை வசதிகள்.",
+          audioScript: "Question: What are the factors that help industrial development in Tamil Nadu? Answer: 1. Good transport facilities. 2. Skilled workers. 3. Availability of electricity and other infrastructure."
+        },
+        {
+          id: "soc_em_20_extra_5m_1",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of industrial clusters in Tamil Nadu.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Industrial clusters promote industrial development.<br>
+            <b>2.</b> They provide employment to many people.<br>
+            <b>3.</b> They encourage small and medium enterprises.<br>
+            <b>4.</b> They increase exports and earn foreign exchange.<br>
+            <b>5.</b> They improve the economic development of Tamil Nadu.
+          </div>`,
+          ansTamil: "தொழில்துறை வளர்ச்சி, வேலைவாய்ப்பு, சிறு-நடுத்தரத் தொழில் ஊக்குவிப்பு, ஏற்றுமதி-அந்நியச் செலாவணி மற்றும் பொருளாதார வளர்ச்சி.",
+          audioScript: "Question: Explain the importance of industrial clusters in Tamil Nadu. Answer: 1. Industrial clusters promote industrial development. 2. They provide employment to many people. 3. They encourage small and medium enterprises. 4. They increase exports and earn foreign exchange. 5. They improve the economic development of Tamil Nadu."
+        },
+        {
+          id: "soc_em_20_extra_5m_2",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the major industrial clusters in Tamil Nadu.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Coimbatore: Famous for textile machinery and engineering industries.<br>
+            <b>2.</b> Tiruppur: Famous for cotton knitwear and garment exports.<br>
+            <b>3.</b> Sivakasi: Famous for printing, matches and fireworks.<br>
+            <b>4.</b> Chennai: Famous for automobile and electronic industries.<br>
+            <b>5.</b> Salem: Famous for steel and textile-related industries.
+          </div>`,
+          ansTamil: "கோயம்புத்தூர், திருப்பூர், சிவகாசி, சென்னை மற்றும் சேலம் ஆகிய தமிழ்நாட்டின் முக்கிய தொழில்துறை தொகுப்புகள்.",
+          audioScript: "Question: Explain the major industrial clusters in Tamil Nadu. Answer: 1. Coimbatore: Famous for textile machinery and engineering industries. 2. Tiruppur: Famous for cotton knitwear and garment exports. 3. Sivakasi: Famous for printing, matches and fireworks. 4. Chennai: Famous for automobile and electronic industries. 5. Salem: Famous for steel and textile-related industries."
+        },
+        {
+          id: "soc_em_20_extra_5m_3",
+          subSectionId: "sec_soc_em_20_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the role of entrepreneurs in industrial development.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Entrepreneurs start new businesses.<br>
+            <b>2.</b> They invest money in industries.<br>
+            <b>3.</b> They create employment opportunities.<br>
+            <b>4.</b> They introduce new ideas and technologies.<br>
+            <b>5.</b> They contribute to the economic development of the state.
+          </div>`,
+          ansTamil: "புதிய தொழில் தொடங்குதல், முதலீடு செய்தல், வேலைவாய்ப்பு உருவாக்குதல், புதிய சிந்தனை-தொழில்நுட்பம் அறிமுகம் மற்றும் மாநில பொருளாதார வளர்ச்சி.",
+          audioScript: "Question: Explain the role of entrepreneurs in industrial development. Answer: 1. Entrepreneurs start new businesses. 2. They invest money in industries. 3. They create employment opportunities. 4. They introduce new ideas and technologies. 5. They contribute to the economic development of the state."
         }
       ]
     }

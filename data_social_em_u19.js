@@ -164,6 +164,227 @@ const SOCIAL_EM_UNIT_19_DATA = {
           ansTamil: "சார்க் தெற்காசிய ஒத்துழைப்பிற்கும், பிரிக்ஸ் வளர்ந்து வரும் 5 நாடுகளின் உலகளாவிய பொருளாதார வலிமைக்கும் வழிவகுக்கிறது."
         }
       ]
+    },
+    {
+      id: "sec_soc_em_19_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "Civics Unit 5: India's International Relations - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_19_extra_2m_1",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is meant by International Relations?",
+          ans: `<div style="line-height:1.8;">International Relations means the relationship between different countries. It includes trade, peace, security and cooperation.</div>`,
+          ansTamil: "ஒரு நாடு மற்ற நாடுகளுடன் கொண்டுள்ள வணிகம், அமைதி, பாதுகாப்பு மற்றும் ஒத்துழைப்பு தொடர்புகள் சர்வதேச உறவுகள் எனப்படும்.",
+          audioScript: "Question: What is meant by International Relations? Answer: International Relations means the relationship between different countries. It includes trade, peace, security and cooperation."
+        },
+        {
+          id: "soc_em_19_extra_2m_2",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the main aim of India's international relations?",
+          ans: `<div style="line-height:1.8;">The main aim is to maintain friendly relations with other countries and promote world peace.</div>`,
+          ansTamil: "மற்ற நாடுகளுடன் நட்புறவை வளர்த்து உலக அமைதியை ஏற்படுத்துவதே முக்கிய நோக்கமாகும்.",
+          audioScript: "Question: What is the main aim of India's international relations? Answer: The main aim is to maintain friendly relations with other countries and promote world peace."
+        },
+        {
+          id: "soc_em_19_extra_2m_3",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Name the two major international organisations in which India is a member.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> United Nations Organisation (UNO).<br>
+            <b>2.</b> South Asian Association for Regional Cooperation (SAARC).
+          </div>`,
+          ansTamil: "1. ஐக்கிய நாடுகள் சபை (UNO). 2. தெற்காசிய பிராந்திய ஒத்துழைப்பு அமைப்பு (SAARC).",
+          audioScript: "Question: Name the two major international organisations in which India is a member. Answer: 1. United Nations Organisation (UNO). 2. South Asian Association for Regional Cooperation (SAARC)."
+        },
+        {
+          id: "soc_em_19_extra_2m_4",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is SAARC?",
+          ans: `<div style="line-height:1.8;">SAARC stands for South Asian Association for Regional Cooperation. It promotes cooperation among South Asian countries.</div>`,
+          ansTamil: "SAARC என்பது தெற்காசிய பிராந்திய ஒத்துழைப்பு அமைப்பு ஆகும்; இது தெற்காசிய நாடுகளிடையே ஒத்துழைப்பை வளர்க்கிறது.",
+          audioScript: "Question: What is SAARC? Answer: SAARC stands for South Asian Association for Regional Cooperation. It promotes cooperation among South Asian countries."
+        },
+        {
+          id: "soc_em_19_extra_2m_5",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the main objective of the United Nations?",
+          ans: `<div style="line-height:1.8;">The main objective of the United Nations is to maintain international peace and security.</div>`,
+          ansTamil: "உலக நாடுகளிடையே அமைதியையும் பாதுகாப்பையும் நிலைநாட்டுவதே ஐக்கிய நாடுகள் சபையின் முக்கிய நோக்கமாகும்.",
+          audioScript: "Question: What is the main objective of the United Nations? Answer: The main objective of the United Nations is to maintain international peace and security."
+        },
+        {
+          id: "soc_em_19_extra_2m_6",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Name India's two important neighbouring countries.",
+          ans: `<div style="line-height:1.8;">Pakistan and China are two important neighbouring countries of India.</div>`,
+          ansTamil: "பாகிஸ்தான் மற்றும் சீனா ஆகியவை இந்தியாவின் இரண்டு முக்கிய அண்டை நாடுகளாகும்.",
+          audioScript: "Question: Name India's two important neighbouring countries. Answer: Pakistan and China are two important neighbouring countries of India."
+        },
+        {
+          id: "soc_em_19_extra_2m_7",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the importance of India–Sri Lanka relations?",
+          ans: `<div style="line-height:1.8;">India and Sri Lanka maintain cultural, trade and economic relations. Both countries cooperate in many fields.</div>`,
+          ansTamil: "இந்தியா மற்றும் இலங்கை நாடுகள் பண்பாடு, வணிகம் மற்றும் பொருளாதாரத் துறைகளில் நல்லுறவைக் கொண்டுள்ளன.",
+          audioScript: "Question: What is the importance of India–Sri Lanka relations? Answer: India and Sri Lanka maintain cultural, trade and economic relations. Both countries cooperate in many fields."
+        },
+        {
+          id: "soc_em_19_extra_3m_1",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write any three areas of cooperation between India and other countries.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Trade and business.<br>
+            <b>2.</b> Science and technology.<br>
+            <b>3.</b> Education and cultural exchange.
+          </div>`,
+          ansTamil: "1. வணிகம் மற்றும் தொழில். 2. அறிவியல் மற்றும் தொழில்நுட்பம். 3. கல்வி மற்றும் பண்பாட்டுப் பரிமாற்றம்.",
+          audioScript: "Question: Write any three areas of cooperation between India and other countries. Answer: 1. Trade and business. 2. Science and technology. 3. Education and cultural exchange."
+        },
+        {
+          id: "soc_em_19_extra_3m_2",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of India's relations with neighbouring countries.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> They help maintain peace and security.<br>
+            <b>2.</b> They improve trade and economic development.<br>
+            <b>3.</b> They promote cultural and educational exchanges.
+          </div>`,
+          ansTamil: "1. அமைதி மற்றும் பாதுகாப்பிற்கு உதவுகிறது. 2. வணிகம் மற்றும் பொருளாதார வளர்ச்சியை மேம்படுத்துகிறது. 3. பண்பாடு மற்றும் கல்விப் பரிமாற்றத்திற்கு உதவுகிறது.",
+          audioScript: "Question: Explain the importance of India's relations with neighbouring countries. Answer: 1. They help maintain peace and security. 2. They improve trade and economic development. 3. They promote cultural and educational exchanges."
+        },
+        {
+          id: "soc_em_19_extra_3m_3",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write three important functions of the United Nations.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Maintaining international peace.<br>
+            <b>2.</b> Protecting human rights.<br>
+            <b>3.</b> Helping countries during natural disasters and emergencies.
+          </div>`,
+          ansTamil: "1. உலக அமைதியைப் பாதுகாத்தல். 2. மனித உரிமைகளைப் பாதுகாத்தல். 3. இயற்கைப் பேரிடர் காலங்களில் நாடுகளுக்கு உதவுதல்.",
+          audioScript: "Question: Write three important functions of the United Nations. Answer: 1. Maintaining international peace. 2. Protecting human rights. 3. Helping countries during natural disasters and emergencies."
+        },
+        {
+          id: "soc_em_19_extra_3m_4",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Mention three areas of cooperation between India and China.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Trade and commerce.<br>
+            <b>2.</b> Cultural exchanges.<br>
+            <b>3.</b> International discussions and cooperation.
+          </div>`,
+          ansTamil: "1. வணிகம் மற்றும் வர்த்தகம். 2. பண்பாட்டுப் பரிமாற்றம். 3. சர்வதேச விவகாரங்களில் ஒத்துழைப்பு.",
+          audioScript: "Question: Mention three areas of cooperation between India and China. Answer: 1. Trade and commerce. 2. Cultural exchanges. 3. International discussions and cooperation."
+        },
+        {
+          id: "soc_em_19_extra_5m_1",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of India's international relations.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> India maintains friendly relations with other countries.<br>
+            <b>2.</b> It promotes international peace and security.<br>
+            <b>3.</b> It improves trade and economic development.<br>
+            <b>4.</b> It encourages scientific and technological cooperation.<br>
+            <b>5.</b> It helps India protect its national interests.
+          </div>`,
+          ansTamil: "நட்புறவு, உலக அமைதி-பாதுகாப்பு, வணிக-பொருளாதார வளர்ச்சி, அறிவியல்-தொழில்நுட்ப ஒத்துழைப்பு மற்றும் தேசிய நலன் பாதுகாப்பு.",
+          audioScript: "Question: Explain the importance of India's international relations. Answer: 1. India maintains friendly relations with other countries. 2. It promotes international peace and security. 3. It improves trade and economic development. 4. It encourages scientific and technological cooperation. 5. It helps India protect its national interests."
+        },
+        {
+          id: "soc_em_19_extra_5m_2",
+          subSectionId: "sec_soc_em_19_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of SAARC.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> SAARC promotes cooperation among South Asian countries.<br>
+            <b>2.</b> It encourages economic development.<br>
+            <b>3.</b> It improves trade between member countries.<br>
+            <b>4.</b> It promotes education, health and cultural activities.<br>
+            <b>5.</b> It helps solve common regional problems through cooperation.
+          </div>`,
+          ansTamil: "தெற்காசிய ஒத்துழைப்பு, பொருளாதார வளர்ச்சி, உறுப்பு நாடுகளிடையே வணிகம், கல்வி-சுகாதாரம்-பண்பாடு வளர்ச்சி மற்றும் பொதுப் பிரச்சினை தீர்வு.",
+          audioScript: "Question: Explain the importance of SAARC. Answer: 1. SAARC promotes cooperation among South Asian countries. 2. It encourages economic development. 3. It improves trade between member countries. 4. It promotes education, health and cultural activities. 5. It helps solve common regional problems through cooperation."
+        }
+      ]
     }
   ]
 };

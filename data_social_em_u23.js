@@ -164,6 +164,362 @@ const SOCIAL_EM_UNIT_23_DATA = {
           ansTamil: "கர்சன் பிரபுவால் வங்காளம் பிரிக்கப்பட்டு சுதேசி இயக்கம் வெடித்தது; 1911-ல் மீண்டும் ஒன்றிணைக்கப்பட்டது."
         }
       ]
+    },
+    {
+      id: "sec_soc_em_23_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "History Unit 7: Anti-Colonial Movements and the Birth of Nationalism - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_23_extra_2m_1",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is meant by Anti-Colonial Movement?",
+          ans: `<div style="line-height:1.8;">An Anti-Colonial Movement is a struggle against foreign rule. Indians fought against British rule to gain freedom.</div>`,
+          ansTamil: "வெளிநாட்டு ஆட்சியை எதிர்த்து மக்கள் நடத்தும் போராட்டம் காலனிய எதிர்ப்பு இயக்கம் எனப்படும்.",
+          audioScript: "Question: What is meant by Anti-Colonial Movement? Answer: An Anti-Colonial Movement is a struggle against foreign rule. Indians fought against British rule to gain freedom."
+        },
+        {
+          id: "soc_em_23_extra_2m_2",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is nationalism?",
+          ans: `<div style="line-height:1.8;">Nationalism is the feeling of love, unity and loyalty towards one's country.</div>`,
+          ansTamil: "தாய்நாட்டின் மீது அன்பு, ஒற்றுமை மற்றும் பற்றுதல் கொண்ட உணர்வு தேசியம் எனப்படும்.",
+          audioScript: "Question: What is nationalism? Answer: Nationalism is the feeling of love, unity and loyalty towards one's country."
+        },
+        {
+          id: "soc_em_23_extra_2m_3",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who introduced the Doctrine of Lapse?",
+          ans: `<div style="line-height:1.8;">Lord Dalhousie introduced the Doctrine of Lapse.</div>`,
+          ansTamil: "டல்ஹௌசி பிரபு வாரிசு இழப்புக் கொள்கையை அறிமுகப்படுத்தினார்.",
+          audioScript: "Question: Who introduced the Doctrine of Lapse? Answer: Lord Dalhousie introduced the Doctrine of Lapse."
+        },
+        {
+          id: "soc_em_23_extra_2m_4",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What was the main aim of the Indian National Congress?",
+          ans: `<div style="line-height:1.8;">The main aim was to bring Indians together and fight for their political rights.</div>`,
+          ansTamil: "இந்தியர்களை ஒன்றிணைத்து அவர்களின் அரசியல் உரிமைகளுக்காகப் போராடுவதே இதன் முக்கிய நோக்கமாகும்.",
+          audioScript: "Question: What was the main aim of the Indian National Congress? Answer: The main aim was to bring Indians together and fight for their political rights."
+        },
+        {
+          id: "soc_em_23_extra_2m_5",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "When was the Indian National Congress founded? Who was its founder?",
+          ans: `<div style="line-height:1.8;">The Indian National Congress was founded in 1885. Allan Octavian Hume was its founder.</div>`,
+          ansTamil: "இந்திய தேசிய காங்கிரஸ் 1885 ஆம் ஆண்டு தோற்றுவிக்கப்பட்டது; நிறுவனர் ஆலன் ஆக்டேவியன் ஹியூம்.",
+          audioScript: "Question: When was the Indian National Congress founded? Who was its founder? Answer: The Indian National Congress was founded in 1885. Allan Octavian Hume was its founder."
+        },
+        {
+          id: "soc_em_23_extra_2m_6",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who partitioned Bengal in 1905?",
+          ans: `<div style="line-height:1.8;">Lord Curzon partitioned Bengal in 1905.</div>`,
+          ansTamil: "கர்சன் பிரபு 1905 ஆம் ஆண்டு வங்காளப் பிரிவினையைச் செய்தார்.",
+          audioScript: "Question: Who partitioned Bengal in 1905? Answer: Lord Curzon partitioned Bengal in 1905."
+        },
+        {
+          id: "soc_em_23_extra_2m_7",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What was the Swadeshi Movement?",
+          ans: `<div style="line-height:1.8;">The Swadeshi Movement encouraged Indians to use Indian-made goods and boycott foreign goods.</div>`,
+          ansTamil: "இந்தியப் பொருட்களைப் பயன்படுத்தவும், வெளிநாட்டுப் பொருட்களைப் புறக்கணிக்கவும் வலியுறுத்திய இயக்கம் சுதேசி இயக்கம் எனப்படும்.",
+          audioScript: "Question: What was the Swadeshi Movement? Answer: The Swadeshi Movement encouraged Indians to use Indian-made goods and boycott foreign goods."
+        },
+        {
+          id: "soc_em_23_extra_2m_8",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who started the Home Rule Movement in India?",
+          ans: `<div style="line-height:1.8;">Bal Gangadhar Tilak and Annie Besant started the Home Rule Movement in India.</div>`,
+          ansTamil: "பால கங்காதர திலகர் மற்றும் அன்னி பெசன்ட் ஆகியோர் தன்னாட்சி இயக்கத்தைத் தொடங்கினர்.",
+          audioScript: "Question: Who started the Home Rule Movement in India? Answer: Bal Gangadhar Tilak and Annie Besant started the Home Rule Movement in India."
+        },
+        {
+          id: "soc_em_23_extra_2m_9",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What was the main aim of the Home Rule Movement?",
+          ans: `<div style="line-height:1.8;">Its main aim was to achieve self-government for India within the British Empire.</div>`,
+          ansTamil: "இந்தியாவிற்கு சுயாட்சி உரிமையைப் பெறுவதே இதன் முக்கிய நோக்கமாகும்.",
+          audioScript: "Question: What was the main aim of the Home Rule Movement? Answer: Its main aim was to achieve self-government for India within the British Empire."
+        },
+        {
+          id: "soc_em_23_extra_2m_10",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who were the Santhals?",
+          ans: `<div style="line-height:1.8;">The Santhals were a tribal community. They revolted against British rule and the exploitation by landlords and moneylenders.</div>`,
+          ansTamil: "சந்தாலர்கள் ஒரு பழங்குடியினர் ஆவர்; அவர்கள் நிலப்பிரபுக்கள், வட்டிக்கடைக்காரர்கள் மற்றும் ஆங்கிலேயர்களின் சுரண்டலை எதிர்த்துப் போராடினர்.",
+          audioScript: "Question: Who were the Santhals? Answer: The Santhals were a tribal community. They revolted against British rule and the exploitation by landlords and moneylenders."
+        },
+        {
+          id: "soc_em_23_extra_3m_1",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write any three causes of the Revolt of 1857.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> The British annexed many Indian kingdoms.<br>
+            <b>2.</b> Indian soldiers faced discrimination.<br>
+            <b>3.</b> The British interfered with Indian religious and social customs.
+          </div>`,
+          ansTamil: "1. இந்திய அரசுகளை இணைத்தல். 2. இந்திய சிப்பாய்களுக்கு பாகுபாடு. 3. மத மற்றும் சமூகப் பழக்கவழக்கங்களில் தலையீடு.",
+          audioScript: "Question: Write any three causes of the Revolt of 1857. Answer: 1. The British annexed many Indian kingdoms. 2. Indian soldiers faced discrimination. 3. The British interfered with Indian religious and social customs."
+        },
+        {
+          id: "soc_em_23_extra_3m_2",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write three results of the Revolt of 1857.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> The East India Company's rule came to an end.<br>
+            <b>2.</b> India came under the direct rule of the British Crown.<br>
+            <b>3.</b> The British reorganised the Indian army.
+          </div>`,
+          ansTamil: "1. கிழக்கிந்தியக் கம்பெனி ஆட்சி முடிவு. 2. பிரிட்டிஷ் அரசின் நேரடி ஆட்சி. 3. இந்திய இராணுவம் மறுசீரமைப்பு.",
+          audioScript: "Question: Write three results of the Revolt of 1857. Answer: 1. The East India Company's rule came to an end. 2. India came under the direct rule of the British Crown. 3. The British reorganised the Indian army."
+        },
+        {
+          id: "soc_em_23_extra_3m_3",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What were the objectives of the Indian National Congress?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> To promote national unity.<br>
+            <b>2.</b> To protect the rights of Indians.<br>
+            <b>3.</b> To achieve political reforms through peaceful methods.
+          </div>`,
+          ansTamil: "1. தேசிய ஒற்றுமையை வளர்த்தல். 2. இந்தியர்களின் உரிமைகளைப் பாதுகாத்தல். 3. அமைதியான வழியில் அரசியல் சீர்திருத்தங்களைப் பெறுதல்.",
+          audioScript: "Question: What were the objectives of the Indian National Congress? Answer: 1. To promote national unity. 2. To protect the rights of Indians. 3. To achieve political reforms through peaceful methods."
+        },
+        {
+          id: "soc_em_23_extra_3m_4",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write three features of the Swadeshi Movement.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Boycott of foreign goods.<br>
+            <b>2.</b> Encouragement of Indian-made products.<br>
+            <b>3.</b> Promotion of national education.
+          </div>`,
+          ansTamil: "1. வெளிநாட்டுப் பொருட்களைப் புறக்கணித்தல். 2. இந்தியப் பொருட்களைப் பயன்படுத்துதல். 3. தேசியக் கல்வியை வளர்த்தல்.",
+          audioScript: "Question: Write three features of the Swadeshi Movement. Answer: 1. Boycott of foreign goods. 2. Encouragement of Indian-made products. 3. Promotion of national education."
+        },
+        {
+          id: "soc_em_23_extra_3m_5",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What were the causes of the Partition of Bengal?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Lord Curzon wanted to divide the large Bengal Presidency.<br>
+            <b>2.</b> The British claimed that administration would become easier.<br>
+            <b>3.</b> Indians believed that the real aim was to divide people and weaken nationalism.
+          </div>`,
+          ansTamil: "பெரிய வங்காள மாகாணத்தைப் பிரித்தல்; நிர்வாக வசதி என ஆங்கிலேயர்கள் கூறினாலும், ஒற்றுமையைப் பிரித்து தேசியத்தை வலுவிழக்கச் செய்வதே நோக்கம் என இந்தியர்கள் கருதினர்.",
+          audioScript: "Question: What were the causes of the Partition of Bengal? Answer: 1. Lord Curzon wanted to divide the large Bengal Presidency. 2. The British claimed that administration would become easier. 3. Indians believed that the real aim was to divide people and weaken nationalism."
+        },
+        {
+          id: "soc_em_23_extra_3m_6",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "2m",
+          mark: "3 Marks (Short Answer)",
+          examTag: "Extra Practice (3M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write three important features of the Home Rule Movement.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> It demanded self-government for India.<br>
+            <b>2.</b> It spread political awareness among Indians.<br>
+            <b>3.</b> It encouraged people to participate in the freedom struggle.
+          </div>`,
+          ansTamil: "1. இந்தியாவிற்குச் சுயாட்சி கோரியது. 2. அரசியல் விழிப்புணர்வு ஏற்படுத்தியது. 3. விடுதலைப் போராட்டத்தில் மக்கள் பங்கேற்பை ஊக்குவித்தது.",
+          audioScript: "Question: Write three important features of the Home Rule Movement. Answer: 1. It demanded self-government for India. 2. It spread political awareness among Indians. 3. It encouraged people to participate in the freedom struggle."
+        },
+        {
+          id: "soc_em_23_extra_5m_1",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the important causes of the Revolt of 1857.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Political cause: The British annexed Indian kingdoms using the Doctrine of Lapse.<br>
+            <b>2.</b> Economic cause: Indian farmers and artisans suffered due to British policies.<br>
+            <b>3.</b> Military cause: Indian soldiers faced discrimination in the British army.<br>
+            <b>4.</b> Religious cause: Indians feared interference in their religious customs.<br>
+            <b>5.</b> Immediate cause: The introduction of greased cartridges offended both Hindu and Muslim soldiers.
+          </div>`,
+          ansTamil: "அரசியல் (வாரிசு இழப்புக் கொள்கை), பொருளாதார, இராணுவ, மத மற்றும் உடனடிக் காரணங்கள் (கொழுப்பு தடவப்பட்ட தோட்டாக்கள்).",
+          audioScript: "Question: Explain the important causes of the Revolt of 1857. Answer: 1. Political cause: The British annexed Indian kingdoms using the Doctrine of Lapse. 2. Economic cause: Indian farmers and artisans suffered due to British policies. 3. Military cause: Indian soldiers faced discrimination in the British army. 4. Religious cause: Indians feared interference in their religious customs. 5. Immediate cause: The introduction of greased cartridges offended both Hindu and Muslim soldiers."
+        },
+        {
+          id: "soc_em_23_extra_5m_2",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of the Indian National Congress.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> The Indian National Congress was founded in 1885.<br>
+            <b>2.</b> It brought people from different parts of India together.<br>
+            <b>3.</b> It created political awareness among Indians.<br>
+            <b>4.</b> It demanded political rights and administrative reforms.<br>
+            <b>5.</b> It later played an important role in India's freedom struggle.
+          </div>`,
+          ansTamil: "1885 தோற்றம், இந்திய மக்களை ஒன்றிணைத்தது, அரசியல் விழிப்புணர்வு, உரிமைகள்-சீர்திருத்தக் கோரிக்கை மற்றும் விடுதலைப் போராட்டப் பங்கு.",
+          audioScript: "Question: Explain the importance of the Indian National Congress. Answer: 1. The Indian National Congress was founded in 1885. 2. It brought people from different parts of India together. 3. It created political awareness among Indians. 4. It demanded political rights and administrative reforms. 5. It later played an important role in India's freedom struggle."
+        },
+        {
+          id: "soc_em_23_extra_5m_3",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of the Swadeshi Movement.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> The movement started against the Partition of Bengal in 1905.<br>
+            <b>2.</b> It encouraged people to use Indian-made goods.<br>
+            <b>3.</b> It promoted the boycott of foreign goods.<br>
+            <b>4.</b> It encouraged Indian industries and national education.<br>
+            <b>5.</b> It strengthened the feeling of nationalism among Indians.
+          </div>`,
+          ansTamil: "1905 வங்காளப் பிரிவினை எதிர்ப்பு, இந்தியப் பொருள் பயன்பாடு, அந்நியப் பொருள் புறக்கணிப்பு, இந்தியத் தொழில்-தேசியக் கல்வி மற்றும் தேசிய உணர்வு வலுப்படுத்துதல்.",
+          audioScript: "Question: Explain the importance of the Swadeshi Movement. Answer: 1. The movement started against the Partition of Bengal in 1905. 2. It encouraged people to use Indian-made goods. 3. It promoted the boycott of foreign goods. 4. It encouraged Indian industries and national education. 5. It strengthened the feeling of nationalism among Indians."
+        },
+        {
+          id: "soc_em_23_extra_5m_4",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of the Home Rule Movement.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> The Home Rule Movement began in 1916.<br>
+            <b>2.</b> Bal Gangadhar Tilak and Annie Besant led the movement.<br>
+            <b>3.</b> It demanded self-government for India.<br>
+            <b>4.</b> It spread political awareness among the people.<br>
+            <b>5.</b> It strengthened the Indian freedom movement.
+          </div>`,
+          ansTamil: "1916 தொடக்கம், திலகர் மற்றும் அன்னி பெசன்ட் தலைமை, சுயாட்சிக் கோரிக்கை, அரசியல் விழிப்புணர்வு மற்றும் விடுதலை இயக்க வலுப்படுத்துதல்.",
+          audioScript: "Question: Explain the importance of the Home Rule Movement. Answer: 1. The Home Rule Movement began in 1916. 2. Bal Gangadhar Tilak and Annie Besant led the movement. 3. It demanded self-government for India. 4. It spread political awareness among the people. 5. It strengthened the Indian freedom movement."
+        },
+        {
+          id: "soc_em_23_extra_5m_5",
+          subSectionId: "sec_soc_em_23_extra",
+          type: "5m",
+          mark: "5 Marks",
+          examTag: "Extra Detailed (5M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the role of peasants and tribal people in the anti-colonial movements.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Peasants protested against heavy land revenue and exploitation.<br>
+            <b>2.</b> Tribal people opposed British control over their lands and forests.<br>
+            <b>3.</b> The Santhals revolted against landlords and moneylenders.<br>
+            <b>4.</b> The Kol and Munda communities also fought against exploitation.<br>
+            <b>5.</b> Their struggles weakened British authority and encouraged nationalism.
+          </div>`,
+          ansTamil: "விவசாயிகள் நிலவரி எதிர்ப்பு, பழங்குடியினர் நில-வன உரிமைப் போராட்டம், சந்தால்கள், கோல் மற்றும் முண்டா மக்களின் போராட்டங்கள்.",
+          audioScript: "Question: Explain the role of peasants and tribal people in the anti-colonial movements. Answer: 1. Peasants protested against heavy land revenue and exploitation. 2. Tribal people opposed British control over their lands and forests. 3. The Santhals revolted against landlords and moneylenders. 4. The Kol and Munda communities also fought against exploitation. 5. Their struggles weakened British authority and encouraged nationalism."
+        }
+      ]
     }
   ]
 };

@@ -6323,16 +6323,16 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
       .replace(/kgâ[\x80-\xFF»]+Â²/gi, 'kg⁻²')
       .replace(/mâ²/gi, 'm²')
       .replace(/cmâ²/gi, 'cm²')
-      .replace(/s\?A/gi, 's⁻²')
-      .replace(/s\?A1/gi, 's⁻¹')
-      .replace(/s\?1/gi, 's⁻¹')
-      .replace(/s\?/gi, 's⁻²')
-      .replace(/kg\?A1/gi, 'kg⁻¹')
-      .replace(/kg\?1/gi, 'kg⁻¹')
-      .replace(/kg\?A/gi, 'kg⁻²')
-      .replace(/kg\?/gi, 'kg⁻²')
-      .replace(/m\?A/gi, 'm⁻²')
-      .replace(/m\?/gi, 'm⁻²')
+      .replace(/s\uFFFDA/gi, 's⁻²')
+      .replace(/s\uFFFDA1/gi, 's⁻¹')
+      .replace(/s\uFFFD1/gi, 's⁻¹')
+      .replace(/s\uFFFD/gi, 's⁻²')
+      .replace(/kg\uFFFDA1/gi, 'kg⁻¹')
+      .replace(/kg\uFFFD1/gi, 'kg⁻¹')
+      .replace(/kg\uFFFDA/gi, 'kg⁻²')
+      .replace(/kg\uFFFD/gi, 'kg⁻²')
+      .replace(/m\uFFFDA/gi, 'm⁻²')
+      .replace(/m\uFFFD/gi, 'm⁻²')
       .replace(/Â²/g, '²')
       .replace(/Â¹/g, '¹')
       .replace(/Ã—/g, '×')
@@ -6356,10 +6356,10 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
       .replace(/âœ\s*ï¸/g, '✍️')
       .replace(/â‘ /g, '①')
       .replace(/â‘¡/g, '②')
-      .replace(/10\?11/g, '10⁻¹¹')
+      .replace(/10\uFFFD11/g, '10⁻¹¹')
       .replace(/I"p/g, 'Δp')
-      .replace(/I\?/g, 'λ')
-      .replace(/I\?4/g, 'λ⁴')
+      .replace(/I\uFFFD/g, 'λ')
+      .replace(/I\uFFFD4/g, 'λ⁴')
       .replace(/\\u00E2\\u2020\\u2018|\\u00E2\\u0086\\u0091|â†‘/g, '↑')
       .replace(/\\u00E2\\u2020\\u201C|\\u00E2\\u0086\\u0093|â†“/g, '↓')
       .replace(/\\u00E2\\u009D\\u0152|\\u00E2\\u0152\\u008C|â\u009D\u0152|â\u0152\u008C|â\s*Œ/g, '❌')
@@ -11086,7 +11086,7 @@ function resumeLastVisitedLesson() {
     // This strictly prevents bare "." or ".." from ever being sent to TTS (which would speak "dot")
     // Merge tiny trailing clauses into previous chunk UNLESS it is an outro/closing wish!
     const isOutroChunk = (str) => {
-      return /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்கில்/i.test(str);
+      return /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்க|நினைவில் கொள்ளுங்கள்|உங்களை நீங்கள் நம்புங்கள்|Believe in yourself|Remember, understand|ஆல் தி பெஸ்ட்|keep practicing|Best Wishes/i.test(str);
     };
 
     const finalMerged = [];
@@ -11173,15 +11173,18 @@ function resumeLastVisitedLesson() {
           if (typeof onChunkStart === 'function') onChunkStart(session.index, session.chunks.length);
         };
 
+        const getChunkDelay = () => {
+          const outroRe = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்க|நினைவில் கொள்ளுங்கள்|உங்களை நீங்கள் நம்புங்கள்|Believe in yourself|Remember, understand|ஆல் தி பெஸ்ட்|keep practicing|Best Wishes/i;
+          const curChunk = session.chunks[session.index - 1] || '';
+          const nextChunk = session.chunks[session.index] || '';
+          return (!outroRe.test(curChunk) && outroRe.test(nextChunk)) ? 1800 : 80;
+        };
+
         utt.onend = () => {
           if (session.isStopped) return;
           if (session.isPaused) return; // Prevent advancing chunk on cancel during pause!
           session.index++;
-          const outroRe = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்கில்/i;
-          const curChunk = session.chunks[session.index - 1] || '';
-          const nextChunk = session.chunks[session.index] || '';
-          const pauseDelay = (!outroRe.test(curChunk) && outroRe.test(nextChunk)) ? 900 : 80;
-          setTimeout(speakNextChunk, pauseDelay);
+          setTimeout(speakNextChunk, getChunkDelay());
         };
 
         utt.onerror = (e) => {
@@ -11189,11 +11192,7 @@ function resumeLastVisitedLesson() {
           if (session.isPaused) return; // Prevent advancing chunk on cancel during pause!
           console.warn('[SpeechQueue] Chunk error, moving to next:', e);
           session.index++;
-          const outroRe = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்கில்/i;
-          const curChunk = session.chunks[session.index - 1] || '';
-          const nextChunk = session.chunks[session.index] || '';
-          const pauseDelay = (!outroRe.test(curChunk) && outroRe.test(nextChunk)) ? 900 : 80;
-          setTimeout(speakNextChunk, pauseDelay);
+          setTimeout(speakNextChunk, getChunkDelay());
         };
 
         try {
@@ -11204,11 +11203,7 @@ function resumeLastVisitedLesson() {
         } catch(err) {
           console.warn('[SpeechQueue] speak error:', err);
           session.index++;
-          const outroRe = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்கில்/i;
-          const curChunk = session.chunks[session.index - 1] || '';
-          const nextChunk = session.chunks[session.index] || '';
-          const pauseDelay = (!outroRe.test(curChunk) && outroRe.test(nextChunk)) ? 900 : 80;
-          setTimeout(speakNextChunk, pauseDelay);
+          setTimeout(speakNextChunk, getChunkDelay());
         }
       };
 
@@ -11616,6 +11611,16 @@ if (isEnglish) {
              .replace(/\bSubramania\s+Bharati\b/gi, 'Subramania Bhaarathi')
              .replace(/\bVedaranyam\b/gi, 'Veda-raanyam');
 }
+
+  // Acronyms & International Organisations (prevent TTS reading UNO as "Youno")
+  if (isEnglish) {
+    text = text.replace(/\bU\.?\s*N\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, ' U N O ')
+               .replace(/\bCRA\b/g, ' C R A ')
+               .replace(/\bNDB\b/g, ' N D B ')
+               .replace(/\bLBA\b/g, ' L B A ');
+  } else {
+    text = text.replace(/\bU\.?\s*N\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, ' யு என் ஓ ');
+  }
 
   // 0.059 LHS / RHS pronunciation fix (supports L.H.S, L.H.S., LHS, R.H.S, R.H.S., RHS)
   if (isEnglish) {
@@ -13730,21 +13735,17 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         const shortAppBox = isEm
           ? '<div style="margin-top:10px; padding:10px; background:rgba(30,58,138,0.25); border:1px dashed #60a5fa; border-radius:8px; text-align:center;"><div style="color:#fde047; font-weight:800; font-size:13.5px;">\u2605 Best Wishes! Download \'Vunnal Mudiyum\' App \u2605</div></div>'
           : '<div style="margin-top:10px; padding:10px; background:rgba(30,58,138,0.25); border:1px dashed #60a5fa; border-radius:8px; text-align:center;"><div style="color:#fde047; font-weight:800; font-size:13.5px;">\u2605 \u0BB5\u0BBE\u0BB4\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BB3\u0BCD! \'\u0B89\u0BA9\u0BCD\u0BA9\u0BBE\u0BB2\u0BCD \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD\' \u0B86\u0BAA\u0BCD \u0B9F\u0BB5\u0BC1\u0BA9\u0BCD\u0BB2\u0BCB\u0B9F\u0BC1 \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BC1 \u0BAA\u0BAF\u0BBF\u0BB2\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u2605</div></div>';
-        const shortAppVoice = isEm
-          ? " Congratulations! Download 'Vunnal Mudiyum' app and continue learning. All the best!"
-          : " \u0BB5\u0BBE\u0BB4\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BB3\u0BCD! '\u0B89\u0BA9\u0BCD\u0BA9\u0BBE\u0BB2\u0BCD \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD' \u0B86\u0BAA\u0BCD \u0B9F\u0BB5\u0BC1\u0BA9\u0BCD\u0BB2\u0BCB\u0B9F\u0BC1 \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BC1 \u0BA4\u0BCA\u0B9F\u0BB0\u0BCD\u0BA8\u0BCD\u0BA4\u0BC1 \u0BAA\u0BAF\u0BBF\u0BB2\u0BC1\u0B99\u0BCD\u0B95\u0BB3\u0BCD. \u0B86\u0BB2\u0BCD \u0BA4\u0BBF \u0BAA\u0BC6\u0BB8\u0BCD\u0B9F\u0BCD!";
-
         if (lastStep.chalkHtml && !lastStep.chalkHtml.includes('Vunnal Mudiyum') && !lastStep.chalkHtml.includes('\u0B89\u0BA9\u0BCD\u0BA9\u0BBE\u0BB2\u0BCD \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD')) {
           lastStep.chalkHtml += shortAppBox;
         }
         if (lastStep.chalkHtmlEn && !lastStep.chalkHtmlEn.includes('Vunnal Mudiyum')) {
           lastStep.chalkHtmlEn += shortAppBox;
         }
-        if (lastStep.audioScriptTa && !lastStep.audioScriptTa.includes('\u0B89\u0BA9\u0BCD\u0BA9\u0BBE\u0BB2\u0BCD \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD') && !lastStep.audioScriptTa.includes('\u0BB5\u0BBE\u0BB4\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BB3\u0BCD')) {
-          lastStep.audioScriptTa += shortAppVoice;
+        if (lastStep.audioScriptTa && !/[.!?]$/.test(lastStep.audioScriptTa.trim())) {
+          lastStep.audioScriptTa = lastStep.audioScriptTa.trim().replace(/[,:;\s]+$/, '') + '.';
         }
-        if (lastStep.audioScriptEn && !lastStep.audioScriptEn.includes('Vunnal Mudiyum') && !lastStep.audioScriptEn.includes('Congratulations')) {
-          lastStep.audioScriptEn += shortAppVoice;
+        if (lastStep.audioScriptEn && !/[.!?]$/.test(lastStep.audioScriptEn.trim())) {
+          lastStep.audioScriptEn = lastStep.audioScriptEn.trim().replace(/[,:;\s]+$/, '') + '.';
         }
       };
 
@@ -14360,16 +14361,6 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         textToSpeak = textToSpeak.replace(/[,:;\s]+$/, '') + '.';
       }
 
-      // On the final step, ensure short congratulatory closing & app promotion is spoken if not already included
-      if (this.currentStepIdx === steps.length - 1) {
-        const finalOutro = isEm
-          ? " Congratulations! Download 'Vunnal Mudiyum' app and continue learning. All the best!"
-          : " வாழ்த்துகள்! 'உன்னால் முடியும்' ஆப் டவுன்லோட் செய்து தொடர்ந்து பயிலுங்கள். ஆல் தி பெஸ்ட்!";
-        if (!textToSpeak.includes('வாழ்த்துகள்') && !textToSpeak.includes('Congratulations') && !textToSpeak.includes('உன்னால் முடியும்')) {
-          textToSpeak += finalOutro;
-        }
-      }
-
       let voice = null;
       if (window.teacherAudioPlayer && window.teacherAudioPlayer.getBestVoice) {
         voice = window.teacherAudioPlayer.getBestVoice(lang);
@@ -14381,28 +14372,74 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         pitch: lang === 'ta' ? 1.0 : 1.02, voice: voice
       };
 
-      const chunks = chunkTextForSpeech(textToSpeak, 120);
+      const isFinalStep = (this.currentStepIdx === steps.length - 1);
+      let mainText = textToSpeak;
+      let closingText = '';
+
+      if (isFinalStep) {
+        const closingStartRe = /(^|[.!?]\s+|\s+)(Well done(?:,\s*children)?[!.,]|Congratulations[!.,]|Remember,\s*understand the question first|Believe in yourself|You can do maths|Download\s+['"]?Vunnal Mudiyum|Best Wishes[!.,]|All the best[!.,]|நன்றாகச் செய்தீர்கள்|நினைவில் கொள்ளுங்கள்[:,]?\s*முதலில்|வாழ்த்துகள்[!.,]|உங்களால் கணக்க|உங்களை நீங்கள் நம்புங்கள்|['"]?உன்னால் முடியும்['"]?\s+ஆப்|ஆல் தி பெஸ்ட்[!.,])/i;
+        const m = textToSpeak.match(closingStartRe);
+        if (m && m.index !== undefined) {
+          const splitPos = m.index + m[1].length;
+          mainText = textToSpeak.slice(0, splitPos).trim();
+          closingText = textToSpeak.slice(splitPos).trim();
+        }
+        const finalOutro = isEm
+          ? "Congratulations! Download 'Vunnal Mudiyum' app and continue learning. All the best!"
+          : "வாழ்த்துகள்! 'உன்னால் முடியும்' ஆப் டவுன்லோடு செய்து தொடர்ந்து பயிலுங்கள். ஆல் தி பெஸ்ட்!";
+        if (!closingText) {
+          closingText = finalOutro;
+        } else if (!closingText.includes('வாழ்த்துகள்') && !closingText.includes('Congratulations') && !closingText.includes('உன்னால் முடியும்')) {
+          if (!/[.!?]$/.test(closingText)) closingText = closingText.replace(/[,:;\s]+$/, '') + '.';
+          closingText = closingText + ' ' + finalOutro;
+        }
+        if (mainText && !/[.!?]$/.test(mainText)) {
+          mainText = mainText.replace(/[,:;\s]+$/, '') + '.';
+        }
+      }
+
+      const finishStepPlayback = () => {
+        if (!this.isPlaying || this.isPaused) return;
+        // Step complete. Natural breath pause of 1.4s before moving to next step
+        this.stepTimer = setTimeout(() => {
+          if (!this.isPlaying || this.isPaused) return;
+          if (this.currentStepIdx < steps.length - 1) {
+            this.currentStepIdx++;
+            this.play();
+          } else {
+            this.isPlaying = false;
+            this.updateControlsUI();
+            if (window.wakeLockManager) window.wakeLockManager.release();
+          }
+        }, 1400);
+      };
+
+      const mainChunks = chunkTextForSpeech(mainText, 120);
 
       if (window.speechQueueEngine) {
-        window.speechQueueEngine.play(
-          chunks,
-          options,
-          null,
-          () => {
+        if (isFinalStep && closingText) {
+          const closingChunks = chunkTextForSpeech(closingText, 120);
+          const playClosingAfterPause = () => {
             if (!this.isPlaying || this.isPaused) return;
-            // Step complete. Natural breath pause of 1.4s before moving to next step
             this.stepTimer = setTimeout(() => {
-              if (this.currentStepIdx < steps.length - 1) {
-                this.currentStepIdx++;
-                this.play();
-              } else {
-                this.isPlaying = false;
-                this.updateControlsUI();
-                if (window.wakeLockManager) window.wakeLockManager.release();
-              }
-            }, 1400);
+              if (!this.isPlaying || this.isPaused) return;
+              window.speechQueueEngine.play(
+                closingChunks,
+                options,
+                null,
+                finishStepPlayback
+              );
+            }, 1800);
+          };
+
+          if (mainChunks.length > 0) {
+            window.speechQueueEngine.play(mainChunks, options, null, playClosingAfterPause);
+          } else {
+            window.speechQueueEngine.play(closingChunks, options, null, finishStepPlayback);
           }
-        );
+        } else {
+          window.speechQueueEngine.play(mainChunks, options, null, finishStepPlayback);
+        }
       }
     },
 
@@ -19851,7 +19888,8 @@ Important:
       text = text.replace(/(\d+)\s*மீ\/வி\b/g, ' $1 மீட்டர் பெர் விநாடி ');
       text = text.replace(/(\d+)\s*m\/s\b/gi, ' $1 மீட்டர் பெர் விநாடி ');
       text = text.replace(/(\d+)\s*மீ\b/g, ' $1 மீட்டர் ');
-      text = text.replace(/(\d+)\s*கி\.?மீ\b/g, ' $1 கிலோமீட்டர் ');
+      text = text.replace(/(\d+)\s*கி\.?மீ\b/g, ' $1 கிலோமீட்டர் ')
+                 .replace(/\bU\.?\s*N\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, ' யு என் ஓ ');
     } else {
       // Physics and Math variables with subscripts in English
       text = text.replace(/\b(m|M)[_\s]*1\b/g, ' m 1 ')
@@ -19902,7 +19940,8 @@ Important:
       text = text.replace(/\b(?:Sadhu\s+)?Jana\s+Paripalana\s+Sangh?am\b/gi, 'Sadhu Jana Paari-paalana Sangam')
                  .replace(/\bParipalana\b/gi, 'Paari-paalana')
                  .replace(/\bAyyankali\b/gi, 'Ayyan-kaali')
-                 .replace(/\bSNDP\s+Yogam\b/gi, 'S N D P Yogam');
+                 .replace(/\bSNDP\s+Yogam\b/gi, 'S N D P Yogam')
+                 .replace(/\bU\.?\s*N\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, ' U N O ');
       text = text.replace(/\bPalayakkarars\b|\bPalayakarars\b/gi, 'Paalaiya-kkaarars')
                  .replace(/\bPalayakkarar\b|\bPalayakarar\b/gi, 'Paalaiya-kkaarar')
                  .replace(/\bPalayamkottai\b/gi, 'Paalayam-kottai')

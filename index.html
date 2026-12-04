@@ -11086,7 +11086,7 @@ function resumeLastVisitedLesson() {
     // This strictly prevents bare "." or ".." from ever being sent to TTS (which would speak "dot")
     // Merge tiny trailing clauses into previous chunk UNLESS it is an outro/closing wish!
     const isOutroChunk = (str) => {
-      return /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்க|நினைவில் கொள்ளுங்கள்|உங்களை நீங்கள் நம்புங்கள்|Believe in yourself|Remember, understand|ஆல் தி பெஸ்ட்|keep practicing|Best Wishes/i.test(str);
+      return /வாழ்த்துகள்|வாழ்த்துக்கள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்க|நினைவில் கொள்ளுங்கள்|உங்களை நீங்கள் நம்புங்கள்|Believe in yourself|Remember, understand|ஆல் தி பெஸ்ட்|keep practicing|Best Wishes/i.test(str);
     };
 
     const finalMerged = [];
@@ -11174,7 +11174,7 @@ function resumeLastVisitedLesson() {
         };
 
         const getChunkDelay = () => {
-          const outroRe = /வாழ்த்துகள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்க|நினைவில் கொள்ளுங்கள்|உங்களை நீங்கள் நம்புங்கள்|Believe in yourself|Remember, understand|ஆல் தி பெஸ்ட்|keep practicing|Best Wishes/i;
+          const outroRe = /வாழ்த்துகள்|வாழ்த்துக்கள்|All the best|all the best|நல்வாழ்த்துகள்|உன்னால் முடியும்|Learn Easily|Congratulations|Vunnal Mudiyum|Well done|நன்றாகச் செய்தீர்கள்|You can do maths|உங்களால் கணக்க|நினைவில் கொள்ளுங்கள்|உங்களை நீங்கள் நம்புங்கள்|Believe in yourself|Remember, understand|ஆல் தி பெஸ்ட்|keep practicing|Best Wishes/i;
           const curChunk = session.chunks[session.index - 1] || '';
           const nextChunk = session.chunks[session.index] || '';
           return (!outroRe.test(curChunk) && outroRe.test(nextChunk)) ? 1800 : 80;
@@ -11730,7 +11730,10 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
                .replace(/\bN\s*m\b/g, ' நியூட்டன் மீட்டர் ')
                .replace(/\bm²(?!\w)/g, ' மீட்டர் ஸ்கொயர் ')
                .replace(/\bm³(?!\w)/g, ' கன மீட்டர் ')
-               .replace(/\bcm³(?!\w)/g, ' கன சென்டிமீட்டர் ');
+               .replace(/\bcm²(?!\w)/gi, ' சதுர சென்டிமீட்டர் ')
+               .replace(/\bcm³(?!\w)/gi, ' கன சென்டிமீட்டர் ')
+               .replace(/(?:ச\.?\s*செ\.?\s*மீ|செ\.?\s*மீ[²2])/g, ' சதுர சென்டிமீட்டர் ')
+               .replace(/(?:க\.?\s*செ\.?\s*மீ|செ\.?\s*மீ[³3])/g, ' கன சென்டிமீட்டர் ');
   }
 
   // 0.095 Exponents & Powers (e.g. 10^-11, 10^-4, 2^4, 2^a, 3^b, a^n, x^-2, 2^(mn), r^(n-1))
@@ -12050,6 +12053,17 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
                .replace(/\b1600\b/g, ' ஆயிரத்து அறுநூறு ')
                .replace(/\b900\b/g, ' ஒன்பது நூறு ')
                .replace(/\b600\b/g, ' அறுநூறு ')
+               .replace(/(?:ச\.?\s*செ\.?\s*மீ|செ\.?\s*மீ[²2]|sq\.?\s*cm\b|cm[²2])/gi, ' சதுர சென்டிமீட்டர் ')
+               .replace(/(?:க\.?\s*செ\.?\s*மீ|செ\.?\s*மீ[³3]|cu\.?\s*cm\b|cm[³3])/gi, ' கன சென்டிமீட்டர் ')
+               .replace(/(?:ச\.?\s*மி\.?\s*மீ|மி\.?\s*மீ[²2]|sq\.?\s*mm\b|mm[²2])/gi, ' சதுர மில்லிமீட்டர் ')
+               .replace(/(?:ச\.?\s*மீ|மீ[²2]|sq\.?\s*m\b)(?![\u0B80-\u0BFFa-zA-Z])/gi, ' சதுர மீட்டர் ')
+               .replace(/(?:க\.?\s*மீ|மீ[³3]|cu\.?\s*m\b)(?![\u0B80-\u0BFFa-zA-Z])/gi, ' கன மீட்டர் ')
+               .replace(/செ\.?\s*மீ(?![\u0B80-\u0BFF])/g, ' சென்டிமீட்டர் ')
+               .replace(/மி\.?\s*மீ(?![\u0B80-\u0BFF])/g, ' மில்லிமீட்டர் ')
+               .replace(/கி\.?\s*மீ(?![\u0B80-\u0BFF])/g, ' கிலோமீட்டர் ')
+               .replace(/(\d+)\s*cm\b/gi, ' $1 சென்டிமீட்டர் ')
+               .replace(/(\d+)\s*mm\b/gi, ' $1 மில்லிமீட்டர் ')
+               .replace(/(\d+)\s*km\b/gi, ' $1 கிலோமீட்டர் ')
                .replace(/(\d+)\s*மீ(?:\b|[^\u0B80-\u0BFF])/g, ' $1 மீட்டர் ')
                .replace(/(\d+)\s*கி\.?மீ/g, ' $1 கிலோமீட்டர் ');
   }
@@ -14377,7 +14391,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       let closingText = '';
 
       if (isFinalStep) {
-        const closingStartRe = /(^|[.!?]\s+|\s+)(Well done(?:,\s*children)?[!.,]|Congratulations[!.,]|Remember,\s*understand the question first|Believe in yourself|You can do maths|Download\s+['"]?Vunnal Mudiyum|Best Wishes[!.,]|All the best[!.,]|நன்றாகச் செய்தீர்கள்|நினைவில் கொள்ளுங்கள்[:,]?\s*முதலில்|வாழ்த்துகள்[!.,]|உங்களால் கணக்க|உங்களை நீங்கள் நம்புங்கள்|['"]?உன்னால் முடியும்['"]?\s+ஆப்|ஆல் தி பெஸ்ட்[!.,])/i;
+        const closingStartRe = /(^|[.!?]\s+|\s+)(Well done(?:,\s*children)?[!.,]|Congratulations[!.,]|Remember,\s*understand the question first|Believe in yourself|You can do maths|Download\s+['"]?Vunnal Mudiyum|Best Wishes[!.,]|All the best[!.,]|நன்றாகச் செய்தீர்கள்|நினைவில் கொள்ளுங்கள்[:,]?\s*முதலில்|வாழ்த்துகள்[!.,]|வாழ்த்துக்கள்[!.,]|உங்களால் கணக்க|உங்களை நீங்கள் நம்புங்கள்|['"]?உன்னால் முடியும்['"]?\s+ஆப்|ஆல் தி பெஸ்ட்[!.,])/i;
         const m = textToSpeak.match(closingStartRe);
         if (m && m.index !== undefined) {
           const splitPos = m.index + m[1].length;
@@ -14386,7 +14400,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         }
         const finalOutro = isEm
           ? "Congratulations! Download 'Vunnal Mudiyum' app and continue learning. All the best!"
-          : "வாழ்த்துகள்! 'உன்னால் முடியும்' ஆப் டவுன்லோடு செய்து தொடர்ந்து பயிலுங்கள். ஆல் தி பெஸ்ட்!";
+          : "வாழ்த்துகள்! 'உன்னால் முடியும்' ஆப் டவுன்லோடு செய்து தொடர்ந்து பயிலுங்கள். வாழ்த்துக்கள்!";
         if (!closingText) {
           closingText = finalOutro;
         } else if (!closingText.includes('வாழ்த்துகள்') && !closingText.includes('Congratulations') && !closingText.includes('உன்னால் முடியும்')) {

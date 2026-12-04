@@ -169,7 +169,7 @@
 <script src="data_maths_tm_u2.js?v=20261201_v163"></script>
 <script src="data_maths_tm_u3.js?v=20261202_v167"></script>
 <script src="data_maths_tm_u4.js?v=20261126_v135"></script>
-<script src="data_maths_tm_u5.js?v=20261204_v175"></script>
+<script src="data_maths_tm_u5.js?v=20261204_v176"></script>
 <script src="data_maths_tm_u6.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u7.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u8.js?v=20261126_v135"></script>
@@ -177,7 +177,7 @@
 <script src="data_maths_em_u2.js?v=20261201_v163"></script>
 <script src="data_maths_em_u3.js?v=20261202_v167"></script>
 <script src="data_maths_em_u4.js?v=20261126_v135"></script>
-<script src="data_maths_em_u5.js?v=20261204_v175"></script>
+<script src="data_maths_em_u5.js?v=20261204_v176"></script>
 <script src="data_maths_em_u6.js?v=20261126_v135"></script>
 <script src="data_maths_em_u7.js?v=20261126_v135"></script>
 <script src="data_maths_em_u8.js?v=20261126_v135"></script>
@@ -284,7 +284,7 @@
   <script src="data_social_em_u25.js?v=20261204_v174"></script>
   <script src="data_social_em_u26.js?v=20261204_v174"></script>
   <script src="data_social_em_u27.js?v=20261204_v174"></script>
-  <script src="data_public_exam_papers.js?v=20261123_v118"></script>
+  <script src="data_public_exam_papers.js?v=20261204_v176"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
 <style>
@@ -9826,7 +9826,7 @@ function resumeLastVisitedLesson() {
                     ${((item.blackboard || item.isImportant || item.type === '5m' || item.type === '2m' || (item.mark && item.mark.includes('2'))) && item.type !== '1m') ? `
                     <button type="button" class="blackboard-btn" onclick="openBlackboardModal('${item.id}', 'steps')" title="${isEm || isEnglish ? 'Interactive Blackboard Demo (Step-by-step animation)' : 'கரும்பலகை அனிமேஷன் பாடம் (படிநிலைகளாகக் காண்க)'}">
                       <span>👨‍🏫</span>
-                      <span>${isEm || isEnglish ? 'Blackboard Demo' : 'கரும்பலகை பாடம்'}</span>
+                      <span>${isEm || isEnglish ? 'Teaching Mode (Blackboard)' : 'கற்பித்தல் முறை (கரும்பலகை)'}</span>
                       <span class="bb-btn-badge">NEW</span>
                     </button>
                     
@@ -13675,7 +13675,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           viewTabs.style.display = 'none';
         } else {
           viewTabs.style.display = 'flex';
-          if (tabSteps) tabSteps.textContent = isEm ? '🎬 Animated Steps' : '🎬 அனிமேஷன் பாடம்';
+          if (tabSteps) tabSteps.textContent = isEm ? '🎬 Teaching Mode (Steps)' : '🎬 கற்பித்தல் முறை (படிகள்)';
           if (tabBoard) tabBoard.textContent = isEm ? '🎨 Full Blackboard' : '🎨 முழு கரும்பலகை';
         }
       }
@@ -15321,7 +15321,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
             </button>
             ${(qItem.type === '5m' || qItem.type === '8m' || qItem.type === '2m' || qItem.type === '4m' || qItem.type === '7m') ? `
               <button type="button" class="tab-btn" onclick="openPubExamBlackboard('${qItem.id}')" style="background:#0f172a; color:#fde047; border:none; padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer;" title="Blackboard Chalk Demo">
-                🎬 ${isEm ? 'Blackboard' : 'கரும்பலகை'}
+                👨‍🏫 ${isEm ? 'Teaching Mode' : 'கற்பித்தல் முறை'}
               </button>
             ` : ''}
           </div>

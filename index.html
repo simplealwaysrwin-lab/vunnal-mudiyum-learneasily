@@ -169,7 +169,7 @@
 <script src="data_maths_tm_u2.js?v=20261201_v163"></script>
 <script src="data_maths_tm_u3.js?v=20261202_v167"></script>
 <script src="data_maths_tm_u4.js?v=20261126_v135"></script>
-<script src="data_maths_tm_u5.js?v=20261204_v176"></script>
+<script src="data_maths_tm_u5.js?v=20261204_v177"></script>
 <script src="data_maths_tm_u6.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u7.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u8.js?v=20261126_v135"></script>
@@ -177,7 +177,7 @@
 <script src="data_maths_em_u2.js?v=20261201_v163"></script>
 <script src="data_maths_em_u3.js?v=20261202_v167"></script>
 <script src="data_maths_em_u4.js?v=20261126_v135"></script>
-<script src="data_maths_em_u5.js?v=20261204_v176"></script>
+<script src="data_maths_em_u5.js?v=20261204_v177"></script>
 <script src="data_maths_em_u6.js?v=20261126_v135"></script>
 <script src="data_maths_em_u7.js?v=20261126_v135"></script>
 <script src="data_maths_em_u8.js?v=20261126_v135"></script>
@@ -284,7 +284,7 @@
   <script src="data_social_em_u25.js?v=20261204_v174"></script>
   <script src="data_social_em_u26.js?v=20261204_v174"></script>
   <script src="data_social_em_u27.js?v=20261204_v174"></script>
-  <script src="data_public_exam_papers.js?v=20261204_v176"></script>
+  <script src="data_public_exam_papers.js?v=20261204_v177"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
 <style>
@@ -9779,8 +9779,8 @@ function resumeLastVisitedLesson() {
                         <div style="display:flex; align-items:center; gap:8px;">
                           <span style="font-size:20px;">&#129504;</span>
                           <div>
-                            <div style="font-size:13.5px; font-weight:800; color:#ffffff;">${isEm || isEnglish ? 'Solution Memory Checkpoints (10 Concept Q&A)' : 'தீர்வை நினைவில் வைக்க 10 முக்கிய வினா-விடைகள்'}</div>
-                            <div style="font-size:11px; color:#e0f2fe; font-weight:600;">${isEm || isEnglish ? 'Tap to view 10 Concept Recall Q&A ▾' : '10 நினைவூட்டல் வினா-விடைகளைக் காணத் தொடுக ▾'}</div>
+                            <div style="font-size:13.5px; font-weight:800; color:#ffffff;">${isEm || isEnglish ? `Solution Memory Checkpoints (${item.checkpoints.length} Concept Q&A)` : `தீர்வை நினைவில் வைக்க ${item.checkpoints.length} முக்கிய வினா-விடைகள்`}</div>
+                            <div style="font-size:11px; color:#e0f2fe; font-weight:600;">${isEm || isEnglish ? `Tap to view ${item.checkpoints.length} Concept Recall Q&A ▾` : `${item.checkpoints.length} நினைவூட்டல் வினா-விடைகளைக் காணத் தொடுக ▾`}</div>
                           </div>
                         </div>
                         <span id="recallIcon_${item.id}" style="font-size:14px; font-weight:800; transition:transform 0.3s ease;">${isCheckpointsView ? '&#9650;' : '&#9654;'}</span>
@@ -14625,6 +14625,34 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   function toggleBlackboardSound() {
     if (window.blackboardPlayer) blackboardPlayer.toggleSound();
   }
+
+  // Handle interactive practice MCQ clicks inside Blackboard / Teaching Mode steps without toggling play/pause
+  window.checkBbPracticeAns = function(btn, isCorrect, ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    const card = btn.closest('.bb-quiz-q');
+    if (!card) return;
+    card.querySelectorAll('.bb-quiz-opt').forEach(b => {
+      b.style.background = 'rgba(255,255,255,0.08)';
+      b.style.borderColor = 'rgba(148,163,184,0.35)';
+      b.style.color = '#f8fafc';
+    });
+    if (isCorrect) {
+      btn.style.background = 'rgba(22,163,74,0.35)';
+      btn.style.borderColor = '#4ade80';
+      btn.style.color = '#dcfce7';
+    } else {
+      btn.style.background = 'rgba(220,38,38,0.35)';
+      btn.style.borderColor = '#f87171';
+      btn.style.color = '#fee2e2';
+      const rightBtn = card.querySelector('.bb-quiz-opt[data-right="1"]');
+      if (rightBtn) {
+        rightBtn.style.background = 'rgba(22,163,74,0.28)';
+        rightBtn.style.borderColor = '#4ade80';
+      }
+    }
+    const exp = card.querySelector('.bb-quiz-exp');
+    if (exp) exp.style.display = 'block';
+  };
 
   function switchSubjectMedium(medium) {
     if (!currentSubject) return;

@@ -169,7 +169,7 @@
 <script src="data_maths_tm_u2.js?v=20261201_v163"></script>
 <script src="data_maths_tm_u3.js?v=20261202_v167"></script>
 <script src="data_maths_tm_u4.js?v=20261126_v135"></script>
-<script src="data_maths_tm_u5.js?v=20261126_v139"></script>
+<script src="data_maths_tm_u5.js?v=20261204_v175"></script>
 <script src="data_maths_tm_u6.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u7.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u8.js?v=20261126_v135"></script>
@@ -177,7 +177,7 @@
 <script src="data_maths_em_u2.js?v=20261201_v163"></script>
 <script src="data_maths_em_u3.js?v=20261202_v167"></script>
 <script src="data_maths_em_u4.js?v=20261126_v135"></script>
-<script src="data_maths_em_u5.js?v=20261126_v139"></script>
+<script src="data_maths_em_u5.js?v=20261204_v175"></script>
 <script src="data_maths_em_u6.js?v=20261126_v135"></script>
 <script src="data_maths_em_u7.js?v=20261126_v135"></script>
 <script src="data_maths_em_u8.js?v=20261126_v135"></script>
@@ -14095,7 +14095,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
             `;
             for (let s of this.currentQ.blackboard.steps) {
               const badge = isEm ? (s.badgeEn || s.badge) : s.badge;
-              const content = isEm ? (s.chalkHtmlEn || s.chalkHtml) : s.chalkHtml;
+              const content = (isEm ? (s.chalkHtmlEn || s.chalkHtml) : s.chalkHtml) || s.html || '';
               fullHtml += `
                 <div class="bb-step-card" style="margin-bottom:14px; border:1px solid rgba(52,211,153,0.3); background:rgba(6,78,59,0.22); padding:14px; border-radius:10px;">
                   <div class="bb-step-badge" style="background:#064e3b; color:#6ee7b7; border-color:#059669; margin-bottom:10px;">
@@ -14239,14 +14239,14 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
       const isEm = currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english');
       const badgeText = isEm ? (curStep.badgeEn || curStep.badge) : curStep.badge;
-      const chalkHtml = isEm ? (curStep.chalkHtmlEn || curStep.chalkHtml) : curStep.chalkHtml;
+      const chalkHtml = (isEm ? (curStep.chalkHtmlEn || curStep.chalkHtml) : curStep.chalkHtml) || curStep.html || '';
 
       let html = '';
       // Render previous completed steps in muted styling on chalkboard
       for (let i = 0; i < this.currentStepIdx; i++) {
         const prev = steps[i];
         const prevBadge = isEm ? (prev.badgeEn || prev.badge) : prev.badge;
-        const prevHtml = isEm ? (prev.chalkHtmlEn || prev.chalkHtml) : prev.chalkHtml;
+        const prevHtml = (isEm ? (prev.chalkHtmlEn || prev.chalkHtml) : prev.chalkHtml) || prev.html || '';
         html += `
           <div class="bb-step-card completed" style="opacity:0.75; margin-bottom:12px;" onclick="blackboardPlayer.goToStep(${i})" title="மீண்டும் பார்க்கத் தட்டவும் (Tap to review)">
             <div class="bb-step-badge" style="background:#064e3b; color:#6ee7b7; border-color:#059669;">

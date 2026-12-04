@@ -1,4 +1,4 @@
-﻿// Class 10 Social Science - Geography Unit 7: Human Geography of Tamil Nadu
+// Class 10 Social Science - Geography Unit 7: Human Geography of Tamil Nadu
 // Tamil Nadu Samacheer Kalvi Q&A Guide (English Medium)
 
 const SOCIAL_EM_UNIT_24_DATA = {
@@ -160,6 +160,119 @@ const SOCIAL_EM_UNIT_24_DATA = {
 • Match each mineral to its location: Lignite-Neyveli, Iron ore-Kanjamalai Salem, Bauxite-Servarayan, Limestone-Ariyalur.
 • Group industries logically: Textile, Automobile, Leather, Cement, IT.`,
           ansTamil: "நெய்வேலி நிலக்கரி, சேலம் இரும்பு, சேர்வராயன் பாக்சைட்; ஜவுளி, ஆட்டோமொபைல், தோல் மற்றும் மென்பொருள் முன்னணி தொழிலகங்களாகும்."
+        }
+      ]
+    },
+    {
+      id: "sec_soc_em_24_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "Geography Unit 7: Human Geography of Tamil Nadu - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_24_extra_2m_1",
+          subSectionId: "sec_soc_em_24_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What are the major occupations of the people of Tamil Nadu?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Agriculture is an important occupation.<br>
+            <b>2.</b> Industries, fishing, trade and services are also major occupations.
+          </div>`,
+          ansTamil: "விவசாயம், தொழிற்சாலைகள், மீன்பிடித்தல், வணிகம் மற்றும் சேவைத் துறைகள் தமிழ்நாட்டின் முக்கிய தொழில்களாகும்.",
+          audioScript: "Question: What are the major occupations of the people of Tamil Nadu? Answer: 1. Agriculture is an important occupation. 2. Industries, fishing, trade and services are also major occupations."
+        },
+        {
+          id: "soc_em_24_extra_2m_2",
+          subSectionId: "sec_soc_em_24_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Name any four major crops grown in Tamil Nadu.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Rice<br>
+            <b>2.</b> Sugarcane<br>
+            <b>3.</b> Cotton<br>
+            <b>4.</b> Groundnut
+          </div>`,
+          ansTamil: "நெல், கரும்பு, பருத்தி, நிலக்கடலை.",
+          audioScript: "Question: Name any four major crops grown in Tamil Nadu. Answer: 1. Rice 2. Sugarcane 3. Cotton 4. Groundnut"
+        },
+        {
+          id: "soc_em_24_extra_2m_3",
+          subSectionId: "sec_soc_em_24_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Why is Chennai an important industrial centre?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Chennai has good transport facilities.<br>
+            <b>2.</b> It has automobile, IT and manufacturing industries.
+          </div>`,
+          ansTamil: "சிறந்த போக்குவரத்து வசதிகள் மற்றும் வாகன உற்பத்தி, தகவல் தொழில்நுட்பம், உற்பத்தித் தொழில்கள் சென்னையில் உள்ளன.",
+          audioScript: "Question: Why is Chennai an important industrial centre? Answer: 1. Chennai has good transport facilities. 2. It has automobile, IT and manufacturing industries."
+        },
+        {
+          id: "soc_em_24_extra_2m_4",
+          subSectionId: "sec_soc_em_24_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is urbanisation?",
+          ans: `<div style="line-height:1.8;">Urbanisation is the process by which people move from villages to towns and cities.</div>`,
+          ansTamil: "கிராமங்களிலிருந்து மக்கள் நகரங்கள் மற்றும் மாநகரங்களுக்கு இடம்பெயரும் செயல்முறை நகரமயமாக்கல் எனப்படும்.",
+          audioScript: "Question: What is urbanisation? Answer: Urbanisation is the process by which people move from villages to towns and cities."
+        },
+        {
+          id: "soc_em_24_extra_4m_1",
+          subSectionId: "sec_soc_em_24_extra",
+          type: "4m",
+          mark: "4 Marks",
+          examTag: "Extra Practice (4M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of agriculture in Tamil Nadu.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Agriculture provides food for the people.<br>
+            <b>2.</b> It provides employment to many people.<br>
+            <b>3.</b> It supplies raw materials to industries.<br>
+            <b>4.</b> It contributes to the state's economy.
+          </div>`,
+          ansTamil: "மக்களுக்கு உணவு, வேலைவாய்ப்பு, தொழிற்சாலைகளுக்கு மூலப்பொருட்கள் மற்றும் மாநிலப் பொருளாதார வளர்ச்சிக்கு விவசாயம் உதவுகிறது.",
+          audioScript: "Question: Explain the importance of agriculture in Tamil Nadu. Answer: 1. Agriculture provides food for the people. 2. It provides employment to many people. 3. It supplies raw materials to industries. 4. It contributes to the state's economy."
+        },
+        {
+          id: "soc_em_24_extra_4m_2",
+          subSectionId: "sec_soc_em_24_extra",
+          type: "4m",
+          mark: "4 Marks",
+          examTag: "Extra Practice (4M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the importance of transport in Tamil Nadu.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> Roads connect villages, towns and cities.<br>
+            <b>2.</b> Railways help to transport people and goods.<br>
+            <b>3.</b> Ports support international trade.<br>
+            <b>4.</b> Airports connect Tamil Nadu with other states and countries.
+          </div>`,
+          ansTamil: "சாலைகள் ஊர்களை இணைக்கின்றன; இரயில்வே மக்கள்-பொருள் போக்குவரத்துக்கும், துறைமுகங்கள் பன்னாட்டு வணிகத்திற்கும், விமான நிலையங்கள் பிற மாநில-நாட்டுத் தொடர்பிற்கும் உதவுகின்றன.",
+          audioScript: "Question: Explain the importance of transport in Tamil Nadu. Answer: 1. Roads connect villages, towns and cities. 2. Railways help to transport people and goods. 3. Ports support international trade. 4. Airports connect Tamil Nadu with other states and countries."
         }
       ]
     }

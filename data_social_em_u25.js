@@ -170,6 +170,111 @@ const SOCIAL_EM_UNIT_25_DATA = {
           ansTamil: "பூரண சுயராஜ்ய தீர்மானம், 1930 மார்ச் 12 தண்டி யாத்திரை, உப்பு சட்டம் முறிப்பு மற்றும் தமிழகத்தில் ராஜாஜியின் வேதாரண்யம் யாத்திரை."
         }
       ]
+    },
+    {
+      id: "sec_soc_em_25_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "History Unit 8: Nationalism: Gandhian Phase - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_25_extra_2m_1",
+          subSectionId: "sec_soc_em_25_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is Satyagraha?",
+          ans: `<div style="line-height:1.8;">Satyagraha means following truth and non-violence to fight against injustice.</div>`,
+          ansTamil: "உண்மை மற்றும் அகிம்சையின் வழியில் அநீதியை எதிர்த்துப் போராடுவதே சத்தியாகிரகம் ஆகும்.",
+          audioScript: "Question: What is Satyagraha? Answer: Satyagraha means following truth and non-violence to fight against injustice."
+        },
+        {
+          id: "soc_em_25_extra_2m_2",
+          subSectionId: "sec_soc_em_25_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What was the main aim of the Non-Cooperation Movement?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> To oppose British rule.<br>
+            <b>2.</b> To boycott British goods, schools, courts and institutions.
+          </div>`,
+          ansTamil: "ஆங்கிலேய ஆட்சியை எதிர்ப்பதும், ஆங்கிலேயப் பொருட்கள், பள்ளிகள், நீதிமன்றங்கள் மற்றும் நிறுவனங்களைப் புறக்கணிப்பதும் இதன் முக்கிய நோக்கமாகும்.",
+          audioScript: "Question: What was the main aim of the Non-Cooperation Movement? Answer: 1. To oppose British rule. 2. To boycott British goods, schools, courts and institutions."
+        },
+        {
+          id: "soc_em_25_extra_2m_3",
+          subSectionId: "sec_soc_em_25_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What was the Dandi March?",
+          ans: `<div style="line-height:1.8;">Gandhi marched from Sabarmati Ashram to Dandi in 1930 to break the British salt law.</div>`,
+          ansTamil: "1930-ல் காந்தியடிகள் சபர்மதி ஆசிரமத்திலிருந்து தண்டி வரை நடந்து சென்று உப்புச் சட்டத்தை மீறியதே தண்டி யாத்திரை ஆகும்.",
+          audioScript: "Question: What was the Dandi March? Answer: Gandhi marched from Sabarmati Ashram to Dandi in 1930 to break the British salt law."
+        },
+        {
+          id: "soc_em_25_extra_2m_4",
+          subSectionId: "sec_soc_em_25_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What was the Quit India Movement?",
+          ans: `<div style="line-height:1.8;">It was a mass movement launched by Gandhi in 1942 demanding an end to British rule in India.</div>`,
+          ansTamil: "1942-ல் காந்தியடிகள் தொடங்கிய வெள்ளையனே வெளியேறு இயக்கம் இந்தியாவில் ஆங்கிலேய ஆட்சி முடிவுக்கு வர வேண்டும் என வலியுறுத்தியது.",
+          audioScript: "Question: What was the Quit India Movement? Answer: It was a mass movement launched by Gandhi in 1942 demanding an end to British rule in India."
+        },
+        {
+          id: "soc_em_25_extra_4m_1",
+          subSectionId: "sec_soc_em_25_extra",
+          type: "4m",
+          mark: "4 Marks",
+          examTag: "Extra Practice (4M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the main features of the Non-Cooperation Movement.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> People boycotted British schools and colleges.<br>
+            <b>2.</b> Foreign goods were boycotted.<br>
+            <b>3.</b> People gave up British titles.<br>
+            <b>4.</b> Khadi and Swadeshi goods were encouraged.
+          </div>`,
+          ansTamil: "ஆங்கிலேயப் பள்ளிகள்-கல்லூரிகள் மற்றும் வெளிநாட்டுப் பொருட்கள் புறக்கணிப்பு, பட்டங்கள் துறத்தல், கதர் மற்றும் சுதேசிப் பொருட்கள் ஊக்குவிப்பு.",
+          audioScript: "Question: Explain the main features of the Non-Cooperation Movement. Answer: 1. People boycotted British schools and colleges. 2. Foreign goods were boycotted. 3. People gave up British titles. 4. Khadi and Swadeshi goods were encouraged."
+        },
+        {
+          id: "soc_em_25_extra_4m_2",
+          subSectionId: "sec_soc_em_25_extra",
+          type: "4m",
+          mark: "4 Marks",
+          examTag: "Extra Practice (4M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write the importance of the Civil Disobedience Movement.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> It began with the Dandi March in 1930.<br>
+            <b>2.</b> People broke unjust British laws.<br>
+            <b>3.</b> Salt laws and other colonial laws were opposed.<br>
+            <b>4.</b> It united people against British rule.
+          </div>`,
+          ansTamil: "1930 தண்டி யாத்திரையுடன் தொடக்கம்; அநீதியான சட்டங்கள் மற்றும் உப்புச் சட்டத்திற்கு எதிர்ப்பு; மக்களை ஆங்கிலேயருக்கு எதிராக ஒன்றிணைத்தது.",
+          audioScript: "Question: Write the importance of the Civil Disobedience Movement. Answer: 1. It began with the Dandi March in 1930. 2. People broke unjust British laws. 3. Salt laws and other colonial laws were opposed. 4. It united people against British rule."
+        }
+      ]
     }
   ]
 };

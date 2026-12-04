@@ -166,6 +166,111 @@ const SOCIAL_EM_UNIT_27_DATA = {
           ansTamil: "வகுப்புவாரி பிரதிநிதித்துவ அரசாணை (1921), பெண்களுக்கு வாக்குரிமை, மதிய உணவுத் திட்டம், இந்து சமய அறநிலையச் சட்டம் மற்றும் TNPSC பணியாளர் தேர்வு வாரியம் அமைத்தது."
         }
       ]
+    },
+    {
+      id: "sec_soc_em_27_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "History Unit 10: Social Transformation in Tamil Nadu - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_27_extra_2m_1",
+          subSectionId: "sec_soc_em_27_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who was Periyar E.V. Ramasamy?",
+          ans: `<div style="line-height:1.8;">Periyar was a great social reformer who fought against caste discrimination and social inequality.</div>`,
+          ansTamil: "பெரியார் சாதிப் பாகுபாடு மற்றும் சமூக ஏற்றத்தாழ்வுகளை எதிர்த்துப் போராடிய சிறந்த சமூக சீர்திருத்தவாதி ஆவார்.",
+          audioScript: "Question: Who was Periyar E.V. Ramasamy? Answer: Periyar was a great social reformer who fought against caste discrimination and social inequality."
+        },
+        {
+          id: "soc_em_27_extra_2m_2",
+          subSectionId: "sec_soc_em_27_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What was the Self-Respect Movement?",
+          ans: `<div style="line-height:1.8;">It was a movement started by Periyar in 1925 to promote equality, dignity and rational thinking.</div>`,
+          ansTamil: "சமத்துவம், கண்ணியம் மற்றும் பகுத்தறிவை வளர்க்க 1925-ல் பெரியாரால் தொடங்கப்பட்டது சுயமரியாதை இயக்கம் ஆகும்.",
+          audioScript: "Question: What was the Self-Respect Movement? Answer: It was a movement started by Periyar in 1925 to promote equality, dignity and rational thinking."
+        },
+        {
+          id: "soc_em_27_extra_2m_3",
+          subSectionId: "sec_soc_em_27_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who was Iyothee Thass?",
+          ans: `<div style="line-height:1.8;">Iyothee Thass was a social reformer who worked for the rights and upliftment of oppressed communities.</div>`,
+          ansTamil: "அயோத்திதாசர் ஒடுக்கப்பட்ட மக்களின் உரிமைகளுக்காகவும் முன்னேற்றத்திற்காகவும் பாடுபட்ட சமூக சீர்திருத்தவாதி ஆவார்.",
+          audioScript: "Question: Who was Iyothee Thass? Answer: Iyothee Thass was a social reformer who worked for the rights and upliftment of oppressed communities."
+        },
+        {
+          id: "soc_em_27_extra_2m_4",
+          subSectionId: "sec_soc_em_27_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "What is the importance of women's education?",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> It gives women knowledge and confidence.<br>
+            <b>2.</b> It helps them become independent and equal members of society.
+          </div>`,
+          ansTamil: "பெண்களுக்கு அறிவையும் தன்னம்பிக்கையையும் அளித்து, சுயசார்பு மற்றும் சமத்துவத்துடன் வாழ உதவுகிறது.",
+          audioScript: "Question: What is the importance of women's education? Answer: 1. It gives women knowledge and confidence. 2. It helps them become independent and equal members of society."
+        },
+        {
+          id: "soc_em_27_extra_4m_1",
+          subSectionId: "sec_soc_em_27_extra",
+          type: "4m",
+          mark: "4 Marks",
+          examTag: "Extra Practice (4M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the aims of the Self-Respect Movement.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> To abolish caste discrimination.<br>
+            <b>2.</b> To promote equality among people.<br>
+            <b>3.</b> To encourage women's rights.<br>
+            <b>4.</b> To develop rational thinking and self-respect.
+          </div>`,
+          ansTamil: "சாதிப் பாகுபாடு ஒழிப்பு, சமத்துவம், பெண்கள் உரிமை மற்றும் பகுத்தறிவு-சுயமரியாதை வளர்ப்பு.",
+          audioScript: "Question: Explain the aims of the Self-Respect Movement. Answer: 1. To abolish caste discrimination. 2. To promote equality among people. 3. To encourage women's rights. 4. To develop rational thinking and self-respect."
+        },
+        {
+          id: "soc_em_27_extra_4m_2",
+          subSectionId: "sec_soc_em_27_extra",
+          type: "4m",
+          mark: "4 Marks",
+          examTag: "Extra Practice (4M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write about the social reforms of Periyar.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> He fought against caste discrimination.<br>
+            <b>2.</b> He supported women's education.<br>
+            <b>3.</b> He encouraged widow remarriage.<br>
+            <b>4.</b> He promoted self-respect marriages and rational thinking.
+          </div>`,
+          ansTamil: "சாதிப் பாகுபாடு எதிர்ப்பு, பெண் கல்வி, விதவை மறுமணம், சுயமரியாதைத் திருமணங்கள் மற்றும் பகுத்தறிவு ஊக்குவிப்பு.",
+          audioScript: "Question: Write about the social reforms of Periyar. Answer: 1. He fought against caste discrimination. 2. He supported women's education. 3. He encouraged widow remarriage. 4. He promoted self-respect marriages and rational thinking."
+        }
+      ]
     }
   ]
 };

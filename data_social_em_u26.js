@@ -1,4 +1,4 @@
-﻿// Class 10 Social Science - History Unit 9: Freedom Struggle in Tamil Nadu
+// Class 10 Social Science - History Unit 9: Freedom Struggle in Tamil Nadu
 // Tamil Nadu Samacheer Kalvi Q&A Guide (English Medium)
 
 const SOCIAL_EM_UNIT_26_DATA = {
@@ -163,6 +163,108 @@ const SOCIAL_EM_UNIT_26_DATA = {
 • Quote Namakkal Ramalingam's song: 'Kathiyindri Rathamindri...'.
 • Detail Tiruppur Kumaran's sacrifice on 11 January 1932.`,
           ansTamil: "ராஜாஜி தலைமையில் திருச்சி முதல் வேதாரண்யம் வரை உப்பு யாத்திரை; திருப்பூர் குமரன் கொடியைக் காத்து வீரமரணமடைந்தார்."
+        }
+      ]
+    },
+    {
+      id: "sec_soc_em_26_extra",
+      title: "Additional Practice Questions (Extra Q&A)",
+      author: "History Unit 9: Freedom Struggle in Tamil Nadu - Extra Questions",
+      isAdditionalPractice: true,
+      questions: [
+        {
+          id: "soc_em_26_extra_2m_1",
+          subSectionId: "sec_soc_em_26_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who was Veerapandiya Kattabomman?",
+          ans: `<div style="line-height:1.8;">He was a Palayakkarar of Panchalankurichi who fought against British rule.</div>`,
+          ansTamil: "வீரபாண்டிய கட்டபொம்மன் பாஞ்சாலங்குறிச்சியின் பாளையக்காரர்; ஆங்கிலேயர்களை எதிர்த்துப் போராடினார்.",
+          audioScript: "Question: Who was Veerapandiya Kattabomman? Answer: He was a Palayakkarar of Panchalankurichi who fought against British rule."
+        },
+        {
+          id: "soc_em_26_extra_2m_2",
+          subSectionId: "sec_soc_em_26_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who was Dheeran Chinnamalai?",
+          ans: `<div style="line-height:1.8;">He was a Tamil freedom fighter who fought against the British in the Kongu region.</div>`,
+          ansTamil: "தீரன் சின்னமலை கொங்கு பகுதியில் ஆங்கிலேயர்களை எதிர்த்துப் போராடிய தமிழக விடுதலை வீரர் ஆவார்.",
+          audioScript: "Question: Who was Dheeran Chinnamalai? Answer: He was a Tamil freedom fighter who fought against the British in the Kongu region."
+        },
+        {
+          id: "soc_em_26_extra_2m_3",
+          subSectionId: "sec_soc_em_26_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who was V.O. Chidambaram Pillai?",
+          ans: `<div style="line-height:1.8;">He was a freedom fighter who started the Swadeshi Steam Navigation Company at Thoothukudi.</div>`,
+          ansTamil: "வ.உ. சிதம்பரனார் தூத்துக்குடியில் சுதேசி கப்பல் நிறுவனத்தைத் தொடங்கிய விடுதலைப் போராட்ட வீரர் ஆவார்.",
+          audioScript: "Question: Who was V.O. Chidambaram Pillai? Answer: He was a freedom fighter who started the Swadeshi Steam Navigation Company at Thoothukudi."
+        },
+        {
+          id: "soc_em_26_extra_2m_4",
+          subSectionId: "sec_soc_em_26_extra",
+          type: "2m",
+          mark: "2 Marks",
+          examTag: "Extra Practice (2M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Who was Tiruppur Kumaran?",
+          ans: `<div style="line-height:1.8;">He was a freedom fighter who died while holding the national flag during a protest in 1932.</div>`,
+          ansTamil: "1932-ல் தேசியக் கொடியை ஏந்தியபடி போராட்டத்தில் உயிர்நீத்த விடுதலைப் போராட்ட வீரர் திருப்பூர் குமரன் ஆவார்.",
+          audioScript: "Question: Who was Tiruppur Kumaran? Answer: He was a freedom fighter who died while holding the national flag during a protest in 1932."
+        },
+        {
+          id: "soc_em_26_extra_4m_1",
+          subSectionId: "sec_soc_em_26_extra",
+          type: "4m",
+          mark: "4 Marks",
+          examTag: "Extra Practice (4M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Write about the contributions of V.O. Chidambaram Pillai.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> He was popularly known as Kappalottiya Tamilan.<br>
+            <b>2.</b> He started the Swadeshi Steam Navigation Company in 1906.<br>
+            <b>3.</b> He challenged British control over sea trade.<br>
+            <b>4.</b> He participated in the freedom movement and suffered imprisonment.
+          </div>`,
+          ansTamil: "கப்பலோட்டிய தமிழன்; 1906-ல் சுதேசி கப்பல் நிறுவனம் தொடங்கினார்; கடல் வணிகத்தில் ஆங்கிலேய ஆதிக்கத்தை எதிர்த்தார்; சிறைத் தண்டனை பெற்றார்.",
+          audioScript: "Question: Write about the contributions of V.O. Chidambaram Pillai. Answer: 1. He was popularly known as Kappalottiya Tamilan. 2. He started the Swadeshi Steam Navigation Company in 1906. 3. He challenged British control over sea trade. 4. He participated in the freedom movement and suffered imprisonment."
+        },
+        {
+          id: "soc_em_26_extra_4m_2",
+          subSectionId: "sec_soc_em_26_extra",
+          type: "4m",
+          mark: "4 Marks",
+          examTag: "Extra Practice (4M)",
+          sectionTag: "Additional Practice (In-Text)",
+          isImportant: true,
+          isAdditionalPractice: true,
+          q: "Explain the role of Subramania Bharati in the freedom struggle.",
+          ans: `<div style="line-height:1.8;">
+            <b>1.</b> He was a great Tamil poet and freedom fighter.<br>
+            <b>2.</b> His poems created national awareness.<br>
+            <b>3.</b> He encouraged patriotism and unity.<br>
+            <b>4.</b> He supported women's freedom and social equality.
+          </div>`,
+          ansTamil: "சிறந்த தமிழ்க் கவிஞர் & விடுதலைப் போராட்ட வீரர்; பாடல்கள் மூலம் தேசிய விழிப்புணர்வு, தேசபக்தி, ஒற்றுமை, பெண் விடுதலை மற்றும் சமூக சமத்துவத்தை ஊக்குவித்தார்.",
+          audioScript: "Question: Explain the role of Subramania Bharati in the freedom struggle. Answer: 1. He was a great Tamil poet and freedom fighter. 2. His poems created national awareness. 3. He encouraged patriotism and unity. 4. He supported women's freedom and social equality."
         }
       ]
     }

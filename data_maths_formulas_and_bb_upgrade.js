@@ -163,8 +163,12 @@
     const qTm = findQuestion(unitTm, 'm_tm_' + suffix);
     [qEm, qTm].forEach(q => {
       if (!q) return;
+      const prev = q.blackboard || q.chalkboard || {};
       if (q.chalkboard) delete q.chalkboard;
-      q.blackboard = bbObj;
+      const merged = Object.assign({}, bbObj);
+      if (!merged.fullBoardImg && prev.fullBoardImg) merged.fullBoardImg = prev.fullBoardImg;
+      if (!merged.fullBoardImages && prev.fullBoardImages) merged.fullBoardImages = prev.fullBoardImages;
+      q.blackboard = merged;
     });
   }
 
@@ -1403,95 +1407,389 @@
       ]
     });
 
-    // --- UNIT 8: 8_1_5 (CV Consistency Comparison) ---
+    // --- UNIT 8: 8_1_5 (Who is More Consistent? Complete Q1-Q10 Teaching Mode) ---
     attachPairBB(em[8], tm[8], '8_1_5', {
-      title: "கற்பித்தல் முறை • நிலைத்தன்மை ஒப்பீடு (C.V. = 5.71% vs 13.33%)",
-      engTitle: "Teaching Mode • Who is More Consistent? (Student B: C.V. 5.71%)",
+      title: "கற்பித்தல் முறை • யார் அதிக நிலைத்தன்மை உடையவர்? (மாணவர் B: σ=4, C.V.=5.71%)",
+      engTitle: "Teaching Mode • Who is More Consistent? (Student B: σ=4, C.V.=5.71%)",
       steps: [
         makeTeacherIntroStep({
           stepNum: 1,
-          badgeTa: "📌 படி 1: நிலைத்தன்மை விதி (மாறுபாட்டுக் கெழு C.V.)",
-          badgeEn: "📌 Step 1: Consistency Rule (Coefficient of Variation)",
-          teacherTa: "மாணவர்களே, A மற்றும் B ஆகிய இரு மாணவர்களில் <b>யார் அதிக நிலைத்தன்மை (More Consistent)</b> கொண்டவர் எனக் கேட்கிறார்கள். சராசரியை மட்டும் பார்த்து முடிவு செய்யக் கூடாது; <b>C.V. (மாறுபாட்டுக் கெழு)</b> காண வேண்டும்!",
-          teacherEn: "Students, we must find which student is <b>more consistent</b>. Never decide by mean alone—we must compute <b>Coefficient of Variation (C.V.)</b> for both!",
-          formulaTa: "C.V. = (σ / x̄) × 100%  |  எவருடைய C.V. குறைவோ அவரே அதிக நிலைத்தன்மை!",
-          formulaEn: "C.V. = (σ / x̄) × 100%  |  Smaller C.V. = MORE Consistent!",
-          audioTa: "படி 1: இருவரில் யார் அதிக நிலைத்தன்மை கொண்டவர் என அறிய மாறுபாட்டுக் கெழு C.V. காண வேண்டும். குறைவான C.V. உள்ளவரே அதிக நிலைத்தன்மை கொண்டவர்.",
-          audioEn: "Step 1: To compare consistency, calculate Coefficient of Variation C.V. equals sigma over x bar times 100. Lower C.V. means more consistent."
+          badgeTa: "📌 படி 1: வினா & நிலைத்தன்மை என்றால் என்ன?",
+          badgeEn: "📌 Step 1: What Question Asks & Meaning of Consistency",
+          teacherTa: "<b>Q1. வினா என்ன கேட்கிறது?</b><br>மாணவர் A (56, 64, 48, 60, 72) மற்றும் மாணவர் B (68, 72, 70, 64, 76) ஆகியோரில் <b>யார் அதிக நிலைத்தன்மை (More Consistent)</b> உடையவர் எனக் காண வேண்டும்.<br><br><b>Q2. நிலைத்தன்மை என்றால் என்ன?</b><br>• ஒரு மாணவர் 40, 70, 35, 80, 45 என மாறி மாறி மதிப்பெண் எடுத்தால் நிலைத்தன்மை <b>இல்லை</b>.<br>• மற்றொருவர் 60, 62, 59, 61, 60 எனக் கிட்டத்தட்ட ஒரே அளவில் எடுத்தால் அவரே <b>அதிக நிலைத்தன்மை</b> உடையவர்!",
+          teacherEn: "<b>Q1. What is the question asking us to find?</b><br>Student A marks: <b>56, 64, 48, 60, 72</b> | Student B marks: <b>68, 72, 70, 64, 76</b>. We must find who is more consistent.<br><br><b>Q2. What does consistency mean?</b><br>• Scores 40, 70, 35, 80, 45 jump wildly (large variation).<br>• Scores 60, 62, 59, 61, 60 stay nearly the same — <b>more consistent!</b>",
+          formulaTa: "நினைவில் கொள்க: மதிப்பெண்களில் குறைவான மாறுபாடு = அதிக நிலைத்தன்மை!",
+          formulaEn: "Remember: Less variation in marks means MORE consistency!",
+          audioTa: "படி 1: மாணவர் A மற்றும் B-ல் யார் அதிக நிலைத்தன்மை உடையவர் எனக் காண வேண்டும். மதிப்பெண்கள் அதிகம் மாறாமல் கிட்டத்தட்ட ஒரே அளவில் இருப்பதே நிலைத்தன்மை.",
+          audioEn: "Step 1: We need to find who is more consistent between Student A and Student B. Consistency means marks stay nearly the same with less variation."
         }),
-        makeCalcStep({
+        makeTeacherIntroStep({
           stepNum: 2,
-          badgeTa: "📊 படி 2: மாணவர் A-ன் சராசரி, திட்டவிலக்கம் & C.V.",
-          badgeEn: "📊 Step 2: Student A — Mean, SD & C.V.",
-          teacherTa: "மாணவர் A மதிப்பெண்கள்: 56, 64, 48, 60, 72 (n = 5).",
-          teacherEn: "Student A marks: 56, 64, 48, 60, 72 (n = 5).",
-          bodyTa: `<div class="bb-line">• சராசரி x̄_A = (56+64+48+60+72)/5 = 300/5 = <b>60</b></div><div class="bb-line">• d = x − 60: −4, 4, −12, 0, 12  ➔  Σd² = 16+16+144+0+144 = <b>320</b></div><div class="bb-line">• σ_A = √(320/5) = √64 = <b>8</b>  ➔  C.V._A = (8/60)×100 = <b style="color:#fde047;">13.33%</b></div>`,
-          bodyEn: `<div class="bb-line">• Mean x̄_A = (56+64+48+60+72)/5 = 300/5 = <b>60</b></div><div class="bb-line">• d = x − 60: −4, 4, −12, 0, 12  ➔  Σd² = 16+16+144+0+144 = <b>320</b></div><div class="bb-line">• σ_A = √(320/5) = √64 = <b>8</b>  ➔  C.V._A = (8/60)×100 = <b style="color:#fde047;">13.33%</b></div>`,
-          audioTa: "படி 2: மாணவர் A-க்கு சராசரி 60, திட்டவிலக்கம் 8, C.V. சமம் 13 புள்ளி 3 3 சதவீதம்.",
-          audioEn: "Step 2: For Student A, Mean is 60, SD is 8, and C.V. is 13.33 percent."
+          badgeTa: "📐 படி 2: கணித முறை, திட்டவிலக்கச் சூத்திரம் & குறியீடுகள்",
+          badgeEn: "📐 Step 2: Which Method, Formula (σ) & Symbol Meanings",
+          teacherTa: "<b>Q3. எந்த முறையைப் பயன்படுத்த வேண்டும்?</b><br>சராசரியிலிருந்து மதிப்பெண்கள் எவ்வளவு வேறுபடுகின்றன என்பதை அளவிட <b>திட்டவிலக்கம் (Standard Deviation - SD)</b> காண்கிறோம். <b>குறைவான SD = அதிக நிலைத்தன்மை</b>.<br>(<i>பொதுத்தேர்வு குறிப்பு: இரு சராசரிகளும் வெவ்வேறாக [60 vs 70] இருந்தால் C.V.-யும் சரிபார்த்தால் முழு 5/5 மதிப்பெண் உறுதி!</i>)",
+          teacherEn: "<b>Q3. Which mathematical method should we use?</b><br>We use <b>Standard Deviation (σ)</b> to measure how much marks differ from their average. <b>Lower SD = More consistent</b> | <b>Higher SD = Less consistent</b>.<br>(<i>Board Exam bonus: Because averages differ [60 vs 70], we also check C.V. = (σ/x̄)×100% — both agree here!</i>)",
+          formulaTa: "σ = √[ Σ(x − x̄)² / N ]<br><span style='font-size:12.5px; color:#cbd5e1;'>• σ = திட்டவிலக்கம் | • x = ஒவ்வொரு மதிப்பெண் | • x̄ = சராசரி | • Σ = கூடுதல் | • N = மொத்த தேர்வுகள் (5)</span>",
+          formulaEn: "Q4. σ = √[ Σ(x − x̄)² / N ]<br><span style='font-size:12.5px; color:#cbd5e1;'>• σ = Standard Deviation | • x = Each mark | • x̄ = Mean (average) | • Σ = Sum of all values | • N = Total tests (5)</span>",
+          audioTa: "படி 2: திட்டவிலக்கம் சிக்மா சமம் ரூட் ஆஃப் சிக்மா x மைனஸ் x பார் ஸ்கொயர் பை N. குறைவான திட்டவிலக்கம் அதிக நிலைத்தன்மையைக் காட்டும்.",
+          audioEn: "Step 2: Use Standard Deviation sigma equals square root of sum of x minus x bar whole squared divided by N. Lower standard deviation means more consistent."
         }),
         makeCalcStep({
           stepNum: 3,
-          badgeTa: "⭐ படி 3: மாணவர் B-ன் C.V. & இறுதி முடிவு",
-          badgeEn: "⭐ Step 3: Student B's C.V. & Final Decision",
+          badgeTa: "➕ படி 3: மாணவர் A & B சராசரி (Mean x̄) கணக்கீடு",
+          badgeEn: "➕ Step 3: Calculate Mean (x̄) of Student A & Student B",
+          teacherTa: "<b>Q5 & Q6:</b> முதலில் இரு மாணவர்களின் சராசரி மதிப்பெண் (x̄ = மதிப்பெண்களின் கூடுதல் / தேர்வுகளின் எண்ணிக்கை) காண்போம்.",
+          teacherEn: "<b>Q5 & Q6:</b> Formula: <b>Mean = Sum of marks / Number of tests (N = 5)</b>.",
+          bodyTa: `
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:10px;">
+              <div style="background:rgba(15,23,42,0.55); border:1px solid #38bdf8; border-radius:8px; padding:10px;">
+                <div style="color:#fde047; font-weight:800; margin-bottom:4px;">மாணவர் A (Student A):</div>
+                <div class="bb-line">56 + 64 + 48 + 60 + 72 = <b>300</b></div>
+                <div class="bb-line">x̄<sub>A</sub> = 300 / 5 = <b style="color:#4ade80; font-size:16px;">60</b></div>
+              </div>
+              <div style="background:rgba(15,23,42,0.55); border:1px solid #a78bfa; border-radius:8px; padding:10px;">
+                <div style="color:#fde047; font-weight:800; margin-bottom:4px;">மாணவர் B (Student B):</div>
+                <div class="bb-line">68 + 72 + 70 + 64 + 76 = <b>350</b></div>
+                <div class="bb-line">x̄<sub>B</sub> = 350 / 5 = <b style="color:#4ade80; font-size:16px;">70</b></div>
+              </div>
+            </div>
+          `,
+          bodyEn: `
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:10px;">
+              <div style="background:rgba(15,23,42,0.55); border:1px solid #38bdf8; border-radius:8px; padding:10px;">
+                <div style="color:#fde047; font-weight:800; margin-bottom:4px;">Q5. Mean of Student A:</div>
+                <div class="bb-line">56 + 64 + 48 + 60 + 72 = <b>300</b></div>
+                <div class="bb-line">x̄<sub>A</sub> = 300 / 5 = <b style="color:#4ade80; font-size:16px;">60</b></div>
+              </div>
+              <div style="background:rgba(15,23,42,0.55); border:1px solid #a78bfa; border-radius:8px; padding:10px;">
+                <div style="color:#fde047; font-weight:800; margin-bottom:4px;">Q6. Mean of Student B:</div>
+                <div class="bb-line">68 + 72 + 70 + 64 + 76 = <b>350</b></div>
+                <div class="bb-line">x̄<sub>B</sub> = 350 / 5 = <b style="color:#4ade80; font-size:16px;">70</b></div>
+              </div>
+            </div>
+          `,
+          audioTa: "படி 3: மாணவர் A சராசரி 300 கீழ் 5 சமம் 60. மாணவர் B சராசரி 350 கீழ் 5 சமம் 70.",
+          audioEn: "Step 3: Student A mean is 300 divided by 5 equals 60. Student B mean is 350 divided by 5 equals 70."
+        }),
+        makeCalcStep({
+          stepNum: 4,
+          badgeTa: "📊 படி 4: மாணவர் A திட்டவிலக்கம் (σ_A = 8) & ஏன் வர்க்கம்?",
+          badgeEn: "📊 Step 4: Student A Standard Deviation Table & Why Square?",
+          teacherTa: "<b>Q7:</b> ஒவ்வொரு மதிப்பெண்ணிலிருந்தும் சராசரி 60-ஐக் கழிக்கிறோம். <b>ஏன் (x − 60)² வர்க்கம் காண்கிறோம்?</b> −4 + 4 = 0 எனக் குறிகள் ஒன்றையொன்று ரத்து செய்துவிடும்! வர்க்கம் எடுத்தால் அனைத்தும் மிகை (+) ஆகும்.",
+          teacherEn: "<b>Q7:</b> Subtract Mean (60) from each mark. <b>Why do we square differences?</b> Negative and positive values cancel out (e.g., −4 + 4 = 0)! Squaring makes all values positive.",
+          bodyTa: `
+            <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:center; margin-bottom:8px;">
+              <thead><tr style="background:#1e3a8a; color:#fde047;"><th style="padding:5px; border:1px solid #475569;">மதிப்பெண் (x)</th><th style="padding:5px; border:1px solid #475569;">x − 60</th><th style="padding:5px; border:1px solid #475569;">(x − 60)²</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:4px; border:1px solid #334155;">56</td><td style="border:1px solid #334155;">−4</td><td style="border:1px solid #334155;">16</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">64</td><td style="border:1px solid #334155;">4</td><td style="border:1px solid #334155;">16</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">48</td><td style="border:1px solid #334155;">−12</td><td style="border:1px solid #334155;">144</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">60</td><td style="border:1px solid #334155;">0</td><td style="border:1px solid #334155;">0</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">72</td><td style="border:1px solid #334155;">12</td><td style="border:1px solid #334155;">144</td></tr>
+                <tr style="background:rgba(250,204,21,0.14); font-weight:800; color:#fde047;"><td style="padding:4px; border:1px solid #475569;">மொத்தம்</td><td style="border:1px solid #475569;">0</td><td style="border:1px solid #475569;">320</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-line">σ<sub>A</sub> = √(320 / 5) = √64 = <b style="color:#fde047; font-size:16px;">8</b> &nbsp;|&nbsp; <span style="color:#93c5fd;">C.V.<sub>A</sub> = (8/60)×100 = <b>13.33%</b></span></div>
+          `,
+          bodyEn: `
+            <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:center; margin-bottom:8px;">
+              <thead><tr style="background:#1e3a8a; color:#fde047;"><th style="padding:5px; border:1px solid #475569;">Marks (x)</th><th style="padding:5px; border:1px solid #475569;">x − 60</th><th style="padding:5px; border:1px solid #475569;">(x − 60)²</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:4px; border:1px solid #334155;">56</td><td style="border:1px solid #334155;">−4</td><td style="border:1px solid #334155;">16</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">64</td><td style="border:1px solid #334155;">4</td><td style="border:1px solid #334155;">16</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">48</td><td style="border:1px solid #334155;">−12</td><td style="border:1px solid #334155;">144</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">60</td><td style="border:1px solid #334155;">0</td><td style="border:1px solid #334155;">0</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">72</td><td style="border:1px solid #334155;">12</td><td style="border:1px solid #334155;">144</td></tr>
+                <tr style="background:rgba(250,204,21,0.14); font-weight:800; color:#fde047;"><td style="padding:4px; border:1px solid #475569;">Total</td><td style="border:1px solid #475569;">0</td><td style="border:1px solid #475569;">320</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-line">σ<sub>A</sub> = √(320 / 5) = √64 = <b style="color:#fde047; font-size:16px;">8</b> &nbsp;|&nbsp; <span style="color:#93c5fd;">C.V.<sub>A</sub> = (8/60)×100 = <b>13.33%</b></span></div>
+          `,
+          audioTa: "படி 4: குறிகள் ரத்தாவதைத் தவிர்க்க (x மைனஸ் 60) வர்க்கம் காண்கிறோம். மொத்தம் 320. சிக்மா A சமம் ரூட் 320 கீழ் 5 சமம் ரூட் 64 சமம் 8.",
+          audioEn: "Step 4: We square the differences so positive and negative deviations do not cancel out. Total is 320. Sigma A equals root of 320 by 5 equals root 64 equals 8."
+        }),
+        makeCalcStep({
+          stepNum: 5,
+          badgeTa: "📊 படி 5: மாணவர் B திட்டவிலக்கம் (σ_B = 4) கணக்கீடு",
+          badgeEn: "📊 Step 5: Student B Standard Deviation Table (σ_B = 4)",
+          teacherTa: "<b>Q8:</b> இப்போது மாணவர் B சராசரி 70-ஐ ஒவ்வொரு மதிப்பெண்ணிலிருந்தும் கழித்து வர்க்கம் காண்போம்.",
+          teacherEn: "<b>Q8:</b> Mean = 70. Subtract 70 from each mark of Student B and square the differences.",
+          bodyTa: `
+            <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:center; margin-bottom:8px;">
+              <thead><tr style="background:#312e81; color:#fde047;"><th style="padding:5px; border:1px solid #475569;">மதிப்பெண் (x)</th><th style="padding:5px; border:1px solid #475569;">x − 70</th><th style="padding:5px; border:1px solid #475569;">(x − 70)²</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:4px; border:1px solid #334155;">68</td><td style="border:1px solid #334155;">−2</td><td style="border:1px solid #334155;">4</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">72</td><td style="border:1px solid #334155;">2</td><td style="border:1px solid #334155;">4</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">70</td><td style="border:1px solid #334155;">0</td><td style="border:1px solid #334155;">0</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">64</td><td style="border:1px solid #334155;">−6</td><td style="border:1px solid #334155;">36</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">76</td><td style="border:1px solid #334155;">6</td><td style="border:1px solid #334155;">36</td></tr>
+                <tr style="background:rgba(250,204,21,0.14); font-weight:800; color:#fde047;"><td style="padding:4px; border:1px solid #475569;">மொத்தம்</td><td style="border:1px solid #475569;">0</td><td style="border:1px solid #475569;">80</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-line">σ<sub>B</sub> = √(80 / 5) = √16 = <b style="color:#4ade80; font-size:16px;">4</b> &nbsp;|&nbsp; <span style="color:#93c5fd;">C.V.<sub>B</sub> = (4/70)×100 = <b>5.71%</b></span></div>
+          `,
+          bodyEn: `
+            <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:center; margin-bottom:8px;">
+              <thead><tr style="background:#312e81; color:#fde047;"><th style="padding:5px; border:1px solid #475569;">Marks (x)</th><th style="padding:5px; border:1px solid #475569;">x − 70</th><th style="padding:5px; border:1px solid #475569;">(x − 70)²</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:4px; border:1px solid #334155;">68</td><td style="border:1px solid #334155;">−2</td><td style="border:1px solid #334155;">4</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">72</td><td style="border:1px solid #334155;">2</td><td style="border:1px solid #334155;">4</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">70</td><td style="border:1px solid #334155;">0</td><td style="border:1px solid #334155;">0</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">64</td><td style="border:1px solid #334155;">−6</td><td style="border:1px solid #334155;">36</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;">76</td><td style="border:1px solid #334155;">6</td><td style="border:1px solid #334155;">36</td></tr>
+                <tr style="background:rgba(250,204,21,0.14); font-weight:800; color:#fde047;"><td style="padding:4px; border:1px solid #475569;">Total</td><td style="border:1px solid #475569;">0</td><td style="border:1px solid #475569;">80</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-line">σ<sub>B</sub> = √(80 / 5) = √16 = <b style="color:#4ade80; font-size:16px;">4</b> &nbsp;|&nbsp; <span style="color:#93c5fd;">C.V.<sub>B</sub> = (4/70)×100 = <b>5.71%</b></span></div>
+          `,
+          audioTa: "படி 5: மாணவர் B-க்கு சராசரி 70 கழித்து வர்க்கம் கூடுதல் 80. எனவே சிக்மா B சமம் ரூட் 80 கீழ் 5 சமம் ரூட் 16 சமம் 4.",
+          audioEn: "Step 5: For Student B with mean 70, sum of squared differences is 80. Sigma B equals root of 80 by 5 equals root 16 equals 4."
+        }),
+        makeCalcStep({
+          stepNum: 6,
+          badgeTa: "⭐ படி 6: ஒப்பீடு & இறுதி விடை (மாணவர் B)",
+          badgeEn: "⭐ Step 6: Comparison & Final Answer (Student B)",
           boxClass: "bb-box-green",
-          teacherTa: "மாணவர் B மதிப்பெண்கள்: 68, 72, 70, 64, 76. இவருடைய C.V. எவ்வளவு எனப் பார்ப்போம்!",
-          teacherEn: "Student B marks: 68, 72, 70, 64, 76. Let's compute B's C.V. and compare!",
-          bodyTa: `<div class="bb-line">• x̄_B = 350/5 = <b>70</b> | Σd² = 4+4+0+36+36 = <b>80</b></div><div class="bb-line">• σ_B = √(80/5) = √16 = <b>4</b>  ➔  C.V._B = (4/70)×100 = <b style="color:#fde047;">5.71%</b></div><div class="bb-pill-magenta" style="font-size:17px; margin-top:8px;">5.71% &lt; 13.33% ➔ மாணவர் B அதிக நிலைத்தன்மை (Student B is More Consistent)</div>`,
-          bodyEn: `<div class="bb-line">• x̄_B = 350/5 = <b>70</b> | Σd² = 4+4+0+36+36 = <b>80</b></div><div class="bb-line">• σ_B = √(80/5) = √16 = <b>4</b>  ➔  C.V._B = (4/70)×100 = <b style="color:#fde047;">5.71%</b></div><div class="bb-pill-magenta" style="font-size:17px; margin-top:8px;">5.71% &lt; 13.33% ➔ Student B is More Consistent!</div>`,
-          audioTa: "படி 3: மாணவர் B-க்கு சராசரி 70, திட்டவிலக்கம் 4, C.V. சமம் 5 புள்ளி 7 1 சதவீதம். B-யின் C.V. குறைவாக உள்ளதால் மாணவர் B அதிக நிலைத்தன்மை கொண்டவர்!",
-          audioEn: "Step 3: For Student B, Mean is 70, SD is 4, and C.V. is 5.71 percent. Since 5.71% is smaller than 13.33%, Student B is more consistent!"
+          teacherTa: "<b>Q9:</b> இரு மாணவர்களின் திட்டவிலக்கத்தை ஒப்பிடுவோம்: 4 &lt; 8 (மேலும் C.V. 5.71% &lt; 13.33%).",
+          teacherEn: "<b>Q9:</b> Remember: <b>Lower Standard Deviation = Greater Consistency!</b> Since 4 &lt; 8 (and C.V. 5.71% &lt; 13.33%), Student B is more consistent.",
+          bodyTa: `
+            <table style="width:100%; border-collapse:collapse; font-size:13.5px; text-align:center; margin-bottom:10px;">
+              <thead><tr style="background:#065f46; color:#fde047;"><th style="padding:6px; border:1px solid #34d399;">மாணவர்</th><th style="padding:6px; border:1px solid #34d399;">திட்டவிலக்கம் (SD)</th><th style="padding:6px; border:1px solid #34d399;">மாறுபாட்டுக் கெழு (C.V.)</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:5px; border:1px solid #334155;">மாணவர் A</td><td style="border:1px solid #334155;">8</td><td style="border:1px solid #334155;">13.33%</td></tr>
+                <tr style="background:rgba(74,222,128,0.16); font-weight:800; color:#86efac;"><td style="padding:5px; border:1px solid #334155;">மாணவர் B ✓</td><td style="border:1px solid #334155;">4 (குறைவு!)</td><td style="border:1px solid #334155;">5.71% (குறைவு!)</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-pill-magenta" style="font-size:16.5px;">இறுதி விடை: மாணவர் B அதிக நிலைத்தன்மை உடையவர்! (4 &lt; 8)</div>
+          `,
+          bodyEn: `
+            <table style="width:100%; border-collapse:collapse; font-size:13.5px; text-align:center; margin-bottom:10px;">
+              <thead><tr style="background:#065f46; color:#fde047;"><th style="padding:6px; border:1px solid #34d399;">Student</th><th style="padding:6px; border:1px solid #34d399;">Standard Deviation (σ)</th><th style="padding:6px; border:1px solid #34d399;">C.V. (%)</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:5px; border:1px solid #334155;">Student A</td><td style="border:1px solid #334155;">8</td><td style="border:1px solid #334155;">13.33%</td></tr>
+                <tr style="background:rgba(74,222,128,0.16); font-weight:800; color:#86efac;"><td style="padding:5px; border:1px solid #334155;">Student B ✓</td><td style="border:1px solid #334155;">4 (Lower!)</td><td style="border:1px solid #334155;">5.71% (Lower!)</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-pill-magenta" style="font-size:16.5px;">Final Answer: Student B is more consistent (SD 4 &lt; 8)</div>
+          `,
+          audioTa: "படி 6: மாணவர் B-ன் திட்டவிலக்கம் 4, மாணவர் A-ன் 8-ஐ விடக் குறைவு. எனவே மாணவர் B அதிக நிலைத்தன்மை உடையவர்.",
+          audioEn: "Step 6: Student B's standard deviation 4 is less than Student A's 8. Therefore Student B is more consistent."
+        }),
+        makeTipsStep({
+          stepNum: 7,
+          badgeTa: "🔍 படி 7 (Q10): பொதுத்தேர்வில் வினாவை அடையாளம் காணும் வார்த்தைகள்",
+          badgeEn: "🔍 Step 7 (Q10): Clue Words to Spot This Question in Board Exam",
+          tipsTa: [
+            "<b>\"யார் அதிக நிலைத்தன்மை உடையவர்?\"</b> (Who is more consistent?)",
+            "<b>\"நிலைத்தன்மையை ஒப்பிடுக\"</b> (Compare the consistency)",
+            "<b>\"எவருடைய மதிப்பெண்களில் மாறுபாடு குறைவு?\"</b> (Which student has less variation?)",
+            "இந்த வார்த்தைகள் வந்தால்: முதலில் Mean (x̄) → SD (σ) → C.V. கணக்கிட்டு, <b>குறைவான மதிப்புள்ளவரே அதிக நிலைத்தன்மை</b> என எழுதுக!"
+          ],
+          tipsEn: [
+            "Look for clue words: <b>\"Who is more consistent?\"</b>",
+            "Look for: <b>\"Compare the consistency\"</b> or <b>\"Which student has less variation?\"</b>",
+            "Whenever these words appear: compute Mean (x̄), Standard Deviation (σ), and C.V. — then pick the <b>SMALLER value as MORE consistent</b>!",
+            "Never divide by (n − 1) in Class 10 Samacheer: always divide by N = 5 and remember to take √!"
+          ],
+          audioTa: "படி 7: பொதுத்தேர்வில் யார் அதிக நிலைத்தன்மை உடையவர், நிலைத்தன்மையை ஒப்பிடுக, குறைவான மாறுபாடு என்ற வார்த்தைகள் வந்தால் திட்டவிலக்கம் மற்றும் மாறுபாட்டுக் கெழு காண்க.",
+          audioEn: "Step 7: In the public exam, look for clue words like 'Who is more consistent', 'Compare the consistency', or 'less variation'. Compute SD and pick the smaller value."
         }),
         makeQuizStep({
-          stepNum: 4,
+          stepNum: 8,
+          badgeTa: "📝 படி 8: பொதுத்தேர்வுத் திருப்புதல் வினாடி வினா",
+          badgeEn: "📝 Step 8: Public Exam Revision Test",
           quiz: [
-            { qTa: "இருவரில் யார் அதிக நிலைத்தன்மை கொண்டவர்?", qEn: "Who is more consistent?", optsTa: ["அதிக C.V. கொண்டவர்", "குறைந்த C.V. கொண்டவர் (B)"], optsEn: ["Higher C.V.", "Lower C.V. (Student B)"], ans: 1, expTa: "குறைந்த மாறுபாட்டுக் கெழு (5.71%) = அதிக நிலைத்தன்மை.", expEn: "Lower C.V. (5.71%) = More consistent." }
+            { qTa: "மாணவர் A-க்கு SD = 5 மற்றும் மாணவர் B-க்கு SD = 3 எனில், யார் அதிக நிலைத்தன்மை உடையவர்?", qEn: "If Student A has SD = 5 and Student B has SD = 3, who is more consistent?", optsTa: ["மாணவர் A", "மாணவர் B", "இருவரும் சமமான நிலைத்தன்மை"], optsEn: ["Student A", "Student B", "Both are equally consistent"], ans: 1, expTa: "குறைவான திட்டவிலக்கமே (SD = 3 < 5) அதிக நிலைத்தன்மை! எனவே மாணவர் B.", expEn: "Lower standard deviation (3 < 5) means less variation and MORE consistency — so Student B!" },
+            { qTa: "திட்டவிலக்கத்தில் (x − x̄) மதிப்பை ஏன் வர்க்கப்படுத்துகிறோம்?", qEn: "Why do we square (x − x̄) in Standard Deviation?", optsTa: ["மிகை & குறை எண்கள் கூட்டினால் 0 ஆகி ரத்தாவதைத் தவிர்க்க", "எண்ணைச் சிறியதாக்க"], optsEn: ["Positive and negative differences cancel to 0 if not squared", "To make values smaller"], ans: 0, expTa: "எடுத்துக்காட்டு: −4 + 4 = 0 ஆகிவிடும்; வர்க்கம் எடுத்தால் 16 + 16 = 32 என மாறுபாடு அளவிடப்படும்.", expEn: "Because −4 + 4 = 0 would cancel out! Squaring turns all differences positive." },
+            { qTa: "சராசரி வேறுபடும் போது (60 vs 70) முழு 5 மதிப்பெண் பெற எதைக் கூடுதலாகக் கணக்கிட வேண்டும்?", qEn: "When Means differ (60 vs 70), which ratio ensures full 5/5 Board Exam marks?", optsTa: ["வீச்சு (Range)", "மாறுபாட்டுக் கெழு C.V. = (σ/x̄)×100%"], optsEn: ["Range", "Coefficient of Variation C.V. = (σ/x̄)×100%"], ans: 1, expTa: "B-க்கு σ = 4 மற்றும் C.V. = 5.71% (A: 8, 13.33%) — இரண்டும் மாணவர் B-யை உறுதி செய்கின்றன.", expEn: "Student B wins on BOTH SD (4 < 8) and C.V. (5.71% < 13.33%)." }
           ]
         })
       ]
     });
 
-    // --- UNIT 8: 8_2_4 (Two Dice P(A U B)) ---
+    // --- UNIT 8: 8_2_4 (Two Dice P(A U B) Complete Q1-Q11 Teaching Mode) ---
     attachPairBB(em[8], tm[8], '8_2_4', {
       title: "கற்பித்தல் முறை • இரு பகடை நிகழ்தகவு (விடை: 5/9)",
-      engTitle: "Teaching Mode • Two Dice Probability P(A ∪ B) = 5/9",
+      engTitle: "Teaching Mode • Probability When Two Dice Are Rolled (5/9)",
       steps: [
         makeTeacherIntroStep({
           stepNum: 1,
-          badgeTa: "📌 படி 1: கூட்டு நிகழ்தகவு & ஏன் P(A∩B) கழிக்கிறோம்?",
-          badgeEn: "📌 Step 1: Sample Space & Why Subtract P(A∩B)?",
-          teacherTa: "மாணவர்களே, இரு பகடைகள் உருட்டப்படும்போது <b>முதல் பகடையில் இரட்டை எண் (A)</b> அல்லது <b>கூடுதல் 8 (B)</b> கிடைக்க நிகழ்தகவு காண வேண்டும். <b>கவனிக்க:</b> (2,6), (4,4), (6,2) ஆகியவை A மற்றும் B இரண்டிலும் உள்ளன! இருமுறை எண்ணப்படுவதைத் தவிர்க்க P(A∩B)-ஐக் கழிக்க வேண்டும்.",
-          teacherEn: "Students, two dice are rolled. We need P(even on 1st die <b>OR</b> sum is 8). <b>Crucial insight:</b> Pairs (2,6), (4,4), (6,2) belong to BOTH A and B! We must subtract P(A∩B) so they aren't counted twice.",
-          formulaTa: "n(S) = 36  |  P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
-          formulaEn: "n(S) = 36  |  P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
-          audioTa: "படி 1: இரு பகடைகள் உருட்டப்படும்போது மொத்த வாய்ப்புகள் n(S) சமம் 36. வினாவில் 'அல்லது' உள்ளதால் P(A) கூட்டல் P(B) கழித்தல் P(A வெட்டு B) சூத்திரம் பயன்படுத்துகிறோம்.",
-          audioEn: "Step 1: For two dice, n(S) equals 36. Since the question asks 'or', we use the Addition Theorem: P(A) plus P(B) minus P(A intersection B)."
+          badgeTa: "📌 படி 1 (Q1 & Q2): வினா கேட்பது என்ன & நிகழ்தகவு அடிப்படை",
+          badgeEn: "📌 Step 1 (Q1 & Q2): What Question Asks & What is Probability?",
+          teacherTa: "<b>Q1. வினா என்ன கேட்கிறது?</b><br>இரு பகடைகள் ஒருமுறை உருட்டப்படுகின்றன:<br>1) முதல் பகடையில் இரட்டை எண் கிடைக்க<br>2) இரு பகடைகளின் கூடுதல் 8 கிடைக்க<br><span style='color:#fde047; font-weight:800;'>முக்கியக் குறிப்பு: வினாவில் \"அல்லது (OR)\" உள்ளது! எனவே இரு நிகழ்ச்சிகளையும் சேர்த்துப் பார்க்க வேண்டும்.</span>",
+          teacherEn: "<b>Q1. What does the question ask us to find?</b><br>Two dice are rolled once. Find probability of:<br>1) Getting an even number on the first die<br>2) Getting a total of 8 when both dice are added<br><span style='color:#fde047; font-weight:800;'>Crucial word: OR! We must consider both events together.</span>",
+          formulaTa: "Q2. P(E) = சாதகமான விளைவுகளின் எண்ணிக்கை / மொத்தச் சாத்திய விளைவுகள்",
+          formulaEn: "Q2. P(E) = Number of favourable outcomes / Total number of possible outcomes",
+          whyTa: "P(E) = நிகழ்ச்சியின் நிகழ்தகவு; சாதகமான விளைவுகள் = நாம் விரும்பும் விளைவுகள்.",
+          whyEn: "Favourable outcomes = what we want; Total outcomes = all possible results.",
+          audioTa: "படி 1: வினாவில் முதல் பகடை இரட்டை எண் அல்லது கூடுதல் 8 எனக் கேட்டுள்ளது. 'அல்லது' என்ற சொல் மிக முக்கியம்.",
+          audioEn: "Step 1: We must find probability of an even number on the first die OR a total of 8. Probability equals favourable outcomes divided by total possible outcomes."
         }),
         makeCalcStep({
           stepNum: 2,
-          badgeTa: "🎲 படி 2: A, B & பொது உறுப்புகள் (A ∩ B)",
-          badgeEn: "🎲 Step 2: Find P(A), P(B) & Overlap P(A ∩ B)",
-          boxClass: "bb-box-yellow",
-          bodyTa: `<div class="bb-line">• <b>A (முதல் பகடை இரட்டை {2,4,6}):</b> n(A) = 18  ➔  P(A) = 18/36</div><div class="bb-line">• <b>B (கூடுதல் 8):</b> {(2,6),(3,5),(4,4),(5,3),(6,2)}  ➔  n(B) = 5  ➔  P(B) = 5/36</div><div class="bb-line">• <b>A ∩ B (பொது):</b> {(2,6),(4,4),(6,2)}  ➔  n(A∩B) = 3  ➔  P(A∩B) = 3/36</div>`,
-          bodyEn: `<div class="bb-line">• <b>A (Even on 1st die {2,4,6}):</b> n(A) = 18  ➔  P(A) = 18/36</div><div class="bb-line">• <b>B (Sum is 8):</b> {(2,6),(3,5),(4,4),(5,3),(6,2)}  ➔  n(B) = 5  ➔  P(B) = 5/36</div><div class="bb-line">• <b>A ∩ B (Overlap):</b> {(2,6),(4,4),(6,2)}  ➔  n(A∩B) = 3  ➔  P(A∩B) = 3/36</div>`,
-          audioTa: "படி 2: P(A) சமம் 18 கீழ் 36, P(B) சமம் 5 கீழ் 36, பொது உறுப்புகள் P(A வெட்டு B) சமம் 3 கீழ் 36.",
-          audioEn: "Step 2: P(A) is 18/36, P(B) is 5/36, and the overlap P(A intersection B) is 3/36."
+          badgeTa: "🎲 படி 2 (Q3 & Q4): ஒரு பகடை & n(S) = 6 × 6 = 36 ஏன் பெருக்குகிறோம்?",
+          badgeEn: "🎲 Step 2 (Q3 & Q4): Sample Space S & Why 6 × 6 = 36?",
+          teacherTa: "<b>Q3 & Q4:</b> ஒரு சாதாரணப் பகடையில் <b>1, 2, 3, 4, 5, 6</b> என 6 முகங்கள் உள்ளன. முதல் பகடையின் ஒவ்வொரு முடிவும் இரண்டாம் பகடையின் 6 முடிவுகளுடன் சேருவதால் <b>6 × 6 = 36</b> எனப் பெருக்குகிறோம்!",
+          teacherEn: "<b>Q3 & Q4:</b> One die has 6 faces (1, 2, 3, 4, 5, 6). Each of the 6 results on the 1st die pairs with all 6 results on the 2nd die — that is why we multiply <b>6 × 6 = 36</b>!",
+          bodyTa: `
+            <div style="background:#1e293b; border:1px solid #475569; border-radius:8px; padding:8px; font-family:monospace; color:#38bdf8; font-size:12px; line-height:1.6; overflow-x:auto;">
+              S = {<br>
+              &nbsp;(1,1)(1,2)(1,3)(1,4)(1,5)(1,6)<br>
+              &nbsp;<span style="color:#fde047;">(2,1)(2,2)(2,3)(2,4)(2,5)(2,6)</span><br>
+              &nbsp;(3,1)(3,2)(3,3)(3,4)(3,5)(3,6)<br>
+              &nbsp;<span style="color:#fde047;">(4,1)(4,2)(4,3)(4,4)(4,5)(4,6)</span><br>
+              &nbsp;(5,1)(5,2)(5,3)(5,4)(5,5)(5,6)<br>
+              &nbsp;<span style="color:#fde047;">(6,1)(6,2)(6,3)(6,4)(6,5)(6,6)</span><br>
+              }
+            </div>
+            <div class="bb-line" style="margin-top:6px; color:#fde047; font-weight:800;">n(S) = 6 × 6 = 36</div>
+          `,
+          bodyEn: `
+            <div style="background:#1e293b; border:1px solid #475569; border-radius:8px; padding:8px; font-family:monospace; color:#38bdf8; font-size:12px; line-height:1.6; overflow-x:auto;">
+              S = {<br>
+              &nbsp;(1,1)(1,2)(1,3)(1,4)(1,5)(1,6)<br>
+              &nbsp;<span style="color:#fde047;">(2,1)(2,2)(2,3)(2,4)(2,5)(2,6)</span><br>
+              &nbsp;(3,1)(3,2)(3,3)(3,4)(3,5)(3,6)<br>
+              &nbsp;<span style="color:#fde047;">(4,1)(4,2)(4,3)(4,4)(4,5)(4,6)</span><br>
+              &nbsp;(5,1)(5,2)(5,3)(5,4)(5,5)(5,6)<br>
+              &nbsp;<span style="color:#fde047;">(6,1)(6,2)(6,3)(6,4)(6,5)(6,6)</span><br>
+              }
+            </div>
+            <div class="bb-line" style="margin-top:6px; color:#fde047; font-weight:800;">n(S) = 6 × 6 = 36 possible outcomes</div>
+          `,
+          audioTa: "படி 2: ஒவ்வொரு பகடையிலும் 1 முதல் 6 வரை 6 எண்கள். முதல் பகடையின் 6 வாய்ப்புகளும் இரண்டாம் பகடையின் 6 வாய்ப்புகளுடன் சேர்ந்து n(S) சமம் 6 பெருக்கல் 6 சமம் 36.",
+          audioEn: "Step 2: One die has 6 faces. Each of the 6 results on the first die combines with 6 results on the second die, so n(S) equals 6 times 6 equals 36."
         }),
         makeCalcStep({
           stepNum: 3,
-          badgeTa: "⭐ படி 3: சுருக்குதல் & இறுதி விடை (5/9)",
-          badgeEn: "⭐ Step 3: Simplify & Final Answer (5/9)",
+          badgeTa: "🔵 படி 3 (Q5): நிகழ்ச்சி A — முதல் பகடையில் இரட்டை எண்",
+          badgeEn: "🔵 Step 3 (Q5): Event A — Even Number on First Die",
+          teacherTa: "<b>Q5:</b> 2-ஆல் மீதியின்றி வகுபடும் இரட்டை எண்கள் <b>{2, 4, 6}</b>. முதல் பகடை 2, 4, அல்லது 6 காட்ட, இரண்டாம் பகடை 1 முதல் 6 வரை எதுவும் காட்டலாம்.",
+          teacherEn: "<b>Q5:</b> Even numbers on a die are <b>{2, 4, 6}</b>. First die must be 2, 4 or 6; second die can be any 1 to 6.",
+          bodyTa: `
+            <div class="bb-line">• முதல் பகடை = <b>2</b> ➔ (2,1),(2,2),(2,3),(2,4),(2,5),(2,6) &nbsp;[6]</div>
+            <div class="bb-line">• முதல் பகடை = <b>4</b> ➔ (4,1),(4,2),(4,3),(4,4),(4,5),(4,6) &nbsp;[6]</div>
+            <div class="bb-line">• முதல் பகடை = <b>6</b> ➔ (6,1),(6,2),(6,3),(6,4),(6,5),(6,6) &nbsp;[6]</div>
+            <div class="bb-line" style="margin-top:6px;"><b style="color:#fde047;">n(A) = 6 + 6 + 6 = 18</b> &nbsp;➔&nbsp; <b style="color:#4ade80;">P(A) = 18 / 36</b></div>
+          `,
+          bodyEn: `
+            <div class="bb-line">• 1st die = <b>2</b> ➔ (2,1), (2,2), (2,3), (2,4), (2,5), (2,6) &nbsp;[6 outcomes]</div>
+            <div class="bb-line">• 1st die = <b>4</b> ➔ (4,1), (4,2), (4,3), (4,4), (4,5), (4,6) &nbsp;[6 outcomes]</div>
+            <div class="bb-line">• 1st die = <b>6</b> ➔ (6,1), (6,2), (6,3), (6,4), (6,5), (6,6) &nbsp;[6 outcomes]</div>
+            <div class="bb-line" style="margin-top:6px;"><b style="color:#fde047;">n(A) = 6 + 6 + 6 = 18</b> &nbsp;➔&nbsp; <b style="color:#4ade80;">P(A) = 18 / 36</b></div>
+          `,
+          audioTa: "படி 3: இரட்டை எண்கள் 2, 4, 6. ஒவ்வொன்றிற்கும் 6 விளைவுகள் என n(A) சமம் 6 கூட்டல் 6 கூட்டல் 6 சமம் 18. P(A) சமம் 18 கீழ் 36.",
+          audioEn: "Step 3: Even numbers on first die are 2, 4, and 6. Counting 6 pairs for each gives n(A) equals 6 plus 6 plus 6 equals 18, so P(A) equals 18 over 36."
+        }),
+        makeCalcStep({
+          stepNum: 4,
+          badgeTa: "🟠 படி 4 (Q6): நிகழ்ச்சி B — கூடுதல் 8 கிடைக்கும் ஜோடிகள்",
+          badgeEn: "🟠 Step 4 (Q6): Event B — Favourable Outcomes for Total of 8",
+          teacherTa: "<b>Q6:</b> இரு பகடை எண்களையும் கூட்டினால் <b>8</b> வரும் ஜோடிகளை வரிசைப்படுத்துவோம்.",
+          teacherEn: "<b>Q6:</b> We need two numbers on the dice whose sum equals <b>8</b>:",
+          bodyTa: `
+            <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:center; margin-bottom:8px;">
+              <thead><tr style="background:#7c2d12; color:#fde047;"><th style="padding:4px; border:1px solid #475569;">முதல் பகடை</th><th style="padding:4px; border:1px solid #475569;">இரண்டாம் பகடை</th><th style="padding:4px; border:1px solid #475569;">கூடுதல்</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:3px; border:1px solid #334155;">2</td><td style="border:1px solid #334155;">6</td><td style="border:1px solid #334155; color:#fde047;">8</td></tr>
+                <tr><td style="padding:3px; border:1px solid #334155;">3</td><td style="border:1px solid #334155;">5</td><td style="border:1px solid #334155;">8</td></tr>
+                <tr><td style="padding:3px; border:1px solid #334155;">4</td><td style="border:1px solid #334155;">4</td><td style="border:1px solid #334155; color:#fde047;">8</td></tr>
+                <tr><td style="padding:3px; border:1px solid #334155;">5</td><td style="border:1px solid #334155;">3</td><td style="border:1px solid #334155;">8</td></tr>
+                <tr><td style="padding:3px; border:1px solid #334155;">6</td><td style="border:1px solid #334155;">2</td><td style="border:1px solid #334155; color:#fde047;">8</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-line">B = {(2,6), (3,5), (4,4), (5,3), (6,2)} ➔ <b style="color:#fde047;">n(B) = 5</b> | <b style="color:#4ade80;">P(B) = 5/36</b></div>
+          `,
+          bodyEn: `
+            <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:center; margin-bottom:8px;">
+              <thead><tr style="background:#7c2d12; color:#fde047;"><th style="padding:4px; border:1px solid #475569;">First Die</th><th style="padding:4px; border:1px solid #475569;">Second Die</th><th style="padding:4px; border:1px solid #475569;">Total</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:3px; border:1px solid #334155;">2</td><td style="border:1px solid #334155;">6</td><td style="border:1px solid #334155; color:#fde047;">8</td></tr>
+                <tr><td style="padding:3px; border:1px solid #334155;">3</td><td style="border:1px solid #334155;">5</td><td style="border:1px solid #334155;">8</td></tr>
+                <tr><td style="padding:3px; border:1px solid #334155;">4</td><td style="border:1px solid #334155;">4</td><td style="border:1px solid #334155; color:#fde047;">8</td></tr>
+                <tr><td style="padding:3px; border:1px solid #334155;">5</td><td style="border:1px solid #334155;">3</td><td style="border:1px solid #334155;">8</td></tr>
+                <tr><td style="padding:3px; border:1px solid #334155;">6</td><td style="border:1px solid #334155;">2</td><td style="border:1px solid #334155; color:#fde047;">8</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-line">B = {(2,6), (3,5), (4,4), (5,3), (6,2)} ➔ <b style="color:#fde047;">n(B) = 5</b> | <b style="color:#4ade80;">P(B) = 5/36</b></div>
+          `,
+          audioTa: "படி 4: கூடுதல் 8 தரும் ஜோடிகள் (2,6), (3,5), (4,4), (5,3), (6,2) என 5 உள்ளன. P(B) சமம் 5 கீழ் 36.",
+          audioEn: "Step 4: The pairs adding to 8 are (2,6), (3,5), (4,4), (5,3), and (6,2). So n(B) equals 5 and P(B) equals 5 over 36."
+        }),
+        makeTeacherIntroStep({
+          stepNum: 5,
+          badgeTa: "🔴 படி 5 (Q7 & Q8): ஏன் கூட்டல் விதி & ஏன் பொது உறுப்புகளைக் கழிக்கிறோம்?",
+          badgeEn: "🔴 Step 5 (Q7 & Q8): Why OR Rule & Why Subtract Common Outcomes?",
+          teacherTa: "<b>Q7:</b> வினா \"இரட்டை எண் <b>அல்லது (OR)</b> கூடுதல் 8\" என்கிறது. \"அல்லது\" வந்தால் <b>நிகழ்தகவின் கூட்டல் தேற்றம்</b> பயன்படுத்துவோம்.<br><br><b>Q8. ஏன் பொது உறுப்புகளைக் கழிக்க வேண்டும்?</b><br><b>(2, 6), (4, 4), (6, 2)</b> ஆகிய மூன்று ஜோடிகளும் A-லும் உள்ளன, B-லும் உள்ளன! இரண்டையும் வெறுமனே கூட்டினால் இவை <b>இருமுறை எண்ணப்படும்</b>. எனவே ஒருமுறை கழிக்கிறோம்!",
+          teacherEn: "<b>Q7:</b> The word <b>OR</b> means A, B, or both can happen — so we use the <b>Addition Rule</b>.<br><br><b>Q8. Why subtract common outcomes?</b><br>Look at <b>(2, 6), (4, 4), (6, 2)</b> — they belong to BOTH Event A and Event B! Adding A and B directly counts these <b>3 pairs twice</b>, so we subtract them once!",
+          formulaTa: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)  |  A ∩ B = {(2,6),(4,4),(6,2)} ➔ n(A ∩ B) = 3",
+          formulaEn: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)  |  A ∩ B = {(2,6),(4,4),(6,2)} ➔ n(A ∩ B) = 3",
+          audioTa: "படி 5: (2,6), (4,4), (6,2) ஆகிய 3 ஜோடிகளும் A மற்றும் B இரண்டிலும் உள்ளதால் இருமுறை எண்ணப்படாமல் இருக்க n(A வெட்டு B) = 3-ஐக் கழிக்கிறோம்.",
+          audioEn: "Step 5: Because OR means union, we use the addition rule. The three pairs (2,6), (4,4), (6,2) appear in both A and B, so we subtract P(A intersection B) = 3/36 to avoid counting them twice."
+        }),
+        makeCalcStep({
+          stepNum: 6,
+          badgeTa: "⭐ படி 6 (Q9): பிரதியிடல் & இறுதி விடை (5/9)",
+          badgeEn: "⭐ Step 6 (Q9): Calculate Final Probability & Simplify (5/9)",
           boxClass: "bb-box-green",
-          bodyTa: `<div class="bb-line">P(A ∪ B) = 18/36 + 5/36 − 3/36 = 20/36</div><div class="bb-pill-magenta" style="font-size:18px; margin-top:8px;">4-ஆல் சுருக்க: P(A ∪ B) = 5 / 9</div>`,
-          bodyEn: `<div class="bb-line">P(A ∪ B) = 18/36 + 5/36 − 3/36 = 20/36</div><div class="bb-pill-magenta" style="font-size:18px; margin-top:8px;">Divide by 4: P(A ∪ B) = 5 / 9</div>`,
-          audioTa: "படி 3: 18 கூட்டல் 5 கழித்தல் 3 கீழ் 36 சமம் 20 கீழ் 36. 4-ஆல் சுருக்க 5 கீழ் 9 கிடைக்கும்.",
-          audioEn: "Step 3: 18 plus 5 minus 3 over 36 equals 20 over 36, which reduces by 4 to 5/9."
+          teacherTa: "<b>Q9:</b> இப்போது மதிப்புகளைப் பிரதியிட்டு, தொகுதிகளைக் கூட்டி கழித்து 4-ஆல் சுருக்குவோம்!",
+          teacherEn: "<b>Q9:</b> Total = 36, Event A = 18, Event B = 5, Common = 3. Substitute and simplify by 4!",
+          bodyTa: `
+            <div class="bb-line">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>
+            <div class="bb-line">&nbsp;&nbsp;= 18/36 + 5/36 − 3/36 = (18 + 5 − 3) / 36 = <b style="color:#fde047;">20 / 36</b></div>
+            <div class="bb-line" style="font-size:13px; color:#bbf7d0;">தொகுதி & பகுதியை 4-ஆல் வகுக்க (20÷4 = 5, 36÷4 = 9):</div>
+            <div class="bb-pill-magenta" style="font-size:18px; margin-top:8px;">இறுதி விடை: P(A ∪ B) = 5 / 9</div>
+          `,
+          bodyEn: `
+            <div class="bb-line">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>
+            <div class="bb-line">&nbsp;&nbsp;= 18/36 + 5/36 − 3/36 = (18 + 5 − 3) / 36 = <b style="color:#fde047;">20 / 36</b></div>
+            <div class="bb-line" style="font-size:13px; color:#bbf7d0;">Divide numerator & denominator by 4 (20÷4 = 5, 36÷4 = 9):</div>
+            <div class="bb-pill-magenta" style="font-size:18px; margin-top:8px;">Final Answer: P(A ∪ B) = 5 / 9</div>
+          `,
+          audioTa: "படி 6: 18 கீழ் 36 கூட்டல் 5 கீழ் 36 கழித்தல் 3 கீழ் 36 சமம் 20 கீழ் 36. 4-ஆல் சுருக்க இறுதி விடை 5 கீழ் 9.",
+          audioEn: "Step 6: 18/36 + 5/36 - 3/36 equals 20/36. Dividing top and bottom by 4 gives the final answer 5/9."
+        }),
+        makeCalcStep({
+          stepNum: 7,
+          badgeTa: "💡 படி 7 (Q10): பொதுத்தேர்வில் சூத்திரம் அடையாளம் காணும் அட்டவணை",
+          badgeEn: "💡 Step 7 (Q10): Exam Clue-to-Formula Table & Memory Trick",
+          boxClass: "bb-box-yellow",
+          teacherTa: "வினாவில் உள்ள குறிப்புச் சொற்களைப் பார்த்து உடனே சரியான சூத்திரத்தைத் தேர்ந்தெடுக்க இந்த அட்டவணையை நினைவில் கொள்ளுங்கள்!",
+          teacherEn: "Use this quick clue table in the Public Exam to identify the exact formula in seconds!",
+          bodyTa: `
+            <table style="width:100%; border-collapse:collapse; font-size:12.5px; text-align:left; margin-bottom:8px;">
+              <thead><tr style="background:#1e3a8a; color:#fde047;"><th style="padding:5px; border:1px solid #475569;">வினாவின் குறிப்புச் சொல்</th><th style="padding:5px; border:1px solid #475569;">சூத்திரம் / முறை</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:4px; border:1px solid #334155;"><b>A அல்லது B</b> (Event A OR B)</td><td style="padding:4px; border:1px solid #334155; color:#4ade80;">கூட்டல் விதி: P(A)+P(B)−P(A∩B)</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;"><b>A மற்றும் B</b> (Event A AND B)</td><td style="padding:4px; border:1px solid #334155;">பொது உறுப்பு P(A∩B) / பெருக்கல் விதி</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;"><b>குறைந்தது ஒன்று</b> (At least one)</td><td style="padding:4px; border:1px solid #334155;">நிரப்பி முறை: 1 − P(ஒன்றுமில்லை)</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;"><b>இரண்டும் இல்லை</b> (Neither A nor B)</td><td style="padding:4px; border:1px solid #334155;">சேர்ப்பின் நிரப்பி: 1 − P(A∪B)</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-line" style="color:#fde047; font-size:13px;">🧠 <b>நினைவுக் குறிப்பு:</b> OR ➔ கூட்டி, பொதுவானதைக் கழி! &nbsp;|&nbsp; AND ➔ பொதுவானதை மட்டும் எடு!</div>
+          `,
+          bodyEn: `
+            <table style="width:100%; border-collapse:collapse; font-size:12.5px; text-align:left; margin-bottom:8px;">
+              <thead><tr style="background:#1e3a8a; color:#fde047;"><th style="padding:5px; border:1px solid #475569;">Question Clue</th><th style="padding:5px; border:1px solid #475569;">Formula to Identify</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:4px; border:1px solid #334155;"><b>Event A OR Event B</b></td><td style="padding:4px; border:1px solid #334155; color:#4ade80;">Addition Rule: P(A)+P(B)−P(A∩B)</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;"><b>Event A AND Event B</b></td><td style="padding:4px; border:1px solid #334155;">Intersection P(A∩B) / Multiplication Rule</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;"><b>At least one event</b></td><td style="padding:4px; border:1px solid #334155;">Complement method: 1 − P(none)</td></tr>
+                <tr><td style="padding:4px; border:1px solid #334155;"><b>Neither A nor B</b></td><td style="padding:4px; border:1px solid #334155;">Complement of Union: 1 − P(A∪B)</td></tr>
+              </tbody>
+            </table>
+            <div class="bb-line" style="color:#fde047; font-size:13px;">🧠 <b>Memory Trick:</b> OR ➔ Add, then subtract common outcomes! &nbsp;|&nbsp; AND ➔ Common outcomes to both!</div>
+          `,
+          audioTa: "படி 7: நினைவுக் குறிப்பு — OR என்றால் கூட்டிப் பொதுவானதைக் கழிக்கவும்; AND என்றால் பொதுவானதை மட்டும் எடுக்கவும்.",
+          audioEn: "Step 7: Memory trick: OR means add, then subtract the common outcomes. AND means find the outcomes common to both events."
         }),
         makeQuizStep({
-          stepNum: 4,
+          stepNum: 8,
+          badgeTa: "📝 படி 8 (Q11): உங்கள் புரிதலைச் சோதியுங்கள்!",
+          badgeEn: "📝 Step 8 (Q11): Test Your Understanding",
           quiz: [
-            { qTa: "இரு பகடை உருட்டலில் n(S) என்ன?", qEn: "What is n(S) when rolling two dice?", optsTa: ["12", "36", "6"], optsEn: ["12", "36", "6"], ans: 1, expTa: "6 × 6 = 36.", expEn: "6 × 6 = 36." },
-            { qTa: "20/36-ஐ எளிய பின்னமாகச் சுருக்கினால்?", qEn: "20/36 simplified to lowest form is:", optsTa: ["5/9", "4/9", "10/18"], optsEn: ["5/9", "4/9", "10/18"], ans: 0, expTa: "20÷4 = 5, 36÷4 = 9 ➔ 5/9.", expEn: "20÷4 = 5, 36÷4 = 9 ➔ 5/9." }
+            { qTa: "நிகழ்ச்சி A-ல் 8 சாதக விளைவுகள், B-ல் 6 விளைவுகள், மற்றும் இரண்டிற்கும் பொதுவாக 2 விளைவுகள் எனில், A அல்லது B (A OR B)-ல் எத்தனை விளைவுகள் உள்ளன?", qEn: "If two events have 8 favourable outcomes in A, 6 in B, and 2 common outcomes, how many outcomes are in A OR B?", optsTa: ["16", "14", "12", "10"], optsEn: ["16", "14", "12", "10"], ans: 2, expTa: "OR விதி: 8 + 6 − 2 = 12 (கூட்டி, பொதுவான 2-ஐக் கழிக்கவும்!).", expEn: "n(A ∪ B) = 8 + 6 − 2 = 12! Add both, then subtract the 2 common outcomes." },
+            { qTa: "இரு பகடை உருட்டலில் P(A ∩ B) = 3/36-ஐ ஏன் கழிக்கிறோம்?", qEn: "Why do we subtract P(A ∩ B) = 3/36 when two dice are rolled?", optsTa: ["(2,6),(4,4),(6,2) ஆகியவை இருமுறை எண்ணப்படுவதைத் தவிர்க்க", "மொத்த விளைவுகள் 36-ஆக இருப்பதால்"], optsEn: ["So (2,6), (4,4), (6,2) are not counted twice", "Because total outcomes = 36"], ans: 0, expTa: "இம்மூன்று ஜோடிகளும் A & B இரண்டிலும் உள்ளதால் ஒருமுறை கழிக்கிறோம்.", expEn: "Those 3 pairs sit inside BOTH A and B, so subtracting once prevents double counting." }
           ]
         })
       ]

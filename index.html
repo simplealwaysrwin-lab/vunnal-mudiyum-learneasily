@@ -17524,7 +17524,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     }
   ];
 
-  let promo60State = { scene: 0, sec: 0, playing: false, lang: 'en', timer: null };
+  let promo60State = { scene: 0, sec: 0, playing: false, lang: 'en', timer: null, gapTimer: null, token: 0 };
 
   function renderPromo60QR() {
     const box = document.getElementById('promoQrBox');
@@ -17577,30 +17577,73 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     }
   }
 
+  function clearPromo60Timers() {
+    if (promo60State.timer) { clearInterval(promo60State.timer); promo60State.timer = null; }
+    if (promo60State.gapTimer) { clearTimeout(promo60State.gapTimer); promo60State.gapTimer = null; }
+  }
+
+  function advancePromo60AfterGap(expectedToken) {
+    if (!promo60State.playing || promo60State.token !== expectedToken) return;
+    clearTimeout(promo60State.gapTimer);
+    promo60State.gapTimer = setTimeout(() => {
+      if (!promo60State.playing || promo60State.token !== expectedToken) return;
+      if (promo60State.scene < PROMO_60_SCENES.length - 1) {
+        promo60State.scene += 1;
+        renderPromo60UI();
+        speakPromo60Scene(promo60State.scene);
+      } else {
+        promo60State.playing = false;
+        clearPromo60Timers();
+        renderPromo60UI();
+      }
+    }, 850);
+  }
+
   function speakPromo60Scene(idx) {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
+    clearTimeout(promo60State.gapTimer);
+    promo60State.token = (promo60State.token || 0) + 1;
+    const myToken = promo60State.token;
     const sc = PROMO_60_SCENES[idx];
     if (!sc) return;
+
+    if (!('speechSynthesis' in window)) {
+      promo60State.gapTimer = setTimeout(() => advancePromo60AfterGap(myToken), 5000);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
     const isEn = promo60State.lang !== 'ta';
-    const u = new SpeechSynthesisUtterance(isEn ? sc.textEn : sc.textTa);
+    const rawText = (isEn ? sc.textEn : sc.textTa).replace(/\s*—\s*/g, ', ');
+    const u = new SpeechSynthesisUtterance(rawText);
     u.lang = isEn ? 'en-IN' : 'ta-IN';
-    u.rate = 1.05;
+    u.rate = 0.88;
+    u.pitch = 1.0;
+
+    let finished = false;
+    const finishOnce = () => {
+      if (finished) return;
+      finished = true;
+      advancePromo60AfterGap(myToken);
+    };
+    u.onend = finishOnce;
+    u.onerror = finishOnce;
     window.speechSynthesis.speak(u);
+    promo60State.gapTimer = setTimeout(() => finishOnce(), 13000);
   }
 
   window.openPromo60Modal = function() {
     const modal = document.getElementById('promo60Modal');
     if (modal) modal.classList.add('open');
-    promo60State = { scene: 0, sec: 0, playing: false, lang: promo60State.lang || 'en', timer: promo60State.timer };
-    if (promo60State.timer) { clearInterval(promo60State.timer); promo60State.timer = null; }
+    clearPromo60Timers();
+    promo60State = { scene: 0, sec: 0, playing: false, lang: promo60State.lang || 'en', timer: null, gapTimer: null, token: (promo60State.token || 0) + 1 };
     renderPromo60QR();
     renderPromo60UI();
   };
 
   window.closePromo60Modal = function() {
-    if (promo60State.timer) { clearInterval(promo60State.timer); promo60State.timer = null; }
+    clearPromo60Timers();
     promo60State.playing = false;
+    promo60State.token = (promo60State.token || 0) + 1;
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     const modal = document.getElementById('promo60Modal');
     if (modal) modal.classList.remove('open');
@@ -17630,13 +17673,13 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   };
 
   window.restartPromo60 = function() {
-    if (promo60State.timer) { clearInterval(promo60State.timer); promo60State.timer = null; }
+    clearPromo60Timers();
     promo60State.scene = 0;
     promo60State.sec = 0;
     promo60State.playing = true;
     renderPromo60UI();
-    speakPromo60Scene(0);
     startPromo60Clock();
+    speakPromo60Scene(0);
   };
 
   function startPromo60Clock() {
@@ -17644,17 +17687,11 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     promo60State.timer = setInterval(() => {
       if (!promo60State.playing) return;
       promo60State.sec += 1;
-      const nextScene = Math.min(PROMO_60_SCENES.length - 1, Math.floor(promo60State.sec / 5));
-      if (nextScene !== promo60State.scene) {
-        promo60State.scene = nextScene;
-        speakPromo60Scene(nextScene);
-      }
-      renderPromo60UI();
-      if (promo60State.sec >= 60) {
-        clearInterval(promo60State.timer);
-        promo60State.timer = null;
-        promo60State.playing = false;
-        renderPromo60UI();
+      const timerTxt = document.getElementById('promoTimerText');
+      if (timerTxt) {
+        const m = String(Math.floor(promo60State.sec / 60)).padStart(2, '0');
+        const s = String(promo60State.sec % 60).padStart(2, '0');
+        timerTxt.textContent = `${m}:${s} • Scene ${promo60State.scene + 1}/${PROMO_60_SCENES.length}`;
       }
     }, 1000);
   }
@@ -17662,19 +17699,20 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   window.togglePromo60Play = function() {
     if (promo60State.playing) {
       promo60State.playing = false;
-      if (promo60State.timer) { clearInterval(promo60State.timer); promo60State.timer = null; }
+      promo60State.token = (promo60State.token || 0) + 1;
+      clearPromo60Timers();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       renderPromo60UI();
       return;
     }
-    if (promo60State.sec >= 60) {
+    if (promo60State.scene >= PROMO_60_SCENES.length - 1 && promo60State.sec >= 55) {
       window.restartPromo60();
       return;
     }
     promo60State.playing = true;
     renderPromo60UI();
-    speakPromo60Scene(promo60State.scene);
     startPromo60Clock();
+    speakPromo60Scene(promo60State.scene);
   };
 
   window.copyPromo60Script = function() {

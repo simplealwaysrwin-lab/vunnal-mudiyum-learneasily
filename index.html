@@ -181,6 +181,7 @@
 <script src="data_maths_em_u6.js?v=20261126_v135"></script>
 <script src="data_maths_em_u7.js?v=20261126_v135"></script>
 <script src="data_maths_em_u8.js?v=20261126_v135"></script>
+<script src="data_maths_formulas_and_bb_upgrade.js?v=20261205_v178"></script>
 <script src="data_science_diagram_tips.js?v=20261126_v139"></script>
 <script src="data_science_u1.js?v=20261031_v31"></script>
 <script src="data_science_u2.js?v=20261031_v31"></script>
@@ -1123,6 +1124,141 @@
     background: #1a382a;
     color: #ffffff;
     border-color: #36674f;
+  }
+
+  /* Maths Chapter Formula, Decision & Memory Guide Styling */
+  .formula-guide-wrap {
+    margin: 14px 0;
+    border: 1.5px solid #cbd5e1;
+    border-left: 5px solid #2563eb;
+    border-radius: 14px;
+    background: var(--bg-page);
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+  .formula-guide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+    border-bottom: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+  .formula-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    padding: 14px;
+  }
+  .formula-rich-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+  .formula-rule-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: 'Cambria Math', Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1e3a8a;
+    line-height: 1.55;
+  }
+  .formula-meta-block {
+    font-size: 12.5px;
+    line-height: 1.55;
+    padding: 6px 9px;
+    border-radius: 8px;
+    color: var(--text-main);
+  }
+  .formula-meta-used { background: #f8fafc; border-left: 3px solid #6366f1; }
+  .formula-meta-if { background: #fff7ed; border-left: 3px solid #f59e0b; color: #7c2d12; }
+  .formula-meta-how { background: #f0f9ff; border-left: 3px solid #0284c7; }
+  .formula-meta-tip { background: #f0fdf4; border-left: 3px solid #16a34a; color: #14532d; }
+  .formula-svg-wrap {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  body.dark .formula-guide-wrap { border-color: #334155; }
+  body.dark .formula-guide-header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-bottom-color: #334155;
+  }
+  body.dark .formula-rule-box {
+    background: rgba(37, 99, 235, 0.2);
+    border-color: rgba(96, 165, 250, 0.45);
+    color: #bfdbfe;
+  }
+  body.dark .formula-meta-used { background: rgba(99, 102, 241, 0.14); color: #e2e8f0; }
+  body.dark .formula-meta-if { background: rgba(245, 158, 11, 0.15); color: #fde68a; }
+  body.dark .formula-meta-how { background: rgba(2, 132, 199, 0.16); color: #e0f2fe; }
+  body.dark .formula-meta-tip { background: rgba(22, 163, 74, 0.18); color: #bbf7d0; }
+
+  /* Mastery Progress & Weak-Area Practice Styling */
+  .mastery-home-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1.5px solid #93c5fd;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin: 12px 0 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+  }
+  .mastery-bar-track {
+    width: 100%;
+    height: 7px;
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .mastery-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .mastery-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .mastery-lesson-strip {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 10px 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  body.dark .mastery-home-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-color: #3b82f6;
   }
 
   /* Detailed Solution Box Styling */
@@ -6915,6 +7051,279 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
     }
   }
 
+  // ============================================================================
+  // UNIT MASTERY PROGRESS TRACKER & WEAK-AREA ADAPTIVE PRACTICE ENGINE
+  // 100% Offline-Ready via localStorage (vm_mastery_v1)
+  // ============================================================================
+  const MasteryTracker = {
+    STORAGE_KEY: 'vm_mastery_v1',
+    cache: null,
+
+    load() {
+      if (this.cache) return this.cache;
+      try {
+        const raw = localStorage.getItem(this.STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            this.cache = {
+              streakDays: parsed.streakDays || 0,
+              lastActiveDate: parsed.lastActiveDate || '',
+              questions: parsed.questions || {},
+              lessons: parsed.lessons || {}
+            };
+            return this.cache;
+          }
+        }
+      } catch (e) {}
+      this.cache = { streakDays: 0, lastActiveDate: '', questions: {}, lessons: {} };
+      return this.cache;
+    },
+
+    save() {
+      if (!this.cache) return;
+      try {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.cache));
+      } catch (e) {}
+    },
+
+    touchStreak() {
+      const data = this.load();
+      const today = new Date().toISOString().slice(0, 10);
+      if (data.lastActiveDate === today) return;
+      if (data.lastActiveDate) {
+        const prev = new Date(data.lastActiveDate + 'T00:00:00');
+        const cur = new Date(today + 'T00:00:00');
+        const diffDays = Math.round((cur - prev) / 86400000);
+        data.streakDays = (diffDays === 1) ? (data.streakDays + 1) : 1;
+      } else {
+        data.streakDays = 1;
+      }
+      data.lastActiveDate = today;
+      this.save();
+    },
+
+    recordAnswer(qId, isCorrect, lessonId, subjectId) {
+      if (!qId) return { graduatedNow: false };
+      const data = this.load();
+      this.touchStreak();
+      const prev = data.questions[qId] || {
+        lessonId: lessonId || '',
+        subjectId: subjectId || '',
+        correctCount: 0,
+        wrongCount: 0,
+        streak: 0,
+        mastered: false
+      };
+      if (lessonId) prev.lessonId = lessonId;
+      if (subjectId) prev.subjectId = subjectId;
+      const wasWeak = (prev.wrongCount > 0 && !prev.mastered);
+
+      if (isCorrect) {
+        prev.correctCount += 1;
+        prev.streak += 1;
+        // Graduate weak questions after 2 consecutive right answers; first-try right masters immediately
+        if (prev.wrongCount === 0 || prev.streak >= 2) {
+          prev.mastered = true;
+        }
+      } else {
+        prev.wrongCount += 1;
+        prev.streak = 0;
+        prev.mastered = false;
+      }
+      prev.lastAt = Date.now();
+      data.questions[qId] = prev;
+      this.save();
+      return { graduatedNow: Boolean(wasWeak && prev.mastered) };
+    },
+
+    recordBlackboardCheck(qId, isCorrect, lessonId, subjectId) {
+      return this.recordAnswer(qId, isCorrect, lessonId, subjectId);
+    },
+
+    recordCheckpoint(qId, isCorrect, lessonId, subjectId) {
+      return this.recordAnswer(qId, isCorrect, lessonId, subjectId);
+    },
+
+    recordLessonResult(lessonId, pct) {
+      if (!lessonId) return;
+      const data = this.load();
+      const prev = data.lessons[lessonId] || { bestPct: 0, attempts: 0 };
+      prev.attempts += 1;
+      if (pct > prev.bestPct) prev.bestPct = pct;
+      prev.lastPct = pct;
+      data.lessons[lessonId] = prev;
+      this.save();
+    },
+
+    getTrackableQuestions(lesson) {
+      if (!lesson) return [];
+      if ((!lesson.questions || lesson.questions.length === 0) && typeof resolveLessonData === 'function') {
+        resolveLessonData(lesson);
+      }
+      const qs = lesson.questions || [];
+      return qs.filter(q =>
+        (q.options && Array.isArray(q.options) && q.options.length >= 2) ||
+        q.type === '1m' ||
+        (q.checkpoints && q.checkpoints.length > 0) ||
+        (q.blackboard && Array.isArray(q.blackboard.steps) && q.blackboard.steps.some(s => (s.chalkHtml || '').includes('bb-quiz-q')))
+      );
+    },
+
+    getLessonMastery(lesson, isEm) {
+      const data = this.load();
+      const trackable = this.getTrackableQuestions(lesson);
+      const total = Math.max(trackable.length, 1);
+      let mastered = 0;
+      let weak = 0;
+      let attempted = 0;
+
+      trackable.forEach(q => {
+        const rec = data.questions[q.id];
+        if (!rec) return;
+        attempted++;
+        if (rec.mastered) mastered++;
+        else if (rec.wrongCount > 0) weak++;
+      });
+
+      const scoreSum = mastered + (attempted - mastered) * 0.35;
+      let pct = Math.min(100, Math.round((scoreSum / total) * 100));
+      const lesRec = data.lessons[lesson.id];
+      if (lesRec && lesRec.bestPct > pct && attempted > 0) {
+        pct = Math.round((pct + lesRec.bestPct) / 2);
+      }
+
+      let color = '#64748b';
+      let bg = 'rgba(100,116,139,0.12)';
+      let emoji = '⚪';
+      let label = isEm ? 'Not Started' : 'தொடங்கவில்லை';
+      if (pct >= 80) {
+        color = '#16a34a'; bg = 'rgba(22,163,74,0.14)'; emoji = '🟢';
+        label = isEm ? 'Mastered' : 'தேர்ச்சி';
+      } else if (pct >= 40) {
+        color = '#d97706'; bg = 'rgba(245,158,11,0.16)'; emoji = '🟡';
+        label = isEm ? 'Developing' : 'முன்னேற்றம்';
+      } else if (attempted > 0 || pct > 0) {
+        color = '#dc2626'; bg = 'rgba(220,38,38,0.14)'; emoji = '🔴';
+        label = isEm ? 'Needs Practice' : 'பயிற்சி தேவை';
+      }
+
+      return { pct, mastered, weak, attempted, total, color, bg, emoji, label };
+    },
+
+    getSubjectMastery(subject) {
+      if (!subject || !Array.isArray(subject.lessons) || subject.lessons.length === 0) {
+        return { pct: 0, mastered: 0, weak: 0, total: 0 };
+      }
+      let sumPct = 0, mastered = 0, weak = 0, total = 0;
+      const isEm = subject.id.endsWith('_em') || subject.id === 'english';
+      subject.lessons.forEach(l => {
+        const m = this.getLessonMastery(l, isEm);
+        sumPct += m.pct;
+        mastered += m.mastered;
+        weak += m.weak;
+        total += m.total;
+      });
+      return {
+        pct: Math.round(sumPct / subject.lessons.length),
+        mastered,
+        weak,
+        total
+      };
+    },
+
+    getWeakQuestionEntries(scope, targetId) {
+      const data = this.load();
+      const weakIds = new Set(
+        Object.keys(data.questions).filter(id => {
+          const r = data.questions[id];
+          return r && r.wrongCount > 0 && !r.mastered;
+        })
+      );
+      if (weakIds.size === 0) return [];
+
+      const results = [];
+      const seen = new Set();
+      const subs = (typeof APP_DATA !== 'undefined' && APP_DATA.subjects) ? APP_DATA.subjects : [];
+      for (const s of subs) {
+        if (scope === 'subject' && s.id !== targetId) continue;
+        for (const l of (s.lessons || [])) {
+          if (scope === 'lesson' && l.id !== targetId) continue;
+          if ((!l.questions || l.questions.length === 0) && typeof resolveLessonData === 'function') {
+            resolveLessonData(l);
+          }
+          for (const q of (l.questions || [])) {
+            if (weakIds.has(q.id) && !seen.has(q.id)) {
+              seen.add(q.id);
+              results.push({ question: q, lesson: l, subject: s });
+            }
+          }
+        }
+      }
+      return results;
+    },
+
+    getOverallSummary() {
+      const data = this.load();
+      const subs = (typeof APP_DATA !== 'undefined' && APP_DATA.subjects) ? APP_DATA.subjects : [];
+      let sumPct = 0;
+      let startedSubs = 0;
+      let totalMastered = 0;
+      let weakestLesson = null;
+
+      subs.forEach(s => {
+        const sm = this.getSubjectMastery(s);
+        totalMastered += sm.mastered;
+        if (sm.pct > 0 || sm.weak > 0) {
+          sumPct += sm.pct;
+          startedSubs++;
+        }
+        const isEm = s.id.endsWith('_em') || s.id === 'english';
+        (s.lessons || []).forEach(l => {
+          const lm = this.getLessonMastery(l, isEm);
+          if (lm.weak > 0 && (!weakestLesson || lm.weak > weakestLesson.weak)) {
+            weakestLesson = { lesson: l, subject: s, weak: lm.weak, pct: lm.pct };
+          }
+        });
+      });
+
+      const weakCount = Object.values(data.questions).filter(r => r && r.wrongCount > 0 && !r.mastered).length;
+      const readinessPct = startedSubs > 0 ? Math.round(sumPct / subs.length) : 0;
+      return {
+        readinessPct,
+        streakDays: data.streakDays || 0,
+        totalMastered,
+        weakCount,
+        weakestLesson
+      };
+    },
+
+    refreshVisibleUI() {
+      try {
+        if (currentLesson && currentSubject && typeof renderLessonGuide === 'function') {
+          renderLessonGuide();
+        } else if (currentSubject && typeof renderSubjectLessons === 'function') {
+          renderSubjectLessons();
+        } else if (typeof updateHomeContent === 'function') {
+          updateHomeContent();
+        }
+      } catch (e) {}
+    }
+  };
+  window.MasteryTracker = MasteryTracker;
+
+  window.openWeakPracticeModal = function(scope, targetId) {
+    const entries = MasteryTracker.getWeakQuestionEntries(scope || 'all', targetId);
+    if (!entries || entries.length === 0) {
+      alert('🎉 வாழ்த்துகள்! தற்போது தவறவிட்ட (Weak) வினாக்கள் எதுவும் இல்லை. புதிய மாதிரித் தேர்வு எழுதி உங்கள் தேர்ச்சியைப் பார்க்கவும்!');
+      return;
+    }
+    if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
+    if (window.blackboardPlayer) blackboardPlayer.stop();
+    if (window.continuousAudioPlayer) continuousAudioPlayer.stop();
+    MockTestEngine.openWeakPractice(scope || 'all', targetId, entries);
+  };
+
   function renderModernSubjectCard(s) {
     const isEm = s.id.endsWith('_em') || s.id === 'english';
     const isTm = s.id.endsWith('_tm') || s.id === 'tamil';
@@ -6961,6 +7370,19 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
       subTitle = 'Essay Writing, Letter Writing, Units 1-7 & Grammar';
     }
 
+    const sm = (typeof MasteryTracker !== 'undefined') ? MasteryTracker.getSubjectMastery(s) : { pct: 0, weak: 0 };
+    const masteryLine = (sm.pct > 0 || sm.weak > 0)
+      ? `<div style="margin-top:8px;">
+           <div style="display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:800; color:#e2e8f0; margin-bottom:3px;">
+             <span>📊 ${isEm ? 'Mastery' : 'தேர்ச்சி'}: ${sm.pct}%</span>
+             ${sm.weak > 0 ? `<span style="color:#fca5a5;">🎯 ${sm.weak} ${isEm ? 'Weak' : 'பலவீனம்'}</span>` : `<span style="color:#86efac;">✓ ${isEm ? 'Strong' : 'சிறப்பு'}</span>`}
+           </div>
+           <div class="mastery-bar-track" style="height:5px; background:rgba(255,255,255,0.2);">
+             <div class="mastery-bar-fill" style="width:${sm.pct}%; background:${sm.pct >= 80 ? '#22c55e' : (sm.pct >= 40 ? '#f59e0b' : '#ef4444')};"></div>
+           </div>
+         </div>`
+      : '';
+
     return `
       <div class="modern-subject-card ${cardClass}" onclick="selectSubject('${s.id}')">
         <div class="modern-card-header">
@@ -6973,7 +7395,7 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
           </div>
           <div class="modern-card-title-row">
             <h3 class="modern-card-title">${s.name}</h3>
-            <div class="modern-card-subtitle">${subTitle}</div>
+            <div class="modern-card-subtitle">${subTitle}</div>${masteryLine}
           </div>
         </div>
         <div class="modern-card-visual">
@@ -7128,6 +7550,7 @@ function resumeLastVisitedLesson() {
       }
 
       const lastVisited = getLastVisitedLesson();
+      const overallM = (typeof MasteryTracker !== 'undefined') ? MasteryTracker.getOverallSummary() : { readinessPct: 0, streakDays: 0, totalMastered: 0, weakCount: 0, weakestLesson: null };
 
       contentArea.innerHTML = `
         <!-- Modern Dashboard Top Bar (Matching Screenshot) -->
@@ -7144,6 +7567,41 @@ function resumeLastVisitedLesson() {
               <span class="dash-continue-target">${lastVisited.subName} (${lastVisited.lesTitle})</span>
             </div>
             <span class="dash-continue-arrow">➔</span>
+          </div>
+        </div>
+
+        <!-- Class 10 Mastery Progress & Weak-Area Practice Strip -->
+        <div class="mastery-home-card">
+          <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:240px;">
+            <span style="font-size:26px; background:rgba(37,99,235,0.14); width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">📊</span>
+            <div style="flex:1; min-width:160px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <span style="font-size:13.5px; font-weight:800; color:var(--text-main);">10-ஆம் வகுப்பு தேர்ச்சி நிலை (Mastery): ${overallM.readinessPct}%</span>
+                ${overallM.streakDays > 0 ? `<span class="mastery-badge-pill" style="background:rgba(245,158,11,0.18); color:#b45309;">🔥 ${overallM.streakDays} Day${overallM.streakDays > 1 ? 's' : ''} Streak</span>` : ''}
+                ${overallM.totalMastered > 0 ? `<span class="mastery-badge-pill" style="background:rgba(22,163,74,0.15); color:#15803d;">✅ ${overallM.totalMastered} Mastered</span>` : ''}
+              </div>
+              <div class="mastery-bar-track">
+                <div class="mastery-bar-fill" style="width:${overallM.readinessPct}%; background:linear-gradient(90deg, #2563eb, #10b981);"></div>
+              </div>
+              <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px; font-weight:600;">
+                ${overallM.weakCount > 0 && overallM.weakestLesson
+                  ? `💡 பரிந்துரை: <b>${overallM.weakestLesson.subject.name} • ${overallM.weakestLesson.lesson.unit}</b>-ல் ${overallM.weakCount} தவறவிட்ட வினாக்கள் உள்ளன`
+                  : (overallM.totalMastered > 0
+                    ? '🌟 மிக அருமை! அனைத்து முயற்சித்த வினாக்களிலும் சிறப்பாகச் செயல்படுகிறீர்கள்!'
+                    : '🚀 மாதிரித் தேர்வு (Mock Test) அல்லது Teaching BB வினாக்களில் விடையளித்தால் உங்கள் தேர்ச்சி % இங்கே தானாகப் பதிவாகும்!')}
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${overallM.weakCount > 0 ? `
+              <button type="button" class="tab-btn" onclick="openWeakPracticeModal('all')" style="background:linear-gradient(135deg, #ef4444, #dc2626); color:#fff; border:none; font-weight:800; font-size:13px; padding:9px 16px; border-radius:10px; box-shadow:0 4px 12px rgba(220,38,38,0.3); cursor:pointer;">
+                🎯 Practice My Weak Questions (${overallM.weakCount})
+              </button>
+            ` : `
+              <button type="button" class="tab-btn" onclick="resumeLastVisitedLesson()" style="background:linear-gradient(135deg, #2563eb, #1d4ed8); color:#fff; border:none; font-weight:800; font-size:12.5px; padding:8px 14px; border-radius:10px; cursor:pointer;">
+                📝 Take a Mock Test ➔
+              </button>
+            `}
           </div>
         </div>
 
@@ -7668,13 +8126,21 @@ function resumeLastVisitedLesson() {
         ${currentSubject.lessons.map(l => {
           resolveLessonData(l);
           const cpCount = (l.questions || []).filter(q => q.checkpoints && q.checkpoints.length > 0).length;
+          const lm = (typeof MasteryTracker !== 'undefined') ? MasteryTracker.getLessonMastery(l, isEm) : { pct: 0, weak: 0, emoji: '⚪', label: '', color: '#64748b', bg: 'rgba(100,116,139,0.12)' };
           return `
           <div class="lesson-item" onclick="selectLesson('${l.id}')">
-            <div class="lesson-left">
+            <div class="lesson-left" style="flex:1; min-width:0;">
               <div class="unit-badge">${formatUnitBadge(l.unit)}</div>
-              <div>
+              <div style="flex:1; min-width:0;">
                 <div class="lesson-title-text">${l.title}</div>
                 <div class="lesson-meta">${l.qCount || (l.questions ? l.questions.length : 15)} ${isEm ? 'Questions & Solutions' : 'வினா-விடைகள் உள்ளன'} • <span style="color:#d97706; font-weight:800;">🏆 ${isEm ? 'Mock Test' : 'மாதிரித் தேர்வு'}</span>${cpCount > 0 ? ` • <span style="color:#0284c7; font-weight:800; cursor:pointer;" onclick="event.stopPropagation(); selectLesson('${l.id}', 'checkpoints')">🧠 ${isEm ? 'Checkpoints (1 Click)' : 'நினைவூட்டல் (1 Click)'}</span>` : ''}</div>
+                <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
+                  <div class="mastery-bar-track" style="max-width:150px; height:6px;">
+                    <div class="mastery-bar-fill" style="width:${lm.pct}%; background:${lm.color};"></div>
+                  </div>
+                  <span class="mastery-badge-pill" style="background:${lm.bg}; color:${lm.color};">${lm.emoji} ${lm.pct}% ${lm.label}</span>
+                  ${lm.weak > 0 ? `<button type="button" class="tab-btn" onclick="event.stopPropagation(); openWeakPracticeModal('lesson', '${l.id}')" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; cursor:pointer;">🎯 ${isEm ? `Fix ${lm.weak} Weak` : `${lm.weak} தவறு திருத்து`}</button>` : ''}
+                </div>
               </div>
             </div>
             <div class="lesson-arrow">➔</div>
@@ -7691,6 +8157,99 @@ function resumeLastVisitedLesson() {
   let currentStoryId = 'story_prose';
   let currentLessonPage = 1;
   const QUESTIONS_PER_PAGE = 2;
+  let formulaGuideExpanded = true;
+  let formulaGuideMode = 'all'; // 'all' | 'memory'
+
+  function toggleFormulaGuide() {
+    formulaGuideExpanded = !formulaGuideExpanded;
+    renderLessonGuide();
+  }
+
+  function setFormulaGuideMode(mode, ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    formulaGuideMode = mode;
+    if (!formulaGuideExpanded) formulaGuideExpanded = true;
+    renderLessonGuide();
+  }
+
+  function renderFormulaSection(lesson, subject, isEm, isTm) {
+    if (!lesson || !Array.isArray(lesson.formulas) || lesson.formulas.length === 0) return '';
+    const hasRichFields = lesson.formulas.some(f => f.usedIn || f.ifLikeThis || f.howToUse || f.memoryTip || f.visualSvg);
+    const accentColor = (subject && subject.color) ? subject.color : '#2563eb';
+    if (!hasRichFields) {
+      return `
+        <div style="background:var(--bg-page); border:1px solid var(--border); border-left:4px solid ${accentColor}; border-radius:10px; padding:12px 16px; margin:12px 0;">
+          <div style="font-size:13px; font-weight:800; color:var(--text-main); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+            <span>⚡ ${isEm ? 'Key Formulas and Rules:' : (isTm ? 'முக்கிய சூத்திரங்கள் & பண்புகள்:' : 'முக்கிய சூத்திரங்கள் & பண்புகள் (Key Formulas & Rules):')}</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:8px;">
+            ${lesson.formulas.map(f => `
+              <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:13px;">
+                <span style="font-weight:800; color:${accentColor};">${f.title}:</span>
+                <span style="font-family:serif; font-size:13px; font-weight:600;">${f.rule}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    const titleText = isEm
+      ? 'Chapter Formulas, When & How to Use + Memory Tips'
+      : 'பாட சூத்திரங்கள், எங்கு / எப்படி பயன்படுத்துவது & நினைவில் வைக்கும் வழிகள்';
+    const subText = isEm
+      ? 'Which question uses which formula • If question is like this → Use this • Easy memory tricks'
+      : 'எந்த வினாவிற்கு எந்தச் சூத்திரம் • வினா இப்படி இருந்தால் இந்த முறை • எளிய மனப்பாடக் குறிப்பு';
+
+    return `
+      <div class="formula-guide-wrap" style="border-left-color:${accentColor};">
+        <div class="formula-guide-header" onclick="toggleFormulaGuide()">
+          <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:220px;">
+            <span style="font-size:22px; background:rgba(37,99,235,0.12); width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;">📐</span>
+            <div>
+              <div style="font-size:14px; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span>${titleText}</span>
+                <span style="background:#2563eb; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:10px;">${lesson.formulas.length}</span>
+              </div>
+              <div style="font-size:11.5px; color:var(--text-muted); font-weight:600; margin-top:2px;">${subText}</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;" onclick="event.stopPropagation()">
+            <button type="button" class="tab-btn ${formulaGuideMode === 'all' && formulaGuideExpanded ? 'active' : ''}" onclick="setFormulaGuideMode('all', event)" style="padding:5px 10px; font-size:11.5px; font-weight:700;">
+              📋 ${isEm ? 'Full Guide' : 'முழு வழிகாட்டி'}
+            </button>
+            <button type="button" class="tab-btn ${formulaGuideMode === 'memory' && formulaGuideExpanded ? 'active' : ''}" onclick="setFormulaGuideMode('memory', event)" style="padding:5px 10px; font-size:11.5px; font-weight:700;">
+              🧠 ${isEm ? 'Memory Tips' : 'நினைவுக் குறிப்புகள்'}
+            </button>
+            <button type="button" class="tab-btn" onclick="toggleFormulaGuide()" style="padding:5px 10px; font-size:11.5px; font-weight:800;">
+              ${formulaGuideExpanded ? (isEm ? '▲ Hide' : '▲ சுருக்கு') : (isEm ? '▼ Open' : '▼ திற')}
+            </button>
+          </div>
+        </div>
+        ${formulaGuideExpanded ? `
+          <div class="formula-guide-grid">
+            ${lesson.formulas.map((f, idx) => `
+              <div class="formula-rich-card">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                  <div style="font-size:13.5px; font-weight:800; color:${accentColor}; line-height:1.4;">
+                    ${idx + 1}. ${f.title}
+                  </div>
+                </div>
+                <div class="formula-rule-box">${f.rule}</div>
+                ${formulaGuideMode !== 'memory' ? `
+                  ${f.usedIn ? `<div class="formula-meta-block formula-meta-used"><b>🎯 ${isEm ? 'Used in Questions:' : 'பயன்படும் வினாக்கள்:'}</b> ${f.usedIn}</div>` : ''}
+                  ${f.ifLikeThis ? `<div class="formula-meta-block formula-meta-if"><b>🔀 ${isEm ? 'If Qn is like this:' : 'வினா இப்படி இருந்தால்:'}</b> ${f.ifLikeThis}</div>` : ''}
+                  ${f.howToUse ? `<div class="formula-meta-block formula-meta-how"><b>🛠️ ${isEm ? 'How to Use:' : 'பயன்படுத்தும் முறை:'}</b> ${f.howToUse}</div>` : ''}
+                  ${f.visualSvg ? `<div class="formula-svg-wrap">${f.visualSvg}</div>` : ''}
+                ` : ''}
+                ${f.memoryTip ? `<div class="formula-meta-block formula-meta-tip"><b>🧠 ${isEm ? 'Memory Tip:' : 'எளிதாக நினைவில் வைக்க:'}</b> ${f.memoryTip}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
 
   let storyLanguageMode = 'both'; // 'both', 'ta', 'en'
   function setStoryLanguageMode(mode) {
@@ -9012,22 +9571,37 @@ function resumeLastVisitedLesson() {
           </div>
         ` : ''}
 
-        <!-- Formula & Concepts Quick Card (Maths) -->
-        ${(currentLesson.formulas && currentLesson.formulas.length > 0) ? `
-          <div style="background:var(--bg-page); border:1px solid var(--border); border-left:4px solid ${currentSubject.color || '#ca8a04'}; border-radius:10px; padding:12px 16px; margin:12px 0;">
-            <div style="font-size:13px; font-weight:800; color:var(--text-main); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-              <span>⚡ ${isEm ? 'Key Formulas and Rules:' : (isTm ? 'முக்கிய சூத்திரங்கள் & பண்புகள்:' : 'முக்கிய சூத்திரங்கள் & பண்புகள் (Key Formulas & Rules):')}</span>
-            </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:8px;">
-              ${currentLesson.formulas.map(f => `
-                <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:13px;">
-                  <span style="font-weight:800; color:${currentSubject.color || 'var(--primary)'};">${f.title}:</span> 
-                  <span style="font-family:serif; font-size:13px; font-weight:600;">${f.rule}</span>
+        <!-- Unit Mastery Progress Strip -->
+        ${(() => {
+          if (typeof MasteryTracker === 'undefined') return '';
+          const lm = MasteryTracker.getLessonMastery(currentLesson, isEm);
+          return `
+            <div class="mastery-lesson-strip">
+              <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:200px;">
+                <span style="font-size:20px;">📊</span>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                    <span style="font-size:12.5px; font-weight:800; color:var(--text-main);">${isEm ? 'Unit Mastery:' : 'அலகு தேர்ச்சி:'} ${lm.pct}%</span>
+                    <span class="mastery-badge-pill" style="background:${lm.bg}; color:${lm.color};">${lm.emoji} ${lm.label} (${lm.mastered}/${lm.total})</span>
+                  </div>
+                  <div class="mastery-bar-track" style="max-width:280px;">
+                    <div class="mastery-bar-fill" style="width:${lm.pct}%; background:${lm.color};"></div>
+                  </div>
                 </div>
-              `).join('')}
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                ${lm.weak > 0 ? `
+                  <button type="button" class="tab-btn" onclick="openWeakPracticeModal('lesson', '${currentLesson.id}')" style="background:linear-gradient(135deg, #ef4444, #dc2626); color:#fff; border:none; font-size:12px; font-weight:800; padding:6px 12px; border-radius:8px; cursor:pointer;">
+                    🎯 ${isEm ? `Practice ${lm.weak} Weak Qns` : `தவறவிட்ட ${lm.weak} வினா பயிற்சி`}
+                  </button>
+                ` : ''}
+              </div>
             </div>
-          </div>
-        ` : ''}
+          `;
+        })()}
+
+        <!-- Formula & Concepts Quick Card (Maths) -->
+        ${renderFormulaSection(currentLesson, currentSubject, isEm, isTm)}
 
         <!-- In-Lesson Search Bar -->
         <div style="position:relative; margin:12px 0;">
@@ -14652,6 +15226,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     }
     const exp = card.querySelector('.bb-quiz-exp');
     if (exp) exp.style.display = 'block';
+    if (typeof MasteryTracker !== 'undefined' && window.blackboardPlayer && window.blackboardPlayer.currentQ) { MasteryTracker.recordBlackboardCheck(window.blackboardPlayer.currentQ.id, Boolean(isCorrect), typeof currentLesson !== 'undefined' && currentLesson ? currentLesson.id : '', typeof currentSubject !== 'undefined' && currentSubject ? currentSubject.id : ''); }
   };
 
   function switchSubjectMedium(medium) {
@@ -14808,6 +15383,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     if (!container) return;
     const btns = container.querySelectorAll('.recall-opt-btn');
     const expBox = document.getElementById('cpExp_' + qId + '_' + cpIdx);
+    if (typeof MasteryTracker !== 'undefined') { MasteryTracker.recordCheckpoint(qId, selectedIdx === correctIdx, typeof currentLesson !== 'undefined' && currentLesson ? currentLesson.id : '', typeof currentSubject !== 'undefined' && currentSubject ? currentSubject.id : ''); }
 
     btns.forEach((btn, idx) => {
       btn.disabled = true;
@@ -17644,6 +18220,8 @@ ${name || '10-ஆம் வகுப்பு மாணவர்'}`;
     soundEnabled: true,
     audioCtx: null,
     optionLocked: false,
+    isWeakMode: false,
+    weakGraduatedCount: 0,
 
     init() {
       this.studentName = localStorage.getItem('vm_student_name') || '';
@@ -17724,6 +18302,8 @@ ${name || '10-ஆம் வகுப்பு மாணவர்'}`;
       this.subject = subject || (typeof currentSubject !== 'undefined' ? currentSubject : null);
       if (!this.lesson || !this.subject) return;
 
+      this.isWeakMode = false;
+      this.weakGraduatedCount = 0;
       this.init();
       if (mode) this.mode = mode;
       this.isEm = this.subject && (this.subject.id.endsWith('_em') || this.subject.id === 'english');
@@ -17735,6 +18315,100 @@ ${name || '10-ஆம் வகுப்பு மாணவர்'}`;
       if (icon) icon.textContent = this.soundEnabled ? '🔊' : '🔇';
 
       this.renderIntroScreen();
+    },
+
+    openWeakPractice(scope, targetId, entries) {
+      if (!entries || entries.length === 0) return;
+      this.init();
+      this.isWeakMode = true;
+      this.weakGraduatedCount = 0;
+      this.mode = 'practice';
+
+      const firstEntry = entries[0];
+      this.subject = firstEntry.subject;
+      this.isEm = entries.every(e => e.subject && (e.subject.id.endsWith('_em') || e.subject.id === 'english'));
+
+      const syntheticLesson = {
+        id: 'weak_' + (scope || 'all') + '_' + (targetId || 'all'),
+        unit: this.isEm ? 'Weak-Area Practice' : 'தவறவிட்ட வினா பயிற்சி',
+        title: (scope === 'lesson' && firstEntry.lesson) ? firstEntry.lesson.title : (this.isEm ? 'Fix My Mistakes (All Units)' : 'தவறுகளைத் திருத்தும் சிறப்புப் பயிற்சி'),
+        questions: entries.map(e => e.question)
+      };
+      this.lesson = syntheticLesson;
+
+      const prepared = this.prepareQuestions(syntheticLesson);
+      const entryById = {};
+      entries.forEach(e => { entryById[e.question.id] = e; });
+      entries.forEach(e => {
+        const q = e.question;
+        if (!prepared.some(p => p.id === q.id) && q.checkpoints && q.checkpoints.length > 0) {
+          const cp = q.checkpoints[0];
+          if (cp && Array.isArray(cp.options) && cp.options.length >= 2) {
+            prepared.push({
+              id: q.id,
+              q: cp.q || q.q,
+              qTamil: null,
+              options: cp.options.map(o => this.cleanOptionText(o)),
+              correctIdx: typeof cp.ans === 'number' ? cp.ans : 0,
+              explanation: cp.explanation || q.ans || '',
+              examTag: q.examTag || null,
+              _lessonId: e.lesson.id,
+              _subjectId: e.subject.id
+            });
+          }
+        }
+      });
+      prepared.forEach(pq => {
+        const match = entryById[pq.id];
+        if (match) {
+          pq._lessonId = match.lesson.id;
+          pq._subjectId = match.subject.id;
+        }
+      });
+
+      if (!prepared || prepared.length === 0) {
+        if (firstEntry.question && firstEntry.question.blackboard) {
+          if (typeof selectSubject === 'function') selectSubject(firstEntry.subject.id);
+          if (typeof selectLesson === 'function') selectLesson(firstEntry.lesson.id);
+          if (typeof openBlackboardModal === 'function') openBlackboardModal(firstEntry.question.id, 'steps');
+          return;
+        }
+        alert(this.isEm ? 'No weak MCQs available to practice.' : 'பயிற்சிக்கு உரிய தவறவிட்ட 1-மதிப்பெண் வினாக்கள் இல்லை.');
+        return;
+      }
+
+      const modal = document.getElementById('mockTestModal');
+      if (modal) modal.classList.add('open');
+      const titleEl = document.getElementById('mockModalTitle');
+      const subEl = document.getElementById('mockModalSubtitle');
+      if (titleEl) titleEl.textContent = this.isEm ? '🎯 Weak-Area Practice Mode' : '🎯 தவறவிட்ட வினாக்கள் சிறப்புப் பயிற்சி';
+      if (subEl) subEl.textContent = this.isEm ? 'Answer twice right in a row to Master!' : 'தொடர்ந்து 2 முறை சரியாக விடையளித்தால் தேர்ச்சி!';
+
+      this.questions = prepared;
+      this.stopTimers();
+      this.active = true;
+      this.currentIndex = 0;
+      this.score = 0;
+      this.streak = 0;
+      this.maxStreak = 0;
+      this.basePoints = 0;
+      this.streakPoints = 0;
+      this.speedBonus = 0;
+      this.speedTierName = '';
+      this.totalPoints = 0;
+      this.totalTimeElapsed = 0;
+      this.userAnswers = [];
+      this.optionLocked = false;
+      this.totalTimerInterval = setInterval(() => {
+        this.totalTimeElapsed++;
+        const liveTimerEl = document.getElementById('mockLiveTotalTimer');
+        if (liveTimerEl) {
+          const m = Math.floor(this.totalTimeElapsed / 60);
+          const s = this.totalTimeElapsed % 60;
+          liveTimerEl.textContent = `⏱️ ${m > 0 ? `${m}m ` : ''}${s < 10 ? '0' : ''}${s}s`;
+        }
+      }, 1000);
+      this.renderQuestion();
     },
 
     confirmClose() {
@@ -18421,6 +19095,7 @@ ${this.studentName || 'மாணவர்'}`;
 
       const q = this.questions[this.currentIndex];
       const isCorrect = (selectedIdx === q.correctIdx);
+      if (typeof MasteryTracker !== 'undefined') { const mRes = MasteryTracker.recordAnswer(q.id, isCorrect, q._lessonId || (this.lesson ? this.lesson.id : ''), q._subjectId || (this.subject ? this.subject.id : '')); if (mRes && mRes.graduatedNow) this.weakGraduatedCount++; }
 
       let pointsEarned = 0;
       let streakBonus = 0;
@@ -18577,6 +19252,7 @@ ${this.studentName || 'மாணவர்'}`;
       this.speedTierName = speedTierName;
       this.totalPoints = this.basePoints + this.streakPoints + speedBonus;
 
+      if (typeof MasteryTracker !== 'undefined') { if (!this.isWeakMode && this.lesson && this.lesson.id) { MasteryTracker.recordLessonResult(this.lesson.id, accuracy); } setTimeout(() => MasteryTracker.refreshVisibleUI(), 60); }
       const hash = this.generateVerificationHash(this.score, totalQ, this.totalPoints, this.totalTimeElapsed, speedBonus);
 
       let medalEmoji = '🌟';
@@ -18612,7 +19288,7 @@ ${this.studentName || 'மாணவர்'}`;
           medalTitle: medalTitle
         });
         records.sort((a, b) => (b.points - a.points) || (a.timeSeconds - b.timeSeconds));
-        localStorage.setItem(leaderKey, JSON.stringify(records.slice(0, 10)));
+        if (!this.isWeakMode) localStorage.setItem(leaderKey, JSON.stringify(records.slice(0, 10)));
       } catch(e) {}
 
       const studentDisplayName = this.studentName || (isEm ? 'A student' : 'நான்');
@@ -18653,6 +19329,28 @@ ${this.studentName || 'மாணவர்'}`;
             ${this.subject.name} • ${this.lesson.unit}
           </div>
         </div>
+
+        ${(this.isWeakMode || this.weakGraduatedCount > 0) ? `
+          <div style="background:linear-gradient(135deg, #ecfdf5, #f0fdf4); border:1.5px solid #22c55e; border-radius:12px; padding:12px 16px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:24px;">🎓</span>
+              <div>
+                <div style="font-size:13.5px; font-weight:800; color:#15803d;">
+                  ${this.weakGraduatedCount > 0
+                    ? (isEm ? `Graduated ${this.weakGraduatedCount} Weak Question(s) to Mastered!` : `${this.weakGraduatedCount} தவறவிட்ட வினாக்கள் தேர்ச்சி (Mastered) நிலைக்கு உயர்ந்தன!`)
+                    : (isEm ? 'Weak-Area Practice Complete! Keep going to master every question.' : 'தவறவிட்ட வினா பயிற்சி முடிந்தது! தொடர்ந்து பயிற்சி செய்யுங்கள்.')}
+                </div>
+                <div style="font-size:11.5px; color:#166534; font-weight:600;">
+                  ${isEm ? 'Tip: Answer a missed question right twice in a row to master it.' : 'குறிப்பு: தவறவிட்ட வினாவைத் தொடர்ந்து 2 முறை சரியாக விடையளித்தால் தேர்ச்சி பெறும்.'}
+                </div>
+              </div>
+            </div>
+            ${(() => {
+              const rem = (typeof MasteryTracker !== 'undefined') ? MasteryTracker.getOverallSummary().weakCount : 0;
+              return rem > 0 ? `<button type="button" class="tab-btn" onclick="openWeakPracticeModal('all')" style="background:#dc2626; color:#fff; border:none; font-size:12px; font-weight:800; padding:7px 14px; border-radius:8px; cursor:pointer;">🎯 ${isEm ? `Practice ${rem} Remaining` : `மீதம் ${rem} பயிற்சி`}</button>` : '';
+            })()}
+          </div>
+        ` : ''}
 
         <!-- 4 Stat Pills Grid (Accuracy, Time Taken, Speed Bonus, Total Points) -->
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:14px;">

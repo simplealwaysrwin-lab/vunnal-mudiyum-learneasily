@@ -4,10 +4,12 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261204_v177';
+const CACHE_NAME = 'vm-offline-v20261205_v179';
 
 // Core essential assets for instant offline app shell and subject question banks
 const PRECACHE_ASSETS = [
+  './data_maths_formulas_and_bb_upgrade.js',
+  'data_maths_formulas_and_bb_upgrade.js',
   './images_b64.js',
   'images_b64.js',
   './',

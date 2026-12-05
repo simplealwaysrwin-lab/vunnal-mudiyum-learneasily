@@ -182,6 +182,7 @@
 <script src="data_maths_em_u7.js?v=20261126_v135"></script>
 <script src="data_maths_em_u8.js?v=20261126_v135"></script>
 <script src="data_maths_formulas_and_bb_upgrade.js?v=20261205_v178"></script>
+<script src="data_maths_10stage_coach.js?v=20261205_v180"></script>
 <script src="data_science_diagram_tips.js?v=20261126_v139"></script>
 <script src="data_science_u1.js?v=20261031_v31"></script>
 <script src="data_science_u2.js?v=20261031_v31"></script>
@@ -1260,6 +1261,79 @@
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
     border-color: #3b82f6;
   }
+
+  /* 10-Stage Formula Coach ("Identify - Understand - Apply") Styling */
+  .coach-btn-cta {
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  }
+  .coach-btn-cta:hover { filter: brightness(1.06); }
+  .coach-stage-card {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-left: 4px solid #3b82f6;
+    border-radius: 10px;
+    padding: 10px 13px;
+    margin-bottom: 10px;
+  }
+  .coach-stage-card.is-formula { border-left-color: #f59e0b; background: #fffbeb; }
+  .coach-stage-card.is-clue { border-left-color: #8b5cf6; background: #f5f3ff; }
+  .coach-clue-chip {
+    display: inline-block;
+    background: rgba(139, 92, 246, 0.14);
+    color: #5b21b6;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin: 2px 4px 2px 0;
+  }
+  .coach-quiz-card {
+    background: var(--bg-card);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .coach-quiz-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  .coach-quiz-opt.selected { border-color: #2563eb; background: rgba(37, 99, 235, 0.12); }
+  .coach-quiz-opt.correct { border-color: #16a34a; background: rgba(22, 163, 74, 0.16); color: #15803d; font-weight: 800; }
+  .coach-quiz-opt.wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
+  body.dark .coach-stage-card.is-formula { background: rgba(245, 158, 11, 0.14); }
+  body.dark .coach-stage-card.is-clue { background: rgba(139, 92, 246, 0.14); }
+  body.dark .coach-clue-chip { color: #ddd6fe; }
+  body.dark .coach-quiz-card { border-color: #334155; }
+  body.dark .coach-quiz-opt.correct { color: #86efac; }
+  body.dark .coach-quiz-opt.wrong { color: #fca5a5; }
 
   /* Detailed Solution Box Styling */
   .detailed-sol-box {
@@ -4538,6 +4612,27 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
           <span class="bb-duster" title="அழிப்பான்">🧽</span>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- 10-Stage Formula Coach Modal ("Identify - Understand - Apply") -->
+  <div id="formulaCoachModal" class="modal-overlay" onclick="if(event.target.id==='formulaCoachModal') closeFormulaCoach()">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-width:740px; width:95%; max-height:90vh; display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:var(--bg-card); color:var(--text-main);">
+      <div class="modal-header" style="background:linear-gradient(135deg, #1e3a8a, #2563eb); color:#fff; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="min-width:0; flex:1;">
+          <div id="coachModalBadge" style="font-size:11px; font-weight:800; color:#fde047; letter-spacing:0.6px; text-transform:uppercase;">IDENTIFY • UNDERSTAND • APPLY</div>
+          <h3 id="coachModalTitle" style="font-size:16px; font-weight:800; margin:2px 0 0 0; color:#fff;">Formula Coach</h3>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+          <button type="button" onclick="speakFormulaCoach()" style="background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:8px; padding:5px 10px; font-size:12px; font-weight:800; cursor:pointer;" title="Listen">🔊</button>
+          <button type="button" class="modal-close-btn" onclick="closeFormulaCoach()" style="color:#fff; background:rgba(255,255,255,0.18);">✕</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; padding:10px 16px; background:var(--bg-page); border-bottom:1px solid var(--border); flex-wrap:wrap;">
+        <button type="button" id="coachTabPracticeBtn" class="tab-btn active" onclick="switchFormulaCoachTab('practice')" style="font-size:12.5px; font-weight:800;">🧪 1. Try Identifying First (Practice)</button>
+        <button type="button" id="coachTabStagesBtn" class="tab-btn" onclick="switchFormulaCoachTab('stages')" style="font-size:12.5px; font-weight:800;">📖 2. Learn in 10 Simple Stages (Q&amp;A)</button>
+      </div>
+      <div id="formulaCoachBody" style="padding:16px; overflow-y:auto; flex:1; line-height:1.6;"></div>
     </div>
   </div>
 
@@ -8172,9 +8267,255 @@ function resumeLastVisitedLesson() {
     renderLessonGuide();
   }
 
+  const inlineFormulaSelections = {};
+
+  window.selectInlineFormulaOpt = function(fIdx, oIdx) {
+    inlineFormulaSelections[fIdx] = oIdx;
+    const card = document.getElementById('inlineFQuiz_' + fIdx);
+    if (!card) return;
+    card.querySelectorAll('.coach-quiz-opt').forEach((btn, i) => {
+      btn.classList.toggle('selected', i === oIdx);
+    });
+  };
+
+  window.checkInlineFormulaQuiz = function(fIdx, isEm) {
+    if (!currentLesson || !currentLesson.formulas || !currentLesson.formulas[fIdx]) return;
+    const f = currentLesson.formulas[fIdx];
+    const p = f.coach10 && f.coach10.practice;
+    if (!p) return;
+    const selected = inlineFormulaSelections[fIdx];
+    if (selected === undefined) {
+      alert(isEm ? 'Please select one formula option first!' : 'முதலில் ஒரு சூத்திரத்தைத் தேர்வு செய்யவும்!');
+      return;
+    }
+    const card = document.getElementById('inlineFQuiz_' + fIdx);
+    const isCorrect = (selected === p.ans);
+    if (card) {
+      card.querySelectorAll('.coach-quiz-opt').forEach((btn, i) => {
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        if (i === p.ans) btn.classList.add('correct');
+        else if (i === selected && !isCorrect) btn.classList.add('wrong');
+      });
+      const fb = document.getElementById('inlineFQFeedback_' + fIdx);
+      if (fb) {
+        fb.style.display = 'block';
+        const clueHtml = (p.clues || []).map(cl => `<span class="coach-clue-chip">${cl}</span>`).join('');
+        fb.innerHTML = `
+          <div style="padding:10px 12px; border-radius:9px; background:${isCorrect ? 'rgba(22,163,74,0.14)' : 'rgba(245,158,11,0.14)'}; border-left:4px solid ${isCorrect ? '#16a34a' : '#f59e0b'}; font-size:12.5px; line-height:1.55;">
+            <div style="font-weight:800; color:${isCorrect ? '#15803d' : '#b45309'}; margin-bottom:4px;">
+              ${isCorrect
+                ? (isEm ? '✅ Spot on! You identified the right formula!' : '✅ மிகச் சரி! சரியான சூத்திரத்தைக் கண்டுபிடித்துவிட்டீர்கள்!')
+                : (isEm ? '💡 Almost! Look closely at the clue words below:' : '💡 பரவாயில்லை! கீழே உள்ள துப்பு வார்த்தைகளைக் கவனியுங்கள்:')}
+            </div>
+            <div style="margin:4px 0 6px 0;">${clueHtml}</div>
+            <div>${p.exp}</div>
+            <div style="margin-top:8px;">
+              <button type="button" class="tab-btn" onclick="openFormulaCoach(${fIdx}, 'stages')" style="font-size:11.5px; font-weight:800; background:#2563eb; color:#fff; border:none; padding:5px 10px;">
+                📖 ${isEm ? 'See 10-Stage Q&A Explanation ➔' : '10-படி எளிய விளக்கம் பார்க்க ➔'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+    if (typeof MasteryTracker !== 'undefined') {
+      MasteryTracker.recordAnswer('formula_id_' + currentLesson.id + '_' + fIdx, isCorrect, currentLesson.id, currentSubject ? currentSubject.id : '');
+    }
+  };
+
+  let activeCoachState = { fIdx: 0, tab: 'practice', selectedOpt: undefined, isEm: false };
+
+  window.openFormulaCoach = function(fIdx, initialTab) {
+    if (!currentLesson || !currentLesson.formulas || !currentLesson.formulas[fIdx]) return;
+    const isEm = Boolean(currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english'));
+    activeCoachState = {
+      fIdx: fIdx,
+      tab: initialTab || 'practice',
+      selectedOpt: undefined,
+      isEm: isEm
+    };
+    const modal = document.getElementById('formulaCoachModal');
+    if (modal) modal.classList.add('open');
+    renderFormulaCoachModal();
+  };
+
+  window.closeFormulaCoach = function() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    const modal = document.getElementById('formulaCoachModal');
+    if (modal) modal.classList.remove('open');
+  };
+
+  window.switchFormulaCoachTab = function(tab) {
+    activeCoachState.tab = tab;
+    renderFormulaCoachModal();
+  };
+
+  window.selectCoachPracticeOpt = function(oIdx) {
+    activeCoachState.selectedOpt = oIdx;
+    const body = document.getElementById('formulaCoachBody');
+    if (!body) return;
+    body.querySelectorAll('.coach-quiz-opt').forEach((b, i) => b.classList.toggle('selected', i === oIdx));
+  };
+
+  window.checkCoachPracticeAnswer = function() {
+    const f = currentLesson && currentLesson.formulas && currentLesson.formulas[activeCoachState.fIdx];
+    const p = f && f.coach10 && f.coach10.practice;
+    if (!p) return;
+    const isEm = activeCoachState.isEm;
+    if (activeCoachState.selectedOpt === undefined) {
+      alert(isEm ? 'Tap one formula option first!' : 'முதலில் ஒரு சூத்திரத்தைத் தேர்ந்தெடுக்கவும்!');
+      return;
+    }
+    const isCorrect = (activeCoachState.selectedOpt === p.ans);
+    const body = document.getElementById('formulaCoachBody');
+    if (body) {
+      body.querySelectorAll('.coach-quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('selected');
+        if (i === p.ans) b.classList.add('correct');
+        else if (i === activeCoachState.selectedOpt && !isCorrect) b.classList.add('wrong');
+      });
+      const fb = document.getElementById('coachModalQuizFb');
+      if (fb) {
+        const clueHtml = (p.clues || []).map(cl => `<span class="coach-clue-chip">${cl}</span>`).join('');
+        fb.style.display = 'block';
+        fb.innerHTML = `
+          <div style="padding:12px 14px; border-radius:10px; background:${isCorrect ? 'rgba(22,163,74,0.14)' : 'rgba(245,158,11,0.14)'}; border-left:4px solid ${isCorrect ? '#16a34a' : '#f59e0b'};">
+            <div style="font-weight:800; font-size:14px; color:${isCorrect ? '#15803d' : '#b45309'}; margin-bottom:6px;">
+              ${isCorrect
+                ? (isEm ? '🎉 Excellent! You spotted the right formula!' : '🎉 அருமை! சரியான சூத்திரத்தைக் கண்டுபிடித்துவிட்டீர்கள்!')
+                : (isEm ? '💡 Good try! Here is how to spot the right formula:' : '💡 நல்ல முயற்சி! சரியான சூத்திரத்தை இப்படி அடையாளம் காணலாம்:')}
+            </div>
+            <div style="margin-bottom:6px;">${clueHtml}</div>
+            <div style="font-size:13px; line-height:1.6;">${p.exp}</div>
+            <div style="margin-top:10px;">
+              <button type="button" class="tab-btn" onclick="switchFormulaCoachTab('stages')" style="background:#2563eb; color:#fff; border:none; font-size:12.5px; font-weight:800; padding:7px 14px;">
+                📖 ${isEm ? 'Now Walk Through All 10 Stages ➔' : 'இப்போது 10 எளிய படிகளைப் படிக்க ➔'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+    if (typeof MasteryTracker !== 'undefined') {
+      MasteryTracker.recordAnswer('formula_id_' + currentLesson.id + '_' + activeCoachState.fIdx, isCorrect, currentLesson.id, currentSubject ? currentSubject.id : '');
+    }
+  };
+
+  window.speakFormulaCoach = function() {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const f = currentLesson && currentLesson.formulas && currentLesson.formulas[activeCoachState.fIdx];
+    if (!f || !f.coach10) return;
+    const isEm = activeCoachState.isEm;
+    const parts = [f.title, f.coach10.sampleQ];
+    if (activeCoachState.tab === 'stages') {
+      f.coach10.stages.forEach(s => {
+        parts.push((isEm ? s.titleEn : s.titleTa) + ' ' + s.text);
+      });
+    } else if (f.coach10.practice) {
+      parts.push(f.coach10.practice.q);
+    }
+    const u = new SpeechSynthesisUtterance(parts.join('. ').replace(/[\n•]/g, ' '));
+    u.lang = isEm ? 'en-IN' : 'ta-IN';
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  };
+
+  function renderFormulaCoachModal() {
+    const f = currentLesson && currentLesson.formulas && currentLesson.formulas[activeCoachState.fIdx];
+    if (!f || !f.coach10) return;
+    const c10 = f.coach10;
+    const isEm = activeCoachState.isEm;
+
+    const titleEl = document.getElementById('coachModalTitle');
+    const badgeEl = document.getElementById('coachModalBadge');
+    const tabP = document.getElementById('coachTabPracticeBtn');
+    const tabS = document.getElementById('coachTabStagesBtn');
+    const body = document.getElementById('formulaCoachBody');
+
+    if (badgeEl) badgeEl.textContent = isEm ? 'LEARN TO IDENTIFY • UNDERSTAND • APPLY' : 'அடையாளம் காண்க • புரிந்து கொள்க • செயல்படுத்துக';
+    if (titleEl) titleEl.textContent = f.title;
+    if (tabP) {
+      tabP.textContent = isEm ? '🧪 1. Try Identifying First (Practice)' : '🧪 1. முதலில் அடையாளம் காண்போம் (பயிற்சி)';
+      tabP.classList.toggle('active', activeCoachState.tab === 'practice');
+    }
+    if (tabS) {
+      tabS.textContent = isEm ? '📖 2. Learn in 10 Simple Stages (Q&A)' : '📖 2. 10 எளிய படிகளில் கற்போம் (வினா-விடை)';
+      tabS.classList.toggle('active', activeCoachState.tab === 'stages');
+    }
+    if (!body) return;
+
+    if (activeCoachState.tab === 'practice' && c10.practice) {
+      const p = c10.practice;
+      body.innerHTML = `
+        <div style="background:rgba(37,99,235,0.08); border:1.5px solid #93c5fd; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
+          <div style="font-size:12px; font-weight:800; color:#1d4ed8; margin-bottom:4px;">
+            💡 ${isEm ? 'STEP 0: Before looking at any solution, try spotting the right formula!' : 'படி 0: விடையைப் பார்ப்பதற்கு முன், நீங்களே சரியான சூத்திரத்தைக் கண்டுபிடித்துப் பாருங்கள்!'}
+          </div>
+          <div style="font-size:14.5px; font-weight:800; color:var(--text-main); margin-top:6px;">${p.q}</div>
+        </div>
+        <div style="font-size:13px; font-weight:800; color:var(--text-muted); margin-bottom:8px;">
+          ${isEm ? 'Which formula should you select?' : 'எந்தச் சூத்திரத்தைத் தேர்ந்தெடுப்பீர்கள்?'}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+          ${p.options.map((opt, idx) => `
+            <button type="button" class="coach-quiz-opt" onclick="selectCoachPracticeOpt(${idx})">
+              <span style="font-weight:800; color:#2563eb;">${String.fromCharCode(65 + idx)})</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="tab-btn" onclick="checkCoachPracticeAnswer()" style="background:linear-gradient(135deg, #16a34a, #15803d); color:#fff; border:none; font-size:13.5px; font-weight:800; padding:10px 20px;">
+            ✔ ${isEm ? 'Check My Answer' : 'விடையைச் சரிபார்'}
+          </button>
+          <button type="button" class="tab-btn" onclick="switchFormulaCoachTab('stages')" style="font-size:12.5px; font-weight:700;">
+            ${isEm ? 'Skip to 10 Stages ➔' : '10 படிகளைப் பார்க்க ➔'}
+          </button>
+        </div>
+        <div id="coachModalQuizFb" style="display:none; margin-top:14px;"></div>
+      `;
+    } else {
+      const stagesHtml = (c10.stages || []).map(st => {
+        const stTitle = isEm ? st.titleEn : st.titleTa;
+        const extraCls = st.isFormula ? 'is-formula' : (st.isClue ? 'is-clue' : '');
+        const bodyContent = st.isClue
+          ? (c10.clues || []).map(cl => `<span class="coach-clue-chip">${cl}</span>`).join('')
+          : `<div style="white-space:pre-line; font-size:13.5px; color:var(--text-main); ${st.isFormula ? 'font-weight:800; font-family:Cambria Math, Georgia, serif; font-size:15px;' : ''}">${st.text}</div>`;
+        return `
+          <div class="coach-stage-card ${extraCls}">
+            <div style="font-size:12.5px; font-weight:800; color:#1d4ed8; margin-bottom:4px;">
+              ${isEm ? 'Stage' : 'படி'} ${st.num}: ${stTitle}
+            </div>
+            ${bodyContent}
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div style="background:linear-gradient(135deg, #0f172a, #1e293b); color:#f8fafc; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
+          <div style="font-size:11px; font-weight:800; color:#fde047; text-transform:uppercase; margin-bottom:4px;">
+            📌 ${isEm ? 'Worked Example Question' : 'எடுத்துக்காட்டு வினா'}
+          </div>
+          <div style="font-size:14px; font-weight:700; line-height:1.5;">${c10.sampleQ}</div>
+        </div>
+        ${f.visualSvg ? `<div class="formula-svg-wrap" style="margin-bottom:12px;">${f.visualSvg}</div>` : ''}
+        ${stagesHtml}
+        <div style="background:linear-gradient(135deg, #dcfce7, #f0fdf4); border:1.5px solid #22c55e; border-radius:12px; padding:12px 14px; text-align:center; margin-top:8px;">
+          <div style="font-size:13.5px; font-weight:800; color:#15803d;">
+            ❤️ ${isEm ? '"I can understand this. I can solve this. I can pass my exam!"' : '"என்னால் இதைப் புரிந்து கொள்ள முடியும். என்னால் கணக்கு போட முடியும். நான் தேர்வில் வெற்றி பெறுவேன்!"'}
+          </div>
+        </div>
+      `;
+    }
+  }
+
   function renderFormulaSection(lesson, subject, isEm, isTm) {
     if (!lesson || !Array.isArray(lesson.formulas) || lesson.formulas.length === 0) return '';
     const hasRichFields = lesson.formulas.some(f => f.usedIn || f.ifLikeThis || f.howToUse || f.memoryTip || f.visualSvg);
+    const hasCoach10 = lesson.formulas.some(f => f.coach10);
     const accentColor = (subject && subject.color) ? subject.color : '#2563eb';
     if (!hasRichFields) {
       return `
@@ -8195,11 +8536,83 @@ function resumeLastVisitedLesson() {
     }
 
     const titleText = isEm
-      ? 'Chapter Formulas, When & How to Use + Memory Tips'
-      : 'பாட சூத்திரங்கள், எங்கு / எப்படி பயன்படுத்துவது & நினைவில் வைக்கும் வழிகள்';
+      ? 'Learn to Identify – Understand – Apply (Formulas & 10-Stage Coach)'
+      : 'அடையாளம் காண்க – புரிந்து கொள்க – செயல்படுத்துக (சூத்திரங்கள் & 10-படி வழிகாட்டி)';
     const subText = isEm
-      ? 'Which question uses which formula • If question is like this → Use this • Easy memory tricks'
-      : 'எந்த வினாவிற்கு எந்தச் சூத்திரம் • வினா இப்படி இருந்தால் இந்த முறை • எளிய மனப்பாடக் குறிப்பு';
+      ? 'Don’t just memorize! Spot clue words • Understand why • Practice identifying formulas first'
+      : 'மனப்பாடம் மட்டும் வேண்டாம்! துப்பு வார்த்தைகளைப் பாருங்கள் • ஏன் என்று புரியுங்கள் • பயிற்சி செய்யுங்கள்';
+
+    let bodyHtml = '';
+    if (formulaGuideExpanded) {
+      if (formulaGuideMode === 'id_quiz' && hasCoach10) {
+        bodyHtml = `
+          <div style="padding:12px 14px 0 14px;">
+            <div style="background:rgba(37,99,235,0.1); border:1px solid #93c5fd; border-radius:10px; padding:10px 14px; font-size:12.5px; font-weight:700; color:var(--text-main);">
+              🧪 ${isEm ? 'Formula Identification Practice: Read each exam-style question below and choose the RIGHT formula before checking the solution!' : 'சூத்திரம் அடையாளம் காணும் பயிற்சி: விடையைப் பார்ப்பதற்கு முன் சரியான சூத்திரத்தைத் தேர்ந்தெடுத்துச் சரிபாருங்கள்!'}
+            </div>
+          </div>
+          <div class="formula-guide-grid">
+            ${lesson.formulas.map((f, fIdx) => {
+              const p = f.coach10 && f.coach10.practice;
+              if (!p) return '';
+              return `
+                <div class="coach-quiz-card" id="inlineFQuiz_${fIdx}">
+                  <div style="font-size:11px; font-weight:800; color:#2563eb; text-transform:uppercase;">
+                    ${isEm ? `Practice Question ${fIdx + 1}` : `பயிற்சி வினா ${fIdx + 1}`}
+                  </div>
+                  <div style="font-size:13.5px; font-weight:800; color:var(--text-main); line-height:1.5;">${p.q}</div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    ${p.options.map((opt, oIdx) => `
+                      <button type="button" class="coach-quiz-opt" onclick="selectInlineFormulaOpt(${fIdx}, ${oIdx})">
+                        <span style="font-weight:800; color:#2563eb;">${String.fromCharCode(65 + oIdx)})</span>
+                        <span>${opt}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                    <button type="button" class="tab-btn" onclick="checkInlineFormulaQuiz(${fIdx}, ${isEm})" style="background:#16a34a; color:#fff; border:none; font-size:12px; font-weight:800; padding:7px 14px;">
+                      ✔ ${isEm ? 'Check My Answer' : 'விடையைச் சரிபார்'}
+                    </button>
+                    <button type="button" class="tab-btn" onclick="openFormulaCoach(${fIdx}, 'stages')" style="font-size:11.5px; font-weight:700;">
+                      💡 ${isEm ? '10-Stage Q&A' : '10-படி விளக்கம்'}
+                    </button>
+                  </div>
+                  <div id="inlineFQFeedback_${fIdx}" style="display:none;"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="formula-guide-grid">
+            ${lesson.formulas.map((f, idx) => `
+              <div class="formula-rich-card">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+                  <div style="font-size:13.5px; font-weight:800; color:${accentColor}; line-height:1.4;">
+                    ${idx + 1}. ${f.title}
+                  </div>
+                </div>
+                <div class="formula-rule-box">${f.rule}</div>
+                ${formulaGuideMode !== 'memory' ? `
+                  ${f.usedIn ? `<div class="formula-meta-block formula-meta-used"><b>🎯 ${isEm ? 'Used in Questions:' : 'பயன்படும் வினாக்கள்:'}</b> ${f.usedIn}</div>` : ''}
+                  ${f.ifLikeThis ? `<div class="formula-meta-block formula-meta-if"><b>🔀 ${isEm ? 'If Qn is like this:' : 'வினா இப்படி இருந்தால்:'}</b> ${f.ifLikeThis}</div>` : ''}
+                  ${f.howToUse ? `<div class="formula-meta-block formula-meta-how"><b>🛠️ ${isEm ? 'How to Use:' : 'பயன்படுத்தும் முறை:'}</b> ${f.howToUse}</div>` : ''}
+                  ${f.visualSvg ? `<div class="formula-svg-wrap">${f.visualSvg}</div>` : ''}
+                ` : ''}
+                ${f.memoryTip ? `<div class="formula-meta-block formula-meta-tip"><b>🧠 ${isEm ? 'Memory Tip:' : 'எளிதாக நினைவில் வைக்க:'}</b> ${f.memoryTip}</div>` : ''}
+                ${f.coach10 ? `
+                  <button type="button" class="coach-btn-cta" onclick="openFormulaCoach(${idx}, 'practice')">
+                    <span>💡</span>
+                    <span>${isEm ? '10-Stage Q&A Coach + Practice Quiz' : '10-படி எளிய விளக்கம் + பயிற்சி'}</span>
+                  </button>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
 
     return `
       <div class="formula-guide-wrap" style="border-left-color:${accentColor};">
@@ -8218,6 +8631,11 @@ function resumeLastVisitedLesson() {
             <button type="button" class="tab-btn ${formulaGuideMode === 'all' && formulaGuideExpanded ? 'active' : ''}" onclick="setFormulaGuideMode('all', event)" style="padding:5px 10px; font-size:11.5px; font-weight:700;">
               📋 ${isEm ? 'Full Guide' : 'முழு வழிகாட்டி'}
             </button>
+            ${hasCoach10 ? `
+              <button type="button" class="tab-btn ${formulaGuideMode === 'id_quiz' && formulaGuideExpanded ? 'active' : ''}" onclick="setFormulaGuideMode('id_quiz', event)" style="padding:5px 10px; font-size:11.5px; font-weight:800; ${formulaGuideMode === 'id_quiz' ? '' : 'border-color:#2563eb; color:#1d4ed8;'}">
+                🧪 ${isEm ? 'Formula ID Quiz' : 'சூத்திரம் தேடும் பயிற்சி'}
+              </button>
+            ` : ''}
             <button type="button" class="tab-btn ${formulaGuideMode === 'memory' && formulaGuideExpanded ? 'active' : ''}" onclick="setFormulaGuideMode('memory', event)" style="padding:5px 10px; font-size:11.5px; font-weight:700;">
               🧠 ${isEm ? 'Memory Tips' : 'நினைவுக் குறிப்புகள்'}
             </button>
@@ -8226,31 +8644,10 @@ function resumeLastVisitedLesson() {
             </button>
           </div>
         </div>
-        ${formulaGuideExpanded ? `
-          <div class="formula-guide-grid">
-            ${lesson.formulas.map((f, idx) => `
-              <div class="formula-rich-card">
-                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
-                  <div style="font-size:13.5px; font-weight:800; color:${accentColor}; line-height:1.4;">
-                    ${idx + 1}. ${f.title}
-                  </div>
-                </div>
-                <div class="formula-rule-box">${f.rule}</div>
-                ${formulaGuideMode !== 'memory' ? `
-                  ${f.usedIn ? `<div class="formula-meta-block formula-meta-used"><b>🎯 ${isEm ? 'Used in Questions:' : 'பயன்படும் வினாக்கள்:'}</b> ${f.usedIn}</div>` : ''}
-                  ${f.ifLikeThis ? `<div class="formula-meta-block formula-meta-if"><b>🔀 ${isEm ? 'If Qn is like this:' : 'வினா இப்படி இருந்தால்:'}</b> ${f.ifLikeThis}</div>` : ''}
-                  ${f.howToUse ? `<div class="formula-meta-block formula-meta-how"><b>🛠️ ${isEm ? 'How to Use:' : 'பயன்படுத்தும் முறை:'}</b> ${f.howToUse}</div>` : ''}
-                  ${f.visualSvg ? `<div class="formula-svg-wrap">${f.visualSvg}</div>` : ''}
-                ` : ''}
-                ${f.memoryTip ? `<div class="formula-meta-block formula-meta-tip"><b>🧠 ${isEm ? 'Memory Tip:' : 'எளிதாக நினைவில் வைக்க:'}</b> ${f.memoryTip}</div>` : ''}
-              </div>
-            `).join('')}
-          </div>
-        ` : ''}
+        ${bodyHtml}
       </div>
     `;
   }
-
   let storyLanguageMode = 'both'; // 'both', 'ta', 'en'
   function setStoryLanguageMode(mode) {
     storyLanguageMode = mode;

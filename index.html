@@ -181,7 +181,7 @@
 <script src="data_maths_em_u6.js?v=20261126_v135"></script>
 <script src="data_maths_em_u7.js?v=20261126_v135"></script>
 <script src="data_maths_em_u8.js?v=20261126_v135"></script>
-<script src="data_maths_formulas_and_bb_upgrade.js?v=20261205_v181"></script>
+<script src="data_maths_formulas_and_bb_upgrade.js?v=20261205_v182"></script>
 <script src="data_maths_10stage_coach.js?v=20261205_v180"></script>
 <script src="data_science_diagram_tips.js?v=20261126_v139"></script>
 <script src="data_science_u1.js?v=20261031_v31"></script>
@@ -4515,6 +4515,7 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
     <div style="font-size:12px; margin-top:4px; color:var(--text-muted);">மாணவர்களின் வெற்றிக்குத் துணை நிற்கும் எளிய டிஜிட்டல் வழிகாட்டி.</div>
     <div style="margin-top:10px; display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; font-size:13px; font-weight:700;">
       <span>📧 தொடர்பு / Contact: <a href="mailto:simplealwaysrwin@gmail.com" style="color:var(--primary); text-decoration:none; font-weight:800;">simplealwaysrwin@gmail.com</a></span>
+      <button type="button" onclick="openPromo60Modal()" style="background:linear-gradient(135deg,#1d4ed8,#7c3aed); border:none; color:#ffffff; border-radius:999px; padding:4px 13px; font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 2px 8px rgba(37,99,235,0.28);" title="60-Second App Promo Reel with Voice & QR Code">🎬 <span>60s Voice Promo + QR</span></button>
       <button type="button" onclick="openPWAInstallModal(true)" style="background:#ecfdf5; border:1px solid #10b981; color:#065f46; border-radius:999px; padding:4px 12px; font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px;" title="QR குறியீடு மூலம் செயலியை நிறுவ / துண்டுப்பிரசுரத்திற்கு பதிவிறக்க">
         📷 <span>QR மூலம் நிறுவுக / Pamphlet QR</span>
       </button>
@@ -4633,6 +4634,66 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
         <button type="button" id="coachTabStagesBtn" class="tab-btn" onclick="switchFormulaCoachTab('stages')" style="font-size:12.5px; font-weight:800;">📖 2. Learn in 10 Simple Stages (Q&amp;A)</button>
       </div>
       <div id="formulaCoachBody" style="padding:16px; overflow-y:auto; flex:1; line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <!-- 60-Second Voice Promo Reel & Official QR Code Showcase Modal -->
+  <div id="promo60Modal" class="modal-overlay" onclick="if(event.target.id==='promo60Modal') closePromo60Modal()">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-width:780px; width:96%; max-height:92vh; display:flex; flex-direction:column; border-radius:18px; overflow:hidden; background:#0f172a; color:#f8fafc; border:2px solid #38bdf8;">
+      <div class="modal-header" style="background:linear-gradient(135deg,#1e3a8a,#6d28d9); padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid rgba(255,255,255,0.16);">
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:11px; font-weight:800; color:#fde047; letter-spacing:0.7px;">🎬 60-SECOND EXCLUSIVE APP PROMO • 10TH EM &amp; TM</div>
+          <h3 style="font-size:16px; font-weight:800; margin:2px 0 0 0; color:#ffffff;">Vunnal Mudiyum – Learn Easily (All-in-1 Digital Guide)</h3>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <button type="button" id="promoLangEnBtn" onclick="setPromo60Lang('en')" style="background:#facc15; color:#0f172a; border:none; border-radius:8px; padding:5px 10px; font-size:11.5px; font-weight:800; cursor:pointer;">EN Voice</button>
+          <button type="button" id="promoLangTaBtn" onclick="setPromo60Lang('ta')" style="background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:8px; padding:5px 10px; font-size:11.5px; font-weight:800; cursor:pointer;">தமிழ்</button>
+          <button type="button" class="modal-close-btn" onclick="closePromo60Modal()" style="color:#fff; background:rgba(255,255,255,0.16);">✕</button>
+        </div>
+      </div>
+
+      <div style="padding:16px; overflow-y:auto; flex:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; align-items:stretch;">
+        <!-- Animated Feature Scene Card -->
+        <div id="promoSceneCard" style="background:linear-gradient(145deg,#1e293b,#0f172a); border:1.5px solid #38bdf8; border-radius:16px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; min-height:270px; box-shadow:0 12px 28px rgba(0,0,0,0.35);">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <span id="promoSceneTimeBadge" style="background:#2563eb; color:#fff; font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px;">0:00 – 0:05 • Scene 1 / 12</span>
+              <span id="promoTimerText" style="font-family:monospace; font-size:13px; font-weight:800; color:#fde047;">00:00 / 01:00</span>
+            </div>
+            <div id="promoSceneIcon" style="font-size:48px; line-height:1.1; margin:8px 0;">📱</div>
+            <h4 id="promoSceneTitle" style="font-size:20px; font-weight:900; color:#fde047; margin:4px 0 8px 0; line-height:1.3;">10th Std Exclusive Digital Guide</h4>
+            <p id="promoSceneText" style="font-size:14px; color:#e2e8f0; line-height:1.65; margin:0;"></p>
+          </div>
+          <div style="margin-top:14px;">
+            <div style="width:100%; height:7px; background:#334155; border-radius:999px; overflow:hidden; margin-bottom:10px;">
+              <div id="promoProgressBar" style="width:8.3%; height:100%; background:linear-gradient(90deg,#38bdf8,#facc15,#4ade80); transition:width 0.35s ease;"></div>
+            </div>
+            <div id="promoSceneDots" style="display:flex; flex-wrap:wrap; gap:5px; justify-content:center;"></div>
+          </div>
+        </div>
+
+        <!-- Always-Visible Official Scannable QR Code Panel -->
+        <div style="background:linear-gradient(160deg,#ecfdf5,#ffffff); color:#0f172a; border:2px solid #10b981; border-radius:16px; padding:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+          <div style="background:#059669; color:#fff; font-size:11px; font-weight:900; padding:4px 12px; border-radius:999px; letter-spacing:0.5px; margin-bottom:8px;">SCAN QR &amp; DOWNLOAD FREE!</div>
+          <div id="promoQrBox" style="background:#fff; padding:8px; border-radius:12px; border:1.5px solid #a7f3d0; box-shadow:0 4px 14px rgba(5,150,105,0.16);"></div>
+          <div style="font-size:13px; font-weight:900; color:#065f46; margin-top:8px;">Vunnal Mudiyum – Learn Easily</div>
+          <div id="promoQrUrlText" style="font-size:10px; font-family:monospace; color:#475569; word-break:break-all; margin-top:3px;"></div>
+          <div style="margin-top:8px; padding:6px 10px; background:#fef9c3; border:1px solid #facc15; border-radius:8px; font-size:11.5px; font-weight:800; color:#854d0e;">
+            🌟 All the Best for Your Public Examination!
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:12px 16px; background:#1e293b; border-top:1px solid #334155; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="promoPlayBtn" onclick="togglePromo60Play()" style="background:linear-gradient(135deg,#16a34a,#15803d); color:#fff; border:none; border-radius:10px; padding:9px 16px; font-size:13px; font-weight:800; cursor:pointer;">▶ Play 60s Voice Promo</button>
+          <button type="button" onclick="restartPromo60()" style="background:#334155; color:#fff; border:none; border-radius:10px; padding:9px 12px; font-size:12.5px; font-weight:700; cursor:pointer;">🔄 Restart</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="promoCopyScriptBtn" onclick="copyPromo60Script()" style="background:#0ea5e9; color:#fff; border:none; border-radius:10px; padding:9px 12px; font-size:12.5px; font-weight:800; cursor:pointer;">📋 Copy 60s Script</button>
+          <button type="button" onclick="downloadPromoPosterWithQR()" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff; border:none; border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:800; cursor:pointer;">📥 Save QR Promo Poster (PNG)</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -4901,6 +4962,7 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
           </div>
         </div>
 
+        <button type="button" class="tab-btn" onclick="closeShareRewardModal(); openPromo60Modal();" style="width:100%; margin-bottom:12px; background:linear-gradient(135deg,#1d4ed8,#7c3aed); color:#fff; border:none; font-weight:800; font-size:13px; padding:11px 14px; border-radius:12px; justify-content:center; box-shadow:0 4px 12px rgba(37,99,235,0.25);">🎬 60s குரல் விளம்பரம் + QR (Promo Reel &amp; Poster)</button>
         <!-- Action Share Buttons -->
         <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
           <button type="button" class="tab-btn" onclick="ShareRewardManager.shareViaWhatsApp()" 
@@ -17370,6 +17432,360 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     } else {
       window.prompt('Copy Install Link:', url);
     }
+  };
+
+  // =========================================================================
+  // 60-SECOND APP VOICE PROMO REEL & QR POSTER GENERATOR
+  // =========================================================================
+  const PROMO_60_SCENES = [
+    {
+      icon: '🎓',
+      titleEn: '10th Std Exclusive Digital Guide',
+      titleTa: '10-ஆம் வகுப்பு பிரத்யேக டிஜிட்டல் வழிகாட்டி',
+      textEn: 'Introducing Vunnal Mudiyum – Learn Easily, an exclusive 10th Standard Digital Guide App built for both English and Tamil Medium Samacheer students!',
+      textTa: 'தமிழ் மற்றும் ஆங்கில வழி 10-ஆம் வகுப்பு சமச்சீர் மாணவர்களுக்கான பிரத்யேக "உன்னால் முடியும் – Learn Easily" டிஜிட்டல் வழிகாட்டி செயலி!'
+    },
+    {
+      icon: '🤖',
+      titleEn: 'Every Question & Answer with Ask AI',
+      titleTa: 'ஒவ்வொரு வினா-விடையிலும் Ask AI வசதி',
+      textEn: 'Every question and answer comes with an instant Ask AI Tutor — ask your doubts anytime and get simple step-by-step explanations!',
+      textTa: 'ஒவ்வொரு வினா-விடையிலும் Ask AI ஆசிரியர் உள்ளார் — எந்த சந்தேகத்தையும் உடனே கேட்டு எளிய விளக்கம் பெறுங்கள்!'
+    },
+    {
+      icon: '📝',
+      titleEn: 'Mock Tests & Instant Auto-Evaluation',
+      titleTa: 'மாதிரித் தேர்வுகள் & உடனடி மதிப்பீடு',
+      textEn: 'Practice chapter-wise Mock Tests with instant evaluation, Mastery Progress tracking, and targeted Weak-Area revision!',
+      textTa: 'பாட வாரியான மாதிரித் தேர்வுகள், உடனடி மதிப்பெண் மதிப்பீடு, Mastery Progress மற்றும் பலவீனப் பகுதிப் பயிற்சி!'
+    },
+    {
+      icon: '⭐',
+      titleEn: 'Exam Tips & Important Questions',
+      titleTa: 'முக்கிய வினா-விடைகள் & தேர்வுக் குறிப்புகள்',
+      textEn: 'Revise Public Exam repeated Important Questions & Answers along with examiner tips and common-mistake alerts!',
+      textTa: 'பொதுத்தேர்வில் அடிக்கடி கேட்கப்படும் முக்கிய வினா-விடைகள், பொதுத் தவறுகள் & மதிப்பெண் எடுக்கும் குறிப்புகள்!'
+    },
+    {
+      icon: '🎬',
+      titleEn: 'Video Solutions & Teaching Blackboard',
+      titleTa: 'வீடியோ தீர்வுகள் & கற்பித்தல் கரும்பலகை',
+      textEn: 'Watch distraction-free Video Solutions and interactive Teaching Mode Blackboard lessons with clear voice guidance!',
+      textTa: 'விளம்பரமற்ற வீடியோ தீர்வுகள் மற்றும் குரல் விளக்கத்துடன் கூடிய கற்பித்தல் கரும்பலகை (Teaching Mode BB) பாடங்கள்!'
+    },
+    {
+      icon: '📐',
+      titleEn: 'Maths Formula Tips & 10-Stage Coach',
+      titleTa: 'கணித சூத்திர வழிகாட்டி & 10-படி பயிற்சி',
+      textEn: 'Stop rote memorization! Our Maths Formula Tips & 10-Stage Coach teach you which formula fits each question and why!',
+      textTa: 'மனப்பாடம் வேண்டாம்! எந்த வினாவிற்கு எந்தச் சூத்திரம் என்பதைப் புரிந்து படிக்க 10-படி கணிதப் பயிற்சி!'
+    },
+    {
+      icon: '🗺️',
+      titleEn: 'Social Science Map Marking Tips',
+      titleTa: 'சமூக அறிவியல் வரைபடப் பயிற்சி',
+      textEn: 'Score full marks in Social Science with interactive Map Marking tips, voice cues, and blank practice maps across all lessons!',
+      textTa: 'குரல் வழிகாட்டியுடன் சமூக அறிவியல் வரைபட இடங்களைத் தொட்டுப் பழகும் ஊடாடும் வரைபடப் பயிற்சி!'
+    },
+    {
+      icon: '🔬',
+      titleEn: 'Science Diagram Master Tips',
+      titleTa: 'அறிவியல் வரைபடக் குறிப்புகள்',
+      textEn: 'Master Science diagrams easily with golden labeling rules, mark split tips, and high-weightage exam figures!',
+      textTa: 'பாகங்கள் குறிக்கும் தங்க விதிகள் மற்றும் பொதுத்தேர்வு முக்கிய அறிவியல் வரைபடங்களுடன் எளிய வழிகாட்டல்!'
+    },
+    {
+      icon: '🎙️',
+      titleEn: 'English Memory Poems in Clear Voice',
+      titleTa: 'ஆங்கில மனப்பாடப் பாடல்கள் குரல் வடிவில்',
+      textEn: 'Listen, repeat, and memorize every English Memory Poem effortlessly with crystal-clear line-by-line voice playback!',
+      textTa: 'ஆங்கில மனப்பாடப் பாடல்களைத் தெளிவான குரலில் கேட்டு, மீண்டும் சொல்லி எளிதாக மனப்பாடம் செய்யலாம்!'
+    },
+    {
+      icon: '📜',
+      titleEn: 'Tamil Manapada Paguthi in Voice',
+      titleTa: 'தமிழ் மனப்பாடப் பகுதி குரல் வடிவில்',
+      textEn: 'Practice Tamil Manapada Paguthi (தமிழ் மனப்பாடப் பகுதி) with accurate Tamil voice recitation to score full marks!',
+      textTa: 'தமிழ் மனப்பாடப் பகுதி அனைத்தையும் இனிய தமிழ் உச்சரிப்பில் கேட்டு முழு மதிப்பெண் பெறுங்கள்!'
+    },
+    {
+      icon: '📖',
+      titleEn: 'English Story Tamil Translation',
+      titleTa: 'ஆங்கிலப் பாடங்களின் எளிய தமிழ் மொழிபெயர்ப்பு',
+      textEn: 'Understand every English prose lesson, poem, and supplementary story clearly with side-by-side Tamil translations — all in one app!',
+      textTa: 'ஆங்கில உரைநடை, பாடல் மற்றும் துணைப்பாடக் கதைகள் அனைத்திற்கும் எளிய தமிழ் மொழிபெயர்ப்பு ஒரே செயலியில்!'
+    },
+    {
+      icon: '📲',
+      titleEn: 'Scan QR Code & Download Free!',
+      titleTa: 'QR ஸ்கேன் செய்து இலவசமாகப் பதிவிறக்கவும்!',
+      textEn: "Don't miss out! Scan this QR code now to download Vunnal Mudiyum – Learn Easily for free. All the best for your Public Examination!",
+      textTa: 'இப்போதே QR குறியீட்டை ஸ்கேன் செய்து "உன்னால் முடியும்" செயலியை இலவசமாகப் பதிவிறக்குங்கள்! பொதுத்தேர்வில் வெற்றி பெற வாழ்த்துக்கள்!'
+    }
+  ];
+
+  let promo60State = { scene: 0, sec: 0, playing: false, lang: 'en', timer: null };
+
+  function renderPromo60QR() {
+    const box = document.getElementById('promoQrBox');
+    const urlText = document.getElementById('promoQrUrlText');
+    if (!box) return;
+    const url = getAppInstallUrl();
+    if (urlText) urlText.textContent = url.replace(/^https?:\/\//, '');
+    try {
+      const qr = encodeOfflineQRMatrix(url);
+      let rects = '';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.matrix[r][c]) rects += '<rect x="' + (c + 3) + '" y="' + (r + 3) + '" width="1" height="1"/>';
+        }
+      }
+      const vb = qr.size + 6;
+      box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + ' ' + vb + '" width="160" height="160" shape-rendering="crispEdges"><rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/><g fill="#0f172a">' + rects + '</g></svg>';
+    } catch (e) {}
+  }
+
+  function renderPromo60UI() {
+    const idx = promo60State.scene;
+    const sc = PROMO_60_SCENES[idx] || PROMO_60_SCENES[0];
+    const isEn = promo60State.lang !== 'ta';
+    const sStart = idx * 5;
+    const sEnd = sStart + 5;
+    const fmt = (sec) => '00:' + String(Math.min(60, sec)).padStart(2, '0');
+
+    const badge = document.getElementById('promoSceneTimeBadge');
+    const timerTxt = document.getElementById('promoTimerText');
+    const iconEl = document.getElementById('promoSceneIcon');
+    const titleEl = document.getElementById('promoSceneTitle');
+    const textEl = document.getElementById('promoSceneText');
+    const barEl = document.getElementById('promoProgressBar');
+    const dotsEl = document.getElementById('promoSceneDots');
+    const playBtn = document.getElementById('promoPlayBtn');
+
+    if (badge) badge.textContent = `0:${String(sStart).padStart(2,'0')} – 0:${String(sEnd).padStart(2,'0')} • Scene ${idx + 1} / ${PROMO_60_SCENES.length}`;
+    if (timerTxt) timerTxt.textContent = `${promo60State.sec >= 60 ? '01:00' : fmt(promo60State.sec)} / 01:00`;
+    if (iconEl) iconEl.textContent = sc.icon;
+    if (titleEl) titleEl.textContent = isEn ? sc.titleEn : sc.titleTa;
+    if (textEl) textEl.textContent = isEn ? sc.textEn : sc.textTa;
+    if (barEl) barEl.style.width = `${Math.max(8, Math.round(((idx + 1) / PROMO_60_SCENES.length) * 100))}%`;
+    if (playBtn) playBtn.textContent = promo60State.playing ? '⏸ Pause Promo' : '▶ Play 60s Voice Promo';
+
+    if (dotsEl) {
+      dotsEl.innerHTML = PROMO_60_SCENES.map((_, i) => `
+        <button type="button" onclick="goPromo60Scene(${i})" style="width:21px; height:21px; border-radius:999px; border:none; cursor:pointer; font-size:10px; font-weight:800; background:${i === idx ? '#facc15' : (i < idx ? '#16a34a' : '#334155')}; color:${i === idx ? '#0f172a' : '#fff'};">${i + 1}</button>
+      `).join('');
+    }
+  }
+
+  function speakPromo60Scene(idx) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const sc = PROMO_60_SCENES[idx];
+    if (!sc) return;
+    const isEn = promo60State.lang !== 'ta';
+    const u = new SpeechSynthesisUtterance(isEn ? sc.textEn : sc.textTa);
+    u.lang = isEn ? 'en-IN' : 'ta-IN';
+    u.rate = 1.05;
+    window.speechSynthesis.speak(u);
+  }
+
+  window.openPromo60Modal = function() {
+    const modal = document.getElementById('promo60Modal');
+    if (modal) modal.classList.add('open');
+    promo60State = { scene: 0, sec: 0, playing: false, lang: promo60State.lang || 'en', timer: promo60State.timer };
+    if (promo60State.timer) { clearInterval(promo60State.timer); promo60State.timer = null; }
+    renderPromo60QR();
+    renderPromo60UI();
+  };
+
+  window.closePromo60Modal = function() {
+    if (promo60State.timer) { clearInterval(promo60State.timer); promo60State.timer = null; }
+    promo60State.playing = false;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    const modal = document.getElementById('promo60Modal');
+    if (modal) modal.classList.remove('open');
+  };
+
+  window.setPromo60Lang = function(lang) {
+    promo60State.lang = lang === 'ta' ? 'ta' : 'en';
+    const enBtn = document.getElementById('promoLangEnBtn');
+    const taBtn = document.getElementById('promoLangTaBtn');
+    if (enBtn) {
+      enBtn.style.background = lang === 'en' ? '#facc15' : 'rgba(255,255,255,0.15)';
+      enBtn.style.color = lang === 'en' ? '#0f172a' : '#fff';
+    }
+    if (taBtn) {
+      taBtn.style.background = lang === 'ta' ? '#facc15' : 'rgba(255,255,255,0.15)';
+      taBtn.style.color = lang === 'ta' ? '#0f172a' : '#fff';
+    }
+    renderPromo60UI();
+    if (promo60State.playing) speakPromo60Scene(promo60State.scene);
+  };
+
+  window.goPromo60Scene = function(idx) {
+    promo60State.scene = Math.max(0, Math.min(PROMO_60_SCENES.length - 1, idx));
+    promo60State.sec = promo60State.scene * 5;
+    renderPromo60UI();
+    if (promo60State.playing) speakPromo60Scene(promo60State.scene);
+  };
+
+  window.restartPromo60 = function() {
+    if (promo60State.timer) { clearInterval(promo60State.timer); promo60State.timer = null; }
+    promo60State.scene = 0;
+    promo60State.sec = 0;
+    promo60State.playing = true;
+    renderPromo60UI();
+    speakPromo60Scene(0);
+    startPromo60Clock();
+  };
+
+  function startPromo60Clock() {
+    if (promo60State.timer) clearInterval(promo60State.timer);
+    promo60State.timer = setInterval(() => {
+      if (!promo60State.playing) return;
+      promo60State.sec += 1;
+      const nextScene = Math.min(PROMO_60_SCENES.length - 1, Math.floor(promo60State.sec / 5));
+      if (nextScene !== promo60State.scene) {
+        promo60State.scene = nextScene;
+        speakPromo60Scene(nextScene);
+      }
+      renderPromo60UI();
+      if (promo60State.sec >= 60) {
+        clearInterval(promo60State.timer);
+        promo60State.timer = null;
+        promo60State.playing = false;
+        renderPromo60UI();
+      }
+    }, 1000);
+  }
+
+  window.togglePromo60Play = function() {
+    if (promo60State.playing) {
+      promo60State.playing = false;
+      if (promo60State.timer) { clearInterval(promo60State.timer); promo60State.timer = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      renderPromo60UI();
+      return;
+    }
+    if (promo60State.sec >= 60) {
+      window.restartPromo60();
+      return;
+    }
+    promo60State.playing = true;
+    renderPromo60UI();
+    speakPromo60Scene(promo60State.scene);
+    startPromo60Clock();
+  };
+
+  window.copyPromo60Script = function() {
+    const isEn = promo60State.lang !== 'ta';
+    const lines = PROMO_60_SCENES.map((sc, i) => `[0:${String(i*5).padStart(2,'0')} - 0:${String((i+1)*5).padStart(2,'0')}] ${isEn ? sc.textEn : sc.textTa}`);
+    const full = `VUNNAL MUDIYUM – LEARN EASILY (60-SECOND PROMO SCRIPT)\nDownload Link: ${getAppInstallUrl()}\n\n` + lines.join('\n\n');
+    const btn = document.getElementById('promoCopyScriptBtn');
+    const markDone = () => {
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = '✅ Script Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(markDone).catch(() => window.prompt('Copy Promo Script:', full));
+    } else {
+      window.prompt('Copy Promo Script:', full);
+    }
+  };
+
+  window.downloadPromoPosterWithQR = function() {
+    const url = getAppInstallUrl();
+    const qr = encodeOfflineQRMatrix(url);
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1920;
+    const ctx = canvas.getContext('2d');
+
+    const bg = ctx.createLinearGradient(0, 0, 0, 1920);
+    bg.addColorStop(0, '#0f172a');
+    bg.addColorStop(0.55, '#1e3a8a');
+    bg.addColorStop(1, '#064e3b');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(26, 26, 1028, 1868);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 30px "Segoe UI", sans-serif';
+    ctx.fillText('10TH STANDARD EXCLUSIVE DIGITAL GUIDE (EM & TM)', 540, 95);
+
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 58px "Segoe UI", sans-serif';
+    ctx.fillText('Vunnal Mudiyum – Learn Easily', 540, 168);
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 34px "Segoe UI", sans-serif';
+    ctx.fillText('உன்னால் முடியும் • All-in-1 Board Exam Companion', 540, 222);
+
+    const feats = [
+      '🤖 Ask AI Tutor on Every Q&A',
+      '📝 Mock Tests & Instant Evaluation',
+      '⭐ Important Exam Q&A + Mistake Tips',
+      '🎬 Video Solutions & Teaching Blackboard',
+      '📐 Maths Formula Tips & 10-Stage Coach',
+      '🗺️ Social Science Map Marking Tutor',
+      '🔬 Science Diagram Golden Rules',
+      '🎙️ English Memory Poems in Voice',
+      '📜 தமிழ் மனப்பாடப் பகுதி (Voice Recitation)',
+      '📖 English Prose & Story Tamil Translation'
+    ];
+    ctx.textAlign = 'left';
+    let y = 305;
+    feats.forEach((f) => {
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(80, y - 42, 920, 62);
+      ctx.strokeStyle = 'rgba(56,189,248,0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(80, y - 42, 920, 62);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 30px "Segoe UI", sans-serif';
+      ctx.fillText(f, 110, y - 1);
+      y += 78;
+    });
+
+    // QR Code white card
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(250, 1130, 580, 580);
+    const totalMod = qr.size + 8;
+    const modPx = Math.floor(540 / totalMod);
+    const qrSz = totalMod * modPx;
+    const qx = Math.floor((1080 - qrSz) / 2);
+    const qy = 1150;
+    ctx.fillStyle = '#0f172a';
+    for (let r = 0; r < qr.size; r++) {
+      for (let c = 0; c < qr.size; c++) {
+        if (qr.matrix[r][c]) ctx.fillRect(qx + (c + 4) * modPx, qy + (r + 4) * modPx, modPx, modPx);
+      }
+    }
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#4ade80';
+    ctx.font = 'bold 40px "Segoe UI", sans-serif';
+    ctx.fillText('📲 Don\'t Miss! Scan QR & Download Free App', 540, 1775);
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 36px "Segoe UI", sans-serif';
+    ctx.fillText('🌟 All the Best for Your Public Examination!', 540, 1835);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '22px monospace';
+    ctx.fillText(url.replace(/^https?:\/\//, ''), 540, 1875);
+
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'Vunnal_Mudiyum_60s_Promo_QR_Poster.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   };
 
   // Run initial PWA status check & handle ?install=1 from Pamphlet QR scan

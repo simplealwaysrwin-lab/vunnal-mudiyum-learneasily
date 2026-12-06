@@ -10910,7 +10910,7 @@ function resumeLastVisitedLesson() {
                     ${item.type !== '1m' ? `
                     <button type="button" class="ai-eval-btn" onclick="openAnswerEvaluationModal('${item.id}')" title="${isSocial && ((item.mark && (item.mark.includes('Map') || item.mark.includes('வரைபடம்'))) || (item.id && item.id.includes('map'))) ? (isEm || isEnglish ? 'Practice Map Marking on Blank Map & Evaluate' : 'வெற்று வரைபடத்தில் குறித்து மதிப்பீடு செய்') : (isEm || isEnglish ? 'Evaluate Answer with AI' : 'உங்கள் விடையை AI மூலம் திருத்து')}">
                       <span>${isSocial && ((item.mark && (item.mark.includes('Map') || item.mark.includes('வரைபடம்'))) || (item.id && item.id.includes('map'))) ? '🗺️' : '📝'}</span>
-                      <span>${isSocial && ((item.mark && (item.mark.includes('Map') || item.mark.includes('வரைபடம்'))) || (item.id && item.id.includes('map'))) ? (isEm || isEnglish ? 'Practice & Evaluate Map' : 'வரைபடம் பயிற்சி & திருத்து') : (isEm || isEnglish ? 'Evaluate' : 'விடை திருத்து')}</span>
+                      <span>${isSocial && ((item.mark && (item.mark.includes('Map') || item.mark.includes('வரைபடம்'))) || (item.id && item.id.includes('map'))) ? (isEm || isEnglish ? 'Practice & Evaluate Map' : 'வரைபடம் பயிற்சி & திருத்து') : (isEm || isEnglish ? 'Evaluate / Photo' : 'விடை / படம் திருத்து')}</span>
                     </button>
                     ` : ''}
                     ${(item.type !== '1m' && !item.noVoice) ? `
@@ -20630,7 +20630,11 @@ CRITICAL RULES:
    - Include a counting check or verification tip so students avoid exam errors.`;
 
   const AI_EVALUATOR_SYSTEM = `You are an expert Tamil Nadu 10th Standard Public Exam paper evaluator.
-Evaluate the student's answer against the official textbook answer key.
+Evaluate the student's written answer and/or uploaded answer-sheet photo(s) against the official textbook answer key.
+When photo(s) of handwritten answers, Maths steps, or Science diagrams are attached:
+- Read every line, formula, calculation, unit, and diagram label carefully.
+- Start with a short "📄 Read from your photo / படத்தில் இருந்து வாசித்தது" summary so the student sees what was read.
+- If a photo is too blurry, dark, or blank to read, politely ask the student to retake a clearer photo in bright light.
 Format your response clearly:
 1. 🎯 Score / மதிப்பெண்: e.g. 2 / 2 or 4 / 5
 2. ✅ Points Covered Accurately / சரியான குறிப்புகள்
@@ -20638,14 +20642,14 @@ Format your response clearly:
 4. 💡 Examiner Advice / பொதுத்தேர்வு வழிகாட்டுதல்
 Match the language: evaluate English answers in English, and Tamil answers in Tamil.`;
 
-  async function callGeminiAPI(prompt, systemInstruction = '') {
+  async function callGeminiAPI(prompt, systemInstruction = '', images = []) {
     const apiKey = getGeminiApiKey();
     if (!apiKey) {
       throw new Error('API Key missing. Please set your Google Gemini API key.');
     }
 
     const payload = {
-      contents: [{ parts: [{ text: prompt }] }]
+      contents: [{ parts: [{ text: prompt }, ...((Array.isArray(images) ? images : []).filter(img => img && img.base64).map(img => ({ inlineData: { mimeType: img.mimeType || 'image/jpeg', data: img.base64 } })))] }]
     };
 
     if (systemInstruction) {
@@ -21844,6 +21848,148 @@ Important:
   }
   window.switchEvalMode = switchEvalMode;
 
+  let evalAttachedPhotos = [];
+  const MAX_EVAL_PHOTOS = 3;
+
+  function isEvalEnglishMode() {
+    return (typeof currentSubject !== 'undefined' && currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english')) ||
+           (typeof currentEvalQuestion !== 'undefined' && currentEvalQuestion && currentEvalQuestion.id && (currentEvalQuestion.id.includes('_em_') || currentEvalQuestion.id.startsWith('eng_')));
+  }
+
+  function updateEvalPhotoAndInputLabels(isEm) {
+    const pTitle = document.getElementById('evalPhotoTitle');
+    const pHint = document.getElementById('evalPhotoHint');
+    const camBtn = document.getElementById('evalCameraBtn');
+    const galBtn = document.getElementById('evalGalleryBtn');
+    const lbl = document.getElementById('evalInputLabel');
+    const ansBox = document.getElementById('evalStudentAnswer');
+    const micBtn = document.getElementById('evalMicBtn');
+    const subBtn = document.getElementById('evalSubmitBtn');
+
+    if (pTitle) pTitle.textContent = isEm ? '📷 Answer Sheet Photo (Camera / Upload)' : '📷 நோட்டுப் புத்தக / விடைத்தாள் படம் (Camera / Photo)';
+    if (pHint) pHint.textContent = isEm ? 'Snap your handwritten Maths steps, Science diagrams, or written answer (Max 3 photos)' : 'கணிதப் படிகள், அறிவியல் படங்கள் அல்லது எழுதிய விடையைப் படம் பிடித்து அனுப்பலாம் (அதிகபட்சம் 3 படங்கள்)';
+    if (camBtn) camBtn.innerHTML = `<span>📷</span> <span>${isEm ? 'Camera' : 'கேமரா (Camera)'}</span>`;
+    if (galBtn) galBtn.innerHTML = `<span>🖼️</span> <span>${isEm ? 'Upload Photo' : 'படம் சேர் (Upload)'}</span>`;
+    if (lbl) lbl.textContent = isEm ? 'Your Answer (type, speak, or attach photo above):' : 'உங்கள் விடை (தட்டச்சு செய்யவும், பேசவும் அல்லது மேலே படம் சேர்க்கவும்):';
+    if (ansBox) ansBox.placeholder = isEm ? 'Type your answer or optional note here (optional if photo attached)...' : 'நீங்கள் படித்த விடையை இங்கு எழுதவும் (படம் சேர்த்தால் இது விருப்பமானது)...';
+    if (micBtn) micBtn.innerHTML = `<span>🎙️</span> <span>${isEm ? 'Voice Input' : 'குரல் வழி பதிவு'}</span>`;
+    if (subBtn && !subBtn.disabled) subBtn.innerHTML = `<span>🔍</span> <span>${isEm ? 'Evaluate Answer' : 'விடைத்தாளைத் திருத்து (Evaluate Answer)'}</span>`;
+  }
+
+  function compressEvalImageFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        reject(new Error('Not an image file'));
+        return;
+      }
+      const objUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxDim = 1400;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, w);
+          canvas.height = Math.max(1, h);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const base64 = dataUrl.split(',')[1] || '';
+          resolve({ dataUrl, base64, mimeType: 'image/jpeg', name: file.name || 'answer.jpg' });
+        } catch (err) {
+          reject(err);
+        } finally {
+          URL.revokeObjectURL(objUrl);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        reject(new Error('Could not load image'));
+      };
+      img.src = objUrl;
+    });
+  }
+
+  function renderEvalPhotoPreview() {
+    const wrap = document.getElementById('evalPhotoPreviewWrap');
+    const grid = document.getElementById('evalPhotoPreviewGrid');
+    if (!wrap || !grid) return;
+    if (!evalAttachedPhotos.length) {
+      wrap.style.display = 'none';
+      grid.innerHTML = '';
+      return;
+    }
+    const isEm = isEvalEnglishMode();
+    wrap.style.display = 'block';
+    const thumbs = evalAttachedPhotos.map((p, idx) => `
+      <div style="position:relative; width:74px; height:90px; border-radius:8px; overflow:hidden; border:1.5px solid #38bdf8; background:#0f172a; flex-shrink:0;">
+        <img src="${p.dataUrl}" alt="Page ${idx + 1}" style="width:100%; height:100%; object-fit:cover; display:block;">
+        <span style="position:absolute; bottom:2px; left:2px; background:rgba(15,23,42,0.85); color:#fde047; font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px;">${isEm ? 'Pg' : 'பக்'} ${idx + 1}</span>
+        <button type="button" onclick="removeEvalPhoto(${idx})" title="${isEm ? 'Remove photo' : 'படத்தை நீக்கு'}" style="position:absolute; top:2px; right:2px; width:20px; height:20px; border-radius:50%; border:none; background:rgba(220,38,38,0.92); color:#fff; font-size:12px; font-weight:900; line-height:1; cursor:pointer; padding:0;">&times;</button>
+      </div>
+    `).join('');
+    grid.innerHTML = `${thumbs}
+      <button type="button" onclick="clearEvalPhotos()" style="background:rgba(239,68,68,0.16); border:1px solid rgba(239,68,68,0.45); color:#fca5a5; font-size:11px; font-weight:800; padding:6px 10px; border-radius:8px; cursor:pointer; align-self:center;">
+        🗑️ ${isEm ? 'Clear Photos' : 'படங்களை அழி'}
+      </button>`;
+  }
+
+  window.handleEvalPhotoFiles = async function(fileList) {
+    if (!fileList || !fileList.length) return;
+    const isEm = isEvalEnglishMode();
+    const files = Array.from(fileList);
+    for (const f of files) {
+      if (evalAttachedPhotos.length >= MAX_EVAL_PHOTOS) {
+        alert(isEm ? `Maximum ${MAX_EVAL_PHOTOS} photos allowed per evaluation.` : `அதிகபட்சம் ${MAX_EVAL_PHOTOS} படங்கள் மட்டுமே சேர்க்க முடியும்.`);
+        break;
+      }
+      try {
+        const compressed = await compressEvalImageFile(f);
+        evalAttachedPhotos.push(compressed);
+      } catch (err) {
+        alert(isEm ? 'Could not read that image. Please try another photo.' : 'இந்தப் படத்தைப் படிக்க முடியவில்லை. வேறு தெளிவான படத்தைத் தேர்ந்தெடுக்கவும்.');
+      }
+    }
+    renderEvalPhotoPreview();
+  };
+
+  window.removeEvalPhoto = function(idx) {
+    evalAttachedPhotos.splice(idx, 1);
+    renderEvalPhotoPreview();
+  };
+
+  window.clearEvalPhotos = function() {
+    evalAttachedPhotos = [];
+    const camIn = document.getElementById('evalCameraInput');
+    const galIn = document.getElementById('evalGalleryInput');
+    if (camIn) camIn.value = '';
+    if (galIn) galIn.value = '';
+    renderEvalPhotoPreview();
+  };
+
+  document.addEventListener('paste', (e) => {
+    const modal = document.getElementById('aiEvaluatorModal');
+    if (!modal || modal.style.display === 'none') return;
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    const imgFiles = [];
+    for (const item of items) {
+      if (item.type && item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) imgFiles.push(file);
+      }
+    }
+    if (imgFiles.length > 0) {
+      e.preventDefault();
+      window.handleEvalPhotoFiles(imgFiles);
+    }
+  });
+
   function openAnswerEvaluationModal(qId) {
     let qItem = findQuestionById(qId);
     if (!qItem) {
@@ -21912,6 +22058,8 @@ Important:
 
     const ansBox = document.getElementById('evalStudentAnswer');
     if (ansBox) ansBox.value = '';
+    clearEvalPhotos();
+    updateEvalPhotoAndInputLabels(isEm);
 
     const resArea = document.getElementById('evalResultArea');
     if (resArea) resArea.style.display = 'none';
@@ -22012,8 +22160,9 @@ Important:
     const ansBox = document.getElementById('evalStudentAnswer');
     const studentAns = (ansBox ? ansBox.value : '').trim();
 
-    if (!studentAns) {
-      alert('தயவுசெய்து உங்கள் விடையை எழுதவும் அல்லது மைக்கில் பேசவும்.');
+    const hasPhotos = Array.isArray(evalAttachedPhotos) && evalAttachedPhotos.length > 0;
+    if (!studentAns && !hasPhotos) {
+      alert(isEvalEnglishMode() ? 'Please type/speak your answer OR attach a photo of your answer sheet.' : 'தயவுசெய்து உங்கள் விடையை எழுதவும், பேசவும் அல்லது விடைத்தாள் படம் சேர்க்கவும்.');
       return;
     }
 
@@ -22023,7 +22172,7 @@ Important:
 
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳ விடைத்தாள் திருத்தப்படுகிறது...</span>';
+      btn.innerHTML = hasPhotos ? `<span>⏳ ${isEvalEnglishMode() ? 'Reading photo & evaluating...' : 'படத்தை வாசித்து திருத்தப்படுகிறது...'}</span>` : `<span>⏳ ${isEvalEnglishMode() ? 'Evaluating answer...' : 'விடைத்தாள் திருத்தப்படுகிறது...'}</span>`;
     }
 
     const isEm = (typeof currentSubject !== 'undefined' && currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english')) ||
@@ -22039,16 +22188,22 @@ Important:
       prompt = `வினா (${currentEvalQuestion.mark || 'மதிப்பெண்'}): ${cleanQ}\nஅதிகாரப்பூர்வ பாடப்புத்தக விடைக்குறிப்பு: ${cleanAns}\nமாணவர் எழுதிய விடை: ${studentAns}\n\nமாணவரின் விடையை அதிகாரப்பூர்வ விடையுடன் ஒப்பிட்டு 10-ஆம் வகுப்பு பொதுத்தேர்வு முறையில் எளிய தமிழில் மதிப்பீடு செய்க.`;
     }
 
+    if (hasPhotos) {
+      prompt += isEm
+        ? `\n\n[ATTACHED PHOTO(S)]: ${evalAttachedPhotos.length} photo(s) of the student's handwritten/drawn answer sheet are attached. Read all steps, equations, units, and diagram labels from the image(s) carefully and evaluate them.`
+        : `\n\n[இணைக்கப்பட்ட படங்கள்]: மாணவரின் விடைத்தாள் / கணிதப் படிகள் / வரைபடத்தின் ${evalAttachedPhotos.length} புகைப்படம் இணைக்கப்பட்டுள்ளது. படத்திலுள்ள எழுத்து, சூத்திரங்கள், படிகள் மற்றும் அலகுகளைத் துல்லியமாக வாசித்து மதிப்பீடு செய்யவும்.`;
+    }
+
     // Asynchronously log student answer evaluation to teacher's Google Sheet
     logAIQuestionToSheet({
       subject: (typeof currentSubject !== 'undefined' && currentSubject ? (currentSubject.name || currentSubject.id) : (isEm ? 'English Medium' : '10-ஆம் வகுப்பு')),
-      mode: isEm ? 'Answer Evaluation' : 'விடைத்தாள் மதிப்பீடு (Evaluation)',
+      mode: hasPhotos ? (isEm ? 'Photo Answer Evaluation' : 'புகைப்பட விடைத்தாள் மதிப்பீடு') : (isEm ? 'Answer Evaluation' : 'விடைத்தாள் மதிப்பீடு (Evaluation)'),
       question: cleanQ,
       context: (isEm ? 'Student Answer: ' : 'மாணவர் விடை: ') + cleanHtmlEntities(studentAns).slice(0, 300)
     });
 
     try {
-      const evaluation = await callGeminiAPI(prompt, AI_EVALUATOR_SYSTEM);
+      const evaluation = await callGeminiAPI(prompt, AI_EVALUATOR_SYSTEM, evalAttachedPhotos);
 
 
       if (resArea && resContent) {
@@ -22056,7 +22211,7 @@ Important:
 
         resContent.innerHTML = `
           <div class="eval-score-card">
-            <div style="font-size:12px; font-weight:800; color:#38bdf8; text-transform:uppercase;">${isEm ? 'Evaluation Report' : 'விடைத்தாள் மதிப்பீட்டு அறிக்கை'}</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;"><div style="font-size:12px; font-weight:800; color:#38bdf8; text-transform:uppercase;">${isEm ? 'Evaluation Report' : 'விடைத்தாள் மதிப்பீட்டு அறிக்கை'}</div>${hasPhotos ? `<span style="background:rgba(56,189,248,0.18); border:1px solid rgba(56,189,248,0.45); color:#38bdf8; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px;">📷 ${evalAttachedPhotos.length} ${isEm ? 'Photo(s) Checked' : 'படம் திருத்தப்பட்டது'}</span>` : ''}</div>
             <div class="ai-msg-content" style="margin-top:8px;">${formatted}</div>
             <div style="display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.08);">
               <button type="button" onclick="copyAIText(this)" style="background:none; border:none; color:#38bdf8; font-size:11.5px; font-weight:700; cursor:pointer;" title="அறிக்கையை நகலெடு">📋 நகலெடு</button>
@@ -22072,6 +22227,7 @@ Important:
     } finally {
       if (btn) {
         btn.disabled = false;
+        setTimeout(() => updateEvalPhotoAndInputLabels(isEm), 0);
         btn.innerHTML = '<span>🔍 விடைத்தாளைத் திருத்து (Evaluate Answer)</span>';
       }
     }
@@ -22339,14 +22495,36 @@ Important:
 
       <!-- 2. WRITTEN THEORY TEXT EVALUATION SECTION -->
       <div id="evalTextAnswerSection">
+        <!-- Camera / Photo Answer Sheet Upload Box -->
+        <div id="evalPhotoBox" style="background:#111827; border:1.5px dashed #38bdf8; border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div id="evalPhotoTitle" style="font-size:12.5px; font-weight:800; color:#38bdf8;">📷 நோட்டுப் புத்தக / விடைத்தாள் படம் (Camera / Photo)</div>
+              <div id="evalPhotoHint" style="font-size:11px; color:#94a3b8; margin-top:2px;">கணிதப் படிகள், அறிவியல் படங்கள் அல்லது எழுதிய விடையைப் படம் பிடித்து அனுப்பலாம் (அதிகபட்சம் 3 படங்கள்)</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <input type="file" id="evalCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleEvalPhotoFiles(this.files); this.value='';">
+              <input type="file" id="evalGalleryInput" accept="image/*" multiple style="display:none;" onchange="handleEvalPhotoFiles(this.files); this.value='';">
+              <button type="button" id="evalCameraBtn" onclick="document.getElementById('evalCameraInput').click()" style="background:linear-gradient(135deg, #0284c7, #0369a1); border:none; color:#ffffff; font-size:12px; font-weight:800; padding:6px 12px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+                <span>📷</span> <span>கேமரா (Camera)</span>
+              </button>
+              <button type="button" id="evalGalleryBtn" onclick="document.getElementById('evalGalleryInput').click()" style="background:#1e293b; border:1px solid #475569; color:#e2e8f0; font-size:12px; font-weight:800; padding:6px 12px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+                <span>🖼️</span> <span>படம் சேர் (Upload)</span>
+              </button>
+            </div>
+          </div>
+          <div id="evalPhotoPreviewWrap" style="display:none; margin-top:10px; padding-top:8px; border-top:1px solid #1e293b;">
+            <div id="evalPhotoPreviewGrid" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"></div>
+          </div>
+        </div>
         <div style="margin-bottom:12px;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-            <label style="font-size:12.5px; font-weight:800; color:#94a3b8;">உங்கள் விடை (தட்டச்சு செய்யவும் அல்லது பேசவும்):</label>
+            <label id="evalInputLabel" for="evalStudentAnswer" style="font-size:12.5px; font-weight:800; color:#94a3b8;">உங்கள் விடை (தட்டச்சு செய்யவும், பேசவும் அல்லது மேலே படம் சேர்க்கவும்):</label>
             <button type="button" id="evalMicBtn" onclick="toggleEvalMicInput()" style="background:#1e293b; border:1px solid #374151; color:#38bdf8; font-size:12px; padding:3px 10px; border-radius:12px; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
               <span>🎙️</span> <span>குரல் வழி பதிவு</span>
             </button>
           </div>
-          <textarea id="evalStudentAnswer" rows="5" style="width:100%; box-sizing:border-box; background:#111827; border:1px solid #374151; border-radius:12px; padding:12px; color:#f8fafc; font-size:13.5px; line-height:1.6; outline:none; resize:vertical;" placeholder="நீங்கள் படித்த விடையை இங்கு எழுதவும்..."></textarea>
+          <textarea id="evalStudentAnswer" rows="4" style="width:100%; box-sizing:border-box; background:#111827; border:1px solid #374151; border-radius:12px; padding:12px; color:#f8fafc; font-size:13.5px; line-height:1.6; outline:none; resize:vertical;" placeholder="நீங்கள் படித்த விடையை இங்கு எழுதவும் (அல்லது படம் எடுத்தால் இது விருப்பமானது)..."></textarea>
         </div>
 
         <button type="button" id="evalSubmitBtn" onclick="submitAnswerForAIEvaluation()" style="width:100%; padding:12px; background:linear-gradient(135deg, #10b981, #059669); color:#fff; border:none; border-radius:10px; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(16,185,129,0.3); display:flex; align-items:center; justify-content:center; gap:8px;">

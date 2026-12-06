@@ -289,6 +289,25 @@
     </svg>
   `;
 
+  const SVG_TRIG_RIGHT_TRIANGLE = `
+    <svg width="340" height="160" viewBox="0 0 340 160" style="max-width:100%; height:auto; border-radius:8px;">
+      <rect x="4" y="4" width="332" height="152" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <polygon points="75,30 75,124 245,124" fill="rgba(37,99,235,0.10)" stroke="#1d4ed8" stroke-width="2.4"/>
+      <polyline points="75,112 87,112 87,124" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+      <path d="M 216,124 A 28,28 0 0,1 221,109" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <text x="198" y="118" font-size="12" font-weight="800" fill="#dc2626">θ</text>
+      <text x="64" y="28" font-size="11" font-weight="800" fill="#1e40af">A</text>
+      <text x="62" y="136" font-size="11" font-weight="800" fill="#1e40af">B (90°)</text>
+      <text x="250" y="136" font-size="11" font-weight="800" fill="#1e40af">C</text>
+      <text x="12" y="76" font-size="10.5" font-weight="800" fill="#15803d">Opposite (P)</text>
+      <text x="155" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">Adjacent / Base (B)</text>
+      <text x="180" y="68" font-size="10.5" font-weight="800" fill="#b45309">Hypotenuse (H)</text>
+      <text x="275" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">sin = P/H</text>
+      <text x="275" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">cos = B/H</text>
+      <text x="275" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">tan = P/B</text>
+    </svg>
+  `;
+
   const SVG_TRIG_ELEV_DEP_FORMULA = `
     <svg width="340" height="155" viewBox="0 0 340 155" style="max-width:100%; height:auto; border-radius:8px;">
       <rect x="4" y="4" width="332" height="147" rx="8" fill="#f0f9ff" stroke="#38bdf8"/>
@@ -541,29 +560,104 @@
     ],
     6: [
       {
-        title: "3 Fundamental Trigonometric Identities",
-        rule: "1) sin²θ + cos²θ = 1 | 2) 1 + tan²θ = sec²θ | 3) 1 + cot²θ = cosec²θ",
-        usedIn: "Ex 6.1 (1M, 2M, 5M): 'Prove that' identity questions.",
-        ifLikeThis: "If powers like sin³θ, cos³θ or 1 − 2sin²θ → factor out common sin/cos and convert sin²θ = 1 − cos²θ. If √[(1+cosθ)/(1−cosθ)] → multiply by conjugate (1+cosθ).",
-        howToUse: "Start from complicated side (usually LHS), convert everything to sin θ and cos θ if stuck, apply a² − b² = (a−b)(a+b) or conjugate, simplify to RHS.",
-        memoryTip: "S+C=1, 1+T=S (sec), 1+Cot=Cosec. Stuck? Turn everything into sin & cos!"
+        title: "1. Six Important Trigonometric Ratios",
+        rule: `sin θ = Opposite / Hypotenuse (P/H) &nbsp;|&nbsp; cos θ = Adjacent / Hypotenuse (B/H) &nbsp;|&nbsp; tan θ = Opposite / Adjacent (P/B)<br>cosec θ = Hypotenuse / Opposite (H/P) &nbsp;|&nbsp; sec θ = Hypotenuse / Adjacent (H/B) &nbsp;|&nbsp; cot θ = Adjacent / Opposite (B/P)`,
+        usedIn: "Ex 6.1–6.4 (1M, 2M, 5M): Finding ratios from right-triangle sides & Heights/Distances.",
+        ifLikeThis: "If two sides of a right triangle are given and you must find sin θ, cos θ, tan θ, cosec θ, sec θ, or cot θ.",
+        howToUse: "Mark angle θ first! The side facing θ is Opposite (P), the side touching θ is Adjacent/Base (B), and the longest side opposite 90° is Hypotenuse (H).",
+        visualSvg: SVG_TRIG_RIGHT_TRIANGLE,
+        memoryTip: "SOH-CAH-TOA & P/H, B/H, P/B: sin = P/H ('Some People Have'), cos = B/H ('Curly Brown Hair'), tan = P/B ('Turn Permanently Black'). Flip each upside down to get cosec = H/P, sec = H/B, cot = B/P!"
       },
       {
-        title: "Standard Angles Table (0°, 30°, 45°, 60°, 90°)",
-        rule: "sin: 0, 1/2, 1/√2, √3/2, 1 | cos: reverse | tan: 0, 1/√3, 1, √3, ∞",
-        usedIn: "Ex 6.2–6.4 (2M, 5M): All Heights & Distances word problems.",
+        title: "2. Reciprocal & Quotient Formulae",
+        rule: `sin θ = 1 / cosec θ &nbsp;↔&nbsp; cosec θ = 1 / sin θ<br>cos θ = 1 / sec θ &nbsp;↔&nbsp; sec θ = 1 / cos θ<br>tan θ = 1 / cot θ &nbsp;↔&nbsp; cot θ = 1 / tan θ<br><b>Quotient:</b> tan θ = sin θ / cos θ &nbsp;|&nbsp; cot θ = cos θ / sin θ`,
+        usedIn: "Ex 6.1 (1M, 2M, 5M): Finding an unknown partner ratio & converting proofs into sin θ and cos θ.",
+        ifLikeThis: "If one ratio is given (e.g. sin θ = 3/5) and its reciprocal (cosec θ) is asked, OR when simplifying sec, cosec, tan, cot.",
+        howToUse: "Simply flip the fraction! Example: sin θ = 3/5 ⇒ cosec θ = 5/3. Multiplying any ratio by its reciprocal always equals 1 (sin θ · cosec θ = 1).",
+        memoryTip: "S ↔ C Pairing Rule! 'S' NEVER pairs with 'S' — sin pairs with cosec, cos pairs with sec! And tan ↔ cot share the letter 't'!"
+      },
+      {
+        title: "3. Three Important Identities & Trigger Table (PUBLIC EXAM)",
+        rule: `<b>1)</b> sin²θ + cos²θ = 1 &nbsp;|&nbsp; <b>2)</b> 1 + tan²θ = sec²θ &nbsp;|&nbsp; <b>3)</b> 1 + cot²θ = cosec²θ
+          <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:11.5px; font-family:inherit;">
+            <tr style="background:rgba(37,99,235,0.14);"><th style="border:1px solid rgba(148,163,184,0.45); padding:4px 6px; text-align:left;">Question Contains</th><th style="border:1px solid rgba(148,163,184,0.45); padding:4px 6px; text-align:left;">Apply Formula / Result</th></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">sin²θ + cos²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Formula 1 (= 1)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">1 + tan²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Formula 2 (= sec²θ)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">1 + cot²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Formula 3 (= cosec²θ)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">sec²θ − tan²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Formula 2 (= 1)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">cosec²θ − cot²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Formula 3 (= 1)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">1 − sin²θ &nbsp;/&nbsp; 1 − cos²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">cos²θ &nbsp;/&nbsp; sin²θ</td></tr>
+          </table>`,
+        usedIn: "Ex 6.1 (1M, 2M, 5M): 'Simplify' & 'Prove that' identity questions.",
+        ifLikeThis: "If powers like sin³θ, cos³θ or 1 − 2sin²θ appear → factor out common sin/cos and convert sin²θ = 1 − cos²θ. If √[(1+cosθ)/(1−cosθ)] → multiply by conjugate (1+cosθ).",
+        howToUse: "Start from the complicated side (usually LHS). Spot any trigger from the table above (e.g. sec²θ − tan²θ = 1). If stuck, convert everything to sin θ and cos θ!",
+        memoryTip: "S+C=1, 1+T=S (sec), 1+Cot=Cosec! Notice the 'co-' twins stay together (1+cot² = cosec²). Stuck on a proof? Turn everything into sin & cos!"
+      },
+      {
+        title: "4. Complementary Angle Formulae (90° − θ)",
+        rule: `sin(90° − θ) = cos θ &nbsp;|&nbsp; cos(90° − θ) = sin θ<br>tan(90° − θ) = cot θ &nbsp;|&nbsp; cot(90° − θ) = tan θ<br>sec(90° − θ) = cosec θ &nbsp;|&nbsp; cosec(90° − θ) = sec θ`,
+        usedIn: "1M & 2M Public Exam: Evaluating pairs whose angles add up to 90° (e.g. sin 35° / cos 55°).",
+        ifLikeThis: "Whenever (90° − θ) appears OR two angles in the question add up to 90° (like 25° + 65° = 90°, 30° + 60° = 90°).",
+        howToUse: "Remember: Complementary angles add up to 90°. Change ONLY ONE of the two angles using (90° − θ) so both terms match and cancel out!",
+        memoryTip: "Add or Drop 'co-' Rule! At (90° − θ), sin ↔ cos, tan ↔ cot, sec ↔ cosec — each ratio simply swaps with its 'co-' partner!"
+      },
+      {
+        title: "5. Standard Angle Table (0°, 30°, 45°, 60°, 90°)",
+        rule: `<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:11.5px; text-align:center; font-family:inherit;">
+            <tr style="background:rgba(37,99,235,0.14);"><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">θ</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">0°</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">30°</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">45°</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">60°</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">90°</th></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">sin θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">0</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/√2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√3/2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">cos θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√3/2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/√2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">0</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">tan θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">0</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">Not def.</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">cosec θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">Not def.</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">2/√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">sec θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">2/√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">Not def.</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">cot θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">Not def.</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">0</td></tr>
+          </table></div>`,
+        usedIn: "Ex 6.1–6.4 (1M, 2M, 5M): Numerical expressions (e.g. tan 60° + cos 60°) & ALL Heights & Distances word problems.",
         ifLikeThis: "Every 30°, 45°, 60° word problem uses tan θ (90% of the time): tan 30° = 1/√3, tan 45° = 1, tan 60° = √3.",
-        howToUse: "Draw right triangle, label θ, identify Opposite & Adjacent sides, substitute tan θ value, cross-multiply.",
-        memoryTip: "Write 0, 1, 2, 3, 4 → Divide by 4 → Take √! That gives sin(0°..90°). Reverse for cos, divide sin/cos for tan!"
+        howToUse: "Solved Example: Find tan 60° + cos 60° → from table: √3 + 1/2. For word problems: draw right triangle, identify Opposite & Adjacent, substitute tan θ, cross-multiply.",
+        memoryTip: "Write √0/2, √1/2, √2/2, √3/2, √4/2 → that gives sin(0°..90°)! Reverse for cos, divide sin/cos for tan, and flip fractions upside down for cosec, sec, cot!"
       },
       {
-        title: "Angle of Elevation vs Angle of Depression",
+        title: "6. Angle of Elevation vs Angle of Depression",
         rule: "Angle of Depression (looking down from top) = Angle of Elevation (alternate interior angle) | tan θ = Height / Distance",
         usedIn: "Ex 6.2, 6.3, 6.4 (2M, 5M): Rock/tower/lighthouse/ship/car problems.",
         ifLikeThis: "If looking UP → Elevation at ground. If looking DOWN from top of rock/tower → draw horizontal dashed line at top, mark Depression θ, and transfer θ to bottom corner by Alternate Interior Angles!",
         howToUse: "Draw vertical height AB, horizontal ground BC, line of sight AC. Set tan θ = AB / BC (or use sin/cos only if slant rope/ladder hypotenuse is given).",
         visualSvg: SVG_TRIG_ELEV_DEP_FORMULA,
         memoryTip: "Horizontal + Vertical = Use TAN! Slant rope/ladder (Hypotenuse) = Use SIN or COS!"
+      },
+      {
+        title: "7. Pythagoras Theorem (Missing Right-Triangle Side)",
+        rule: `H² = P² + B² &nbsp;⇒&nbsp; H = √(P² + B²), &nbsp; P = √(H² − B²), &nbsp; B = √(H² − P²)`,
+        usedIn: "Ex 6.1 (1M, 2M): Finding the 3rd missing side of a right-angled triangle before writing trig ratios.",
+        ifLikeThis: "When two sides of a right triangle are given (e.g. P = 3 cm, B = 4 cm) and the third side is required.",
+        howToUse: "Example: P = 3 cm, B = 4 cm ⇒ H² = 3² + 4² = 9 + 16 = 25 ⇒ H = √25 = 5 cm.",
+        memoryTip: "Hypotenuse (H) is ALWAYS the longest side opposite 90°. Memorise exam triples: (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25) for instant checks!"
+      },
+      {
+        title: "8. Which Formula Should I Apply? + Solved Exam Examples",
+        rule: `<table style="width:100%; border-collapse:collapse; font-size:11.5px; font-family:inherit;">
+            <tr style="background:rgba(37,99,235,0.14);"><th style="border:1px solid rgba(148,163,184,0.45); padding:3px 6px; text-align:left;">Type of Question</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px 6px; text-align:left;">Formula to Apply</th></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Find sin θ / cos θ / tan θ (sides given)</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Opp/Hyp, Adj/Hyp, Opp/Adj</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Find an unknown partner ratio</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Reciprocal formula (1/sin θ etc.)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Simplify an expression (² terms)</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Three identities</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Find sin 30°, cos 60°, tan 60° etc.</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Standard angle table</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Find sin(90° − θ) or sum = 90°</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Complementary angle formula</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Prove an identity</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Convert everything into sin and cos</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Find missing side of right triangle</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">Pythagoras theorem (H² = P² + B²)</td></tr>
+          </table>`,
+        usedIn: "ALL Public Exam 1M, 2M & 5M Trigonometry Questions.",
+        ifLikeThis: "Ex 1: If sin θ = 3/5, find cos θ → use sin²θ + cos²θ = 1 ⇒ (3/5)² + cos²θ = 1 ⇒ cos²θ = 16/25 ⇒ cos θ = 4/5! | Ex 2: sec²θ − tan²θ = 1 | Ex 3: tan 60° + cos 60° = √3 + 1/2.",
+        howToUse: "Scan the question in 5 seconds: check if it gives (a) sides, (b) standard angles 30°/45°/60°, (c) 90°−θ, or (d) squared identities / 'Prove that'.",
+        memoryTip: "3-Question Detector: (1) Angles 0°..90°? → Table! (2) Sum = 90°? → Complementary! (3) Squares or 'Prove'? → Identities or Convert to sin & cos!"
+      },
+      {
+        title: "9. Final Formula Revision Sheet & 5-Qn Self-Test",
+        rule: `<b>Ratios:</b> sin = P/H, cos = B/H, tan = P/B | cosec = H/P, sec = H/B, cot = B/P<br><b>Identities:</b> sin²θ + cos²θ = 1 | sec²θ − tan²θ = 1 | cosec²θ − cot²θ = 1<br><b>Complementary:</b> sin(90° − θ) = cos θ | tan(90° − θ) = cot θ | sec(90° − θ) = cosec θ<br><b>Pythagoras:</b> H² = P² + B²`,
+        usedIn: "Last-minute 2-minute revision right before entering the Public Exam hall + 5-Question Student Self-Test!",
+        ifLikeThis: "Ready to test yourself? Tap the '🧪 Formula ID Quiz' button at the top of this box to answer all 5 Trigonometry Self-Test questions with instant answer checking!",
+        howToUse: "Write the selected formula FIRST in your answer sheet (it carries 1 full step mark!), substitute carefully, and box your final answer.",
+        memoryTip: "Exam 3-Step Rule: Spot Clue → Write Formula FIRST → Substitute & Sanity-Check (for acute θ, sin θ and cos θ are ALWAYS ≤ 1)!"
       }
     ],
     7: [
@@ -819,29 +913,104 @@
     ],
     6: [
       {
-        title: "3 அடிப்படை முக்கோணவியல் முற்றொருமைகள்",
-        rule: "1) sin²θ + cos²θ = 1 | 2) 1 + tan²θ = sec²θ | 3) 1 + cot²θ = cosec²θ",
-        usedIn: "பயிற்சி 6.1 (1M, 2M, 5M): 'நிரூபிக்க' கணக்குகள்.",
+        title: "1. ஆறு முக்கிய முக்கோணவியல் விகிதங்கள்",
+        rule: `sin θ = எதிர்பக்கம் / கர்ணம் (P/H) &nbsp;|&nbsp; cos θ = அடுத்துள்ள பக்கம் / கர்ணம் (B/H) &nbsp;|&nbsp; tan θ = எதிர்பக்கம் / அடுத்துள்ள பக்கம் (P/B)<br>cosec θ = கர்ணம் / எதிர்பக்கம் (H/P) &nbsp;|&nbsp; sec θ = கர்ணம் / அடுத்துள்ள பக்கம் (H/B) &nbsp;|&nbsp; cot θ = அடுத்துள்ள பக்கம் / எதிர்பக்கம் (B/P)`,
+        usedIn: "பயிற்சி 6.1–6.4 (1M, 2M, 5M): செங்கோண முக்கோணப் பக்கங்கள் & உயரங்கள்/தொலைவுகள்.",
+        ifLikeThis: "செங்கோண முக்கோணத்தின் இரு பக்கங்கள் கொடுத்து sin θ, cos θ, tan θ போன்ற விகிதங்கள் கேட்டால்.",
+        howToUse: "முதலில் கோணம் θ-ஐக் குறிக்கவும்! θ-க்கு நேர் எதிரே உள்ள பக்கம் P (எதிர்பக்கம்), θ-வை ஒட்டிய பக்கம் B (அடுத்துள்ள பக்கம்), 90°-க்கு எதிரே உள்ள நீளமான பக்கம் H (கர்ணம்).",
+        visualSvg: SVG_TRIG_RIGHT_TRIANGLE,
+        memoryTip: "SOH-CAH-TOA & P/H, B/H, P/B: sin = P/H, cos = B/H, tan = P/B. இவற்றைத் தலைகீழாகத் திருப்பினால் cosec = H/P, sec = H/B, cot = B/P கிடைக்கும்!"
+      },
+      {
+        title: "2. தலைகீழி & விகிதச் சூத்திரங்கள்",
+        rule: `sin θ = 1 / cosec θ &nbsp;↔&nbsp; cosec θ = 1 / sin θ<br>cos θ = 1 / sec θ &nbsp;↔&nbsp; sec θ = 1 / cos θ<br>tan θ = 1 / cot θ &nbsp;↔&nbsp; cot θ = 1 / tan θ<br><b>விகிதம்:</b> tan θ = sin θ / cos θ &nbsp;|&nbsp; cot θ = cos θ / sin θ`,
+        usedIn: "பயிற்சி 6.1 (1M, 2M, 5M): தெரியாத விகிதம் காணுதல் & sin, cos வடிவத்திற்கு மாற்றுதல்.",
+        ifLikeThis: "ஒரு விகிதம் (எ.கா. sin θ = 3/5) கொடுத்து அதன் தலைகீழி (cosec θ) கேட்டால் அல்லது sec/cosec/tan/cot சுருக்க வேண்டும் எனில்.",
+        howToUse: "பின்னத்தைத் தலைகீழாகத் திருப்பவும்! sin θ = 3/5 ⇒ cosec θ = 5/3. ஒரு விகிதத்தையும் அதன் தலைகீழியையும் பெருக்கினால் எப்போதும் 1 கிடைக்கும்.",
+        memoryTip: "S ↔ C ஜோடி விதி! 'S' எழுத்து 'S'-உடன் சேராது — sin ஜோடி cosec; cos ஜோடி sec! tan மற்றும் cot இரண்டும் 't' ஜோடிகள்!"
+      },
+      {
+        title: "3. 3 அடிப்படை முற்றொருமைகள் & அடையாள அட்டவணை (பொதுத்தேர்வு)",
+        rule: `<b>1)</b> sin²θ + cos²θ = 1 &nbsp;|&nbsp; <b>2)</b> 1 + tan²θ = sec²θ &nbsp;|&nbsp; <b>3)</b> 1 + cot²θ = cosec²θ
+          <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:11.5px; font-family:inherit;">
+            <tr style="background:rgba(37,99,235,0.14);"><th style="border:1px solid rgba(148,163,184,0.45); padding:4px 6px; text-align:left;">வினாவில் உள்ள உறுப்பு</th><th style="border:1px solid rgba(148,163,184,0.45); padding:4px 6px; text-align:left;">பயன்படுத்தும் சூத்திரம் / விடை</th></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">sin²θ + cos²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">சூத்திரம் 1 (= 1)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">1 + tan²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">சூத்திரம் 2 (= sec²θ)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">1 + cot²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">சூத்திரம் 3 (= cosec²θ)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">sec²θ − tan²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">சூத்திரம் 2 (= 1)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">cosec²θ − cot²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">சூத்திரம் 3 (= 1)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">1 − sin²θ &nbsp;/&nbsp; 1 − cos²θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">cos²θ &nbsp;/&nbsp; sin²θ</td></tr>
+          </table>`,
+        usedIn: "பயிற்சி 6.1 (1M, 2M, 5M): 'சுருக்குக' & 'நிரூபிக்க' கணக்குகள்.",
         ifLikeThis: "sin³θ, cos³θ வந்தால் பொதுக் காரணி எடுத்து sin²θ = 1 − cos²θ பிரதியிடவும். √[(1+cosθ)/(1−cosθ)] வந்தால் இணைக் காரணி (1+cosθ)-ஆல் பெருக்கவும்.",
-        howToUse: "சிக்கலான பக்கத்தை (LHS) எடுத்து, தேவைப்பட்டால் sin/cos-ஆக மாற்றி a² − b² அல்லது இணைக்காரணி மூலம் சுருக்கவும்.",
-        memoryTip: "S+C=1, 1+T=S (sec), 1+Cot=Cosec. வழி தெரியவில்லையா? எல்லாவற்றையும் sin, cos ஆக மாற்றவும்!"
+        howToUse: "சிக்கலான பக்கத்தை (LHS) எடுத்து, அட்டவணையில் உள்ள உறுப்பை அடையாளம் காணுங்கள். வழி தெரியாவிட்டால் எல்லாவற்றையும் sin θ, cos θ ஆக மாற்றவும்!",
+        memoryTip: "S+C=1, 1+T=S (sec), 1+Cot=Cosec! 'co-' இரட்டையர்கள் ஒன்றாக இருப்பார்கள் (1+cot² = cosec²). நிரூபணத்தில் தடுமாறினால் sin, cos ஆக மாற்றவும்!"
       },
       {
-        title: "திட்டக் கோண மதிப்புகள் (0° முதல் 90°)",
-        rule: "sin: 0, 1/2, 1/√2, √3/2, 1 | cos: தலைகீழ் வரிசை | tan: 0, 1/√3, 1, √3, ∞",
-        usedIn: "பயிற்சி 6.2–6.4 (2M, 5M): உயரங்களும் தொலைவுகளும் கணக்குகள்.",
+        title: "4. நிரப்புக் கோணச் சூத்திரங்கள் (90° − θ)",
+        rule: `sin(90° − θ) = cos θ &nbsp;|&nbsp; cos(90° − θ) = sin θ<br>tan(90° − θ) = cot θ &nbsp;|&nbsp; cot(90° − θ) = tan θ<br>sec(90° − θ) = cosec θ &nbsp;|&nbsp; cosec(90° − θ) = sec θ`,
+        usedIn: "1M & 2M பொதுத்தேர்வு: கூடுதல் 90° வரும் கோணக் கணக்குகள் (எ.கா. sin 35° / cos 55°).",
+        ifLikeThis: "வினாவில் (90° − θ) வந்தால் அல்லது இரு கோணங்களின் கூடுதல் 90° ஆக இருந்தால் (25° + 65° = 90°).",
+        howToUse: "நிரப்புக் கோணங்களின் கூடுதல் 90°. இரு கோணங்களில் ஒன்றை மட்டும் (90° − θ) என மாற்றினால் இரண்டும் சமமாகி நீங்கும்!",
+        memoryTip: "'co-' சேர் அல்லது நீக்கு! (90° − θ) வரும்போது sin ↔ cos, tan ↔ cot, sec ↔ cosec எனத் தன் 'co-' ஜோடியாக மாறும்!"
+      },
+      {
+        title: "5. திட்டக் கோண அட்டவணை (0°, 30°, 45°, 60°, 90°)",
+        rule: `<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:11.5px; text-align:center; font-family:inherit;">
+            <tr style="background:rgba(37,99,235,0.14);"><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">θ</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">0°</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">30°</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">45°</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">60°</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px;">90°</th></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">sin θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">0</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/√2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√3/2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">cos θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√3/2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/√2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">0</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">tan θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">0</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">∞ (இல்லை)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">cosec θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">∞</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">2/√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">sec θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">2/√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">2</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">∞</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px; font-weight:800;">cot θ</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">∞</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">1/√3</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px;">0</td></tr>
+          </table></div>`,
+        usedIn: "பயிற்சி 6.1–6.4 (1M, 2M, 5M): மதிப்புக் கணக்குகள் (tan 60° + cos 60°) & உயரங்களும் தொலைவுகளும்.",
         ifLikeThis: "30°, 45°, 60° கணக்குகளில் 90% tan θ பயன்படும்: tan 30° = 1/√3, tan 45° = 1, tan 60° = √3.",
-        howToUse: "செங்கோண முக்கோணம் வரைந்து எதிர்பக்கம்/அடுத்துள்ள பக்கம் அடிப்படையில் tan θ பிரதியிட்டுக் குறுக்குப் பெருக்கல் செய்யவும்.",
-        memoryTip: "0, 1, 2, 3, 4 எழுதி ÷ 4 செய்து √ எடுக்க sin கிடைக்கும்; திருப்பி எழுத cos; வகுக்க tan!"
+        howToUse: "எடுத்துக்காட்டு: tan 60° + cos 60° = √3 + 1/2. வார்த்தைக் கணக்குகளில் செங்கோண முக்கோணம் வரைந்து tan θ பிரதியிடவும்.",
+        memoryTip: "√0/2, √1/2, √2/2, √3/2, √4/2 = sin θ! திருப்பி எழுத cos θ; வகுக்க tan θ; தலைகீழாகத் திருப்ப cosec, sec, cot!"
       },
       {
-        title: "ஏற்றக்கோணம் vs இறக்கக்கோணம்",
+        title: "6. ஏற்றக்கோணம் vs இறக்கக்கோணம்",
         rule: "இறக்கக்கோணம் (மேலிருந்து கீழே) = ஏற்றக்கோணம் (ஒன்றுவிட்ட உள்கோணங்கள் சமம்) | tan θ = உயரம் / தொலைவு",
         usedIn: "பயிற்சி 6.2–6.4 (2M, 5M): பாறை, கோபுரம், கலங்கரை விளக்கம், கார்/கப்பல் கணக்குகள்.",
         ifLikeThis: "மேலே பார்த்தால் ஏற்றக்கோணம். பாறை/கோபுர உச்சியிலிருந்து கீழே பார்த்தால் → மேலே கிடைமட்டக் கோடு வரைந்து இறக்கக்கோணம் θ குறித்து, கீழ் முனைக்கு மாற்றவும்!",
         howToUse: "செங்குத்து உயரம் AB, தரைத் தொலைவு BC வரைந்து tan θ = AB / BC எனத் தீர்க்கவும் (சாய்வுக் கயிறு/ஏணி எனில் மட்டும் sin/cos).",
         visualSvg: SVG_TRIG_ELEV_DEP_FORMULA,
         memoryTip: "உயரம் + தரை = TAN! சாய்வு கயிறு/ஏணி (கர்ணம்) = SIN அல்லது COS!"
+      },
+      {
+        title: "7. பிதாகரஸ் தேற்றம் (விடுபட்ட பக்கம் காணுதல்)",
+        rule: `H² = P² + B² &nbsp;⇒&nbsp; H = √(P² + B²), &nbsp; P = √(H² − B²), &nbsp; B = √(H² − P²)`,
+        usedIn: "பயிற்சி 6.1 (1M, 2M): செங்கோண முக்கோணத்தின் இரு பக்கங்கள் கொடுக்கப்பட்டு 3-வது பக்கம் தேவைப்படும் போது.",
+        ifLikeThis: "P = 3 செ.மீ, B = 4 செ.மீ என இரு பக்கங்கள் கொடுத்து கர்ணம் H கேட்டால்.",
+        howToUse: "எடுத்துக்காட்டு: H² = 3² + 4² = 9 + 16 = 25 ⇒ H = √25 = 5 செ.மீ.",
+        memoryTip: "90°-க்கு எதிரே உள்ள கர்ணம் (H) எப்போதும் மிக நீளமான பக்கம்! (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25) மும்மைகளை நினைவில் வைத்தால் 1 நொடியில் விடை!"
+      },
+      {
+        title: "8. எந்தச் சூத்திரம் பயன்படுத்த வேண்டும்? + தேர்வு எடுத்துக்காட்டுகள்",
+        rule: `<table style="width:100%; border-collapse:collapse; font-size:11.5px; font-family:inherit;">
+            <tr style="background:rgba(37,99,235,0.14);"><th style="border:1px solid rgba(148,163,184,0.45); padding:3px 6px; text-align:left;">வினா வகை</th><th style="border:1px solid rgba(148,163,184,0.45); padding:3px 6px; text-align:left;">பயன்படுத்தும் சூத்திரம்</th></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">பக்கங்கள் கொடுத்து sin/cos/tan கேட்டால்</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">P/H, B/H, P/B விகிதங்கள்</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">மற்றொரு விகிதம் கேட்டால்</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">தலைகீழி சூத்திரம் (1/sin θ...)</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">கோவை சுருக்க (² உறுப்புகள்)</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">3 அடிப்படை முற்றொருமைகள்</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">sin 30°, cos 60° மதிப்பு கேட்டால்</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">திட்டக் கோண அட்டவணை</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">sin(90° − θ) அல்லது கூடுதல் 90°</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">நிரப்புக் கோணச் சூத்திரம்</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">முற்றொருமை நிரூபிக்க</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">sin மற்றும் cos-ஆக மாற்றுக</td></tr>
+            <tr><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">முக்கோணத்தின் 3-வது பக்கம் காண</td><td style="border:1px solid rgba(148,163,184,0.4); padding:3px 6px;">பிதாகரஸ் தேற்றம் (H² = P² + B²)</td></tr>
+          </table>`,
+        usedIn: "அனைத்து 1M, 2M & 5M பொதுத்தேர்வு முக்கோணவியல் வினாக்கள்.",
+        ifLikeThis: "எ.கா 1: sin θ = 3/5 எனில் cos θ = ? ⇒ sin²θ + cos²θ = 1 ⇒ cos²θ = 1 − 9/25 = 16/25 ⇒ cos θ = 4/5! | எ.கா 2: sec²θ − tan²θ = 1 | எ.கா 3: tan 60° + cos 60° = √3 + 1/2.",
+        howToUse: "வினாவை 5 நொடிகளில் பாருங்கள்: (அ) பக்கங்கள், (ஆ) 30°/45°/60°, (இ) 90°−θ, (ஈ) வர்க்க முற்றொருமை / நிரூபிக்க ஆகியவற்றில் எது என அடையாளம் காணுங்கள்.",
+        memoryTip: "3-படி சோதனை: (1) 0°..90° கோணமா? → அட்டவணை! (2) கூடுதல் 90°? → நிரப்புக் கோணம்! (3) ² அல்லது 'நிரூபிக்க'? → முற்றொருமை / sin, cos!"
+      },
+      {
+        title: "9. இறுதிச் சூத்திரத் திருப்புதல் தாள் & 5-வினா சுயசோதனை",
+        rule: `<b>விகிதங்கள்:</b> sin = P/H, cos = B/H, tan = P/B | cosec = H/P, sec = H/B, cot = B/P<br><b>முற்றொருமைகள்:</b> sin²θ + cos²θ = 1 | sec²θ − tan²θ = 1 | cosec²θ − cot²θ = 1<br><b>நிரப்புக் கோணம்:</b> sin(90° − θ) = cos θ | tan(90° − θ) = cot θ | sec(90° − θ) = cosec θ<br><b>பிதாகரஸ்:</b> H² = P² + B²`,
+        usedIn: "தேர்வுக்கு முன் 2 நிமிடத் திருப்புதல் + 5-வினா மாணவர் சுயசோதனை!",
+        ifLikeThis: "உங்கள் புரிதலைச் சோதிக்க மேலே உள்ள '🧪 சூத்திரம் தேடும் பயிற்சி' பொத்தானைத் தட்டி 5 முக்கோணவியல் சுயசோதனை வினாக்களுக்கும் விடையளியுங்கள்!",
+        howToUse: "தேர்வுத் தாளில் முதலில் சரியான சூத்திரத்தைத் தெளிவாக எழுதுங்கள் (1 மதிப்பெண் உறுதி!), பிறகு பிரதியிட்டு விடையைக் கட்டமிடுங்கள்.",
+        memoryTip: "தேர்வு 3-படி மந்திரம்: துப்பு வார்த்தையைக் காண் → முதலில் சூத்திரத்தை எழுது → சரிபார் (குறுங்கோணத்திற்கு sin, cos எப்போதும் ≤ 1)!"
       }
     ],
     7: [
@@ -1331,42 +1500,42 @@
       steps: [
         makeTeacherIntroStep({
           stepNum: 1,
-          badgeTa: "📌 படி 1: கனஅளவு மாறாக் கொள்கை & வீடியோ சூட்சுமம்",
-          badgeEn: "📌 Step 1: Conservation of Volume & Key Shortcut",
-          teacherTa: "மாணவர்களே, 16 செ.மீ ஆரமுள்ள பெரிய கோளத்தை உருக்கி 2 செ.மீ ஆரமுள்ள எத்தனை சிறிய கோளங்கள் செய்யலாம் எனக் காண வேண்டும். <b>வீடியோ குறிப்பு:</b> ஒருபோதும் π = 22/7 எனப் பெருக்காதீர்கள்! இருபுறமும் (4/3)π தானாகவே நீங்கிவிடும்!",
-          teacherEn: "Students, a large sphere of radius 16 cm is melted into small spheres of radius 2 cm. <b>Golden Shortcut:</b> NEVER multiply out π! Both (4/3) and π cancel out completely!",
-          formulaTa: "n × (4/3)πr³ = (4/3)πR³  ➔  n = (R / r)³",
-          formulaEn: "n × (4/3)πr³ = (4/3)πR³  ➔  n = (R / r)³",
-          whyTa: "உருக்கி வார்க்கும்போது பொருளின் மொத்த கனஅளவு மாறாது (Conservation of Volume).",
-          whyEn: "When metal is melted and recast without wastage, total volume stays conserved!",
+          badgeTa: "📌 படி 1: வினா, அளவுகள் & ஏன் கனஅளவு சமம்? (குரல் விளக்கம்)",
+          badgeEn: "📌 Step 1: Given Data & Why Volume Is Equal (Voice Explanation)",
+          teacherTa: "மாணவர்களே, <b>R = 16 செ.மீ</b> ஆரமுள்ள பெரிய கோளத்தை உருக்கி <b>r = 2 செ.மீ</b> ஆரமுள்ள எத்தனை சிறிய கோளங்கள் (<b>n</b>) செய்யலாம் எனக் காண வேண்டும்.<br><br><b>ஏன் இருபுறமும் கனஅளவு சமம்?</b><br>ஒரு பெரிய உலோகக் கோளத்தை உருக்கிச் சிறிய கோளங்களாக மாற்றும்போது, <b>வடிவமும் அளவும் மாறும்; எண்ணிக்கை அதிகரிக்கும். ஆனால் உள்ளே உள்ள மொத்த உலோகத்தின் அளவு மாறாது</b>—எதுவும் சேர்க்கப்படவுமில்லை, வீணாகவுமில்லை! எனவே <b>n சிறிய கோளங்களின் கனஅளவு = பெரிய கோளத்தின் கனஅளவு</b>.",
+          teacherEn: "Students, given a big sphere of radius <b>R = 16 cm</b>, we have to find how many small spheres (<b>n</b>) of radius <b>r = 2 cm</b> can be made.<br><br><b>Why is the volume equal?</b><br>When one big sphere is melted and recast into smaller spheres, the <b>shape and size change</b> and the <b>number of pieces increases</b>, <b>but the total amount of metal (material) inside stays exactly the same</b>—nothing is added or wasted! Therefore, <b>n × Volume of 1 small sphere = Volume of big sphere</b>.",
+          formulaTa: "கோளத்தின் கனஅளவு = (4/3)πr³  |  n × (4/3) × (22/7) × r³ = (4/3) × (22/7) × R³",
+          formulaEn: "Volume of sphere = (4/3)πr³  |  n × (4/3) × (22/7) × r³ = (4/3) × (22/7) × R³",
+          whyTa: "வடிவம் மாறினாலும் மொத்தப் பொருளின் அளவு (கனஅளவு) மாறாது — இதுவே கனஅளவு மாறாக் கொள்கை!",
+          whyEn: "Shape and size change, but total material (volume) stays conserved — that is why volumes are equal!",
           svgHtml: SVG_MENS_RECAST,
-          audioTa: "படி 1: பெரிய கோளத்தை உருக்கிச் சிறிய கோளங்களாக மாற்றும்போது மொத்தக் கனஅளவு மாறாது. இதில் 4 கீழ் 3 பை இருபுறமும் நீக்கப்படுவதால் n சமம் R கீழ் r முழு கனம் என எளிய சூத்திரம் கிடைக்கும்.",
-          audioEn: "Step 1: When melting and recasting a sphere, total volume stays equal. Four-thirds pi cancels on both sides, giving the clean formula n equals R over r whole cubed."
+          audioTa: "படி 1: பெரிய கோளத்தின் ஆரம் R சமம் 16 சென்டிமீட்டர்; சிறிய கோளத்தின் ஆரம் r சமம் 2 சென்டிமீட்டர்; சிறிய கோளங்களின் எண்ணிக்கை n என்க. ஏன் கனஅளவு சமம்? பெரிய கோளத்தை உருக்கிச் சிறிய கோளங்களாக மாற்றும்போது வடிவமும் அளவும் மாறும், எண்ணிக்கை கூடும்; ஆனால் உள்ளே உள்ள மொத்தப் பொருளின் அளவு மாறவே மாறாது! எனவே n சிறிய கோளங்களின் கனஅளவு சமம் பெரிய கோளத்தின் கனஅளவு.",
+          audioEn: "Step 1: Given a big sphere of radius R equals 16 cm, we have to find how many small spheres n of radius r equals 2 cm can be made. Now listen carefully: why is the volume equal here? When you melt a big ball of metal or clay and reshape it into small balls, the shape changes, the size becomes smaller, and the count increases—but the total amount of material inside stays completely unchanged. Nothing is added and nothing is wasted. That is why n times volume of one small sphere equals volume of the big sphere."
         }),
         makeCalcStep({
           stepNum: 2,
-          badgeTa: "➗ படி 2: முதலில் R / r வகுத்துப் பின் கனம் செய்தல்",
-          badgeEn: "➗ Step 2: Divide R / r First, Then Cube",
+          badgeTa: "✂️ படி 2: இருபுறமும் (4/3)×(22/7) நீக்கல் & 512 கணக்கீடு",
+          badgeEn: "✂️ Step 2: Strike (4/3)×(22/7) on Both Sides & Solve (n = 512)",
           boxClass: "bb-box-green",
-          teacherTa: "16³ கணக்கிட்டு 2³-ஆல் வகுப்பதை விட, முதலில் <b>16 ÷ 2 = 8</b> என வகுத்துவிட்டு 8³ கணக்கிட்டால் 10 நொடிகளில் விடை கிடைக்கும்!",
-          teacherEn: "Instead of computing 16³ first, divide <b>16 ÷ 2 = 8</b> first and then cube 8!",
-          bodyTa: `<div class="bb-line">R = 16 செ.மீ, r = 2 செ.மீ</div><div class="bb-line">n = (R / r)³ = (16 / 2)³ = 8³</div><div class="bb-line">= 8 × 8 × 8 = 64 × 8 = <b>512</b></div><div class="bb-pill-magenta" style="font-size:18px; margin-top:8px;">சிறிய கோளங்களின் எண்ணிக்கை = 512</div>`,
-          bodyEn: `<div class="bb-line">R = 16 cm, r = 2 cm</div><div class="bb-line">n = (R / r)³ = (16 / 2)³ = 8³</div><div class="bb-line">= 8 × 8 × 8 = 64 × 8 = <b>512</b></div><div class="bb-pill-magenta" style="font-size:18px; margin-top:8px;">Number of Small Spheres = 512</div>`,
-          audioTa: "படி 2: n சமம் 16 கீழ் 2 முழு கனம் சமம் 8 கனம் சமம் 512 சிறிய கோளங்கள்.",
-          audioEn: "Step 2: n equals 16 divided by 2 whole cubed equals 8 cubed equals 512 small spheres."
+          teacherTa: "சமன்பாட்டின் இருபுறமும் உள்ள <b>(4/3) × (22/7)</b> மதிப்புகளைப் பெருக்காமல் நேரடியாக அடித்து நீக்கி விடுங்கள்! பிறகு 16×16×16-ஐ 2×2×2 (= 8)-ஆல் வகுத்தால் <b>16 × 16 × 2 = 512</b> என நொடிகளில் விடை கிடைக்கும்!",
+          teacherEn: "Strike out the common factor <b>(4/3) × (22/7)</b> on BOTH sides without multiplying! Then divide (16 × 16 × 16) by (2 × 2 × 2 = 8): 16 ÷ 8 = 2, giving <b>16 × 16 × 2 = 512</b> (or check (16/2)³ = 8³ = 512)!",
+          bodyTa: `<div class="bb-line">சிறிய கோளங்களின் எண்ணிக்கை = n, &nbsp; r = 2 செ.மீ, &nbsp; R = 16 செ.மீ</div><div class="bb-line" style="margin-top:4px;">n × <del style="color:#f87171;">(4/3) × (22/7)</del> × r³ = <del style="color:#f87171;">(4/3) × (22/7)</del> × R³ &nbsp;<i>(இருபுறமும் நீக்க)</i></div><div class="bb-line">n × 2³ = 16³</div><div class="bb-line">n = (16 × 16 × 16) / (2 × 2 × 2) &nbsp;<i>(2×2×2 = 8; 16÷8 = 2)</i></div><div class="bb-line">n = 16 × 16 × 2 = <b>512</b> &nbsp;|&nbsp; <i>(குறுக்குச் சரிபார்ப்பு: 8³ = 8 × 8 × 8 = 512)</i></div><div class="bb-pill-magenta" style="font-size:18px; margin-top:8px;">விடை: 512 சிறிய கோளங்கள்</div>`,
+          bodyEn: `<div class="bb-line">Let no. of small spheres = n, &nbsp; r = 2 cm, &nbsp; R = 16 cm</div><div class="bb-line" style="margin-top:4px;">n × <del style="color:#f87171;">(4/3) × (22/7)</del> × r³ = <del style="color:#f87171;">(4/3) × (22/7)</del> × R³ &nbsp;<i>(Strike on both sides)</i></div><div class="bb-line">n × 2³ = 16³</div><div class="bb-line">n = (16 × 16 × 16) / (2 × 2 × 2) &nbsp;<i>(since 2×2×2 = 8, and 16 ÷ 8 = 2)</i></div><div class="bb-line">n = 16 × 16 × 2 = <b>512</b> &nbsp;|&nbsp; <i>(Quick check: (16/2)³ = 8³ = 512)</i></div><div class="bb-pill-magenta" style="font-size:18px; margin-top:8px;">Ans = 512 Small Spheres</div>`,
+          audioTa: "படி 2: n பெருக்கல் 4 கீழ் 3 பெருக்கல் 22 கீழ் 7 பெருக்கல் r கியூப் சமம் 4 கீழ் 3 பெருக்கல் 22 கீழ் 7 பெருக்கல் R கியூப். இருபுறமும் உள்ள 4 கீழ் 3 பெருக்கல் 22 கீழ் 7-ஐ அடித்து நீக்க, n பெருக்கல் 2 கியூப் சமம் 16 கியூப் கிடைக்கும். n சமம் 16 பெருக்கல் 16 பெருக்கல் 16 வகுத்தல் 2 பெருக்கல் 2 பெருக்கல் 2. கீழே 8-ஆல் ஒரு 16-ஐ வகுக்க 2 கிடைக்கும். எனவே n சமம் 16 பெருக்கல் 16 பெருக்கல் 2 சமம் 512 சிறிய கோளங்கள்.",
+          audioEn: "Step 2: Write n times four-thirds times 22 over 7 times r cubed equals four-thirds times 22 over 7 times R cubed. Strike out four-thirds times 22 over 7 on both sides! That leaves n times 2 cubed equals 16 cubed. So n equals 16 times 16 times 16 divided by 2 times 2 times 2. Since 2 times 2 times 2 is 8, and 16 divided by 8 is 2, we get n equals 16 times 16 times 2, which equals 512 small spheres."
         }),
         makeTipsStep({
           stepNum: 3,
-          tipsTa: ["π மதிப்பைப் பிரதியிட வேண்டாம்; நேரடியாக (4/3)π-ஐ நீக்குங்கள்.", "16³ காண நேரத்தை வீணாக்காமல் (16/2)³ = 8³ = 512 எனச் சுருக்குங்கள்.", "எண்ணிக்கை (Count) என்பதால் செ.மீ அல்லது செ.மீ³ என அலகு எழுதக் கூடாது!"],
-          tipsEn: ["Never substitute π = 22/7 here; cancel (4/3)π directly.", "Divide 16/2 = 8 first, then cube: 8³ = 512.", "Since 512 is a count of spheres, do NOT attach cm or cm³ units."],
-          audioTa: "படி 3: பை மதிப்பைப் பிரதியிடாமல் நீக்குங்கள், எண்ணிக்கைக்கு அலகு எழுத வேண்டாம்.",
-          audioEn: "Step 3: Cancel pi directly, divide before cubing, and do not attach units to a count."
+          tipsTa: ["வினாவில் R = 16 செ.மீ என அலகை (cm) மறக்காமல் எழுதுங்கள்.", "சமன்பாட்டில் இருபுறமும் (4/3) × (22/7)-ஐப் பெருக்காமல் நேரடியாக அடித்து நீக்குங்கள்.", "16 × 16 × 2 = 512 அல்லது (16/2)³ = 8³ = 512 என இரு வழியிலும் சரிபார்க்கலாம்.", "எண்ணிக்கை (Count) என்பதால் 512 செ.மீ³ என அலகு எழுதக் கூடாது — '512 சிறிய கோளங்கள்' என எழுதுக."],
+          tipsEn: ["Always write units for R = 16 cm and r = 2 cm in Given Data.", "Strike (4/3) × (22/7) on BOTH sides before calculating—never multiply 22/7 out!", "Verify easily: 16×16×2 = 512, or (16/2)³ = 8³ = 512.", "Since 512 is a count of spheres, do NOT attach cm or cm³ units—write '512 small spheres'."],
+          audioTa: "படி 3: R சமம் 16 சென்டிமீட்டர் என அலகு எழுதுங்கள், இருபுறமும் 4 கீழ் 3 பை நீக்குங்கள், எண்ணிக்கைக்கு அலகு எழுத வேண்டாம்.",
+          audioEn: "Step 3: Always include units in Given Data, strike four-thirds pi on both sides, and never attach cm cubed to the final count of 512 small spheres."
         }),
         makeQuizStep({
           stepNum: 4,
           quiz: [
-            { qTa: "உருக்கி வார்க்கும்போது எது மாறாமல் இருக்கும்?", qEn: "What remains constant when a solid is melted and recast?", optsTa: ["புறப்பரப்பளவு", "கனஅளவு (Volume)", "ஆரம்"], optsEn: ["Surface Area", "Volume", "Radius"], ans: 1, expTa: "கனஅளவு எப்போதும் மாறாது.", expEn: "Volume is conserved." },
-            { qTa: "R = 16 செ.மீ, r = 2 செ.மீ எனில் எத்தனை சிறிய கோளங்கள் கிடைக்கும்?", qEn: "For R = 16 cm and r = 2 cm, how many small spheres?", optsTa: ["64", "256", "512"], optsEn: ["64", "256", "512"], ans: 2, expTa: "(16/2)³ = 8³ = 512.", expEn: "(16/2)³ = 8³ = 512." }
+            { qTa: "உருக்கி வார்க்கும்போது எது மாறாமல் இருக்கும்?", qEn: "What remains constant when a solid is melted and recast?", optsTa: ["புறப்பரப்பளவு", "கனஅளவு (Volume)", "ஆரம்"], optsEn: ["Surface Area", "Volume", "Radius"], ans: 1, expTa: "வடிவமும் அளவும் மாறினாலும் மொத்தக் கனஅளவு மாறாது.", expEn: "Shape and size change, but total Volume stays equal." },
+            { qTa: "R = 16 செ.மீ, r = 2 செ.மீ எனில் எத்தனை சிறிய கோளங்கள் கிடைக்கும்?", qEn: "For R = 16 cm and r = 2 cm, how many small spheres?", optsTa: ["64", "256", "512"], optsEn: ["64", "256", "512"], ans: 2, expTa: "(16×16×16)/(2×2×2) = 16×16×2 = 512 (அல்லது 8³ = 512).", expEn: "(16×16×16)/(2×2×2) = 16×16×2 = 512 (or 8³ = 512)." }
           ]
         })
       ]

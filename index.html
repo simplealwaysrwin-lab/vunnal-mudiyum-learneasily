@@ -12656,9 +12656,9 @@ if (isEnglish) {
              .replace(/\bAruvippuram\b/gi, 'Aruvip-pooram');
 
   // Palayakkarar system, Palayams, Palayamkottai
-  text = text.replace(/\bPalayakkarars\b|\bPalayakarars\b/gi, 'Paalaiya-kkaarars')
-             .replace(/\bPalayakkarar\b|\bPalayakarar\b/gi, 'Paalaiya-kkaarar')
-             .replace(/\bPalayamkottai\b/gi, 'Paalayam-kottai')
+  text = text.replace(/\bPalayakkarars\b|\bPalayakarars\b/gi, 'Pah lah yuh kah rars')
+             .replace(/\bPalayakkarar\b|\bPalayakarar\b/gi, 'Pah lah yuh kah rar')
+             .replace(/\bPalayamkottai\b/gi, 'Paalayam kottai')
              .replace(/\bPalayams\b/gi, 'Paalayams')
              .replace(/\bPalayam\b/gi, 'Paalayam');
 
@@ -12686,16 +12686,49 @@ if (isEnglish) {
   text = text.replace(/\bVanchinadan\b|\bVanchinathan\b/gi, 'Vaan-chi-naathan')
              .replace(/\bManiyachi\b/gi, 'Mani-yaachi');
 
-  // Prominent Tamil Freedom Fighters & Movements
-  text = text.replace(/\bMarudu\s+Brothers\b/gi, 'Ma-rudhu Brothers')
-             .replace(/\bMarudu\s+Pandiyan\b/gi, 'Ma-rudhu Paandiyan')
+  // Prominent Tamil Freedom Fighters, Scholars, Literature & Places
+  text = text.replace(/\bMarudu\s+Brothers\b/gi, 'Ma rudhu Brothers')
+             .replace(/\bMarudu\s+Pandiyan\b/gi, 'Ma rudhu Paandiyan')
              .replace(/\bPuli\s+Thevar\b/gi, 'Pooli Thevar')
              .replace(/\bVelu\s+Nachiyar\b/gi, 'Velu Naachiyar')
-             .replace(/\bTiruppur\s+Kumaran\b/gi, 'Thiruppoor Kumaran')
-             .replace(/\bKodikatha\s+Kumaran\b/gi, 'Kodi-kaatha Kumaran')
-             .replace(/\bV\.?\s*O\.?\s*Chidambaranar\b/gi, 'V O Chidambara-naar')
+             .replace(/\bTiruppur\b|\bTirupur\b/gi, 'Thiru poor')
+             .replace(/\bKodi\s*kaatha\b|\bKodikatha\b/gi, 'Kodi kaatha')
+             .replace(/\bKumaran\b/gi, 'Koo muh run')
+             .replace(/\bV\.?\s*O\.?\s*Chidh?ambaranar\b/gi, 'V O Sidhambara naar')
+             .replace(/\bChidh?ambaranar\b/gi, 'Sidhambara naar')
+             .replace(/\bV\.?\s*O\.?\s*C\.?(?=\s|$|[^a-zA-Z0-9])/g, 'V O C')
+             .replace(/\bC\.?\s*W\.?\s*Damo(?:d|dh|th)aranar\b/gi, 'See W Dhaa moh dha ra naar')
+             .replace(/\bDamo(?:d|dh|th)aranar\b/gi, 'Dhaa moh dha ra naar')
+             .replace(/\bC\.\s*W\.\s*/gi, 'See W ')
+             .replace(/\bC\.\s*W(?=\s|$|[^a-zA-Z0-9])/gi, 'See W')
+             .replace(/\bCivaka\s+Ch?intamani\b/gi, 'See va ga Sin thaa muh ni')
+             .replace(/\bCivaka\b/gi, 'See va ga')
+             .replace(/\bCh?intamani\b/gi, 'Sin thaa muh ni')
+             .replace(/\bPurananuru\b|\bPuranaanooru\b/gi, 'Poo rah nah noo roo')
+             .replace(/\bU\.\s*Ve\.\s*/gi, 'U Vay ')
+             .replace(/\bU\.\s*Ve(?=\s|$|[^a-zA-Z0-9])/gi, 'U Vay')
+             .replace(/\bSwaminatha\b/gi, 'Swaa mi naa tha')
+             .replace(/\bSwaminathan\b/gi, 'Swaa mi naa than')
+             .replace(/\bTh?amizhan\b/gi, 'Thamilan')
+             .replace(/\bTh?amizh\b/gi, 'Tamil')
+             .replace(/\bThatha\b/gi, 'Thaa thaa')
+             .replace(/\bAdyar\b/gi, 'Ada yaar')
+             .replace(/\bSatyagrahis\b/gi, 'Satya gra hees')
+             .replace(/\bSatyagrahi\b/gi, 'Satya gra hee')
+             .replace(/\bSatyagraha\b/gi, 'Satya gra haa')
              .replace(/\bSubramania\s+Bharati\b/gi, 'Subramania Bhaarathi')
-             .replace(/\bVedaranyam\b/gi, 'Veda-raanyam');
+             .replace(/\bVedaranyam\b/gi, 'Veda raanyam');
+} else {
+  // Tamil Nadu Social Studies embedded English names & dotted Tamil initials in Tamil TTS
+  text = text.replace(/\bV\.?\s*O\.?\s*Chidh?ambaranar\s+Port\b/gi, 'வி ஓ சிதம்பரனார் துறைமுகம்')
+             .replace(/\bV\.?\s*O\.?\s*Chidh?ambaranar\b/gi, 'வி ஓ சிதம்பரனார்')
+             .replace(/\bV\.?\s*O\.?\s*C\.?(?=\s|$|[^a-zA-Z0-9])/g, 'வி ஓ சி')
+             .replace(/வ\.\s*உ\.\s*சிதம்பரனார்/g, 'வ உ சிதம்பரனார்')
+             .replace(/வ\.\s*உ\.\s*சி\.?(?=\s|$|[^a-zA-Z0-9\u0B80-\u0BFF])/g, 'வ உ சி')
+             .replace(/சி\.\s*வை\.\s*தாமோதரனார்/g, 'சி வை தாமோதரனார்')
+             .replace(/உ\.\s*வே\.\s*சாமிநாதையர்/g, 'உ வே சாமிநாதையர்')
+             .replace(/உ\.\s*வே\.\s*சாமிநாத\s*ஐயர்/g, 'உ வே சாமிநாத ஐயர்')
+             .replace(/உ\.\s*வே\.\s*சா\.?(?=\s|$|[^a-zA-Z0-9\u0B80-\u0BFF])/g, 'உ வே சா');
 }
 
   // Acronyms & International Organisations (prevent TTS reading UNO as "Youno")
@@ -21618,7 +21651,16 @@ Important:
       text = text.replace(/(\d+)\s*m\/s\b/gi, ' $1 மீட்டர் பெர் விநாடி ');
       text = text.replace(/(\d+)\s*மீ\b/g, ' $1 மீட்டர் ');
       text = text.replace(/(\d+)\s*கி\.?மீ\b/g, ' $1 கிலோமீட்டர் ')
-                 .replace(/\bU\.?\s*N\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, ' யு என் ஓ ');
+                 .replace(/\bU\.?\s*N\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, ' யு என் ஓ ')
+                 .replace(/\bV\.?\s*O\.?\s*Chidh?ambaranar\s+Port\b/gi, 'வி ஓ சிதம்பரனார் துறைமுகம்')
+                 .replace(/\bV\.?\s*O\.?\s*Chidh?ambaranar\b/gi, 'வி ஓ சிதம்பரனார்')
+                 .replace(/\bV\.?\s*O\.?\s*C\.?(?=\s|$|[^a-zA-Z0-9])/g, 'வி ஓ சி')
+                 .replace(/வ\.\s*உ\.\s*சிதம்பரனார்/g, 'வ உ சிதம்பரனார்')
+                 .replace(/வ\.\s*உ\.\s*சி\.?(?=\s|$|[^a-zA-Z0-9\u0B80-\u0BFF])/g, 'வ உ சி')
+                 .replace(/சி\.\s*வை\.\s*தாமோதரனார்/g, 'சி வை தாமோதரனார்')
+                 .replace(/உ\.\s*வே\.\s*சாமிநாதையர்/g, 'உ வே சாமிநாதையர்')
+                 .replace(/உ\.\s*வே\.\s*சாமிநாத\s*ஐயர்/g, 'உ வே சாமிநாத ஐயர்')
+                 .replace(/உ\.\s*வே\.\s*சா\.?(?=\s|$|[^a-zA-Z0-9\u0B80-\u0BFF])/g, 'உ வே சா');
     } else {
       // Physics and Math variables with subscripts in English
       text = text.replace(/\b(m|M)[_\s]*1\b/g, ' m 1 ')
@@ -21671,9 +21713,9 @@ Important:
                  .replace(/\bAyyankali\b/gi, 'Ayyan-kaali')
                  .replace(/\bSNDP\s+Yogam\b/gi, 'S N D P Yogam')
                  .replace(/\bU\.?\s*N\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, ' U N O ');
-      text = text.replace(/\bPalayakkarars\b|\bPalayakarars\b/gi, 'Paalaiya-kkaarars')
-                 .replace(/\bPalayakkarar\b|\bPalayakarar\b/gi, 'Paalaiya-kkaarar')
-                 .replace(/\bPalayamkottai\b/gi, 'Paalayam-kottai')
+      text = text.replace(/\bPalayakkarars\b|\bPalayakarars\b/gi, 'Pah lah yuh kah rars')
+                 .replace(/\bPalayakkarar\b|\bPalayakarar\b/gi, 'Pah lah yuh kah rar')
+                 .replace(/\bPalayamkottai\b/gi, 'Paalayam kottai')
                  .replace(/\bPalayams\b/gi, 'Paalayams')
                  .replace(/\bPalayam\b/gi, 'Paalayam');
       text = text.replace(/\bVeerapandiya\s+Kattabomman\b/gi, 'Veera-paandiya Katta-bomman')
@@ -21692,15 +21734,37 @@ Important:
                  .replace(/\bpattam\b/gi, 'pattam');
       text = text.replace(/\bVanchinadan\b|\bVanchinathan\b/gi, 'Vaan-chi-naathan')
                  .replace(/\bManiyachi\b/gi, 'Mani-yaachi');
-      text = text.replace(/\bMarudu\s+Brothers\b/gi, 'Ma-rudhu Brothers')
-                 .replace(/\bMarudu\s+Pandiyan\b/gi, 'Ma-rudhu Paandiyan')
+      text = text.replace(/\bMarudu\s+Brothers\b/gi, 'Ma rudhu Brothers')
+                 .replace(/\bMarudu\s+Pandiyan\b/gi, 'Ma rudhu Paandiyan')
                  .replace(/\bPuli\s+Thevar\b/gi, 'Pooli Thevar')
                  .replace(/\bVelu\s+Nachiyar\b/gi, 'Velu Naachiyar')
-                 .replace(/\bTiruppur\s+Kumaran\b/gi, 'Thiruppoor Kumaran')
-                 .replace(/\bKodikatha\s+Kumaran\b/gi, 'Kodi-kaatha Kumaran')
-                 .replace(/\bV\.?\s*O\.?\s*Chidambaranar\b/gi, 'V O Chidambara-naar')
+                 .replace(/\bTiruppur\b|\bTirupur\b/gi, 'Thiru poor')
+                 .replace(/\bKodi\s*kaatha\b|\bKodikatha\b/gi, 'Kodi kaatha')
+                 .replace(/\bKumaran\b/gi, 'Koo muh run')
+                 .replace(/\bV\.?\s*O\.?\s*Chidh?ambaranar\b/gi, 'V O Sidhambara naar')
+                 .replace(/\bChidh?ambaranar\b/gi, 'Sidhambara naar')
+                 .replace(/\bV\.?\s*O\.?\s*C\.?(?=\s|$|[^a-zA-Z0-9])/g, 'V O C')
+                 .replace(/\bC\.?\s*W\.?\s*Damo(?:d|dh|th)aranar\b/gi, 'See W Dhaa moh dha ra naar')
+                 .replace(/\bDamo(?:d|dh|th)aranar\b/gi, 'Dhaa moh dha ra naar')
+                 .replace(/\bC\.\s*W\.\s*/gi, 'See W ')
+                 .replace(/\bC\.\s*W(?=\s|$|[^a-zA-Z0-9])/gi, 'See W')
+                 .replace(/\bCivaka\s+Ch?intamani\b/gi, 'See va ga Sin thaa muh ni')
+                 .replace(/\bCivaka\b/gi, 'See va ga')
+                 .replace(/\bCh?intamani\b/gi, 'Sin thaa muh ni')
+                 .replace(/\bPurananuru\b|\bPuranaanooru\b/gi, 'Poo rah nah noo roo')
+                 .replace(/\bU\.\s*Ve\.\s*/gi, 'U Vay ')
+                 .replace(/\bU\.\s*Ve(?=\s|$|[^a-zA-Z0-9])/gi, 'U Vay')
+                 .replace(/\bSwaminatha\b/gi, 'Swaa mi naa tha')
+                 .replace(/\bSwaminathan\b/gi, 'Swaa mi naa than')
+                 .replace(/\bTh?amizhan\b/gi, 'Thamilan')
+                 .replace(/\bTh?amizh\b/gi, 'Tamil')
+                 .replace(/\bThatha\b/gi, 'Thaa thaa')
+                 .replace(/\bAdyar\b/gi, 'Ada yaar')
+                 .replace(/\bSatyagrahis\b/gi, 'Satya gra hees')
+                 .replace(/\bSatyagrahi\b/gi, 'Satya gra hee')
+                 .replace(/\bSatyagraha\b/gi, 'Satya gra haa')
                  .replace(/\bSubramania\s+Bharati\b/gi, 'Subramania Bhaarathi')
-                 .replace(/\bVedaranyam\b/gi, 'Veda-raanyam');
+                 .replace(/\bVedaranyam\b/gi, 'Veda raanyam');
       text = text.replace(/\be\.g\.?/gi, 'for example');
       text = text.replace(/\bi\.e\.?/gi, 'that is');
       text = text.replace(/\betc\.?/gi, 'etcetera');

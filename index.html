@@ -4698,50 +4698,54 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
   </div>
 
   <!-- 10th Exam Guide & Marks Pamphlet Viewer Modal (PDF Images for Students to Watch & Download) -->
-  <div id="pamphletViewerModal" class="modal-overlay" onclick="if(event.target.id==='pamphletViewerModal') closePamphletModal()">
-    <div class="modal-content" onclick="event.stopPropagation()" style="max-width:860px; width:96%; max-height:92vh; display:flex; flex-direction:column; border-radius:18px; overflow:hidden; background:#0f172a; color:#f8fafc; border:2px solid #38bdf8;">
-      <div class="modal-header" style="background:linear-gradient(135deg,#1d4ed8,#6d28d9); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid rgba(255,255,255,0.16);">
+  <div id="pamphletViewerModal" class="modal-overlay" style="position:fixed; left:0; right:0; top:0; bottom:0; padding:8px; box-sizing:border-box; overflow:hidden;" onclick="if(event.target.id==='pamphletViewerModal') closePamphletModal()">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-width:860px; width:100%; min-width:0; margin:0 auto; max-height:100%; height:100%; display:flex; flex-direction:column; border-radius:14px; overflow:hidden; background:#0f172a; color:#f8fafc; border:2px solid #38bdf8; box-sizing:border-box;">
+      <div class="modal-header" style="background:linear-gradient(135deg,#1d4ed8,#6d28d9); padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid rgba(255,255,255,0.16); flex-shrink:0; min-width:0;">
         <div style="min-width:0; flex:1;">
-          <div style="font-size:11px; font-weight:800; color:#fde047; letter-spacing:0.5px;">📄 10TH STD PUBLIC EXAM 2027 • SMART GUIDE PAMPHLET</div>
-          <h3 style="font-size:15.5px; font-weight:800; margin:2px 0 0 0; color:#ffffff;">Time Table, Lesson-Wise Marks, Tips &amp; App QR (Eng + தமிழ்)</h3>
+          <div style="font-size:10px; font-weight:800; color:#fde047; letter-spacing:0.4px;">📄 10TH EXAM 2027 • SMART GUIDE PAMPHLET</div>
+          <h3 style="font-size:13.5px; font-weight:800; margin:1px 0 0 0; color:#ffffff; line-height:1.25;">Time Table, Marks, Tips &amp; App QR (Eng + தமிழ்)</h3>
         </div>
-        <button type="button" class="modal-close-btn" onclick="closePamphletModal()" style="color:#fff; background:rgba(255,255,255,0.18);">✕</button>
+        <button type="button" class="modal-close-btn" onclick="closePamphletModal()" style="color:#fff; background:rgba(255,255,255,0.2); flex-shrink:0;">✕</button>
       </div>
 
-      <div style="display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px; background:#1e293b; border-bottom:1px solid #334155; align-items:center; justify-content:space-between;">
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" id="pamphletTabBoth" onclick="setPamphletView('both')" style="background:#facc15; color:#0f172a; border:none; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;">📚 Both Sides (All 2 Pages)</button>
-          <button type="button" id="pamphletTabS1" onclick="setPamphletView('1')" style="background:#334155; color:#f8fafc; border:1px solid #475569; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;">📄 Side 1: Time Table &amp; Marks</button>
-          <button type="button" id="pamphletTabS2" onclick="setPamphletView('2')" style="background:#334155; color:#f8fafc; border:1px solid #475569; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;">📱 Side 2: App Features &amp; QR</button>
+      <div style="display:flex; flex-wrap:wrap; gap:5px; padding:7px 10px; background:#1e293b; border-bottom:1px solid #334155; align-items:center; justify-content:space-between; flex-shrink:0; min-width:0;">
+        <div style="display:flex; flex-wrap:wrap; gap:5px;">
+          <button type="button" id="pamphletTabBoth" onclick="setPamphletView('both')" style="background:#facc15; color:#0f172a; border:none; border-radius:7px; padding:5px 9px; font-size:11.5px; font-weight:800; cursor:pointer;">📚 Both (2 Pages)</button>
+          <button type="button" id="pamphletTabS1" onclick="setPamphletView('1')" style="background:#334155; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:5px 9px; font-size:11.5px; font-weight:800; cursor:pointer;">📄 Side 1</button>
+          <button type="button" id="pamphletTabS2" onclick="setPamphletView('2')" style="background:#334155; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:5px 9px; font-size:11.5px; font-weight:800; cursor:pointer;">📱 Side 2</button>
         </div>
-        <span style="font-size:11px; color:#94a3b8; font-weight:600;">💡 படத்தைத் தட்டினால் பெரிதாகப் பார்க்கலாம் (Tap image to zoom)</span>
+        <button type="button" id="pamphletZoomBtn" onclick="togglePamphletAllZoom()" style="background:#0284c7; color:#ffffff; border:none; border-radius:7px; padding:5px 10px; font-size:11.5px; font-weight:800; cursor:pointer;">🔍 Zoom 170%</button>
       </div>
 
-      <div id="pamphletImagesScroll" style="padding:14px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:16px; align-items:center; background:#0b1120;">
-        <div id="pamphletCard1" style="width:100%; max-width:740px; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 10px 28px rgba(0,0,0,0.45); border:2px solid #38bdf8;">
-          <div style="background:#1e3a8a; color:#ffffff; padding:6px 12px; font-size:12px; font-weight:800; display:flex; justify-content:space-between;">
-            <span>📄 SIDE 1 — 10th Exam Time Table, Lesson Marks &amp; Tips</span>
+      <div id="pamphletImagesScroll" style="padding:10px; overflow:auto; -webkit-overflow-scrolling:touch; flex:1 1 auto; min-height:0; min-width:0; width:100%; box-sizing:border-box; display:block; background:#0b1120;">
+        <div id="pamphletCard1" style="width:100%; max-width:760px; min-width:0; margin:0 auto 14px auto; background:#ffffff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.45); border:2px solid #38bdf8; overflow:hidden; box-sizing:border-box;">
+          <div style="background:#1e3a8a; color:#ffffff; padding:5px 10px; font-size:11.5px; font-weight:800; display:flex; justify-content:space-between;">
+            <span>📄 SIDE 1 — Time Table, Lesson Marks &amp; Tips</span>
             <span>Page 1 / 2</span>
           </div>
-          <img id="pamphletImg1" alt="10th Exam Time Table, Lesson Marks and Tips Pamphlet Side 1" onclick="togglePamphletZoom(this)" style="width:100%; height:auto; display:block; cursor:zoom-in; transition:transform 0.2s ease;">
+          <div style="width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; background:#ffffff;">
+            <img id="pamphletImg1" alt="Side 1: 10th Exam Time Table, Lesson Marks & Tips" onclick="openImageModal(this.src, this.alt)" style="width:100%; max-width:100%; height:auto; display:block; cursor:zoom-in;">
+          </div>
         </div>
 
-        <div id="pamphletCard2" style="width:100%; max-width:740px; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 10px 28px rgba(0,0,0,0.45); border:2px solid #10b981;">
-          <div style="background:#065f46; color:#ffffff; padding:6px 12px; font-size:12px; font-weight:800; display:flex; justify-content:space-between;">
-            <span>📱 SIDE 2 — Vunnal Mudiyum App Features, Official URL &amp; QR Code</span>
+        <div id="pamphletCard2" style="width:100%; max-width:760px; min-width:0; margin:0 auto 6px auto; background:#ffffff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.45); border:2px solid #10b981; overflow:hidden; box-sizing:border-box;">
+          <div style="background:#065f46; color:#ffffff; padding:5px 10px; font-size:11.5px; font-weight:800; display:flex; justify-content:space-between;">
+            <span>📱 SIDE 2 — App Features, URL &amp; QR Code</span>
             <span>Page 2 / 2</span>
           </div>
-          <img id="pamphletImg2" alt="Vunnal Mudiyum App Features and QR Code Pamphlet Side 2" onclick="togglePamphletZoom(this)" style="width:100%; height:auto; display:block; cursor:zoom-in; transition:transform 0.2s ease;">
+          <div style="width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; background:#ffffff;">
+            <img id="pamphletImg2" alt="Side 2: Vunnal Mudiyum App Features & QR Code" onclick="openImageModal(this.src, this.alt)" style="width:100%; max-width:100%; height:auto; display:block; cursor:zoom-in;">
+          </div>
         </div>
       </div>
 
-      <div style="padding:10px 16px; background:#1e293b; border-top:1px solid #334155; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" onclick="printPamphletPages()" style="background:linear-gradient(135deg,#16a34a,#15803d); color:#ffffff; border:none; border-radius:9px; padding:8px 14px; font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">🖨️ Print / Save 2-Page PDF</button>
-          <button type="button" onclick="downloadPamphletSide(1)" style="background:#0ea5e9; color:#ffffff; border:none; border-radius:9px; padding:8px 12px; font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">📥 Side 1 PNG</button>
-          <button type="button" onclick="downloadPamphletSide(2)" style="background:#7c3aed; color:#ffffff; border:none; border-radius:9px; padding:8px 12px; font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">📥 Side 2 PNG</button>
+      <div style="padding:8px 12px; background:#1e293b; border-top:1px solid #334155; display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; flex-shrink:0;">
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" onclick="printPamphletPages()" style="background:linear-gradient(135deg,#16a34a,#15803d); color:#ffffff; border:none; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">🖨️ Print / Save PDF</button>
+          <button type="button" onclick="downloadPamphletSide(1)" style="background:#0ea5e9; color:#ffffff; border:none; border-radius:8px; padding:7px 10px; font-size:11.5px; font-weight:800; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">📥 Side 1</button>
+          <button type="button" onclick="downloadPamphletSide(2)" style="background:#7c3aed; color:#ffffff; border:none; border-radius:8px; padding:7px 10px; font-size:11.5px; font-weight:800; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">📥 Side 2</button>
         </div>
-        <button type="button" onclick="closePamphletModal()" style="background:#334155; color:#ffffff; border:none; border-radius:9px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer;">மூடுக (Close)</button>
+        <button type="button" onclick="closePamphletModal()" style="background:#334155; color:#ffffff; border:none; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer;">Close</button>
       </div>
     </div>
   </div>
@@ -17726,7 +17730,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   window.printPamphletPages = function() {
     const win = window.open('', '_blank');
     if (!win) { alert('Please allow pop-ups to print / save PDF.'); return; }
-    const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>10th Digi Guide Pamphlet - Vunnal Mudiyum</title><style>@page{size:A4 portrait;margin:0;}body{margin:0;padding:0;background:#fff;}img{display:block;width:210mm;height:297mm;object-fit:contain;page-break-after:always;break-after:page;}img:last-child{page-break-after:auto;break-after:auto;}</style></head><body><img src="' + window.PAMPHLET_SIDE1_URI + '"><img src="' + window.PAMPHLET_SIDE2_URI + '"><script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script></body></html>';
+    const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>10th Digi Guide Pamphlet - Vunnal Mudiyum</title><style>@page{size:A4 portrait;margin:4mm;}html,body{margin:0;padding:0;background:#fff;}.p-sheet{width:100%;height:98vh;display:flex;align-items:center;justify-content:center;page-break-after:always;break-after:page;}.p-sheet:last-child{page-break-after:auto;break-after:auto;}.p-sheet img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;}</style></head><body><div class="p-sheet"><img src="' + window.PAMPHLET_SIDE1_URI + '"></div><div class="p-sheet"><img src="' + window.PAMPHLET_SIDE2_URI + '"></div><script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script></body></html>';
     win.document.open();
     win.document.write(html);
     win.document.close();
@@ -17753,14 +17757,31 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     });
   };
 
+  window.togglePamphletAllZoom = function() {
+    const img1 = document.getElementById('pamphletImg1');
+    const img2 = document.getElementById('pamphletImg2');
+    const btn = document.getElementById('pamphletZoomBtn');
+    const nextZoom = !(img1 && img1.dataset.zoomed === '1');
+    [img1, img2].forEach((im) => {
+      if (!im) return;
+      im.dataset.zoomed = nextZoom ? '1' : '0';
+      im.style.width = nextZoom ? '170%' : '100%';
+      im.style.maxWidth = nextZoom ? 'none' : '100%';
+    });
+    if (btn) btn.textContent = nextZoom ? '🔍 Fit 100%' : '🔍 Zoom 170%';
+  };
+
   window.togglePamphletZoom = function(img) {
     if (!img) return;
-    const zoomed = img.dataset.zoomed === '1';
-    img.dataset.zoomed = zoomed ? '0' : '1';
-    img.style.width = zoomed ? '100%' : '150%';
-    img.style.maxWidth = zoomed ? '100%' : 'none';
-    img.style.cursor = zoomed ? 'zoom-in' : 'zoom-out';
+    if (typeof openImageModal === 'function') {
+      openImageModal(img.src, img.alt);
+      return;
+    }
+    togglePamphletAllZoom();
   };
+  if (window.location.hash === '#pamphlet') {
+    setTimeout(function() { if (typeof openPamphletModal === 'function') openPamphletModal(); }, 450);
+  }
 
   window.setPromo60Lang = function(lang) {
     promo60State.lang = lang === 'ta' ? 'ta' : 'en';

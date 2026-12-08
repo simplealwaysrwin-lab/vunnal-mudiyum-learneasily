@@ -14690,6 +14690,17 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
       return str;
     },
+    isTwoMarkQ: function(item) {
+      if (!item) return false;
+      const t = (item.type || '').toLowerCase().trim();
+      if (t === '2m') return true;
+      if (t === '1m' || t === '3m' || t === '4m' || t === '5m' || t === '7m' || t === '8m') return false;
+      const id = (item.id || '').toLowerCase();
+      if (id.includes('_2m') || id.includes('2mark')) return true;
+      if (id.includes('_1m') || id.includes('_3m') || id.includes('_4m') || id.includes('_5m') || id.includes('_7m') || id.includes('_8m')) return false;
+      const m = (item.mark || '').toLowerCase().trim();
+      return /^2\b|இரு\s*மதிப்பெண்|2\s*மதிப்பெண்/i.test(m);
+    },
 
     buildDiagramHtml: function(q, isEm) {
       if (!q) return '';
@@ -14818,10 +14829,14 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               </div>
             </div>
           `,
-          audioScriptEn: (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
+          audioScriptEn: this.isTwoMarkQ(item)
+            ? `Question: ${phoneticQ}.`
+            : (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
             ? `Question: ${phoneticQ}. Let us see what is given and what we need to find.`
             : `Question: ${phoneticQ}. Let us learn the answer step by step.`,
-          audioScriptTa: (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
+          audioScriptTa: this.isTwoMarkQ(item)
+            ? `வினா: ${phoneticQ}.`
+            : (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
             ? `வினா: ${phoneticQ}. இங்கு கொடுக்கப்பட்டது என்ன, கண்டுபிடிக்க வேண்டியது என்ன என்பதைப் பார்ப்போம்.`
             : `வினா: ${phoneticQ}. விடையை படிப்படியாகப் பார்ப்போம்.`
         };
@@ -14884,7 +14899,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           viewTabs.style.display = 'none';
         } else {
           viewTabs.style.display = 'flex';
-          if (tabSteps) tabSteps.textContent = isEm ? '🎬 Teaching Mode (Steps)' : '🎬 கற்பித்தல் முறை (படிகள்)';
+          if (tabSteps) tabSteps.textContent = this.isTwoMarkQ(item) ? (isEm ? '🎬 Teaching Mode' : '🎬 கற்பித்தல் முறை') : (isEm ? '🎬 Teaching Mode (Steps)' : '🎬 கற்பித்தல் முறை (படிகள்)');
           if (tabBoard) tabBoard.textContent = isEm ? '🎨 Full Blackboard' : '🎨 முழு கரும்பலகை';
         }
       }
@@ -14951,6 +14966,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       rawAns = rawAns.trim().replace(/^<div[^>]*>/i, '').replace(/<\/div>$/i, '').trim();
 
       const phoneticMath = (str) => this.phoneticMath(str, isEm);
+      const is2m = this.isTwoMarkQ(item);
 
       const appendClosingBox = (targetSteps) => {
         if (!targetSteps || targetSteps.length === 0) return;
@@ -14974,7 +14990,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
       let rawSteps = [];
       // Strategy 0: Comparative Table Parsing (Differentiate Questions)
-      if (rawAns.includes('<table')) {
+      if (!is2m && rawAns.includes('<table')) {
         const tableMatches = rawAns.match(/<table[\s\S]*?<\/table>/gi);
         if (tableMatches && tableMatches.length > 0) {
           const tableHtml = tableMatches[0];
@@ -15071,34 +15087,34 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         }
       }
 
+      // For 2-mark questions, keep the full answer together in one clear card (no point/sentence splitting)
+      if (is2m) {
+        rawSteps = [rawAns];
+      }
+
       // Strategy 1: <p> tags
-      if (rawAns.includes('<p>')) {
+      if (rawSteps.length === 0 && rawAns.includes('<p>')) {
         const pMatches = rawAns.match(/<p>([\s\S]*?)<\/p>/gi);
         if (pMatches && pMatches.length >= 2) {
           rawSteps = pMatches.map(p => p.replace(/<\/?p>/gi, '').trim());
         }
       }
 
-      // Strategy 2: Block-level <b>Heading:</b> (do NOT split inline <b>(-4, 0)</b> or inside <svg>)
-      if (rawSteps.length < 2 && rawAns.includes('<b>')) {
+      // Strategy 2: Block-level <b>Heading:</b> ONLY (never split inline <b> such as England's <b>Jingoism</b>)
+      if (!is2m && rawSteps.length < 2 && rawAns.includes('<b>')) {
         const blockParts = rawAns.split(/(?=(?:^|<br\s*\/?>|<\/div>|<\/p>|<\/table>|\n)\s*<b>)/gi).map(s => s.trim()).filter(s => cleanText(s).length > 3 || s.includes('<svg'));
         if (blockParts.length >= 2) {
           rawSteps = blockParts;
-        } else {
-          const parts = rawAns.split(/(?=<b>)/gi).map(s => s.trim()).filter(s => cleanText(s).length > 3 || s.includes('<svg'));
-          if (parts.length >= 2) {
-            rawSteps = parts;
-          }
         }
       }
 
       // Strategy 3: <br><br>
-      if (rawSteps.length < 2 && rawAns.includes('<br><br>')) {
+      if (!is2m && rawSteps.length < 2 && rawAns.includes('<br><br>')) {
         rawSteps = rawAns.split(/<br\s*\/?>\s*<br\s*\/?>/gi).map(s => s.trim()).filter(s => cleanText(s).length > 3);
       }
 
       // Strategy 4: <li> tags
-      if (rawSteps.length < 2 && rawAns.includes('<li>')) {
+      if (!is2m && rawSteps.length < 2 && rawAns.includes('<li>')) {
         const liMatches = rawAns.match(/<li>([\s\S]*?)<\/li>/gi);
         if (liMatches && liMatches.length >= 2) {
           rawSteps = liMatches.map(li => li.replace(/<\/?li>/gi, '').trim());
@@ -15106,7 +15122,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
 
       // Strategy 5: bullet points or linebreaks
-      if (rawSteps.length < 2) {
+      if (!is2m && rawSteps.length < 2) {
         const lines = rawAns.split(/•|<br\s*\/?>|\n/).map(s => s.trim()).filter(s => cleanText(s).length > 6);
         if (lines.length >= 2) {
           rawSteps = lines;
@@ -15114,7 +15130,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
 
       // Strategy 6: Sentences fallback
-      if (rawSteps.length < 2) {
+      if (!is2m && rawSteps.length < 2) {
         const plain = cleanText(rawAns);
         const sentences = plain.split(/(?<=[.?!])\s+/).filter(s => s.trim().length > 10);
         if (sentences.length >= 2) {
@@ -15138,33 +15154,39 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
 
       const steps = rawSteps.map((part, idx) => {
-        // Strip trailing stray numbers before next heading (e.g. "<br> 2." or " 2.")
-        part = part.replace(/(?:<br\s*\/?>|\n|\s)+\d+[\.\)]?\s*$/gi, '')
-                   .replace(/^(?:<br\s*\/?>|\n|\s)*\d+[\.\)]\s*/gi, '')
-                   .trim();
+        if (!is2m) {
+          // Strip trailing stray numbers before next heading (e.g. "<br> 2." or " 2.")
+          part = part.replace(/(?:<br\s*\/?>|\n|\s)+\d+[\.\)]?\s*$/gi, '')
+                     .replace(/^(?:<br\s*\/?>|\n|\s)*\d+[\.\)]\s*/gi, '')
+                     .trim();
+        }
 
         const stepNum = idx + 1;
         let heading = '';
-        const bMatch = part.match(/<b>(.*?)<\/b>/i);
+        const bMatch = !is2m ? part.match(/^\s*<b>(.*?)<\/b>/i) : part.match(/^\s*<b>([^<]*:\s*)<\/b>/i);
         if (bMatch) {
           heading = cleanText(bMatch[1]).replace(/:$/, '').trim();
         }
 
         const isMath = currentSubject && currentSubject.id.startsWith('maths');
-        const badge = isEm
-          ? (isMath ? `Step ${stepNum}: ${heading || (idx === rawSteps.length - 1 ? 'Final Answer / Result' : 'Key Point')}` : (heading ? `📌 ${heading}` : `Step ${stepNum}`))
-          : isMath
-            ? `படி ${stepNum}: ${heading || (idx === rawSteps.length - 1 ? 'முடிவு / தீர்வு' : 'முக்கியக் குறிப்பு')}`
-            : (heading ? `📌 ${heading}` : `${stepNum}. ${idx === rawSteps.length - 1 ? 'முடிவுரை' : 'முக்கியக் குறிப்பு ' + stepNum}`);
+        const badge = is2m
+          ? (isEm ? `✓ ${heading || (isMath ? 'Solution' : 'Answer')}` : `✓ ${heading || (isMath ? 'தீர்வு' : 'விடை')}`)
+          : (isEm
+            ? (isMath ? `Step ${stepNum}: ${heading || (idx === rawSteps.length - 1 ? 'Final Answer / Result' : 'Key Point')}` : (heading ? `📌 ${heading}` : `Step ${stepNum}`))
+            : isMath
+              ? `படி ${stepNum}: ${heading || (idx === rawSteps.length - 1 ? 'முடிவு / தீர்வு' : 'முக்கியக் குறிப்பு')}`
+              : (heading ? `📌 ${heading}` : `${stepNum}. ${idx === rawSteps.length - 1 ? 'முடிவுரை' : 'முக்கியக் குறிப்பு ' + stepNum}`));
 
         const cleanPart = cleanText(part);
         const spoken = phoneticMath(cleanPart);
-        // Avoid point numbers in voice for non-maths subjects (User request: "AVOID POINT NUMBERS. IN THIS, POINT NUMBERS IT DIFFERS IN VOICE")
-        const audioText = isEm
-          ? (isMath ? `Step ${stepNum}. ${spoken}` : spoken)
-          : isMath
-            ? `படி ${stepNum}. ${spoken}`
-            : spoken;
+        // Avoid point numbers in voice for non-maths subjects & avoid "Step 1" on 2M single-card answers
+        const audioText = is2m
+          ? spoken
+          : (isEm
+            ? (isMath ? `Step ${stepNum}. ${spoken}` : spoken)
+            : isMath
+              ? `படி ${stepNum}. ${spoken}`
+              : spoken);
 
         const chalkHtml = `
           <div class="bb-box-cyan">
@@ -15186,7 +15208,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         };
       });
 
-      appendClosingBox(steps);
+      if (!is2m) appendClosingBox(steps);
       const qSummary = cleanText(item.q).substring(0, 45);      return {
         title: isEm ? `Blackboard: ${qSummary}...` : `கரும்பலகை விளக்கம்: ${qSummary}...`,
         engTitle: `Blackboard: ${qSummary}...`,
@@ -15596,10 +15618,11 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       };
 
       const isFinalStep = (this.currentStepIdx === steps.length - 1);
+      const is2mCurrent = this.isTwoMarkQ(this.currentQ);
       let mainText = textToSpeak;
       let closingText = '';
 
-      if (isFinalStep) {
+      if (isFinalStep && !is2mCurrent) {
         const closingStartRe = /(^|[.!?]\s+|\s+)(Well done(?:,\s*children)?[!.,]|Congratulations[!.,]|Remember,\s*understand the question first|Believe in yourself|You can do maths|Download\s+['"]?Vunnal Mudiyum|Best Wishes[!.,]|All the best[!.,]|நன்றாகச் செய்தீர்கள்|நினைவில் கொள்ளுங்கள்[:,]?\s*முதலில்|வாழ்த்துகள்[!.,]|வாழ்த்துக்கள்[!.,]|உங்களால் கணக்க|உங்களை நீங்கள் நம்புங்கள்|['"]?உன்னால் முடியும்['"]?\s+ஆப்|ஆல் தி பெஸ்ட்[!.,])/i;
         const m = textToSpeak.match(closingStartRe);
         if (m && m.index !== undefined) {
@@ -15619,6 +15642,14 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         if (mainText && !/[.!?]$/.test(mainText)) {
           mainText = mainText.replace(/[,:;\s]+$/, '') + '.';
         }
+      }
+      if (isFinalStep && is2mCurrent) {
+        const closingStart2mRe = /(^|[.!?]\s+|\s+)(Congratulations[!.,]|Download\s+['"]?Vunnal Mudiyum|Best Wishes[!.,]|All the best[!.,]|['"]?\u0B89\u0BA9\u0BCD\u0BA9\u0BBE\u0BB2\u0BCD \u0BAE\u0BC1\u0B9F\u0BBF\u0BAF\u0BC1\u0BAE\u0BCD['"]?\s+\u0B86\u0BAA\u0BCD|\u0BB5\u0BBE\u0BB4\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BB3\u0BCD[!.,]|\u0BB5\u0BBE\u0BB4\u0BCD\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD[!.,])/i;
+        const m2m = mainText.match(closingStart2mRe);
+        if (m2m && m2m.index !== undefined) {
+          mainText = mainText.slice(0, m2m.index + m2m[1].length).trim();
+        }
+        closingText = '';
       }
 
       const finishStepPlayback = () => {

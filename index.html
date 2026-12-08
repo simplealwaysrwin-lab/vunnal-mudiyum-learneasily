@@ -12492,6 +12492,18 @@ function resumeLastVisitedLesson() {
   window.formatTableForSpeech = formatTableForSpeech;
 
   function applyTamilNaduSpeechPronunciation(text, isEnglish) {
+    // Parenthesized Roman numeral list markers: (i), (ii), ..., (ix), (x) -> spoken numbers
+    if (text) {
+      const romanMap = {
+        i: ['1', 'ஒன்று'], ii: ['2', 'இரண்டு'], iii: ['3', 'மூன்று'], iv: ['4', 'நான்கு'], v: ['5', 'ஐந்து'],
+        vi: ['6', 'ஆறு'], vii: ['7', 'ஏழு'], viii: ['8', 'எட்டு'], ix: ['9', 'ஒன்பது'], x: ['10', 'பத்து']
+      };
+      text = text.replace(/(?<![a-zA-Z0-9])\((i|ii|iii|iv|v|vi|vii|viii|ix)\)(?=\s|$|[:.,;a-zA-Z\u0B80-\u0BFF])/gi, (m, r) => {
+        const pair = romanMap[r.toLowerCase()];
+        return pair ? ` ${isEnglish ? pair[0] : pair[1]}, ` : m;
+      });
+      text = text.replace(/(?<![a-zA-Z0-9])\((x)\)(?=\s+(?:[A-Z\u0B80-\u0BFF]))/gi, () => ` ${isEnglish ? '10' : 'பத்து'}, `);
+    }
     if (!text) return '';
     if (isEnglish) {
       // Vedas & Vedic
@@ -12590,6 +12602,14 @@ function resumeLastVisitedLesson() {
                  .replace(/\bSatyagraha\b/gi, 'Satya gra haa')
                  .replace(/\bSubramania\s+Bharati\b/gi, 'Subramania Bhaarathi')
                  .replace(/\bVedaranyam\b/gi, 'Veda raanyam');
+
+      // International organizations & standard abbreviations
+      text = text.replace(/\b(?:UNESCO|Unesco|U\.?\s*N\.?\s*E\.?\s*S\.?\s*C\.?\s*O\.?)(?=\s|$|[^a-zA-Z0-9])/g, 'Younesco')
+                 .replace(/\bW\.?\s*H\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, ' W H O ')
+                 .replace(/\best\.?(?=\s+\d)/gi, 'established')
+                 .replace(/\best\.(?=\s|$|[^a-zA-Z0-9])/gi, 'established')
+                 .replace(/\bvs\.?(?=\s|$|[^a-zA-Z0-9])/gi, 'versus')
+                 .replace(/(\s)&(\s)/g, '$1and$2');
     } else {
       // Tamil Nadu Social Studies embedded English names & dotted Tamil initials in Tamil TTS
       text = text.replace(/\bV\.?\s*O\.?\s*Chidh?ambaranar\s+Port\b/gi, 'வி ஓ சிதம்பரனார் துறைமுகம்')
@@ -12607,7 +12627,14 @@ function resumeLastVisitedLesson() {
                  .replace(/சி\.\s*வை\.\s*தாமோதரனார்/g, 'சி வை தாமோதரனார்')
                  .replace(/உ\.\s*வே\.\s*சாமிநாதையர்/g, 'உ வே சாமிநாதையர்')
                  .replace(/உ\.\s*வே\.\s*சாமிநாத\s*ஐயர்/g, 'உ வே சாமிநாத ஐயர்')
-                 .replace(/உ\.\s*வே\.\s*சா\.?(?=\s|$|[^a-zA-Z0-9\u0B80-\u0BFF])/g, 'உ வே சா');
+                 .replace(/உ\.\s*வே\.\s*சா\.?(?=\s|$|[^a-zA-Z0-9\u0B80-\u0BFF])/g, 'உ வே சா')
+                 .replace(/\b(?:UNESCO|Unesco|U\.?\s*N\.?\s*E\.?\s*S\.?\s*C\.?\s*O\.?)(?=\s|$|[^a-zA-Z0-9])/g, 'யுனெஸ்கோ')
+                 .replace(/\b(?:UNICEF|Unicef)(?=\s|$|[^a-zA-Z0-9])/g, 'யுனிசெப்')
+                 .replace(/\bW\.?\s*H\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, 'டபிள்யு எச் ஓ')
+                 .replace(/\best\.?(?=\s+\d)/gi, 'நிறுவப்பட்டது')
+                 .replace(/\best\.(?=\s|$|[^a-zA-Z0-9])/gi, 'நிறுவப்பட்டது')
+                 .replace(/\bvs\.?(?=\s|$|[^a-zA-Z0-9])/gi, 'வெர்சஸ்')
+                 .replace(/(\s)&(\s)/g, '$1மற்றும்$2');
     }
     return text;
   }
@@ -13109,7 +13136,10 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
   // Algebraic Division expressions like (L - S) / (L + S) or (a + b) / (c + d)
   text = text.replace(/\)\s*\/\s*\(/g, isEnglish ? ' ) divided by ( ' : ' ) வகுத்தல் ( ');
-  text = text.replace(/([a-zA-Z\d\)]+)\s*\/\s*([a-zA-Z\d\(]+)/g, isEnglish ? ' $1 divided by $2 ' : ' $1 வகுத்தல் $2 ');
+  const isMathSubjectForSlash = (typeof currentSubject !== 'undefined' && currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')));
+  const mathSlashLeft = isMathSubjectForSlash ? '(?:[A-Z]{1,2}|[a-z]|\\d+[a-zA-Z]*|[a-zA-Z]*\\d+|[\\)\\]])' : '(?:[a-zA-Z]|\\d+[a-zA-Z]*|[a-zA-Z]*\\d+|[\\)\\]])';
+  const mathSlashRight = isMathSubjectForSlash ? '(?:[A-Z]{1,2}|[a-z]|\\d+[a-zA-Z]*|[a-zA-Z]*\\d+|[\\(\\[])' : '(?:[a-zA-Z]|\\d+[a-zA-Z]*|[a-zA-Z]*\\d+|[\\(\\[])';
+  text = text.replace(new RegExp(`(^|[^a-zA-Z0-9\\u0B80-\\u0BFF])(${mathSlashLeft})\\s*\\/\\s*(${mathSlashRight})(?=$|[^a-zA-Z0-9\\u0B80-\\u0BFF])`, 'g'), isEnglish ? '$1 $2 divided by $3 ' : '$1 $2 வகுத்தல் $3 ');
 
   // Plus symbol (+)
   text = text.replace(/\s*\+\s*/g, isEnglish ? ' plus ' : ' கூட்டல் ');
@@ -14703,6 +14733,10 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     },
 
     buildDiagramHtml: function(q, isEm) {
+      if (q && !q.diagramSvg && !q.diagramImg && typeof getPubExamVisualHtml === 'function') {
+        const pubHtml = getPubExamVisualHtml(q, isEm, true);
+        if (pubHtml) return pubHtml;
+      }
       if (!q) return '';
       if (typeof q.diagramSvg === 'string' && q.diagramSvg.trim()) {
         return `
@@ -16554,6 +16588,386 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     }
   };
 
+  function buildPubExamTimelineSvg(title, scaleText, startY, endY, stepY, events) {
+    const xStart = 75, xEnd = 745, axisY = 220;
+    const span = endY - startY;
+    const yearToX = (y) => xStart + ((y - startY) / span) * (xEnd - xStart);
+
+    let ticks = '';
+    for (let y = startY; y <= endY; y++) {
+      const x = yearToX(y);
+      const isMajor = ((y - startY) % stepY === 0);
+      ticks += `<line x1="${x}" y1="${axisY - (isMajor ? 14 : 6)}" x2="${x}" y2="${axisY + (isMajor ? 14 : 6)}" stroke="${isMajor ? '#0f172a' : '#94a3b8'}" stroke-width="${isMajor ? 3 : 1.5}"/>`;
+      if (isMajor) {
+        ticks += `<rect x="${x - 24}" y="${axisY + 18}" width="48" height="22" rx="5" fill="#0f172a"/><text x="${x}" y="${axisY + 33}" fill="#fde047" font-size="13" font-weight="900" text-anchor="middle">${y}</text>`;
+      }
+    }
+
+    const evtSvg = events.map((ev, idx) => {
+      const x = yearToX(ev.year);
+      const isTop = idx % 2 === 0;
+      const tier = Math.floor(idx / 2) % 2;
+      const boxY = isTop ? (tier === 0 ? 78 : 132) : (tier === 0 ? 275 : 332);
+      const stemEndY = isTop ? boxY + 38 : boxY;
+      const boxX = Math.max(12, Math.min(820 - 208, x - 104));
+      return `
+        <line x1="${x}" y1="${axisY}" x2="${x}" y2="${stemEndY}" stroke="${ev.color}" stroke-width="2.5"/>
+        <circle cx="${x}" cy="${axisY}" r="7" fill="${ev.color}" stroke="#ffffff" stroke-width="2.5"/>
+        <rect x="${boxX}" y="${boxY}" width="208" height="40" rx="8" fill="#ffffff" stroke="${ev.color}" stroke-width="2"/>
+        <rect x="${boxX}" y="${boxY}" width="54" height="40" rx="7" fill="${ev.color}"/>
+        <text x="${boxX + 27}" y="${boxY + 25}" fill="#ffffff" font-size="13.5" font-weight="900" text-anchor="middle">${ev.year}</text>
+        <text x="${boxX + 62}" y="${boxY + 17}" fill="#0f172a" font-size="11.5" font-weight="800">${ev.line1}</text>
+        <text x="${boxX + 62}" y="${boxY + 32}" fill="#475569" font-size="10.5" font-weight="700">${ev.line2 || ''}</text>
+      `;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 820 400" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border-radius:10px; border:2px solid #cbd5e1; width:100%; height:auto; display:block;">
+        <rect x="0" y="0" width="820" height="52" fill="#0f172a" rx="8"/>
+        <text x="18" y="33" fill="#fde047" font-size="17" font-weight="900">${title}</text>
+        <rect x="520" y="11" width="286" height="30" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="663" y="31" fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle">${scaleText}</text>
+        <line x1="${xStart - 20}" y1="${axisY}" x2="${xEnd + 20}" y2="${axisY}" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="${xStart - 28},${axisY} ${xStart - 16},${axisY - 6} ${xStart - 16},${axisY + 6}" fill="#0f172a"/>
+        <polygon points="${xEnd + 28},${axisY} ${xEnd + 16},${axisY - 6} ${xEnd + 16},${axisY + 6}" fill="#0f172a"/>
+        ${ticks}
+        ${evtSvg}
+      </svg>
+    `;
+  }
+
+  function buildPubExamPinAndCallout(p, boxW, fontSz, rPin) {
+    const bw = boxW || 215;
+    const fs = fontSz || 14;
+    const rp = rPin || 18;
+    const rectX = p.anchor === 'end' ? -bw : (p.anchor === 'middle' ? -bw / 2 : 0);
+    const textX = p.anchor === 'end' ? -bw / 2 : (p.anchor === 'middle' ? 0 : bw / 2);
+    return `
+      ${p.cx !== undefined ? `<line x1="${p.x}" y1="${p.y}" x2="${p.cx}" y2="${p.cy}" stroke="${p.color}" stroke-width="2.5" stroke-dasharray="5,3"/>` : ''}
+      <circle cx="${p.x}" cy="${p.y}" r="${rp}" fill="${p.color}" stroke="#ffffff" stroke-width="2.5"/>
+      <text x="${p.x}" y="${p.y + Math.round(rp * 0.34)}" fill="#ffffff" font-size="${Math.round(rp * 0.78)}" font-weight="900" text-anchor="middle">${p.label}</text>
+      ${p.shortName ? `
+        <g transform="translate(${p.cx}, ${p.cy})">
+          <rect x="${rectX}" y="-15" width="${bw}" height="28" rx="7" fill="#ffffff" fill-opacity="0.95" stroke="${p.color}" stroke-width="2"/>
+          <text x="${textX}" y="4" fill="#0f172a" font-size="${fs}" font-weight="800" text-anchor="middle">${p.shortName}</text>
+        </g>
+      ` : ''}
+    `;
+  }
+
+  function buildPubExamIndiaMapSvg(title, items, extrasHtml, isEm) {
+    const rows = Math.ceil(items.length / 2);
+    const legendH = 26 + rows * 30;
+    const totalH = 58 + 1140 + 10 + legendH + 12;
+    return `
+      <svg viewBox="0 0 972 ${totalH}" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border-radius:10px; width:100%; height:auto; display:block;">
+        <rect x="0" y="0" width="972" height="58" fill="#0f172a" rx="8"/>
+        <text x="486" y="37" fill="#fde047" font-size="21" font-weight="900" text-anchor="middle">${title}</text>
+        <image href="images/official_india_blank_map.jpg" x="0" y="58" width="972" height="1140" preserveAspectRatio="none"/>
+        <rect x="2" y="58" width="968" height="1138" fill="none" stroke="#334155" stroke-width="2"/>
+        <g transform="translate(0, 58)">
+          <text x="115" y="810" fill="#0284c7" opacity="0.5" font-size="20" font-weight="900" letter-spacing="2">${isEm ? 'ARABIAN SEA' : 'அரபிக்கடல்'}</text>
+          <text x="615" y="760" fill="#0284c7" opacity="0.5" font-size="20" font-weight="900" letter-spacing="2">${isEm ? 'BAY OF BENGAL' : 'வங்காள விரிகுடா'}</text>
+          ${extrasHtml || ''}
+          ${items.map(p => buildPubExamPinAndCallout(p, 215, 14, 18)).join('')}
+        </g>
+        <rect x="12" y="${58 + 1140 + 8}" width="948" height="${legendH}" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        ${items.map((it, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const lx = 28 + col * 470;
+          const ly = (58 + 1140 + 34) + row * 30;
+          return `
+            <circle cx="${lx + 12}" cy="${ly - 5}" r="11" fill="${it.color}"/>
+            <text x="${lx + 12}" y="${ly}" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">${it.label}</text>
+            <text x="${lx + 30}" y="${ly}" fill="#0f172a" font-size="14.5" font-weight="700">(${it.label}) ${it.legend}</text>
+          `;
+        }).join('')}
+      </svg>
+    `;
+  }
+
+  function buildPubExamTnMapSvg(title, items, isEm) {
+    return `
+      <svg viewBox="0 0 700 840" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border-radius:10px; width:100%; height:auto; display:block;">
+        <rect x="0" y="0" width="700" height="50" fill="#0f172a" rx="8"/>
+        <text x="350" y="32" fill="#fde047" font-size="18" font-weight="900" text-anchor="middle">${title}</text>
+        <rect x="12" y="56" width="676" height="630" rx="8" fill="#e0f2fe" stroke="#334155" stroke-width="2"/>
+        <path d="M 12 56 L 485 56 L 485 88 L 442 100 L 385 102 L 330 128 L 285 112 L 240 132 L 210 124 L 185 155 L 222 195 L 182 225 L 122 228 L 114 268 L 160 315 L 178 345 L 164 385 L 188 430 L 166 490 L 175 560 L 208 648 L 12 648 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="270" y="85" fill="#94a3b8" font-size="13" font-weight="800" letter-spacing="1">${isEm ? 'ANDHRA PRADESH' : 'ஆந்திரப் பிரதேசம்'}</text>
+        <text x="85" y="165" fill="#94a3b8" font-size="13" font-weight="800" letter-spacing="1">${isEm ? 'KARNATAKA' : 'கர்நாடகா'}</text>
+        <text x="68" y="420" fill="#94a3b8" font-size="13" font-weight="800" letter-spacing="1" transform="rotate(-75 68 420)">${isEm ? 'KERALA' : 'கேரளா'}</text>
+        <path d="M 485 88 L 442 100 L 385 102 L 330 128 L 285 112 L 240 132 L 210 124 L 185 155 L 222 195 L 182 225 L 122 228 L 114 268 L 160 315 L 178 345 L 164 385 L 188 430 L 166 490 L 175 560 L 208 648 L 235 636 L 268 598 L 278 575 L 325 518 L 365 485 L 392 478 L 362 452 L 378 405 L 420 375 L 424 315 L 434 252 L 452 198 L 478 135 L 485 88 Z" fill="#fefce8" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M 488 455 Q 535 445 570 495 Q 605 565 565 650 L 495 650 Q 475 585 485 520 Q 478 485 488 455 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+        <text x="538" y="575" fill="#64748b" font-size="13" font-weight="800" text-anchor="middle">${isEm ? 'SRI LANKA' : 'இலங்கை'}</text>
+        <text x="560" y="235" fill="#0284c7" opacity="0.65" font-size="16" font-weight="900" text-anchor="middle">${isEm ? 'BAY OF BENGAL' : 'வங்காள விரிகுடா'}</text>
+        <text x="370" y="610" fill="#0284c7" opacity="0.65" font-size="14" font-weight="900" text-anchor="middle">${isEm ? 'GULF OF MANNAR' : 'மன்னார் வளைகுடா'}</text>
+        <path d="M 335 335 Q 385 320 422 332 L 418 375 Q 375 390 340 375 Z" fill="#22c55e" fill-opacity="0.4" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="5,3"/>
+        <path d="M 192 448 Q 250 452 295 462 T 378 475" fill="none" stroke="#0369a1" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="384,476 370,469 372,482" fill="#0369a1"/>
+        <ellipse cx="435" cy="458" rx="34" ry="18" fill="#0ea5e9" fill-opacity="0.28" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4,3"/>
+        ${items.map(p => buildPubExamPinAndCallout(p, 190, 12, 14)).join('')}
+        <rect x="12" y="694" width="676" height="136" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        ${items.map((it, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const lx = 24 + col * 336;
+          const ly = 720 + row * 30;
+          return `
+            <circle cx="${lx + 11}" cy="${ly - 4}" r="10" fill="${it.color}"/>
+            <text x="${lx + 11}" y="${ly}" fill="#ffffff" font-size="10" font-weight="900" text-anchor="middle">${it.label}</text>
+            <text x="${lx + 26}" y="${ly}" fill="#0f172a" font-size="12.5" font-weight="700">(${it.label}) ${it.legend}</text>
+          `;
+        }).join('')}
+      </svg>
+    `;
+  }
+
+  function buildPubExamWorldMapSvg(title, items) {
+    return `
+      <svg viewBox="0 0 736 655" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border-radius:10px; width:100%; height:auto; display:block;">
+        <rect x="0" y="0" width="736" height="44" fill="#0f172a" rx="8"/>
+        <text x="368" y="29" fill="#fde047" font-size="17.5" font-weight="900" text-anchor="middle">${title}</text>
+        <image href="images/official_world_blank_map.png" x="0" y="44" width="736" height="522" preserveAspectRatio="none"/>
+        <rect x="2" y="44" width="732" height="522" fill="none" stroke="#334155" stroke-width="2"/>
+        <g transform="translate(0, 44)">
+          ${items.map(p => buildPubExamPinAndCallout(p, 152, 11, 12)).join('')}
+        </g>
+        <rect x="8" y="572" width="720" height="76" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        ${items.map((it, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const lx = 22 + col * 355;
+          const ly = 594 + row * 22;
+          return `
+            <circle cx="${lx + 9}" cy="${ly - 4}" r="9" fill="${it.color}"/>
+            <text x="${lx + 9}" y="${ly}" fill="#ffffff" font-size="9.5" font-weight="900" text-anchor="middle">${it.label}</text>
+            <text x="${lx + 24}" y="${ly}" fill="#0f172a" font-size="12" font-weight="700">(${it.label}) ${it.legend}</text>
+          `;
+        }).join('')}
+      </svg>
+    `;
+  }
+
+  function getPubExamVisualEntries(qItem, isEm) {
+    if (!qItem || !qItem.id) return [];
+    const id = qItem.id;
+    const em = id.includes('_em_') ? true : (id.includes('_tm_') ? false : !!isEm);
+
+    // 2026 Timeline (1930 - 1950)
+    if (id === 'pub_soc_em_26_q41' || id === 'pub_soc_tm_26_q41') {
+      const title = em ? 'TIMELINE: IMPORTANT EVENTS (1930 – 1950)' : 'காலக்கோடு: முக்கிய நிகழ்வுகள் (1930 – 1950)';
+      const scale = em ? 'Scale: 1 unit = 5 years' : 'அளவுத்திட்டம்: 1 அலகு = 5 ஆண்டுகள்';
+      const events = em ? [
+        { year: 1930, line1: 'Salt Satyagraha', line2: '(Dandi March)', color: '#0284c7' },
+        { year: 1931, line1: 'Gandhi-Irwin Pact', line2: '(March 1931)', color: '#7c3aed' },
+        { year: 1935, line1: 'Govt. of India Act', line2: '(Provincial Autonomy)', color: '#d97706' },
+        { year: 1942, line1: 'Quit India Movement', line2: '(Do or Die)', color: '#dc2626' },
+        { year: 1947, line1: 'Indian Independence', line2: '(15 August 1947)', color: '#16a34a' },
+        { year: 1950, line1: 'Republic Day', line2: '(26 January 1950)', color: '#2563eb' }
+      ] : [
+        { year: 1930, line1: 'உப்பு சத்தியாகிரகம்', line2: '(தண்டி யாத்திரை)', color: '#0284c7' },
+        { year: 1931, line1: 'காந்தி - இர்வின் ஒப்பந்தம்', line2: '(மார்ச் 1931)', color: '#7c3aed' },
+        { year: 1935, line1: 'இந்திய அரசுச் சட்டம்', line2: '(மாகாண சுயாட்சி)', color: '#d97706' },
+        { year: 1942, line1: 'வெள்ளையனே வெளியேறு', line2: '(ஆகஸ்ட் 1942)', color: '#dc2626' },
+        { year: 1947, line1: 'இந்திய விடுதலை', line2: '(ஆகஸ்ட் 15, 1947)', color: '#16a34a' },
+        { year: 1950, line1: 'குடியரசு தினம்', line2: '(ஜனவரி 26, 1950)', color: '#2563eb' }
+      ];
+      return [{ caption: title, svg: buildPubExamTimelineSvg(title, scale, 1930, 1950, 5, events) }];
+    }
+
+    // 2024 & 2022 Timeline (1920 - 1940)
+    if (id === 'pub_soc_em_24_q42' || id === 'pub_soc_tm_24_q42' || id === 'pub_soc_em_22_q42' || id === 'pub_soc_tm_22_q42') {
+      const title = em ? 'TIMELINE: FREEDOM MOVEMENT (1920 – 1940)' : 'காலக்கோடு: விடுதலை இயக்கம் (1920 – 1940)';
+      const scale = em ? 'Scale: 1 unit = 5 years' : 'அளவுத்திட்டம்: 1 அலகு = 5 ஆண்டுகள்';
+      const events = em ? [
+        { year: 1920, line1: 'Non-Cooperation', line2: '(Khilafat Movement)', color: '#0284c7' },
+        { year: 1922, line1: 'Chauri Chaura', line2: '(Movement Suspended)', color: '#7c3aed' },
+        { year: 1927, line1: 'Simon Commission', line2: '(Appointed)', color: '#d97706' },
+        { year: 1930, line1: 'Salt Satyagraha', line2: '(Dandi March)', color: '#16a34a' },
+        { year: 1935, line1: 'Govt. of India Act', line2: '(1935 Act)', color: '#dc2626' },
+        { year: 1940, line1: 'August Offer', line2: '(Individual Satyagraha)', color: '#2563eb' }
+      ] : [
+        { year: 1920, line1: 'ஒத்துழையாமை இயக்கம்', line2: '(கிலாபத் இயக்கம்)', color: '#0284c7' },
+        { year: 1922, line1: 'சௌரி சௌரா நிகழ்வு', line2: '(இயக்கம் நிறுத்தம்)', color: '#7c3aed' },
+        { year: 1927, line1: 'சைமன் குழு நியமனம்', line2: '(1927)', color: '#d97706' },
+        { year: 1930, line1: 'உப்பு சத்தியாகிரகம்', line2: '(தண்டி யாத்திரை)', color: '#16a34a' },
+        { year: 1935, line1: 'இந்திய அரசுச் சட்டம்', line2: '(1935)', color: '#dc2626' },
+        { year: 1940, line1: 'ஆகஸ்ட் கொடை', line2: '(தனிநபர் சத்தியாகிரகம்)', color: '#2563eb' }
+      ];
+      return [{ caption: title, svg: buildPubExamTimelineSvg(title, scale, 1920, 1940, 5, events) }];
+    }
+
+    // 2023 Timeline (1910 - 1930)
+    if (id === 'pub_soc_em_23_q42' || id === 'pub_soc_tm_23_q42') {
+      const title = em ? 'TIMELINE: FREEDOM MOVEMENT (1910 – 1930)' : 'காலக்கோடு: விடுதலை இயக்கம் (1910 – 1930)';
+      const scale = em ? 'Scale: 1 unit = 5 years' : 'அளவுத்திட்டம்: 1 அலகு = 5 ஆண்டுகள்';
+      const events = em ? [
+        { year: 1914, line1: 'World War I Begins', line2: '(1914)', color: '#0284c7' },
+        { year: 1916, line1: 'Home Rule / Lucknow', line2: '(Lucknow Pact)', color: '#7c3aed' },
+        { year: 1919, line1: 'Jallianwala Bagh', line2: '(Rowlatt Act)', color: '#dc2626' },
+        { year: 1920, line1: 'Non-Cooperation', line2: '(Gandhi Era)', color: '#d97706' },
+        { year: 1922, line1: 'Chauri Chaura', line2: '(1922)', color: '#16a34a' },
+        { year: 1930, line1: 'Salt Satyagraha', line2: '(Dandi March)', color: '#2563eb' }
+      ] : [
+        { year: 1914, line1: 'முதல் உலகப்போர்', line2: '(தொடக்கம்)', color: '#0284c7' },
+        { year: 1916, line1: 'லக்னோ ஒப்பந்தம்', line2: '(தன்னாட்சி இயக்கம்)', color: '#7c3aed' },
+        { year: 1919, line1: 'ஜாலியன் வாலாபாக்', line2: '(ரௌலட் சட்டம்)', color: '#dc2626' },
+        { year: 1920, line1: 'ஒத்துழையாமை இயக்கம்', line2: '(1920)', color: '#d97706' },
+        { year: 1922, line1: 'சௌரி சௌரா நிகழ்வு', line2: '(1922)', color: '#16a34a' },
+        { year: 1930, line1: 'உப்பு சத்தியாகிரகம்', line2: '(தண்டி யாத்திரை)', color: '#2563eb' }
+      ];
+      return [{ caption: title, svg: buildPubExamTimelineSvg(title, scale, 1910, 1930, 5, events) }];
+    }
+
+    // 2026 World Map (Q.42)
+    if (id === 'pub_soc_em_26_q42' || id === 'pub_soc_tm_26_q42') {
+      const title = em ? 'Official World Outline Map — 2026 Board Exam Key (Q.42)' : 'அதிகாரப்பூர்வ உலக வரைபடம் — 2026 பொதுத்தேர்வு விடை (வினா 42)';
+      const items = [
+        { label: 'i', shortName: em ? '(i) Morocco' : '(i) மொராக்கோ', legend: em ? 'Morocco (NW Africa)' : 'மொராக்கோ (வடமேற்கு ஆப்பிரிக்கா)', x: 320, y: 272, cx: 255, cy: 315, anchor: 'end', color: '#0284c7' },
+        { label: 'ii', shortName: em ? '(ii) Germany' : '(ii) ஜெர்மனி', legend: em ? 'Germany (Central Europe)' : 'ஜெர்மனி (மத்திய ஐரோப்பா)', x: 368, y: 218, cx: 310, cy: 145, anchor: 'end', color: '#dc2626' },
+        { label: 'iii', shortName: em ? '(iii) Russia' : '(iii) ரஷ்யா', legend: em ? 'Russia (Eastern Europe & N. Asia)' : 'ரஷ்யா (கிழக்கு ஐரோப்பா & வட ஆசியா)', x: 515, y: 195, cx: 480, cy: 120, anchor: 'end', color: '#7c3aed' },
+        { label: 'iv', shortName: em ? '(iv) Hiroshima' : '(iv) ஹிரோஷிமா', legend: em ? 'Hiroshima (Japan)' : 'ஹிரோஷிமா (ஜப்பான்)', x: 618, y: 264, cx: 595, cy: 335, anchor: 'end', color: '#ea580c' },
+        { label: 'v', shortName: em ? '(v) San Francisco' : '(v) சான் பிரான்சிஸ்கோ', legend: em ? 'San Francisco (US West Coast)' : 'சான் பிரான்சிஸ்கோ (அமெரிக்கா மேற்கு)', x: 76, y: 260, cx: 105, cy: 360, anchor: 'start', color: '#16a34a' }
+      ];
+      return [{ caption: title, svg: buildPubExamWorldMapSvg(title, items) }];
+    }
+
+    // 2026 India Map + Tamil Nadu Map (Q.44)
+    if (id === 'pub_soc_em_26_q44' || id === 'pub_soc_tm_26_q44') {
+      const indiaTitle = em ? '(a) Official India Outline Map — 2026 Board Exam Key (Q.44)' : '(அ) அதிகாரப்பூர்வ இந்திய வரைபடம் — 2026 பொதுத்தேர்வு விடை (வினா 44)';
+      const indiaExtras = `
+        <path d="M 245 170 Q 345 245 465 305 Q 590 350 695 325 Q 795 295 885 265" fill="none" stroke="#16a34a" stroke-width="22" stroke-linecap="round" opacity="0.42"/>
+        <path d="M 245 170 Q 345 245 465 305 Q 590 350 695 325 Q 795 295 885 265" fill="none" stroke="#15803d" stroke-width="4" stroke-dasharray="10,6"/>
+        <ellipse cx="315" cy="495" rx="68" ry="38" fill="#f59e0b" fill-opacity="0.35" stroke="#d97706" stroke-width="3" stroke-dasharray="6,4"/>
+        <path d="M 235 648 Q 330 658 425 680 T 526 726" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="532,728 515,720 520,735" fill="#0284c7"/>
+        <path d="M 595 595 L 555 640 M 530 665 L 490 715 M 465 745 L 430 800 M 415 825 L 385 870" fill="none" stroke="#b45309" stroke-width="8" stroke-linecap="round" stroke-dasharray="28,16"/>
+        <ellipse cx="835" cy="382" rx="46" ry="26" fill="#22c55e" fill-opacity="0.45" stroke="#15803d" stroke-width="3"/>
+        <rect x="795" y="790" width="85" height="235" rx="22" fill="#3b82f6" fill-opacity="0.12" stroke="#2563eb" stroke-width="3" stroke-dasharray="8,5"/>
+        <polygon points="622,318 606,346 638,346" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+      `;
+      const indiaItems = [
+        { label: 'i', shortName: em ? '(i) Eastern Ghats' : '(i) கிழக்குத் தொடர்ச்சி மலை', legend: em ? 'Eastern Ghats (Odisha to TN coast)' : 'கிழக்குத் தொடர்ச்சி மலை (ஒடிசா – தமிழ்நாடு)', x: 485, y: 710, cx: 640, cy: 690, anchor: 'start', color: '#b45309' },
+        { label: 'ii', shortName: em ? '(ii) Malwa Plateau' : '(ii) மாளவ பீடபூமி', legend: em ? 'Malwa Plateau (Western MP)' : 'மாளவ பீடபூமி (மேற்கு மத்தியப் பிரதேசம்)', x: 315, y: 495, cx: 75, cy: 455, anchor: 'start', color: '#d97706' },
+        { label: 'iii', shortName: em ? '(iii) River Godavari' : '(iii) கோதாவரி ஆறு', legend: em ? 'River Godavari (MH → AP → Bay of Bengal)' : 'கோதாவரி ஆறு (மகாராஷ்டிரா – ஆந்திரா)', x: 365, y: 668, cx: 50, cy: 640, anchor: 'start', color: '#0284c7' },
+        { label: 'iv', shortName: em ? '(iv) Mountain Forests' : '(iv) மலைக் காடுகள்', legend: em ? 'Mountain Forests (Himalayan Belt)' : 'மலைக் காடுகள் (இமயமலைப் பகுதி)', x: 380, y: 258, cx: 520, cy: 165, anchor: 'start', color: '#15803d' },
+        { label: 'v', shortName: em ? '(v) Agasthiyamalai' : '(v) அகத்தியமலை', legend: em ? 'Agasthiyamalai Biosphere Reserve' : 'அகத்தியமலை உயிர்க்கோளப் பெட்டகம்', x: 332, y: 965, cx: 60, cy: 965, anchor: 'start', color: '#059669' },
+        { label: 'vi', shortName: em ? '(vi) Andaman & Nicobar' : '(vi) அந்தமான் நிக்கோபார்', legend: em ? 'Andaman & Nicobar Islands' : 'அந்தமான் நிக்கோபார் தீவுகள்', x: 838, y: 905, cx: 660, cy: 935, anchor: 'end', color: '#2563eb' },
+        { label: 'vii', shortName: em ? '(vii) Tea (Assam)' : '(vii) தேயிலை (அசாம்)', legend: em ? 'Tea Growing Area (Assam / Nilgiris)' : 'தேயிலை விளையும் பகுதி (அசாம் / நீலகிரி)', x: 835, y: 382, cx: 945, cy: 485, anchor: 'end', color: '#16a34a' },
+        { label: 'viii', shortName: em ? '(viii) Mt. Everest' : '(viii) எவரெஸ்ட் சிகரம்', legend: em ? 'Mt. Everest (Nepal–Tibet Border)' : 'எவரெஸ்ட் சிகரம் (நேபாளம் – திபெத்)', x: 622, y: 336, cx: 655, cy: 245, anchor: 'start', color: '#dc2626' }
+      ];
+
+      const tnTitle = em ? '(b) Tamil Nadu Outline Map — 2026 Board Exam Key (Q.44)' : '(ஆ) தமிழ்நாடு வரைபடம் — 2026 பொதுத்தேர்வு விடை (வினா 44)';
+      const tnItems = [
+        { label: 'i', shortName: em ? '(i) Palk Strait' : '(i) பாக் நீர்ச்சந்தி', legend: em ? 'Palk Strait (Rameswaram – Sri Lanka)' : 'பாக் நீர்ச்சந்தி (இராமேஸ்வரம் – இலங்கை)', x: 435, y: 458, cx: 495, cy: 405, anchor: 'start', color: '#0284c7' },
+        { label: 'ii', shortName: em ? '(ii) River Vaigai' : '(ii) வைகை ஆறு', legend: em ? 'River Vaigai (Theni – Madurai – Ramnad)' : 'வைகை ஆறு (தேனி – மதுரை – இராமநாதபுரம்)', x: 285, y: 460, cx: 35, cy: 465, anchor: 'start', color: '#0369a1' },
+        { label: 'iii', shortName: em ? '(iii) Chennai' : '(iii) சென்னை', legend: em ? 'Chennai (North-East Coast)' : 'சென்னை (வடகிழக்கு கடற்கரை)', x: 478, y: 108, cx: 495, cy: 95, anchor: 'start', color: '#dc2626' },
+        { label: 'iv', shortName: em ? '(iv) Mudumalai' : '(iv) முதுமலை', legend: em ? 'Mudumalai Wildlife Sanctuary (Nilgiris)' : 'முதுமலை வனவிலங்கு சரணாலயம் (நீலகிரி)', x: 132, y: 245, cx: 25, cy: 215, anchor: 'start', color: '#15803d' },
+        { label: 'v', shortName: em ? '(v) Paddy (Thanjavur)' : '(v) நெல் (தஞ்சாவூர்)', legend: em ? 'Paddy Growing Area (Thanjavur Delta)' : 'நெல் விளையும் பகுதி (தஞ்சாவூர் டெல்டா)', x: 378, y: 355, cx: 490, cy: 325, anchor: 'start', color: '#16a34a' },
+        { label: 'vi', shortName: em ? '(vi) Manimutharu Dam' : '(vi) மணிமுத்தாறு அணை', legend: em ? 'Manimutharu Dam (Tirunelveli)' : 'மணிமுத்தாறு அணை (திருநெல்வேலி)', x: 198, y: 565, cx: 25, cy: 560, anchor: 'start', color: '#0891b2' },
+        { label: 'vii', shortName: em ? '(vii) Kanyakumari' : '(vii) கன்னியாகுமரி', legend: em ? 'Kanyakumari (Southernmost Tip)' : 'கன்னியாகுமரி (தென்முனை)', x: 208, y: 648, cx: 265, cy: 655, anchor: 'start', color: '#be123c' },
+        { label: 'viii', shortName: em ? '(viii) Paper (Karur)' : '(viii) காகிதம் (கரூர்)', legend: em ? 'Paper Industry (Karur / TNPL Pugalur)' : 'காகிதத் தொழிலகம் (கரூர் TNPL)', x: 275, y: 315, cx: 25, cy: 345, anchor: 'start', color: '#7c3aed' }
+      ];
+
+      return [
+        { caption: indiaTitle, svg: buildPubExamIndiaMapSvg(indiaTitle, indiaItems, indiaExtras, em) },
+        { caption: tnTitle, svg: buildPubExamTnMapSvg(tnTitle, tnItems, em) }
+      ];
+    }
+
+    // 2024 India Map (Q.44)
+    if (id === 'pub_soc_em_24_q44' || id === 'pub_soc_tm_24_q44') {
+      const title = em ? 'Official India Outline Map — 2024 Board Exam Key (Q.44)' : 'அதிகாரப்பூர்வ இந்திய வரைபடம் — 2024 பொதுத்தேர்வு விடை (வினா 44)';
+      const extras = `
+        <polygon points="315,98 300,124 330,124" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+        <path d="M 390 305 Q 485 385 690 485" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 245 860 L 295 955" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+        <path d="M 140 850 L 225 775" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="6,4"/>
+        <polygon points="232,768 214,775 224,788" fill="#2563eb"/>
+        <ellipse cx="300" cy="645" rx="75" ry="50" fill="#334155" fill-opacity="0.32" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,3"/>
+      `;
+      const items = [
+        { label: 'i', shortName: em ? '(i) K2 Peak' : '(i) K2 சிகரம்', legend: em ? 'K2 (Godwin Austen)' : 'K2 (காட்வின் ஆஸ்டின்)', x: 315, y: 112, cx: 470, cy: 105, anchor: 'start', color: '#dc2626' },
+        { label: 'ii', shortName: em ? '(ii) River Ganga' : '(ii) கங்கை ஆறு', legend: em ? 'River Ganga' : 'கங்கை ஆறு', x: 515, y: 405, cx: 560, cy: 330, anchor: 'start', color: '#0284c7' },
+        { label: 'iii', shortName: em ? '(iii) Malabar Coast' : '(iii) மலபார் கடற்கரை', legend: em ? 'Malabar Coast (Kerala)' : 'மலபார் கடற்கரை (கேரளா)', x: 270, y: 905, cx: 65, cy: 905, anchor: 'start', color: '#059669' },
+        { label: 'iv', shortName: em ? '(iv) SW Monsoon' : '(iv) தென்மேற்குப் பருவக்காற்று', legend: em ? 'South-West Monsoon Winds' : 'தென்மேற்குப் பருவக்காற்று', x: 185, y: 810, cx: 40, cy: 760, anchor: 'start', color: '#2563eb' },
+        { label: 'v', shortName: em ? '(v) Panna' : '(v) பன்னா', legend: em ? 'Panna Biosphere Reserve (MP)' : 'பன்னா உயிர்க்கோளப் பெட்டகம்', x: 425, y: 475, cx: 650, cy: 465, anchor: 'start', color: '#16a34a' },
+        { label: 'vi', shortName: em ? '(vi) Black Soil' : '(vi) கரிசல் மண்', legend: em ? 'Black Soil Area (Deccan)' : 'கரிசல் மண் பகுதி (தக்காணம்)', x: 300, y: 645, cx: 55, cy: 615, anchor: 'start', color: '#1e293b' },
+        { label: 'vii', shortName: em ? '(vii) Tuticorin Port' : '(vii) தூத்துக்குடி துறைமுகம்', legend: em ? 'Tuticorin Port (V.O.C.)' : 'தூத்துக்குடி துறைமுகம்', x: 370, y: 975, cx: 525, cy: 995, anchor: 'start', color: '#d97706' },
+        { label: 'viii', shortName: em ? '(viii) Jamshedpur' : '(viii) ஜாம்ஷெட்பூர்', legend: em ? 'Heavy Engineering (Jamshedpur)' : 'கனரகப் பொறியியல் (ஜாம்ஷெட்பூர்)', x: 615, y: 520, cx: 700, cy: 585, anchor: 'start', color: '#7c3aed' }
+      ];
+      return [{ caption: title, svg: buildPubExamIndiaMapSvg(title, items, extras, em) }];
+    }
+
+    // 2023 India Map (Q.44)
+    if (id === 'pub_soc_em_23_q44' || id === 'pub_soc_tm_23_q44') {
+      const title = em ? 'Official India Outline Map — 2023 Board Exam Key (Q.44)' : 'அதிகாரப்பூர்வ இந்திய வரைபடம் — 2023 பொதுத்தேர்வு விடை (வினா 44)';
+      const extras = `
+        <path d="M 245 170 Q 345 245 465 305 Q 590 350 695 325 Q 795 295 885 265" fill="none" stroke="#92400e" stroke-width="14" stroke-linecap="round" opacity="0.45"/>
+        <path d="M 390 305 Q 485 385 690 485" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 462 795 L 415 925" fill="none" stroke="#0891b2" stroke-width="9" stroke-linecap="round" opacity="0.65"/>
+        <ellipse cx="300" cy="645" rx="75" ry="50" fill="#334155" fill-opacity="0.32" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,3"/>
+      `;
+      const items = [
+        { label: 'i', shortName: em ? '(i) Himalayas' : '(i) இமயமலை', legend: em ? 'Himalayas' : 'இமயமலை', x: 380, y: 258, cx: 520, cy: 165, anchor: 'start', color: '#92400e' },
+        { label: 'ii', shortName: em ? '(ii) River Ganga' : '(ii) கங்கை ஆறு', legend: em ? 'River Ganga' : 'கங்கை ஆறு', x: 515, y: 405, cx: 575, cy: 335, anchor: 'start', color: '#0284c7' },
+        { label: 'iii', shortName: em ? '(iii) Coromandel Coast' : '(iii) சோழமண்டலக் கடற்கரை', legend: em ? 'Coromandel Coast' : 'சோழமண்டலக் கடற்கரை', x: 438, y: 865, cx: 560, cy: 870, anchor: 'start', color: '#0891b2' },
+        { label: 'iv', shortName: em ? '(iv) Mumbai' : '(iv) மும்பை', legend: em ? 'Mumbai' : 'மும்பை', x: 192, y: 655, cx: 40, cy: 615, anchor: 'start', color: '#dc2626' },
+        { label: 'v', shortName: em ? '(v) Black Soil' : '(v) கரிசல் மண்', legend: em ? 'Black Soil Region' : 'கரிசல் மண் பகுதி', x: 300, y: 645, cx: 55, cy: 520, anchor: 'start', color: '#1e293b' },
+        { label: 'vi', shortName: em ? '(vi) Kaziranga' : '(vi) காசிரங்கா', legend: em ? 'Kaziranga National Park (Assam)' : 'காசிரங்கா தேசியப் பூங்கா', x: 845, y: 385, cx: 940, cy: 485, anchor: 'end', color: '#16a34a' },
+        { label: 'vii', shortName: em ? '(vii) Chennai' : '(vii) சென்னை', legend: em ? 'Chennai' : 'சென்னை', x: 460, y: 810, cx: 575, cy: 765, anchor: 'start', color: '#7c3aed' },
+        { label: 'viii', shortName: em ? '(viii) Tuticorin Port' : '(viii) தூத்துக்குடி துறைமுகம்', legend: em ? 'Tuticorin Port' : 'தூத்துக்குடி துறைமுகம்', x: 370, y: 975, cx: 530, cy: 995, anchor: 'start', color: '#d97706' }
+      ];
+      return [{ caption: title, svg: buildPubExamIndiaMapSvg(title, items, extras, em) }];
+    }
+
+    // 2022 India Map (Q.44)
+    if (id === 'pub_soc_em_22_q44' || id === 'pub_soc_tm_22_q44') {
+      const title = em ? 'Official India Outline Map — 2022 Board Exam Key (Q.44)' : 'அதிகாரப்பூர்வ இந்திய வரைபடம் — 2022 பொதுத்தேர்வு விடை (வினா 44)';
+      const extras = `
+        <path d="M 305 385 L 220 480" fill="none" stroke="#b45309" stroke-width="9" stroke-linecap="round" stroke-dasharray="18,10"/>
+        <path d="M 415 560 L 205 585" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="495" cy="400" rx="135" ry="42" fill="#22c55e" fill-opacity="0.28" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="5,3"/>
+      `;
+      const items = [
+        { label: 'i', shortName: em ? '(i) Aravalli Range' : '(i) ஆரவல்லி மலை', legend: em ? 'Aravalli Range (Rajasthan)' : 'ஆரவல்லி மலைத்தொடர்', x: 265, y: 432, cx: 55, cy: 385, anchor: 'start', color: '#b45309' },
+        { label: 'ii', shortName: em ? '(ii) River Narmada' : '(ii) நர்மதை ஆறு', legend: em ? 'River Narmada' : 'நர்மதை ஆறு', x: 315, y: 572, cx: 55, cy: 590, anchor: 'start', color: '#0284c7' },
+        { label: 'iii', shortName: em ? '(iii) Gulf of Mannar' : '(iii) மன்னார் வளைகுடா', legend: em ? 'Gulf of Mannar' : 'மன்னார் வளைகுடா', x: 395, y: 995, cx: 555, cy: 1005, anchor: 'start', color: '#0891b2' },
+        { label: 'iv', shortName: em ? '(iv) Kolkata' : '(iv) கொல்கத்தா', legend: em ? 'Kolkata (West Bengal)' : 'கொல்கத்தா (மேற்கு வங்கம்)', x: 695, y: 520, cx: 745, cy: 615, anchor: 'start', color: '#dc2626' },
+        { label: 'v', shortName: em ? '(v) Alluvial Soil' : '(v) வண்டல் மண்', legend: em ? 'Alluvial Soil (Indo-Gangetic Plain)' : 'வண்டல் மண் (கங்கை சமவெளி)', x: 495, y: 400, cx: 585, cy: 325, anchor: 'start', color: '#16a34a' },
+        { label: 'vi', shortName: em ? '(vi) Karakoram Pass' : '(vi) காரகோரம் கணவாய்', legend: em ? 'Karakoram Pass (Ladakh)' : 'காரகோரம் கணவாய் (லடாக்)', x: 345, y: 120, cx: 495, cy: 105, anchor: 'start', color: '#7c3aed' },
+        { label: 'vii', shortName: em ? '(vii) Bengaluru' : '(vii) பெங்களூரு', legend: em ? 'Bengaluru (Karnataka)' : 'பெங்களூரு (கர்நாடகா)', x: 350, y: 825, cx: 540, cy: 825, anchor: 'start', color: '#d97706' },
+        { label: 'viii', shortName: em ? '(viii) Cochin Port' : '(viii) கொச்சி துறைமுகம்', legend: em ? 'Cochin Port (Kerala)' : 'கொச்சி துறைமுகம் (கேரளா)', x: 280, y: 930, cx: 55, cy: 930, anchor: 'start', color: '#2563eb' }
+      ];
+      return [{ caption: title, svg: buildPubExamIndiaMapSvg(title, items, extras, em) }];
+    }
+
+    return [];
+  }
+
+  function getPubExamVisualHtml(qItem, isEm, isDarkModal) {
+    const entries = getPubExamVisualEntries(qItem, isEm);
+    if (!entries || entries.length === 0) return '';
+    return entries.map(entry => `
+      <div class="diagram-box" style="margin:12px 0; background:${isDarkModal ? 'rgba(255,255,255,0.98)' : '#ffffff'}; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; box-shadow:0 3px 12px rgba(0,0,0,0.08); text-align:center;">
+        <div style="font-size:12.5px; font-weight:800; color:#0369a1; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+          <span>🗺️ ${entry.caption}</span>
+          <button type="button" class="zoom-btn" onclick="openImageModalFromWrap(this.closest('.diagram-box').querySelector('.diagram-img-wrap'))" style="padding:4px 12px; font-size:11.5px; font-weight:800; background:rgba(2,132,199,0.12); color:#0284c7; border:1px solid #0284c7; border-radius:12px; cursor:pointer;" title="${isEm ? 'Tap to Zoom Fullscreen' : 'முழுத்திரையில் பெரிதாக்குக'}">
+            🔍 ${isEm ? 'Tap to Zoom' : 'தொட்டுப் பெரிதாக்குக'}
+          </button>
+        </div>
+        <div class="diagram-img-wrap" onclick="openImageModalFromWrap(this)" style="cursor:zoom-in;">
+          ${entry.svg}
+          <div class="diagram-zoom-hint" onclick="openImageModalFromWrap(this)">
+            <span>🔍 ${isEm ? 'Tap to Zoom Fullscreen' : 'தொட்டுப் பெரிதாகக் காண்க'}</span>
+          </div>
+        </div>
+        <div class="diagram-caption" style="color:#0f172a; font-weight:700; margin-top:8px; font-size:12.5px; text-align:center;">${entry.caption}</div>
+      </div>
+    `).join('');
+  }
+
   function renderPubExamQuestionCard(qItem, isPaperMode, isSolutionsMode, isEm) {
     var isCompulsory = !!qItem.isCompulsory;
     var isRevealed = isSolutionsMode || (!isPaperMode && !!pubExamState.revealedAnswers[qItem.id]) || (isPaperMode && !!pubExamState.revealedAnswers[qItem.id]);
@@ -16627,6 +17041,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           </div>
           <div style="font-size:14.5px; color:#14532d; line-height:1.65;">
             ${qItem.ans}
+            ${typeof getPubExamVisualHtml === 'function' ? getPubExamVisualHtml(qItem, isEm, false) : ''}
           </div>
 
           ${qItem.markingScheme ? `

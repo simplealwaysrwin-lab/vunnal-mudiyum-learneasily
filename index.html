@@ -17136,7 +17136,25 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           ? ('🙈 ' + (em ? 'Hide Answers' : 'விடையை மறை'))
           : ('🎯 ' + (em ? 'Show Answers on Blank Map' : 'விடை இடங்களைக் காட்டு'));
       }
+
+      var undoBtn = w.querySelector('[data-role="undoBtn"]');
+      if (undoBtn) {
+        var hLen = Array.isArray(st.history) ? st.history.length : 0;
+        undoBtn.disabled = (hLen === 0);
+        undoBtn.style.opacity = (hLen === 0) ? '0.45' : '1';
+        undoBtn.style.cursor = (hLen === 0) ? 'not-allowed' : 'pointer';
+        undoBtn.innerHTML = '↩️ ' + (em ? ('Undo' + (hLen ? ' (' + hLen + ')' : '')) : ('பின்செல் (Undo' + (hLen ? ' ' + hLen : '') + ')'));
+      }
     });
+  }
+
+  function clonePubExamMarks(marks) {
+    var copy = {};
+    if (!marks) return copy;
+    Object.keys(marks).forEach(function(k) {
+      if (marks[k]) copy[k] = { x: marks[k].x, y: marks[k].y };
+    });
+    return copy;
   }
 
   window.pubExamPracticeSelect = function(practiceKey, idx) {
@@ -17169,8 +17187,10 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       ux = (cfg.vbX || 0) + (evt.clientX - rect.left) * (cfg.mapW / rect.width);
       uy = (cfg.vbY || 0) + (evt.clientY - rect.top) * (cfg.mapH / rect.height);
     }
-    var st = window._pubExamPracticeState[practiceKey] || { activeIdx: 0, marks: {}, evaluated: false, showTargets: false };
+    var st = window._pubExamPracticeState[practiceKey] || { activeIdx: 0, marks: {}, history: [], evaluated: false, showTargets: false };
+    st.history = Array.isArray(st.history) ? st.history : [];
     var idx = st.activeIdx || 0;
+    st.history.push({ activeIdx: idx, marks: clonePubExamMarks(st.marks) });
     st.marks[idx] = { x: ux, y: uy };
     st.evaluated = false;
     // Auto-advance to next unmarked place
@@ -17186,24 +17206,40 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     renderPubExamPracticeWidget(practiceKey);
   };
 
+  window.pubExamPracticeUndo = function(practiceKey) {
+    var st = window._pubExamPracticeState[practiceKey];
+    if (!st || !Array.isArray(st.history) || st.history.length === 0) return;
+    var prev = st.history.pop();
+    st.marks = prev.marks || {};
+    if (typeof prev.activeIdx === 'number') st.activeIdx = prev.activeIdx;
+    st.evaluated = false;
+    window._pubExamPracticeState[practiceKey] = st;
+    renderPubExamPracticeWidget(practiceKey);
+  };
+
   window.pubExamPracticeEvaluate = function(practiceKey) {
     var cfg = window._pubExamPracticeCfg[practiceKey];
     if (!cfg) return;
-    var st = window._pubExamPracticeState[practiceKey] || { activeIdx: 0, marks: {}, evaluated: false, showTargets: false };
+    var st = window._pubExamPracticeState[practiceKey] || { activeIdx: 0, marks: {}, history: [], evaluated: false, showTargets: false };
     st.evaluated = true;
     window._pubExamPracticeState[practiceKey] = st;
     renderPubExamPracticeWidget(practiceKey);
   };
 
   window.pubExamPracticeToggleTargets = function(practiceKey) {
-    var st = window._pubExamPracticeState[practiceKey] || { activeIdx: 0, marks: {}, evaluated: false, showTargets: false };
+    var st = window._pubExamPracticeState[practiceKey] || { activeIdx: 0, marks: {}, history: [], evaluated: false, showTargets: false };
     st.showTargets = !st.showTargets;
     window._pubExamPracticeState[practiceKey] = st;
     renderPubExamPracticeWidget(practiceKey);
   };
 
   window.pubExamPracticeReset = function(practiceKey) {
-    window._pubExamPracticeState[practiceKey] = { activeIdx: 0, marks: {}, evaluated: false, showTargets: false };
+    var prev = window._pubExamPracticeState[practiceKey];
+    var hist = (prev && Array.isArray(prev.history)) ? prev.history.slice() : [];
+    if (prev && prev.marks && Object.keys(prev.marks).length > 0) {
+      hist.push({ activeIdx: prev.activeIdx || 0, marks: clonePubExamMarks(prev.marks) });
+    }
+    window._pubExamPracticeState[practiceKey] = { activeIdx: 0, marks: {}, history: hist, evaluated: false, showTargets: false };
     renderPubExamPracticeWidget(practiceKey);
   };
 
@@ -17283,6 +17319,9 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           </button>
           <button type="button" data-role="targetBtn" onclick="window.pubExamPracticeToggleTargets('${pk}')" style="background:#fef9c3; color:#854d0e; border:1px solid #facc15; border-radius:8px; padding:7px 13px; font-size:12.5px; font-weight:800; cursor:pointer;">
             🎯 ${em ? 'Show Answers on Blank Map' : 'விடை இடங்களைக் காட்டு'}
+          </button>
+          <button type="button" data-role="undoBtn" onclick="window.pubExamPracticeUndo('${pk}')" disabled style="background:#fff7ed; color:#c2410c; border:1.5px solid #fdba74; border-radius:8px; padding:7px 13px; font-size:12.5px; font-weight:800; opacity:0.45; cursor:not-allowed;">
+            ↩️ ${em ? 'Undo' : 'பின்செல் (Undo)'}
           </button>
           <button type="button" onclick="window.pubExamPracticeReset('${pk}')" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:8px; padding:7px 13px; font-size:12.5px; font-weight:800; cursor:pointer;">
             🔄 ${em ? 'Clear & Try Again' : 'அழித்து மீண்டும் முயற்சி'}

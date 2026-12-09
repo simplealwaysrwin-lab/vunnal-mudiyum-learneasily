@@ -287,8 +287,8 @@
   <script src="data_social_em_u26.js?v=20261204_v174"></script>
   <script src="data_social_em_u27.js?v=20261204_v174"></script>
   <script src="data_public_exam_papers.js?v=20261204_v177"></script>
-  <script src="data_public_exam_papers_2026.js?v=20261208_v190"></script>
-  <script src="data_public_exam_papers_2025.js?v=20261209_v198"></script>
+  <script src="data_public_exam_papers_2026.js?v=20261209_v199"></script>
+  <script src="data_public_exam_papers_2025.js?v=20261209_v199"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
 <style>
@@ -17473,20 +17473,20 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     // 2026 World Map (Q.42)
     if (id === 'pub_soc_em_26_q42' || id === 'pub_soc_tm_26_q42') {
-      const title = em ? 'Official World Outline Map — 2026 Board Exam Key (Q.42)' : 'அதிகாரப்பூர்வ உலக வரைபடம் — 2026 பொதுத்தேர்வு விடை (வினா 42)';
+      const title = em ? 'World Map With Markings — 2026 Board Exam Key (Q.42)' : 'விடை குறிக்கப்பட்ட உலக வரைபடம் — 2026 பொதுத்தேர்வு விடை (வினா 42)';
       const items = [
-        { label: 'i', shortName: em ? '(i) Morocco' : '(i) மொராக்கோ', legend: em ? 'Morocco (NW Africa)' : 'மொராக்கோ (வடமேற்கு ஆப்பிரிக்கா)', x: 320, y: 272, cx: 255, cy: 315, anchor: 'end', color: '#0284c7' },
-        { label: 'ii', shortName: em ? '(ii) Germany' : '(ii) ஜெர்மனி', legend: em ? 'Germany (Central Europe)' : 'ஜெர்மனி (மத்திய ஐரோப்பா)', x: 368, y: 218, cx: 310, cy: 145, anchor: 'end', color: '#dc2626' },
-        { label: 'iii', shortName: em ? '(iii) Russia' : '(iii) ரஷ்யா', legend: em ? 'Russia (Eastern Europe & N. Asia)' : 'ரஷ்யா (கிழக்கு ஐரோப்பா & வட ஆசியா)', x: 515, y: 195, cx: 480, cy: 120, anchor: 'end', color: '#7c3aed' },
-        { label: 'iv', shortName: em ? '(iv) Hiroshima' : '(iv) ஹிரோஷிமா', legend: em ? 'Hiroshima (Japan)' : 'ஹிரோஷிமா (ஜப்பான்)', x: 618, y: 264, cx: 595, cy: 335, anchor: 'end', color: '#ea580c' },
-        { label: 'v', shortName: em ? '(v) San Francisco' : '(v) சான் பிரான்சிஸ்கோ', legend: em ? 'San Francisco (US West Coast)' : 'சான் பிரான்சிஸ்கோ (அமெரிக்கா மேற்கு)', x: 76, y: 260, cx: 105, cy: 360, anchor: 'start', color: '#16a34a' }
+        { label: 'i', shortName: em ? '(i) Morocco' : '(i) மொராக்கோ', legend: em ? 'Morocco (NW Africa)' : 'மொராக்கோ (வடமேற்கு ஆப்பிரிக்கா)', x: 320, y: 272, cx: 255, cy: 315, anchor: 'end', color: '#0284c7', tol: 48 },
+        { label: 'ii', shortName: em ? '(ii) Germany' : '(ii) ஜெர்மனி', legend: em ? 'Germany (Central Europe)' : 'ஜெர்மனி (மத்திய ஐரோப்பா)', x: 368, y: 218, cx: 310, cy: 145, anchor: 'end', color: '#dc2626', tol: 48 },
+        { label: 'iii', shortName: em ? '(iii) Russia' : '(iii) ரஷ்யா', legend: em ? 'Russia (Eastern Europe & N. Asia)' : 'ரஷ்யா (கிழக்கு ஐரோப்பா & வட ஆசியா)', x: 515, y: 195, cx: 480, cy: 120, anchor: 'end', color: '#7c3aed', pts: [[422, 204], [485, 195], [515, 195], [585, 190], [645, 185]], tol: 85 },
+        { label: 'iv', shortName: em ? '(iv) Hiroshima' : '(iv) ஹிரோஷிமா', legend: em ? 'Hiroshima (Japan)' : 'ஹிரோஷிமா (ஜப்பான்)', x: 618, y: 264, cx: 595, cy: 335, anchor: 'end', color: '#ea580c', tol: 48 },
+        { label: 'v', shortName: em ? '(v) San Francisco' : '(v) சான் பிரான்சிஸ்கோ', legend: em ? 'San Francisco (US West Coast)' : 'சான் பிரான்சிஸ்கோ (அமெரிக்கா மேற்கு)', x: 112, y: 268, cx: 120, cy: 360, anchor: 'start', color: '#16a34a', tol: 52 }
       ];
       return [
-        { caption: title, tabLabel: em ? '🌍 Marked World Map' : '🌍 விடை உலக வரைபடம்', svg: buildPubExamWorldMapSvg(title, items) },
+        { caption: title, tabLabel: em ? '🌍 Marked World Map (Key)' : '🌍 விடை உலக வரைபடம்', svg: buildPubExamWorldMapSvg(title, items) },
         buildPubExamInteractivePracticeEntry({
           practiceKey: id + '_world',
           mapType: 'world',
-          caption: em ? 'Blank World Map — Mark & Evaluate (Q.42)' : 'வெற்று உலக வரைபடம் — குறிக்க & மதிப்பீடு (வினா 42)',
+          caption: em ? 'Blank World Map — Mark & Evaluate (5 Places, Q.42)' : 'வெற்று உலக வரைபடம் — குறிக்க & மதிப்பீடு (வினா 42)',
           tabLabel: em ? '✏️ Blank World Map (Evaluate)' : '✏️ வெற்று உலக வரைபடம் (மதிப்பீடு)',
           items: items,
           isEm: em
@@ -17496,7 +17496,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     // 2026 India Map + Tamil Nadu Map (Q.44)
     if (id === 'pub_soc_em_26_q44' || id === 'pub_soc_tm_26_q44') {
-      const indiaTitle = em ? '(a) Official India Outline Map — 2026 Board Exam Key (Q.44)' : '(அ) அதிகாரப்பூர்வ இந்திய வரைபடம் — 2026 பொதுத்தேர்வு விடை (வினா 44)';
+      const indiaTitle = em ? '(a) India Map (8 Markings Key) — 2026 Board Exam (Q.44)' : '(அ) இந்திய வரைபடம் (8 இடங்கள் விடை) — 2026 பொதுத்தேர்வு (வினா 44)';
       const indiaExtras = `
         <path d="M 245 170 Q 345 245 465 305 Q 590 350 695 325 Q 795 295 885 265" fill="none" stroke="#16a34a" stroke-width="22" stroke-linecap="round" opacity="0.42"/>
         <path d="M 245 170 Q 345 245 465 305 Q 590 350 695 325 Q 795 295 885 265" fill="none" stroke="#15803d" stroke-width="4" stroke-dasharray="10,6"/>
@@ -17509,26 +17509,26 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         <polygon points="622,318 606,346 638,346" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
       `;
       const indiaItems = [
-        { label: 'i', shortName: em ? '(i) Eastern Ghats' : '(i) கிழக்குத் தொடர்ச்சி மலை', legend: em ? 'Eastern Ghats (Odisha to TN coast)' : 'கிழக்குத் தொடர்ச்சி மலை (ஒடிசா – தமிழ்நாடு)', x: 485, y: 710, cx: 640, cy: 690, anchor: 'start', color: '#b45309' },
-        { label: 'ii', shortName: em ? '(ii) Malwa Plateau' : '(ii) மாளவ பீடபூமி', legend: em ? 'Malwa Plateau (Western MP)' : 'மாளவ பீடபூமி (மேற்கு மத்தியப் பிரதேசம்)', x: 315, y: 495, cx: 75, cy: 455, anchor: 'start', color: '#d97706' },
-        { label: 'iii', shortName: em ? '(iii) River Godavari' : '(iii) கோதாவரி ஆறு', legend: em ? 'River Godavari (MH → AP → Bay of Bengal)' : 'கோதாவரி ஆறு (மகாராஷ்டிரா – ஆந்திரா)', x: 365, y: 668, cx: 50, cy: 640, anchor: 'start', color: '#0284c7' },
-        { label: 'iv', shortName: em ? '(iv) Mountain Forests' : '(iv) மலைக் காடுகள்', legend: em ? 'Mountain Forests (Himalayan Belt)' : 'மலைக் காடுகள் (இமயமலைப் பகுதி)', x: 380, y: 258, cx: 520, cy: 165, anchor: 'start', color: '#15803d' },
-        { label: 'v', shortName: em ? '(v) Agasthiyamalai' : '(v) அகத்தியமலை', legend: em ? 'Agasthiyamalai Biosphere Reserve' : 'அகத்தியமலை உயிர்க்கோளப் பெட்டகம்', x: 332, y: 965, cx: 60, cy: 965, anchor: 'start', color: '#059669' },
-        { label: 'vi', shortName: em ? '(vi) Andaman & Nicobar' : '(vi) அந்தமான் நிக்கோபார்', legend: em ? 'Andaman & Nicobar Islands' : 'அந்தமான் நிக்கோபார் தீவுகள்', x: 838, y: 905, cx: 660, cy: 935, anchor: 'end', color: '#2563eb' },
-        { label: 'vii', shortName: em ? '(vii) Tea (Assam)' : '(vii) தேயிலை (அசாம்)', legend: em ? 'Tea Growing Area (Assam / Nilgiris)' : 'தேயிலை விளையும் பகுதி (அசாம் / நீலகிரி)', x: 835, y: 382, cx: 945, cy: 485, anchor: 'end', color: '#16a34a' },
-        { label: 'viii', shortName: em ? '(viii) Mt. Everest' : '(viii) எவரெஸ்ட் சிகரம்', legend: em ? 'Mt. Everest (Nepal–Tibet Border)' : 'எவரெஸ்ட் சிகரம் (நேபாளம் – திபெத்)', x: 622, y: 336, cx: 655, cy: 245, anchor: 'start', color: '#dc2626' }
+        { label: 'i', shortName: em ? '(i) Eastern Ghats' : '(i) கிழக்குத் தொடர்ச்சி மலை', legend: em ? 'Eastern Ghats (Odisha to TN coast)' : 'கிழக்குத் தொடர்ச்சி மலை (ஒடிசா – தமிழ்நாடு)', x: 485, y: 710, cx: 640, cy: 690, anchor: 'start', color: '#b45309', pts: [[595, 595], [540, 650], [485, 710], [435, 785], [395, 860]], tol: 95 },
+        { label: 'ii', shortName: em ? '(ii) Malwa Plateau' : '(ii) மாளவ பீடபூமி', legend: em ? 'Malwa Plateau (Western MP)' : 'மாளவ பீடபூமி (மேற்கு மத்தியப் பிரதேசம்)', x: 315, y: 495, cx: 75, cy: 455, anchor: 'start', color: '#d97706', tol: 95 },
+        { label: 'iii', shortName: em ? '(iii) River Godavari' : '(iii) கோதாவரி ஆறு', legend: em ? 'River Godavari (MH → AP → Bay of Bengal)' : 'கோதாவரி ஆறு (மகாராஷ்டிரா – ஆந்திரா)', x: 365, y: 668, cx: 50, cy: 640, anchor: 'start', color: '#0284c7', pts: [[245, 648], [320, 656], [365, 668], [445, 690], [520, 725]], tol: 85 },
+        { label: 'iv', shortName: em ? '(iv) Mountain Forests' : '(iv) மலைக் காடுகள்', legend: em ? 'Mountain Forests (Himalayan Belt)' : 'மலைக் காடுகள் (இமயமலைப் பகுதி)', x: 380, y: 258, cx: 520, cy: 165, anchor: 'start', color: '#15803d', pts: [[290, 195], [340, 225], [380, 245], [435, 290], [645, 322], [755, 285]], tol: 105 },
+        { label: 'v', shortName: em ? '(v) Agasthiyamalai' : '(v) அகத்தியமலை', legend: em ? 'Agasthiyamalai Biosphere Reserve' : 'அகத்தியமலை உயிர்க்கோளப் பெட்டகம்', x: 332, y: 965, cx: 60, cy: 965, anchor: 'start', color: '#059669', tol: 80 },
+        { label: 'vi', shortName: em ? '(vi) Andaman & Nicobar' : '(vi) அந்தமான் நிக்கோபார்', legend: em ? 'Andaman & Nicobar Islands' : 'அந்தமான் நிக்கோபார் தீவுகள்', x: 838, y: 905, cx: 660, cy: 935, anchor: 'end', color: '#2563eb', pts: [[838, 825], [838, 905], [842, 985]], tol: 90 },
+        { label: 'vii', shortName: em ? '(vii) Tea (Assam)' : '(vii) தேயிலை (அசாம்)', legend: em ? 'Tea Growing Area (Assam / Nilgiris)' : 'தேயிலை விளையும் பகுதி (அசாம் / நீலகிரி)', x: 835, y: 382, cx: 920, cy: 485, anchor: 'end', color: '#16a34a', pts: [[835, 382], [335, 895]], tol: 88 },
+        { label: 'viii', shortName: em ? '(viii) Mt. Everest' : '(viii) எவரெஸ்ட் சிகரம்', legend: em ? 'Mt. Everest (Nepal–Tibet Border)' : 'எவரெஸ்ட் சிகரம் (நேபாளம் – திபெத்)', x: 622, y: 336, cx: 655, cy: 245, anchor: 'start', color: '#dc2626', tol: 80 }
       ];
 
-      const tnTitle = em ? '(b) Tamil Nadu Outline Map — 2026 Board Exam Key (Q.44)' : '(ஆ) தமிழ்நாடு வரைபடம் — 2026 பொதுத்தேர்வு விடை (வினா 44)';
+      const tnTitle = em ? '(b) Tamil Nadu Map (8 Markings Key) — 2026 Board Exam (Q.44)' : '(ஆ) தமிழ்நாடு வரைபடம் (8 இடங்கள் விடை) — 2026 பொதுத்தேர்வு (வினா 44)';
       const tnItems = [
-        { label: 'i', shortName: em ? '(i) Palk Strait' : '(i) பாக் நீர்ச்சந்தி', legend: em ? 'Palk Strait (Rameswaram – Sri Lanka)' : 'பாக் நீர்ச்சந்தி (இராமேஸ்வரம் – இலங்கை)', x: 435, y: 458, cx: 495, cy: 405, anchor: 'start', color: '#0284c7' },
-        { label: 'ii', shortName: em ? '(ii) River Vaigai' : '(ii) வைகை ஆறு', legend: em ? 'River Vaigai (Theni – Madurai – Ramnad)' : 'வைகை ஆறு (தேனி – மதுரை – இராமநாதபுரம்)', x: 285, y: 460, cx: 35, cy: 465, anchor: 'start', color: '#0369a1' },
-        { label: 'iii', shortName: em ? '(iii) Chennai' : '(iii) சென்னை', legend: em ? 'Chennai (North-East Coast)' : 'சென்னை (வடகிழக்கு கடற்கரை)', x: 478, y: 108, cx: 495, cy: 95, anchor: 'start', color: '#dc2626' },
-        { label: 'iv', shortName: em ? '(iv) Mudumalai' : '(iv) முதுமலை', legend: em ? 'Mudumalai Wildlife Sanctuary (Nilgiris)' : 'முதுமலை வனவிலங்கு சரணாலயம் (நீலகிரி)', x: 132, y: 245, cx: 25, cy: 215, anchor: 'start', color: '#15803d' },
-        { label: 'v', shortName: em ? '(v) Paddy (Thanjavur)' : '(v) நெல் (தஞ்சாவூர்)', legend: em ? 'Paddy Growing Area (Thanjavur Delta)' : 'நெல் விளையும் பகுதி (தஞ்சாவூர் டெல்டா)', x: 378, y: 355, cx: 490, cy: 325, anchor: 'start', color: '#16a34a' },
-        { label: 'vi', shortName: em ? '(vi) Manimutharu Dam' : '(vi) மணிமுத்தாறு அணை', legend: em ? 'Manimutharu Dam (Tirunelveli)' : 'மணிமுத்தாறு அணை (திருநெல்வேலி)', x: 198, y: 565, cx: 25, cy: 560, anchor: 'start', color: '#0891b2' },
-        { label: 'vii', shortName: em ? '(vii) Kanyakumari' : '(vii) கன்னியாகுமரி', legend: em ? 'Kanyakumari (Southernmost Tip)' : 'கன்னியாகுமரி (தென்முனை)', x: 208, y: 648, cx: 265, cy: 655, anchor: 'start', color: '#be123c' },
-        { label: 'viii', shortName: em ? '(viii) Paper (Karur)' : '(viii) காகிதம் (கரூர்)', legend: em ? 'Paper Industry (Karur / TNPL Pugalur)' : 'காகிதத் தொழிலகம் (கரூர் TNPL)', x: 275, y: 315, cx: 25, cy: 345, anchor: 'start', color: '#7c3aed' }
+        { label: 'i', shortName: em ? '(i) Palk Strait' : '(i) பாக் நீர்ச்சந்தி', legend: em ? 'Palk Strait (Rameswaram – Sri Lanka)' : 'பாக் நீர்ச்சந்தி (இராமேஸ்வரம் – இலங்கை)', x: 435, y: 458, cx: 495, cy: 405, anchor: 'start', color: '#0284c7', pts: [[415, 452], [435, 458], [455, 455]], tol: 65 },
+        { label: 'ii', shortName: em ? '(ii) River Vaigai' : '(ii) வைகை ஆறு', legend: em ? 'River Vaigai (Theni – Madurai – Ramnad)' : 'வைகை ஆறு (தேனி – மதுரை – இராமநாதபுரம்)', x: 285, y: 460, cx: 35, cy: 465, anchor: 'start', color: '#0369a1', pts: [[210, 450], [285, 460], [355, 472]], tol: 65 },
+        { label: 'iii', shortName: em ? '(iii) Chennai' : '(iii) சென்னை', legend: em ? 'Chennai (North-East Coast)' : 'சென்னை (வடகிழக்கு கடற்கரை)', x: 478, y: 108, cx: 495, cy: 95, anchor: 'start', color: '#dc2626', tol: 58 },
+        { label: 'iv', shortName: em ? '(iv) Mudumalai' : '(iv) முதுமலை', legend: em ? 'Mudumalai Wildlife Sanctuary (Nilgiris)' : 'முதுமலை வனவிலங்கு சரணாலயம் (நீலகிரி)', x: 132, y: 245, cx: 25, cy: 215, anchor: 'start', color: '#15803d', tol: 62 },
+        { label: 'v', shortName: em ? '(v) Paddy (Thanjavur)' : '(v) நெல் (தஞ்சாவூர்)', legend: em ? 'Paddy Growing Area (Thanjavur Delta)' : 'நெல் விளையும் பகுதி (தஞ்சாவூர் டெல்டா)', x: 378, y: 355, cx: 490, cy: 325, anchor: 'start', color: '#16a34a', pts: [[378, 355], [330, 355], [418, 295]], tol: 68 },
+        { label: 'vi', shortName: em ? '(vi) Manimutharu Dam' : '(vi) மணிமுத்தாறு அணை', legend: em ? 'Manimutharu Dam (Tirunelveli)' : 'மணிமுத்தாறு அணை (திருநெல்வேலி)', x: 198, y: 565, cx: 25, cy: 560, anchor: 'start', color: '#0891b2', tol: 62 },
+        { label: 'vii', shortName: em ? '(vii) Kanyakumari' : '(vii) கன்னியாகுமரி', legend: em ? 'Kanyakumari (Southernmost Tip)' : 'கன்னியாகுமரி (தென்முனை)', x: 208, y: 648, cx: 265, cy: 655, anchor: 'start', color: '#be123c', tol: 58 },
+        { label: 'viii', shortName: em ? '(viii) Paper (Karur)' : '(viii) காகிதம் (கரூர்)', legend: em ? 'Paper Industry (Karur / TNPL Pugalur)' : 'காகிதத் தொழிலகம் (கரூர் TNPL)', x: 275, y: 315, cx: 25, cy: 345, anchor: 'start', color: '#7c3aed', pts: [[275, 315], [325, 250]], tol: 65 }
       ];
 
       return [
@@ -17536,7 +17536,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         buildPubExamInteractivePracticeEntry({
           practiceKey: id + '_india',
           mapType: 'india',
-          caption: em ? '(a) Blank India Map — Mark & Evaluate (Q.44)' : '(அ) வெற்று இந்திய வரைபடம் — குறிக்க & மதிப்பீடு (வினா 44)',
+          caption: em ? '(a) Blank India Map — Mark & Evaluate (8 Places, Q.44)' : '(அ) வெற்று இந்திய வரைபடம் — குறிக்க & மதிப்பீடு (வினா 44)',
           tabLabel: em ? '✏️ Blank India Map (Evaluate)' : '✏️ வெற்று இந்திய வரைபடம் (மதிப்பீடு)',
           items: indiaItems,
           isEm: em
@@ -17545,7 +17545,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         buildPubExamInteractivePracticeEntry({
           practiceKey: id + '_tn',
           mapType: 'tn',
-          caption: em ? '(b) Blank Tamil Nadu Map — Mark & Evaluate (Q.44)' : '(ஆ) வெற்று தமிழ்நாடு வரைபடம் — குறிக்க & மதிப்பீடு (வினா 44)',
+          caption: em ? '(b) Blank Tamil Nadu Map — Mark & Evaluate (8 Places, Q.44)' : '(ஆ) வெற்று தமிழ்நாடு வரைபடம் — குறிக்க & மதிப்பீடு (வினா 44)',
           tabLabel: em ? '✏️ Blank TN Map (Evaluate)' : '✏️ வெற்று தமிழ்நாடு வரைபடம் (மதிப்பீடு)',
           items: tnItems,
           isEm: em

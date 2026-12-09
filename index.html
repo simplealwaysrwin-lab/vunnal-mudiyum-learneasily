@@ -288,7 +288,7 @@
   <script src="data_social_em_u27.js?v=20261204_v174"></script>
   <script src="data_public_exam_papers.js?v=20261204_v177"></script>
   <script src="data_public_exam_papers_2026.js?v=20261208_v190"></script>
-  <script src="data_public_exam_papers_2025.js?v=20261209_v194"></script>
+  <script src="data_public_exam_papers_2025.js?v=20261209_v196"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
 <style>
@@ -16912,7 +16912,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     `;
   }
 
-  function buildPubExamWorldMapSvg(title, items) {
+  function buildPubExamWorldMapSvg(title, items, practicePrompt) {
     return `
       <svg viewBox="0 0 736 655" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border-radius:10px; width:100%; height:auto; display:block;">
         <rect x="0" y="0" width="736" height="44" fill="#0f172a" rx="8"/>
@@ -16923,7 +16923,9 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           ${items.map(p => buildPubExamPinAndCallout(p, 152, 11, 12)).join('')}
         </g>
         <rect x="8" y="572" width="720" height="76" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-        ${items.map((it, idx) => {
+        ${(items.length === 0 && practicePrompt)
+          ? `<text x="368" y="605" fill="#0f172a" font-size="13.5" font-weight="800" text-anchor="middle">${practicePrompt.line1}</text><text x="368" y="630" fill="#0369a1" font-size="13" font-weight="800" text-anchor="middle">${practicePrompt.line2}</text>`
+          : items.map((it, idx) => {
           const col = idx % 2;
           const row = Math.floor(idx / 2);
           const lx = 22 + col * 355;
@@ -17010,44 +17012,43 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       return [{ caption: title, svg: buildPubExamTimelineSvg(title, scale, 1910, 1930, 5, events) }];
     }
 
-    // 2025 World Map (Q.42 Compulsory)
+    // 2025 World Map (Q.42 Compulsory) — Marked Key + Blank Map for Student Practice
     if (id === 'pub_soc_em_25_q42' || id === 'pub_soc_tm_25_q42') {
-      const title = em ? 'Official World Outline Map — 2025 Board Exam Key (Q.42)' : 'அதிகாரப்பூர்வ உலக வரைபடம் — 2025 பொதுத்தேர்வு விடை (வினா 42)';
-      const items = [
-        { label: 'i', shortName: em ? '(i) Greece' : '(i) கிரீஸ்', legend: em ? 'Greece (SE Europe / Mediterranean)' : 'கிரீஸ் (தென்கிழக்கு ஐரோப்பா)', x: 376, y: 249, cx: 295, cy: 325, anchor: 'end', color: '#0284c7' },
-        { label: 'ii', shortName: em ? '(ii) Turkey' : '(ii) துருக்கி', legend: em ? 'Turkey (Anatolia)' : 'துருக்கி (அனடோலியா)', x: 400, y: 246, cx: 445, cy: 335, anchor: 'start', color: '#dc2626' },
-        { label: 'iii', shortName: em ? '(iii) Hiroshima' : '(iii) ஹிரோஷிமா', legend: em ? 'Hiroshima (Japan)' : 'ஹிரோஷிமா (ஜப்பான்)', x: 618, y: 264, cx: 595, cy: 345, anchor: 'end', color: '#ea580c' },
-        { label: 'iv', shortName: em ? '(iv) Moscow' : '(iv) மாஸ்கோ', legend: em ? 'Moscow (Western Russia)' : 'மாஸ்கோ (மேற்கு ரஷ்யா)', x: 410, y: 192, cx: 470, cy: 118, anchor: 'start', color: '#7c3aed' },
-        { label: 'v', shortName: em ? '(v) San Francisco' : '(v) சான்பிரான்சிஸ்கோ', legend: em ? 'San Francisco (US West Coast)' : 'சான்பிரான்சிஸ்கோ (அமெரிக்கா மேற்கு)', x: 76, y: 260, cx: 105, cy: 360, anchor: 'start', color: '#16a34a' }
+      const markedCaption = em ? 'World Map With Markings — 2025 Board Exam Key (Q.42)' : 'விடை குறிக்கப்பட்ட உலக வரைபடம் — 2025 பொதுத்தேர்வு விடை (வினா 42)';
+      const blankTitle = em ? 'Blank World Outline Map — Student Practice (Q.42)' : 'மாணவர் பயிற்சிக்கான வெற்று உலக வரைபடம் (வினா 42)';
+      const blankPrompt = em
+        ? { line1: 'Student Practice: Mark the 5 places on the blank map above:', line2: '(i) Greece   (ii) Turkey   (iii) Hiroshima   (iv) Moscow   (v) San Francisco' }
+        : { line1: 'மாணவர் பயிற்சி: மேற்காணும் வெற்று உலக வரைபடத்தில் 5 இடங்களைக் குறிக்க:', line2: '(i) கிரீஸ்   (ii) துருக்கி   (iii) ஹிரோஷிமா   (iv) மாஸ்கோ   (v) சான்பிரான்சிஸ்கோ' };
+      return [
+        { caption: markedCaption, svg: '<img src="images/pub_soc_25_q42_world.jpg" alt="2025 Social Q42 World Map Key" style="width:100%; max-width:740px; height:auto; border-radius:8px; display:block; margin:0 auto;" />' },
+        { caption: blankTitle, svg: buildPubExamWorldMapSvg(blankTitle, [], blankPrompt) }
       ];
-      return [{ caption: title, svg: buildPubExamWorldMapSvg(title, items) }];
     }
 
-    // 2025 India Map + Tamil Nadu Map (Q.44)
+    // 2025 India Map + Tamil Nadu Map (Q.44) — Marked Keys + Blank Practice Map
     if (id === 'pub_soc_em_25_q44' || id === 'pub_soc_tm_25_q44') {
-      const indiaTitle = em ? '(a) Official India Outline Map — 2025 Board Exam Key (Q.44)' : '(அ) அதிகாரப்பூர்வ இந்திய வரைபடம் — 2025 பொதுத்தேர்வு விடை (வினா 44)';
+      const indiaTitle = em ? '(a) India Map (8 Markings Key) — 2025 Board Exam (Q.44)' : '(அ) இந்திய வரைபடம் (8 இடங்கள் விடை) — 2025 பொதுத்தேர்வு (வினா 44)';
       const indiaExtras = `
         <ellipse cx="615" cy="500" rx="54" ry="34" fill="#d97706" fill-opacity="0.32" stroke="#b45309" stroke-width="3" stroke-dasharray="6,4"/>
         <path d="M 285 95 L 405 145" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
         <path d="M 255 165 Q 355 235 465 295 Q 590 340 695 318" fill="none" stroke="#15803d" stroke-width="18" stroke-linecap="round" opacity="0.38"/>
         <ellipse cx="795" cy="405" rx="44" ry="26" fill="#0284c7" fill-opacity="0.38" stroke="#0369a1" stroke-width="3"/>
-        <path d="M 232 715 L 285 925" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
         <ellipse cx="205" cy="420" rx="56" ry="44" fill="#f59e0b" fill-opacity="0.38" stroke="#ca8a04" stroke-width="3" stroke-dasharray="5,3"/>
         <rect x="578" y="553" width="24" height="24" rx="4" fill="#0891b2" stroke="#ffffff" stroke-width="2"/>
-        <ellipse cx="255" cy="615" rx="74" ry="52" fill="#334155" fill-opacity="0.28" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,3"/>
+        <ellipse cx="325" cy="650" rx="76" ry="52" fill="#334155" fill-opacity="0.28" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,3"/>
       `;
       const indiaItems = [
-        { label: 'i', shortName: em ? '(i) Chota Nagpur Plateau' : '(i) சோட்டா நாகபுரி பீடபூமி', legend: em ? 'Chota Nagpur Plateau (Jharkhand)' : 'சோட்டா நாகபுரி பீடபூமி (ஜார்க்கண்ட்)', x: 615, y: 500, cx: 700, cy: 590, anchor: 'start', color: '#b45309' },
-        { label: 'ii', shortName: em ? '(ii) Karakoram' : '(ii) காரகோரம்', legend: em ? 'Karakoram Range (Ladakh)' : 'காரகோரம் மலைத்தொடர் (லடாக்)', x: 345, y: 120, cx: 500, cy: 105, anchor: 'start', color: '#dc2626' },
-        { label: 'iii', shortName: em ? '(iii) Mountain Forests' : '(iii) மலைக் காடுகள்', legend: em ? 'Mountain Forests (Himalayan Belt)' : 'மலைக் காடுகள் (இமயமலைப் பகுதி)', x: 380, y: 245, cx: 525, cy: 175, anchor: 'start', color: '#15803d' },
-        { label: 'iv', shortName: em ? '(iv) Heavy Rainfall Area' : '(iv) அதிக மழை பெறும் பகுதி', legend: em ? 'Heavy Rainfall (Mawsynram / W. Ghats)' : 'அதிக மழை பெறும் பகுதி (மௌசின்ராம் / மேற்கு கடற்கரை)', x: 795, y: 405, cx: 935, cy: 485, anchor: 'end', color: '#0369a1' },
-        { label: 'v', shortName: em ? '(v) Desert Soil' : '(v) பாலை மண்', legend: em ? 'Desert Soil (Western Rajasthan)' : 'பாலை மண் (மேற்கு ராஜஸ்தான்)', x: 205, y: 420, cx: 55, cy: 385, anchor: 'start', color: '#ca8a04' },
-        { label: 'vi', shortName: em ? '(vi) Hirakud Dam' : '(vi) ஹிராகுட் அணை', legend: em ? 'Hirakud Dam (Mahanadi, Odisha)' : 'ஹிராகுட் அணை (மகாநதி, ஒடிசா)', x: 590, y: 565, cx: 695, cy: 675, anchor: 'start', color: '#0891b2' },
-        { label: 'vii', shortName: em ? '(vii) Agasthiyamalai' : '(vii) அகத்தியர் மலை', legend: em ? 'Agasthiyamalai Biosphere Reserve' : 'அகத்தியர் மலை உயிர்கோளப் பெட்டகம்', x: 332, y: 965, cx: 60, cy: 965, anchor: 'start', color: '#059669' },
-        { label: 'viii', shortName: em ? '(viii) Cotton Area' : '(viii) பருத்தி விளையும் பகுதி', legend: em ? 'Area of Cultivation of Cotton (GJ / MH)' : 'பருத்தி விளையும் பகுதி (குஜராத் / மகாராஷ்டிரா)', x: 255, y: 615, cx: 50, cy: 615, anchor: 'start', color: '#1e293b' }
+        { label: '1', shortName: em ? 'Chota Nagpur Plateau' : 'சோட்டா நாகபுரி பீடபூமி', legend: em ? 'Chota Nagpur Plateau (Jharkhand)' : 'சோட்டா நாகபுரி பீடபூமி (ஜார்க்கண்ட்)', x: 615, y: 500, cx: 700, cy: 590, anchor: 'start', color: '#b45309' },
+        { label: '2', shortName: em ? 'Karakoram' : 'காரகோரம்', legend: em ? 'Karakoram (Northernmost J&K)' : 'காரகோரம் (மிக வடக்கு ஜம்மு & காஷ்மீர்)', x: 345, y: 120, cx: 500, cy: 105, anchor: 'start', color: '#dc2626' },
+        { label: '3', shortName: em ? 'Mountain Forests' : 'மலைக் காடுகள்', legend: em ? 'Mountain Forests (Himalayan region)' : 'மலைக் காடுகள் (இமயமலைப் பகுதி)', x: 380, y: 245, cx: 525, cy: 175, anchor: 'start', color: '#15803d' },
+        { label: '4', shortName: em ? 'Heavy Rainfall Area' : 'அதிக மழை பெறும் பகுதி', legend: em ? 'Area of Heavy Rainfall (Meghalaya)' : 'அதிக மழை பெறும் பகுதி (மேகாலயா - மௌசின்ராம்)', x: 795, y: 405, cx: 935, cy: 485, anchor: 'end', color: '#0369a1' },
+        { label: '5', shortName: em ? 'Desert Soil' : 'பாலை மண்', legend: em ? 'Desert Soil (Western Rajasthan)' : 'பாலை மண் (மேற்கு ராஜஸ்தான்)', x: 205, y: 420, cx: 55, cy: 385, anchor: 'start', color: '#ca8a04' },
+        { label: '6', shortName: em ? 'Hirakud Dam' : 'ஹிராகுட் அணை', legend: em ? 'Hirakud Dam (Odisha, Mahanadi)' : 'ஹிராகுட் அணை (ஒடிசா, மகாநதி)', x: 590, y: 565, cx: 695, cy: 675, anchor: 'start', color: '#0891b2' },
+        { label: '7', shortName: em ? 'Agasthiyamalai' : 'அகத்தியர்மலை', legend: em ? 'Agasthiyamalai Biosphere Reserve (TN–KL)' : 'அகத்தியர்மலை உயிர்கோளப் பெட்டகம் (தெற்கு)', x: 332, y: 965, cx: 60, cy: 965, anchor: 'start', color: '#059669' },
+        { label: '8', shortName: em ? 'Cotton Area' : 'பருத்தி விளையும் பகுதி', legend: em ? 'Cotton Cultivation (Maharashtra - Deccan)' : 'பருத்தி விளையும் பகுதி (மகாராஷ்டிரா)', x: 325, y: 650, cx: 45, cy: 650, anchor: 'start', color: '#1e293b' }
       ];
 
-      const tnTitle = em ? '(b) Tamil Nadu Outline Map — 2025 Board Exam Key (Q.44)' : '(ஆ) தமிழ்நாடு வரைபடம் — 2025 பொதுத்தேர்வு விடை (வினா 44)';
+      const tnTitle = em ? '(b) Tamil Nadu Map (8 Markings Key) — 2025 Board Exam (Q.44)' : '(ஆ) தமிழ்நாடு வரைபடம் (8 இடங்கள் விடை) — 2025 பொதுத்தேர்வு (வினா 44)';
       const tnExtras = `
         <path d="M 192 448 Q 250 452 295 462 T 378 475" fill="none" stroke="#0369a1" stroke-width="5" stroke-linecap="round"/>
         <polygon points="384,476 370,469 372,482" fill="#0369a1"/>
@@ -17056,19 +17057,21 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         <ellipse cx="375" cy="585" rx="45" ry="22" fill="#0ea5e9" fill-opacity="0.28" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4,3"/>
       `;
       const tnItems = [
-        { label: 'i', shortName: em ? '(i) River Vaigai' : '(i) வைகை ஆறு', legend: em ? 'Vaigai River (Theni – Madurai – Ramnad)' : 'வைகை ஆறு (தேனி – மதுரை – இராமநாதபுரம்)', x: 285, y: 460, cx: 25, cy: 485, anchor: 'start', color: '#0369a1' },
-        { label: 'ii', shortName: em ? '(ii) Kerala' : '(ii) கேரளா', legend: em ? 'Kerala (Western Neighbouring State)' : 'கேரளா (மேற்கு எல்லை மாநிலம்)', x: 115, y: 430, cx: 20, cy: 405, anchor: 'start', color: '#64748b' },
-        { label: 'iii', shortName: em ? '(iii) Tea Growing Area' : '(iii) தேயிலை விளையும் பகுதி', legend: em ? 'Tea Growing Area (Nilgiris)' : 'தேயிலை விளையும் பகுதி (நீலகிரி)', x: 145, y: 258, cx: 25, cy: 235, anchor: 'start', color: '#15803d' },
-        { label: 'iv', shortName: em ? '(iv) Coromandel Coast' : '(iv) சோழமண்டல கடற்கரை', legend: em ? 'Coromandel Coast (East Coast)' : 'சோழமண்டல கடற்கரை (கிழக்கு கடற்கரை)', x: 428, y: 270, cx: 495, cy: 270, anchor: 'start', color: '#0891b2' },
-        { label: 'v', shortName: em ? '(v) Paper Industry' : '(v) காகித தொழிலகம்', legend: em ? 'Paper Industry (Karur TNPL / Erode)' : 'காகித தொழிலகம் (கரூர் TNPL / ஈரோடு)', x: 275, y: 315, cx: 25, cy: 325, anchor: 'start', color: '#7c3aed' },
-        { label: 'vi', shortName: em ? '(vi) Sea Port' : '(vi) துறைமுகம்', legend: em ? 'Sea Port (Thoothukudi / Chennai)' : 'துறைமுகம் (தூத்துக்குடி / சென்னை)', x: 282, y: 575, cx: 25, cy: 585, anchor: 'start', color: '#d97706' },
-        { label: 'vii', shortName: em ? '(vii) Chennai' : '(vii) சென்னை', legend: em ? 'Chennai (North-East Coast)' : 'சென்னை (வடகிழக்கு கடற்கரை)', x: 478, y: 108, cx: 495, cy: 95, anchor: 'start', color: '#dc2626' },
-        { label: 'viii', shortName: em ? '(viii) Gulf of Mannar' : '(viii) மன்னார் வளைகுடா', legend: em ? 'Gulf of Mannar (SE Sea)' : 'மன்னார் வளைகுடா (தென்கிழக்கு கடல்)', x: 375, y: 585, cx: 485, cy: 615, anchor: 'start', color: '#0284c7' }
+        { label: '1', shortName: em ? 'Vaigai River' : 'வைகை ஆறு', legend: em ? 'Vaigai River (Madurai to Ramnad)' : 'வைகை ஆறு (மதுரை – இராமநாதபுரம்)', x: 285, y: 460, cx: 25, cy: 485, anchor: 'start', color: '#0369a1' },
+        { label: '2', shortName: em ? 'Kerala' : 'கேரளா', legend: em ? 'Kerala (Western Boundary)' : 'கேரளா (தமிழ்நாட்டின் மேற்கு எல்லை)', x: 115, y: 430, cx: 20, cy: 405, anchor: 'start', color: '#64748b' },
+        { label: '3', shortName: em ? 'Tea-Growing Area' : 'தேயிலை விளையும் பகுதி', legend: em ? 'Tea-growing area (Nilgiri Hills)' : 'தேயிலை விளையும் பகுதி (நீலகிரி)', x: 145, y: 258, cx: 25, cy: 235, anchor: 'start', color: '#15803d' },
+        { label: '4', shortName: em ? 'Coromandel Coast' : 'சோழமண்டல கடற்கரை', legend: em ? 'Coromandel Coast (Eastern Coast)' : 'சோழமண்டல கடற்கரை (கிழக்கு கடற்கரை)', x: 428, y: 270, cx: 495, cy: 270, anchor: 'start', color: '#0891b2' },
+        { label: '5', shortName: em ? 'Paper Industry' : 'காகிதத் தொழிலகம்', legend: em ? 'Paper Industry (Pugalur, Karur)' : 'காகிதத் தொழிலகம் (புகழூர், கரூர்)', x: 275, y: 315, cx: 25, cy: 325, anchor: 'start', color: '#7c3aed' },
+        { label: '6', shortName: em ? 'Sea Port' : 'துறைமுகம்', legend: em ? 'Sea Port (Chennai / Thoothukudi Port)' : 'துறைமுகம் (சென்னை / தூத்துக்குடி)', x: 282, y: 575, cx: 25, cy: 585, anchor: 'start', color: '#d97706' },
+        { label: '7', shortName: em ? 'Chennai' : 'சென்னை', legend: em ? 'Chennai (NE Tamil Nadu Coast)' : 'சென்னை (வடகிழக்கு கடற்கரை)', x: 478, y: 108, cx: 495, cy: 95, anchor: 'start', color: '#dc2626' },
+        { label: '8', shortName: em ? 'Gulf of Mannar' : 'மன்னார் வளைகுடா', legend: em ? 'Gulf of Mannar (SE Coast)' : 'மன்னார் வளைகுடா (தென்கிழக்கு கடல்)', x: 375, y: 585, cx: 485, cy: 615, anchor: 'start', color: '#0284c7' }
       ];
+      const blankCaption = em ? '(a) & (b) India & Tamil Nadu Blank Map — Student Practice (Q.44)' : '(அ) & (ஆ) மாணவர் பயிற்சிக்கான வெற்று இந்தியா & தமிழ்நாடு வரைபடம் (வினா 44)';
 
       return [
         { caption: indiaTitle, svg: buildPubExamIndiaMapSvg(indiaTitle, indiaItems, indiaExtras, em) },
-        { caption: tnTitle, svg: buildPubExamTnMapSvg(tnTitle, tnItems, em, tnExtras) }
+        { caption: tnTitle, svg: buildPubExamTnMapSvg(tnTitle, tnItems, em, tnExtras) },
+        { caption: blankCaption, svg: '<img src="images/pub_soc_25_q44_blank.png" alt="Blank India and Tamil Nadu Practice Map" style="width:100%; max-width:760px; height:auto; border-radius:8px; display:block; margin:0 auto;" />' }
       ];
     }
 
@@ -17759,7 +17762,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261209_v195')
+        navigator.serviceWorker.register('./sw.js?v=20261209_v196')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

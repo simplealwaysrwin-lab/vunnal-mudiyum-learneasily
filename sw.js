@@ -4,7 +4,7 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261208_v191';
+const CACHE_NAME = 'vm-offline-v20261209_v192';
 
 // Core essential assets for instant offline app shell and subject question banks
 const PRECACHE_ASSETS = [
@@ -25,6 +25,8 @@ const PRECACHE_ASSETS = [
   'data_public_exam_papers.js',
   './data_public_exam_papers_2026.js',
   'data_public_exam_papers_2026.js',
+  './data_public_exam_papers_2025.js',
+  'data_public_exam_papers_2025.js',
   './images/sci_neuron_diagram.jpg',
   'images/sci_neuron_diagram.jpg',
   './images/sci_brain_diagram_tm.jpg',

@@ -193,8 +193,15 @@ const SOCIAL_EM_UNIT_18_DATA = {
           isImportant: true,
           q: "Distinguish between Internal Trade and International Trade.",
           ans: `<div style="line-height:1.8;">
-  • <b>Internal Trade:</b> Buying and selling of commodities and services within the political boundaries of the same country; uses domestic currency (e.g., Indian Rupee) and doesn't incur customs duty.<br>
-  • <b>International Trade:</b> Trade conducted between two or more sovereign countries; involves foreign exchange/currencies (e.g., US Dollar) and customs clearance.
+  <table style="width:100%; border-collapse:collapse; margin:6px 0; font-size:13.5px;">
+    <tr style="background:#f0fdf4;"><th style="border:1px solid #94a3b8; padding:6px 8px; text-align:left;">Internal trade</th><th style="border:1px solid #94a3b8; padding:6px 8px; text-align:left;">International trade</th></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">1. Buying and selling of goods <b>within a country</b> is called internal trade.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">1. Buying and selling of goods <b>between different countries</b> is called international trade.</td></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">2. It takes place within the national boundaries.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">2. It takes place across national boundaries.</td></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">3. It uses the same <b>national currency</b>.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">3. It may involve <b>different currencies</b>.</td></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">4. It follows the trade rules of one country.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">4. It follows international trade rules and agreements.</td></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">5. <b>Example:</b> Trade between Tamil Nadu and Kerala.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">5. <b>Example:</b> Trade between India and Japan.</td></tr>
+  </table>
+  <div style="margin-top:6px; padding:6px 10px; background:#fefce8; border-left:3px solid #eab308; border-radius:6px; font-size:13px;"><b>💡 Memory Tip:</b> Internal = Within the country &nbsp;|&nbsp; International = Between countries</div>
 </div>`,
           mistake_warning: `⚠️ Key Exam Tip:
 • Clearly contrast geographical boundary (within national borders vs between countries) and currency used (domestic vs foreign).`,

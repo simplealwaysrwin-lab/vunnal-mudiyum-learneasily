@@ -288,7 +288,7 @@
   <script src="data_social_em_u27.js?v=20261204_v174"></script>
   <script src="data_public_exam_papers.js?v=20261204_v177"></script>
   <script src="data_public_exam_papers_2026.js?v=20261208_v190"></script>
-  <script src="data_public_exam_papers_2025.js?v=20261209_v192"></script>
+  <script src="data_public_exam_papers_2025.js?v=20261209_v194"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
 <style>
@@ -343,6 +343,9 @@
     top: 0;
     z-index: 100;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .exam-part-section, [id^="partAnchor_"], #pubExamQuestionsAnchor, #lessonPageTopAnchor, #lessonCheckpointsAnchor {
+    scroll-margin-top: 86px;
   }
   .header-content {
     max-width: 1100px;
@@ -7659,6 +7662,87 @@ function resumeLastVisitedLesson() {
   window.resumeLastVisitedLesson = resumeLastVisitedLesson;
 
 
+  let __vmRestoringState = false;
+  function saveActiveWorkingState(explicitView, overrideScrollY) {
+    if (__vmRestoringState) return;
+    try {
+      let payload = null;
+      const scY = (typeof overrideScrollY === 'number') ? overrideScrollY : (window.scrollY || 0);
+      const isPubDom = !!document.querySelector('.pub-exam-hub-container, .official-paper-sheet');
+      if (explicitView === 'home') {
+        payload = { view: 'home', ts: Date.now() };
+      } else if (explicitView === 'pub_exam' || (explicitView !== 'lesson' && isPubDom && window.pubExamState && window.pubExamState.subjectId)) {
+        payload = {
+          view: 'pub_exam',
+          subjectId: pubExamState.subjectId,
+          year: pubExamState.year,
+          page: pubExamState.page || 1,
+          viewMode: pubExamState.viewMode || 'paper',
+          activePart: pubExamState.activePart || 'all',
+          scrollY: scY,
+          ts: Date.now()
+        };
+      } else if ((explicitView === 'lesson' || !isPubDom) && currentSubject && currentLesson) {
+        payload = {
+          view: 'lesson',
+          subId: currentSubject.id,
+          lesId: currentLesson.id,
+          page: (typeof currentLessonPage !== 'undefined' ? currentLessonPage : 1),
+          filter: (typeof currentFilter !== 'undefined' ? currentFilter : 'all'),
+          subSection: (typeof currentSubSection !== 'undefined' ? currentSubSection : 'all'),
+          scrollY: scY,
+          ts: Date.now()
+        };
+      }
+      if (payload) {
+        const s = JSON.stringify(payload);
+        try { sessionStorage.setItem('vm_active_view_v1', s); } catch(e) {}
+        try { localStorage.setItem('vm_active_view_v1', s); } catch(e) {}
+      }
+    } catch(e) {}
+  }
+  window.saveActiveWorkingState = saveActiveWorkingState;
+
+  function readSavedWorkingState() {
+    try {
+      const raw = sessionStorage.getItem('vm_active_view_v1') || localStorage.getItem('vm_active_view_v1');
+      if (!raw) return null;
+      const st = JSON.parse(raw);
+      if (!st || !st.view || st.view === 'home') return null;
+      if (st.ts && (Date.now() - st.ts > 12 * 3600 * 1000)) return null;
+      return st;
+    } catch(e) { return null; }
+  }
+
+  function restoreActiveWorkingState() {
+    const st = readSavedWorkingState();
+    if (!st) return false;
+    __vmRestoringState = true;
+    try {
+      if (st.view === 'pub_exam' && st.subjectId && typeof openSubjectPublicExamHub === 'function') {
+        openSubjectPublicExamHub(st.subjectId, st.year || '2026', { skipScrollTop: true });
+        pubExamState.viewMode = st.viewMode || 'paper';
+        pubExamState.page = st.page || 1;
+        pubExamState.activePart = st.activePart || 'all';
+        renderSubjectPublicExamHub();
+        const sy = st.scrollY || 0;
+        requestAnimationFrame(() => setTimeout(() => { window.scrollTo({ top: sy, behavior: 'auto' }); __vmRestoringState = false; }, 50));
+        return true;
+      }
+      if (st.view === 'lesson' && st.lesId && typeof selectLesson === 'function') {
+        selectLesson(st.lesId, st.filter || 'all', { skipPushState: true });
+        if (typeof currentSubSection !== 'undefined') currentSubSection = st.subSection || 'all';
+        if (typeof currentLessonPage !== 'undefined') currentLessonPage = st.page || 1;
+        renderLessonGuide();
+        const sy = st.scrollY || 0;
+        requestAnimationFrame(() => setTimeout(() => { window.scrollTo({ top: sy, behavior: 'auto' }); __vmRestoringState = false; }, 50));
+        return true;
+      }
+    } catch(e) {}
+    __vmRestoringState = false;
+    return false;
+  }
+
   function renderHome() {
     var recBox = document.getElementById('emergencyRecoveryBox'); if (recBox) recBox.style.display = 'none';
     currentSubject = null;
@@ -7876,7 +7960,7 @@ function resumeLastVisitedLesson() {
                   அரசுப் பொதுத்தேர்வு வினாத்தாள்கள் (Public Exam Question Papers)
                 </h2>
                 <div style="font-size:12px; color:#c7d2fe;">
-                  2026, 2024, 2023, 2022 • அசல் தேர்வு வினாத்தாள் வடிவம் • அனைத்துப் பாடங்களும் ஒரே இடத்தில்
+                  2026, 2025, 2024, 2023, 2022 • அசல் தேர்வு வினாத்தாள் வடிவம் • அனைத்துப் பாடங்களும் ஒரே இடத்தில்
                 </div>
               </div>
             </div>
@@ -7903,8 +7987,9 @@ function resumeLastVisitedLesson() {
                 </div>
                 <span style="font-size:10.5px; font-weight:800; background:#ec4899; color:#fff; padding:3px 8px; border-radius:6px;">100 மதிப்பெண்</span>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 <button type="button" onclick="openSubjectPublicExamHub('tamil', '2026')" style="flex:1; background:#f59e0b; color:#fff; font-weight:800; font-size:11.5px; padding:6px 0; border:none; border-radius:6px; cursor:pointer;">🏆 2026</button>
+                <button type="button" onclick="openSubjectPublicExamHub('tamil', '2025')" style="flex:1; background:rgba(255,255,255,0.18); color:#fff; font-weight:800; font-size:11px; padding:6px 0; border:1px solid rgba(255,255,255,0.35); border-radius:6px; cursor:pointer;">&#x1F4C5; 2025</button>
                 <button type="button" onclick="openSubjectPublicExamHub('tamil', '2024')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2024</button>
                 <button type="button" onclick="openSubjectPublicExamHub('tamil', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('tamil', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
@@ -7923,8 +8008,9 @@ function resumeLastVisitedLesson() {
                 </div>
                 <span style="font-size:10.5px; font-weight:800; background:#8b5cf6; color:#fff; padding:3px 8px; border-radius:6px;">100 Marks</span>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 <button type="button" onclick="openSubjectPublicExamHub('english', '2026')" style="flex:1; background:#f59e0b; color:#fff; font-weight:800; font-size:11.5px; padding:6px 0; border:none; border-radius:6px; cursor:pointer;">🏆 2026</button>
+                <button type="button" onclick="openSubjectPublicExamHub('english', '2025')" style="flex:1; background:rgba(255,255,255,0.18); color:#fff; font-weight:800; font-size:11px; padding:6px 0; border:1px solid rgba(255,255,255,0.35); border-radius:6px; cursor:pointer;">&#x1F4C5; 2025</button>
                 <button type="button" onclick="openSubjectPublicExamHub('english', '2024')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2024</button>
                 <button type="button" onclick="openSubjectPublicExamHub('english', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('english', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
@@ -7943,8 +8029,9 @@ function resumeLastVisitedLesson() {
                 </div>
                 <span style="font-size:10.5px; font-weight:800; background:#f59e0b; color:#fff; padding:3px 8px; border-radius:6px;">100 மதிப்பெண்</span>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 <button type="button" onclick="openSubjectPublicExamHub('maths_tm', '2026')" style="flex:1; background:#f59e0b; color:#fff; font-weight:800; font-size:11.5px; padding:6px 0; border:none; border-radius:6px; cursor:pointer;">🏆 2026</button>
+                <button type="button" onclick="openSubjectPublicExamHub('maths_tm', '2025')" style="flex:1; background:rgba(255,255,255,0.18); color:#fff; font-weight:800; font-size:11px; padding:6px 0; border:1px solid rgba(255,255,255,0.35); border-radius:6px; cursor:pointer;">&#x1F4C5; 2025</button>
                 <button type="button" onclick="openSubjectPublicExamHub('maths_tm', '2024')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2024</button>
                 <button type="button" onclick="openSubjectPublicExamHub('maths_tm', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('maths_tm', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
@@ -7963,8 +8050,9 @@ function resumeLastVisitedLesson() {
                 </div>
                 <span style="font-size:10.5px; font-weight:800; background:#3b82f6; color:#fff; padding:3px 8px; border-radius:6px;">100 Marks</span>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 <button type="button" onclick="openSubjectPublicExamHub('maths_em', '2026')" style="flex:1; background:#f59e0b; color:#fff; font-weight:800; font-size:11.5px; padding:6px 0; border:none; border-radius:6px; cursor:pointer;">🏆 2026</button>
+                <button type="button" onclick="openSubjectPublicExamHub('maths_em', '2025')" style="flex:1; background:rgba(255,255,255,0.18); color:#fff; font-weight:800; font-size:11px; padding:6px 0; border:1px solid rgba(255,255,255,0.35); border-radius:6px; cursor:pointer;">&#x1F4C5; 2025</button>
                 <button type="button" onclick="openSubjectPublicExamHub('maths_em', '2024')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2024</button>
                 <button type="button" onclick="openSubjectPublicExamHub('maths_em', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('maths_em', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
@@ -7983,8 +8071,9 @@ function resumeLastVisitedLesson() {
                 </div>
                 <span style="font-size:10.5px; font-weight:800; background:#10b981; color:#fff; padding:3px 8px; border-radius:6px;">75 மதிப்பெண்</span>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 <button type="button" onclick="openSubjectPublicExamHub('science_tm', '2026')" style="flex:1; background:#f59e0b; color:#fff; font-weight:800; font-size:11.5px; padding:6px 0; border:none; border-radius:6px; cursor:pointer;">🏆 2026</button>
+                <button type="button" onclick="openSubjectPublicExamHub('science_tm', '2025')" style="flex:1; background:rgba(255,255,255,0.18); color:#fff; font-weight:800; font-size:11px; padding:6px 0; border:1px solid rgba(255,255,255,0.35); border-radius:6px; cursor:pointer;">&#x1F4C5; 2025</button>
                 <button type="button" onclick="openSubjectPublicExamHub('science_tm', '2024')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2024</button>
                 <button type="button" onclick="openSubjectPublicExamHub('science_tm', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('science_tm', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
@@ -8003,8 +8092,9 @@ function resumeLastVisitedLesson() {
                 </div>
                 <span style="font-size:10.5px; font-weight:800; background:#06b6d4; color:#fff; padding:3px 8px; border-radius:6px;">75 Marks</span>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 <button type="button" onclick="openSubjectPublicExamHub('science_em', '2026')" style="flex:1; background:#f59e0b; color:#fff; font-weight:800; font-size:11.5px; padding:6px 0; border:none; border-radius:6px; cursor:pointer;">🏆 2026</button>
+                <button type="button" onclick="openSubjectPublicExamHub('science_em', '2025')" style="flex:1; background:rgba(255,255,255,0.18); color:#fff; font-weight:800; font-size:11px; padding:6px 0; border:1px solid rgba(255,255,255,0.35); border-radius:6px; cursor:pointer;">&#x1F4C5; 2025</button>
                 <button type="button" onclick="openSubjectPublicExamHub('science_em', '2024')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2024</button>
                 <button type="button" onclick="openSubjectPublicExamHub('science_em', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('science_em', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
@@ -8023,8 +8113,9 @@ function resumeLastVisitedLesson() {
                 </div>
                 <span style="font-size:10.5px; font-weight:800; background:#f97316; color:#fff; padding:3px 8px; border-radius:6px;">100 மதிப்பெண்</span>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 <button type="button" onclick="openSubjectPublicExamHub('social_tm', '2026')" style="flex:1; background:#f59e0b; color:#fff; font-weight:800; font-size:11.5px; padding:6px 0; border:none; border-radius:6px; cursor:pointer;">🏆 2026</button>
+                <button type="button" onclick="openSubjectPublicExamHub('social_tm', '2025')" style="flex:1; background:rgba(255,255,255,0.18); color:#fff; font-weight:800; font-size:11px; padding:6px 0; border:1px solid rgba(255,255,255,0.35); border-radius:6px; cursor:pointer;">&#x1F4C5; 2025</button>
                 <button type="button" onclick="openSubjectPublicExamHub('social_tm', '2024')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2024</button>
                 <button type="button" onclick="openSubjectPublicExamHub('social_tm', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('social_tm', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
@@ -8043,8 +8134,9 @@ function resumeLastVisitedLesson() {
                 </div>
                 <span style="font-size:10.5px; font-weight:800; background:#64748b; color:#fff; padding:3px 8px; border-radius:6px;">100 Marks</span>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 <button type="button" onclick="openSubjectPublicExamHub('social_em', '2026')" style="flex:1; background:#f59e0b; color:#fff; font-weight:800; font-size:11.5px; padding:6px 0; border:none; border-radius:6px; cursor:pointer;">🏆 2026</button>
+                <button type="button" onclick="openSubjectPublicExamHub('social_em', '2025')" style="flex:1; background:rgba(255,255,255,0.18); color:#fff; font-weight:800; font-size:11px; padding:6px 0; border:1px solid rgba(255,255,255,0.35); border-radius:6px; cursor:pointer;">&#x1F4C5; 2025</button>
                 <button type="button" onclick="openSubjectPublicExamHub('social_em', '2024')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2024</button>
                 <button type="button" onclick="openSubjectPublicExamHub('social_em', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('social_em', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
@@ -9538,7 +9630,7 @@ function resumeLastVisitedLesson() {
     }
   }
 
-  function selectLesson(lesId, defaultFilter = 'all') {
+  function selectLesson(lesId, defaultFilter = 'all', opts = {}) {
     if (lesId === 'math_u1' || lesId === 'maths_u1') lesId = 'math_tm_u1';
     if (!currentSubject || !currentSubject.lessons || !currentSubject.lessons.some(l => l.id === lesId)) {
       currentSubject = APP_DATA.subjects.find(s => s.lessons && s.lessons.some(l => l.id === lesId));
@@ -9571,9 +9663,10 @@ function resumeLastVisitedLesson() {
     }
     const targetHash = (defaultFilter && defaultFilter !== 'all') ? `${subId}/${lesId}/${defaultFilter}` : `${subId}/${lesId}`;
     try {
-      history.pushState(null, '', '#' + targetHash);
+      if (opts && opts.skipPushState) history.replaceState(null, '', '#' + targetHash);
+      else history.pushState(null, '', '#' + targetHash);
     } catch(e) {
-      try { window.location.hash = targetHash; } catch(err) {}
+      if (!(opts && opts.skipPushState)) { try { window.location.hash = targetHash; } catch(err) {} }
     }
     const isEm = currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english');
     updateBreadcrumb([
@@ -11026,6 +11119,7 @@ function resumeLastVisitedLesson() {
       ${buildBookPaginationBar('bottom')}
 
       `;
+    saveActiveWorkingState('lesson');
   }
 
   function setFilter(filterType) {
@@ -11039,9 +11133,12 @@ function resumeLastVisitedLesson() {
     if (filterType === 'extra' || filterType === 'diagram') {
       currentSubSection = 'all';
     }
+    const _prevScrollY = window.scrollY;
     currentFilter = filterType;
     currentLessonPage = 1;
     renderLessonGuide();
+    window.scrollTo({ top: _prevScrollY, behavior: 'auto' });
+    requestAnimationFrame(() => window.scrollTo({ top: _prevScrollY, behavior: 'auto' }));
     if (filterType === 'extra') {
       setTimeout(() => {
         if (typeof playStudentTipVoice === 'function') playStudentTipVoice();
@@ -11133,9 +11230,12 @@ function resumeLastVisitedLesson() {
 
   function setSubSection(secId) {
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
+    const _prevScrollY = window.scrollY;
     currentSubSection = secId;
     currentLessonPage = 1;
     renderLessonGuide();
+    window.scrollTo({ top: _prevScrollY, behavior: 'auto' });
+    requestAnimationFrame(() => window.scrollTo({ top: _prevScrollY, behavior: 'auto' }));
   }
 
   function handleLessonSearch(val) {
@@ -11182,6 +11282,7 @@ function resumeLastVisitedLesson() {
   }
 
   function goHome() {
+    saveActiveWorkingState('home');
     homeSearchQuery = '';
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
     if (window.location.hash && window.location.hash !== '#') {
@@ -12142,7 +12243,20 @@ function resumeLastVisitedLesson() {
       if (part.length <= maxLen) {
         chunks.push(part);
       } else {
-        const clauses = part.split(/(?<=[,;])\s+/);
+        const clauses = [];
+        let curClause = '';
+        let pDepth = 0;
+        for (let ci = 0; ci < part.length; ci++) {
+          const ch = part[ci];
+          if (ch === '(' || ch === '[') pDepth++;
+          else if ((ch === ')' || ch === ']') && pDepth > 0) pDepth--;
+          curClause += ch;
+          if (pDepth === 0 && (ch === ',' || ch === ';') && ci + 1 < part.length && /\s/.test(part[ci + 1])) {
+            clauses.push(curClause.trim());
+            curClause = '';
+          }
+        }
+        if (curClause.trim()) clauses.push(curClause.trim());
         let buf = '';
         for (let cl of clauses) {
           cl = cl.trim().replace(/^[\.,:;\s•▪▫◦⁃\-\–\—]+/, '').trim();
@@ -12165,7 +12279,10 @@ function resumeLastVisitedLesson() {
       if (c.length <= (maxLen > 150 ? maxLen : 150)) {
         result.push(c);
       } else {
-        const words = c.split(' ');
+        const safeC = c
+          .replace(/(\u0BB5\u0BB0\u0BBF\u0B9A\u0BC8\u0B9A\u0BCD \u0B9A\u0BCB\u0B9F\u0BBF\s+\S+(?:\s+\u0BAE\u0BC8\u0BA9\u0BB8\u0BCD\s+\S+)?\s+\u0B95\u0BAE\u0BBE\s+(?:\u0BAE\u0BC8\u0BA9\u0BB8\u0BCD\s+)?\S+)/g, m => m.replace(/ /g, '\u0001'))
+          .replace(/(ordered pair\s+\S+(?:\s+minus\s+\S+)?\s+comma\s+(?:minus\s+)?\S+)/gi, m => m.replace(/ /g, '\u0001'));
+        const words = safeC.split(' ').map(w => w.replace(/\u0001/g, ' '));
         let cur = '';
         for (let w of words) {
           if ((cur + ' ' + w).trim().length <= (maxLen > 150 ? 220 : 120)) {
@@ -12928,6 +13045,11 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
            .replace(/\bTt\b/g, ' T t ')
            .replace(/→/g, isEnglish ? ' gives ' : ' தருகிறது ');
 
+  // 0.05 Strip exam mark annotations (e.g. (2M), (Any 4 - 3M), (Any 4), 2M, 3M, 4M, 5M) so TTS never reads mark labels aloud
+  text = text.replace(/\(\s*(?:(?:Any|any|\u0B8F\u0BA4\u0BC7\u0BA9\u0BC1\u0BAE\u0BCD)\s+(?:one|two|three|four|five|six|\d+)\s*[-â€“â€”:,]?\s*)?\d+\s*M\s*\)/g, ' ')
+             .replace(/\(\s*(?:Any|any|\u0B8F\u0BA4\u0BC7\u0BA9\u0BC1\u0BAE\u0BCD)\s+(?:one|two|three|four|five|six|\d+)\s*\)/gi, ' ')
+             .replace(/(?:^|[\s:;\-,(\[\u2013\u2014])\b([1-8]|10)\s*M\b(?=$|[\s:;\-,.)\]])/g, ' ');
+
   // 0.08 Proportionality & Physics Middle Dots
   text = text.replace(/∝/g, isEnglish ? ' is directly proportional to ' : ' நேர்விகிதத்தில் இருக்கும் ');
   text = text.replace(/([a-zA-Z\d\)])\s*·\s*([a-zA-Z\d\(])/g, isEnglish ? ' $1 into $2 ' : ' $1 பெருக்கல் $2 ')
@@ -12992,6 +13114,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   const formatPowerSpeech = (base, rawExp) => {
     const exp = parseSuperscriptExpr(rawExp).trim();
     if (!exp) return base;
+    if (exp === 'T') return isEnglish ? ` ${base} transpose ` : ` ${base} \u0B9F\u0BBF\u0BB0\u0BBE\u0BA9\u0BCD\u0BB8\u0BCD\u0BAA\u0BCB\u0BB8\u0BCD `;
     if (exp === '2') return ` ${base} squared `;
     if (exp === '3') return ` ${base} cubed `;
     if (exp.startsWith('-')) {
@@ -13013,7 +13136,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   text = text.replace(/(\([^)]+\)|\[[^\]]+\]|[a-zA-Z\d]+)\^([\u207B-]?[a-zA-Z\d]+)/g, (m, base, exp) => formatPowerSpeech(base, exp));
 
   // Unicode superscripts attached to a base (digits, negative sign, and superscript letters)
-  const supSeqRe = /(\([^)]+\)|\[[^\]]+\]|[a-zA-Z\d\u0391-\u03C9]+)\s*([\u207B\u207A\u207D\u207E\u2070\u00B9\u00B2\u00B3\u2074-\u2079\u1D43\u1D47\u1D9C\u1D48\u1D49\u1DA0\u1D4D\u02B0\u2071\u02B2\u1D4F\u02E1\u1D50\u207F\u1D52\u1D56\u02B3\u02E2\u1D57\u1D58\u1D5B\u02B7\u02E3\u02B8\u1DBB\u1D2C\u1D2E\u1D30\u1D31\u1D33-\u1D3A\u1D3C\u1D3E-\u1D42\u2C7D]+)/g;
+  const supSeqRe = /(\([^)]+\)|\[[^\]]+\]|[a-zA-Z\d\u0391-\u03C9\u2080-\u2089\u2090-\u209C\u1D62\u1D63]+)\s*([\u207B\u207A\u207D\u207E\u2070\u00B9\u00B2\u00B3\u2074-\u2079\u1D43\u1D47\u1D9C\u1D48\u1D49\u1DA0\u1D4D\u02B0\u2071\u02B2\u1D4F\u02E1\u1D50\u207F\u1D52\u1D56\u02B3\u02E2\u1D57\u1D58\u1D5B\u02B7\u02E3\u02B8\u1DBB\u1D2C\u1D2E\u1D30\u1D31\u1D33-\u1D3A\u1D3C\u1D3E-\u1D42\u2C7D]+)/g;
   text = text.replace(supSeqRe, (match, base, supStr) => formatPowerSpeech(base, supStr));
 
   // 0.1 Convert remaining standalone Unicode subscripts & superscripts (grouped so t15 -> t 15)
@@ -13036,8 +13159,24 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
              .replace(/\\pm\b/g, isEnglish ? ' plus or minus ' : ' \u0B95\u0BC2\u0B9F\u0BCD\u0B9F\u0BB2\u0BCD \u0B85\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1 \u0B95\u0BB4\u0BBF\u0BA4\u0BCD\u0BA4\u0BB2\u0BCD ')
              .replace(/\\sqrt\{([^}]+)\}/g, isEnglish ? ' square root of $1 ' : ' \u0BB8\u0BCD\u0B95\u0BCA\u0BAF\u0BB0\u0BCD \u0BB0\u0BC2\u0B9F\u0BCD $1 ')
              .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, isEnglish ? ' $1 by $2 ' : ' $1 \u0B95\u0BC0\u0BB4\u0BCD $2 ')
-             .replace(/\\[a-zA-Z]+/g, ' ')
-             .replace(/[{}]/g, ' ');
+             .replace(/\\[a-zA-Z]+/g, ' ');
+
+  // 0.3 Format 2D Matrices [[r1c1, r1c2], [r2c1, r2c2]] row-by-row BEFORE bracket/comma stripping
+  text = text.replace(/\[\s*(\[[^\[\]]+\](?:\s*,\s*\[[^\[\]]+\])+)\s*\]/g, (m, inner) => {
+    const rows = inner.replace(/^\s*\[|\]\s*$/g, '').split(/\]\s*,\s*\[/);
+    const taOrds = ['\u0BAE\u0BC1\u0BA4\u0BB2\u0BCD \u0BA8\u0BBF\u0BB0\u0BC8', '\u0B87\u0BB0\u0BA3\u0BCD\u0B9F\u0BBE\u0BAE\u0BCD \u0BA8\u0BBF\u0BB0\u0BC8', '\u0BAE\u0BC2\u0BA9\u0BCD\u0BB1\u0BBE\u0BAE\u0BCD \u0BA8\u0BBF\u0BB0\u0BC8', '\u0BA8\u0BBE\u0BA9\u0BCD\u0B95\u0BBE\u0BAE\u0BCD \u0BA8\u0BBF\u0BB0\u0BC8'];
+    const spokenRows = rows.map((r, idx) => {
+      const label = isEnglish ? `row ${idx + 1}:` : (taOrds[idx] || `\u0BA8\u0BBF\u0BB0\u0BC8 ${idx + 1}:`);
+      const spacedCells = r.trim().replace(/,(?=\S)/g, ', ');
+      return ` ${label} ${spacedCells}`;
+    }).join('; ');
+    return ' ' + (isEnglish ? 'matrix, ' : '\u0B85\u0BA3\u0BBF, ') + spokenRows + '. ';
+  });
+
+  // 0.4 Normalize commas inside sets {1,2,3} and ordered pairs (2,0) so digits do NOT merge into 123 or 20
+  text = text.replace(/\{([^{}]+)\}/g, (m, body) => ' ' + body.replace(/,(?=\S)/g, ', ') + ' ');
+  text = text.replace(/[{}]/g, ' ');
+  text = text.replace(/\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g, '($1, $2)');
 
   // 1. Strip ALL Unicode Emojis
   text = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F900}-\u{1F9FF}\u{FE00}-\u{FE0F}]/gu, '');
@@ -13306,6 +13445,37 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
                .replace(/(\d+)\s*km\b/gi, ' $1 கிலோமீட்டர் ')
                .replace(/(\d+)\s*மீ(?:\b|[^\u0B80-\u0BFF])/g, ' $1 மீட்டர் ')
                .replace(/(\d+)\s*கி\.?மீ/g, ' $1 கிலோமீட்டர் ');
+  }
+
+  // 9. Math Variable Letter Pronunciation (prevents silent 'A' in Tamil & swallowed 'A' in English)
+  if (!isEnglish) {
+    const taLetterMap = {
+      a: '\u0B8F', b: '\u0BAA\u0BBF', c: '\u0B9A\u0BBF', d: '\u0B9F\u0BBF', e: '\u0B87',
+      f: '\u0B8E\u0B83\u0BAA\u0BCD', g: '\u0B9C\u0BBF', h: '\u0B8E\u0B9A\u0BCD', i: '\u0B90',
+      j: '\u0B9C\u0BC7', k: '\u0B95\u0BC7', l: '\u0B8E\u0BB2\u0BCD', m: '\u0B8E\u0BAE\u0BCD',
+      n: '\u0B8E\u0BA9\u0BCD', o: '\u0B93', p: '\u0BAA\u0BBF', q: '\u0B95\u0BCD\u0BAF\u0BC2',
+      r: '\u0B86\u0BB0\u0BCD', s: '\u0B8E\u0BB8\u0BCD', t: '\u0B9F\u0BBF', u: '\u0BAF\u0BC1',
+      v: '\u0BB5\u0BBF', w: '\u0B9F\u0BAA\u0BBF\u0BB3\u0BCD\u0BAF\u0BC1', x: '\u0B8E\u0B95\u0BCD\u0BB8\u0BCD',
+      y: '\u0B92\u0BAF\u0BCD', z: '\u0B87\u0B9A\u0B9F\u0BCD'
+    };
+    const spellCaps = (str) => str.split('').map(ch => taLetterMap[ch.toLowerCase()] || ch).join(' ');
+    text = text.replace(/(\d+)\s*m\b(?![a-zA-Z\u0B80-\u0BFF])/g, '$1 \u0BAE\u0BC0\u0B9F\u0BCD\u0B9F\u0BB0\u0BCD ');
+    text = text.replace(/\(\s*(i|ii|iii|iv|v)\s*\)/gi, (m, r) => {
+      const rm = { i: '\u0B92\u0BA9\u0BCD\u0BB1\u0BC1.', ii: '\u0B87\u0BB0\u0BA3\u0BCD\u0B9F\u0BC1.', iii: '\u0BAE\u0BC2\u0BA9\u0BCD\u0BB1\u0BC1.', iv: '\u0BA8\u0BBE\u0BA9\u0BCD\u0B95\u0BC1.', v: '\u0B90\u0BA8\u0BCD\u0BA4\u0BC1.' };
+      return ' ' + (rm[r.toLowerCase()] || m) + ' ';
+    });
+    text = text.replace(/\u0394\s*([A-Z]{2,4})\b/g, (m, tri) => ' \u0BAE\u0BC1\u0B95\u0BCD\u0B95\u0BCB\u0BA3\u0BAE\u0BCD ' + spellCaps(tri) + ' ');
+    text = text.replace(/\u2220\s*([A-Z]{1,4}|\d)\b/g, (m, ang) => /^\d$/.test(ang) ? (' \u0B95\u0BCB\u0BA3\u0BAE\u0BCD ' + ang + ' ') : (' \u0B95\u0BCB\u0BA3\u0BAE\u0BCD ' + spellCaps(ang) + ' '));
+    text = text.replace(/\b(AB|BC|CD|DA|AC|BD|AD|AE|BA|BE|CA|CB|CE|DB|DC|DE|EA|EB|EC|ED|GD|OA|OB|OD|OM|OP|OQ|OR|PA|PB|PQ|QR|PR|ABC|ABD|BCD|BCE|ECD|ACE|AEC)\b/g, (m, seg) => ' ' + spellCaps(seg) + ' ');
+    text = text.replace(/(\d+)\s*([abcknpqrstuvwxyzABCXYZ])\b(?![a-zA-Z])/g, (m, num, v) => `${num} ${taLetterMap[v.toLowerCase()] || v}`);
+    text = text.replace(/(^|[\s,\(\)\[\]=+\/*\.])([A-Za-z])(?=$|[\s,\.\(\)\[\]=+\/*:\-])/g, (m, pre, ch) => {
+      return pre + (taLetterMap[ch.toLowerCase()] || ch);
+    });
+  } else {
+    text = text.replace(/\b(Let|Set|Matrix|set|matrix|union|intersection|cross|from|to|equals|plus|minus|times|divided by|and|or)\s+A\b/g, '$1 capital A');
+    text = text.replace(/(?<!capital\s)\bA(?=\s+(?:equals|union|intersection|cross|transpose|belongs|does not belong|subset|squared|cubed|plus|minus|multiplied|divided|and\s+[BC]|or\s+[BC]|to\s+[BC]))/g, 'capital A');
+    text = text.replace(/([,\(\[\{]\s*)A(\s*[,\)\]\}])/g, '$1capital A$2');
+    text = text.replace(/\ba(?=\s+(?:equals|squared|cubed|plus|minus|multiplied|divided))/g, 'small a');
   }
 
   // Strip true bullet markers at start of lines ONLY
@@ -15541,7 +15711,11 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
       setTimeout(() => {
         const activeCard = document.getElementById('activeStepCard');
-        if (activeCard) {
+        const bbArea = document.getElementById('bbBoardArea');
+        if (activeCard && bbArea) {
+          const targetTop = Math.max(0, activeCard.offsetTop - bbArea.offsetTop - 16);
+          bbArea.scrollTo({ top: targetTop, behavior: 'smooth' });
+        } else if (activeCard) {
           activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }, 80);
@@ -16389,12 +16563,15 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     if (e.persisted) {
       const bbModal = document.getElementById('blackboardModal');
       if (bbModal && (bbModal.classList.contains('open') || bbModal.classList.contains('show'))) {
-        // Active Blackboard is open; do NOT destroy modal or reload page
+        return;
+      }
+      const appEl = document.getElementById('appContainer');
+      if (appEl && appEl.children.length > 0 && (currentLesson || document.querySelector('.pub-exam-hub-container, .official-paper-sheet'))) {
         return;
       }
       if (window.location.hash) {
         handleHashNavigation();
-      } else {
+      } else if (!restoreActiveWorkingState()) {
         renderHome();
       }
     }
@@ -16406,13 +16583,13 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   // =======================================================================
   // =======================================================================
   // 10-ஆம் வகுப்பு அரசுப் பொதுத்தேர்வு வினாத்தாள்கள் (Public Exam Question Papers)
-  // Authentic Year-Wise Question Paper Pattern (2026, 2024, 2023, 2022)
+  // Authentic Year-Wise Question Paper Pattern (2026, 2025, 2024, 2023, 2022)
   // Complete Steps, Marking Schemes, Compulsory Question Guidance & Reveal Modes
   // =======================================================================
 
   // =======================================================================
   // 10-ஆம் வகுப்பு அரசுப் பொதுத்தேர்வு வினாத்தாள்கள் (Public Exam Question Papers)
-  // Authentic Year-Wise Question Paper Pattern (2026, 2024, 2023, 2022)
+  // Authentic Year-Wise Question Paper Pattern (2026, 2025, 2024, 2023, 2022)
   // Complete Steps, Marking Schemes, Compulsory Question Guidance & Reveal Modes
   // =======================================================================
 
@@ -16428,7 +16605,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     questions: []
   };
 
-  window.openSubjectPublicExamHub = function(subKey, targetYear) {
+  window.openSubjectPublicExamHub = function(subKey, targetYear, opts) {
     if (window.teacherAudioPlayer && typeof teacherAudioPlayer.stop === 'function') teacherAudioPlayer.stop();
     if (window.blackboardPlayer && typeof blackboardPlayer.stop === 'function') blackboardPlayer.stop();
     if (window.continuousAudioPlayer && typeof continuousAudioPlayer.stop === 'function') continuousAudioPlayer.stop();
@@ -16469,9 +16646,11 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     currentLesson = null;
 
     try {
-      history.pushState(null, '', '#' + targetId + '/public_exam_bank');
+      var pubHash = '#' + targetId + '/public_exam_bank/' + pubExamState.year;
+      if (opts && opts.skipScrollTop) history.replaceState(null, '', pubHash);
+      else history.pushState(null, '', pubHash);
     } catch(e) {
-      try { window.location.hash = targetId + '/public_exam_bank'; } catch(err) {}
+      if (!(opts && opts.skipScrollTop)) { try { window.location.hash = targetId + '/public_exam_bank/' + pubExamState.year; } catch(err) {} }
     }
 
     var isEm = targetId.endsWith('_em') || targetId === 'english';
@@ -16483,7 +16662,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       { name: isEm ? '🏆 Official Board Papers (2022-2026)' : '🏆 அரசுப் பொதுத்தேர்வு வினாத்தாள்கள் (2022-2026)', action: "openSubjectPublicExamHub('" + targetId + "')" }
     ]);
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!(opts && opts.skipScrollTop)) { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     renderSubjectPublicExamHub();
   };
 
@@ -16493,27 +16672,36 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   };
 
   window.setPubExamYear = function(year) {
+    var _prevY = window.scrollY;
     pubExamState.year = year;
+    try { history.replaceState(null, '', '#' + pubExamState.subjectId + '/public_exam_bank/' + year); } catch(e) {}
     pubExamState.page = 1;
     pubExamState.activePart = 'all';
     renderSubjectPublicExamHub();
+    window.scrollTo({ top: _prevY, behavior: 'auto' });
+    requestAnimationFrame(function() { window.scrollTo({ top: _prevY, behavior: 'auto' }); });
   };
 
   window.setPubExamViewMode = function(mode) {
+    var _prevY = window.scrollY;
     pubExamState.viewMode = mode;
     pubExamState.page = 1;
     renderSubjectPublicExamHub();
+    window.scrollTo({ top: _prevY, behavior: 'auto' });
+    requestAnimationFrame(function() { window.scrollTo({ top: _prevY, behavior: 'auto' }); });
   };
 
-  window.goToPubExamPage = function(pageNumber) {
+  window.goToPubExamPage = function(pageNumber, scrollTargetId) {
     var totalQ = pubExamState.questions ? pubExamState.questions.length : 0;
     var totalPages = Math.ceil(totalQ / 2) || 1;
     pubExamState.page = Math.max(1, Math.min(pageNumber, totalPages));
     renderSubjectPublicExamHub();
-    var anchor = document.getElementById('pubExamListAnchor') || document.querySelector('.official-paper-sheet');
-    if (anchor) {
-      anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    requestAnimationFrame(function() {
+      var anchor = (scrollTargetId ? document.getElementById(scrollTargetId) : null) || document.getElementById('pubExamQuestionsAnchor') || document.querySelector('.official-paper-sheet');
+      if (anchor) {
+        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   };
 
   window.prevPubExamPage = function() {
@@ -16536,7 +16724,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
       if (foundIdx !== -1) {
         var targetPage = Math.floor(foundIdx / 2) + 1;
-        goToPubExamPage(targetPage);
+        goToPubExamPage(targetPage, 'partAnchor_' + partId);
         return;
       }
     }
@@ -17468,6 +17656,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           </div>
 
           <!-- 5. RENDER QUESTIONS (2 PER PAGE WITH NAVIGATION OR FULL SCROLL) -->
+          <div id="pubExamQuestionsAnchor"></div>
           ${questionsBodyHtml}
 
           <!-- Paper End Footer: ONLY SHOW "END OF QUESTION PAPER" ON THE LAST PAGE OR IN FULL SCROLL MODE -->
@@ -17495,6 +17684,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     `;
 
     container.innerHTML = html;
+    saveActiveWorkingState('pub_exam');
   };
 
   // Pre-resolve all available lessons on initialization
@@ -17506,12 +17696,51 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     });
   } catch(e) {}
 
-  // Initialize
+  // Initialize (restore active working view if app was minimized, discarded, or reloaded)
   if (window.location.hash) {
+    const savedSt = readSavedWorkingState();
+    __vmRestoringState = true;
     handleHashNavigation();
-  } else {
+    try {
+      let restoredSubView = false;
+      if (savedSt) {
+        if (savedSt.view === 'pub_exam' && document.querySelector('.pub-exam-hub-container') && savedSt.subjectId === pubExamState.subjectId && String(savedSt.year) === String(pubExamState.year)) {
+          pubExamState.viewMode = savedSt.viewMode || 'paper';
+          pubExamState.page = savedSt.page || 1;
+          pubExamState.activePart = savedSt.activePart || 'all';
+          renderSubjectPublicExamHub();
+          restoredSubView = true;
+          requestAnimationFrame(() => setTimeout(() => { window.scrollTo({ top: savedSt.scrollY || 0, behavior: 'auto' }); __vmRestoringState = false; saveActiveWorkingState('pub_exam'); }, 50));
+        } else if (savedSt.view === 'lesson' && currentLesson && currentLesson.id === savedSt.lesId) {
+          currentFilter = savedSt.filter || 'all';
+          currentSubSection = savedSt.subSection || 'all';
+          currentLessonPage = savedSt.page || 1;
+          renderLessonGuide();
+          restoredSubView = true;
+          requestAnimationFrame(() => setTimeout(() => { window.scrollTo({ top: savedSt.scrollY || 0, behavior: 'auto' }); __vmRestoringState = false; saveActiveWorkingState('lesson'); }, 50));
+        }
+      }
+      if (!restoredSubView) {
+        __vmRestoringState = false;
+        saveActiveWorkingState();
+      }
+    } catch(e) { __vmRestoringState = false; }
+  } else if (!restoreActiveWorkingState()) {
     renderHome();
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      if (currentLesson || document.querySelector('.pub-exam-hub-container, .official-paper-sheet')) {
+        saveActiveWorkingState();
+      }
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    if (currentLesson || document.querySelector('.pub-exam-hub-container, .official-paper-sheet')) {
+      saveActiveWorkingState();
+    }
+  });
 
   // -------------------------------------------------------------
   // PWA Service Worker Registration - Zero Downtime & Auto-Reload
@@ -17523,13 +17752,14 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       if (!isReloading) {
         isReloading = true;
         console.log('[PWA] New service worker version active. Reloading to apply fresh updates...');
+        try { saveActiveWorkingState(); } catch(e) {}
         window.location.reload();
       }
     });
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261203_v169')
+        navigator.serviceWorker.register('./sw.js?v=20261209_v195')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

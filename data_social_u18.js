@@ -192,8 +192,15 @@ const SOCIAL_UNIT_18_DATA = {
           isImportant: true,
           q: "உள்நாட்டு வணிகம் மற்றும் பன்னாட்டு வணிகம் - வேறுபடுத்துக.",
           ans: `<div style="line-height:1.8;">
-  • <b>உள்நாட்டு வணிகம்:</b> ஒரு நாட்டின் எல்லைக்குள் நடைபெறும் பொருட்கள் மற்றும் சேவைகளின் வர்த்தகம்; உள்நாட்டு நாணயத்தைப் (இந்திய ரூபாய்) பயன்படுத்துகிறது; சுங்க வரி இல்லை.<br>
-  • <b>பன்னாட்டு வணிகம்:</b> இரண்டு அல்லது அதற்கு மேற்பட்ட நாடுகளுக்கு இடையே நடைபெறும் வர்த்தகம்; வெளிநாட்டுச் செலாவணியைப் (அமெரிக்க டாலர், யூரோ) பயன்படுத்துகிறது; சுங்க அனுமதி தேவை.
+  <table style="width:100%; border-collapse:collapse; margin:6px 0; font-size:13.5px;">
+    <tr style="background:#f0fdf4;"><th style="border:1px solid #94a3b8; padding:6px 8px; text-align:left;">உள்நாட்டு வணிகம்</th><th style="border:1px solid #94a3b8; padding:6px 8px; text-align:left;">பன்னாட்டு வணிகம்</th></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">1. ஒரு நாட்டிற்குள் பொருட்களை வாங்குவதும் விற்பதும் <b>உள்நாட்டு வணிகம்</b> எனப்படும்.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">1. வெவ்வேறு நாடுகளுக்கு இடையே பொருட்களை வாங்குவதும் விற்பதும் <b>பன்னாட்டு வணிகம்</b> எனப்படும்.</td></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">2. இது நாட்டின் எல்லைக்குள் நடைபெறுகிறது.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">2. இது நாட்டின் எல்லைகளைக் கடந்து நடைபெறுகிறது.</td></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">3. இது ஒரே <b>உள்நாட்டு நாணயத்தைப்</b> பயன்படுத்துகிறது.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">3. இது வெவ்வேறு <b>வெளிநாட்டு நாணயங்களை</b> உள்ளடக்கியிருக்கலாம்.</td></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">4. இது ஒரு நாட்டின் வணிக விதிகளைப் பின்பற்றுகிறது.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">4. இது சர்வதேச வணிக விதிகள் மற்றும் ஒப்பந்தங்களைப் பின்பற்றுகிறது.</td></tr>
+    <tr><td style="border:1px solid #cbd5e1; padding:6px 8px;">5. <b>எடுத்துக்காட்டு:</b> தமிழ்நாடு மற்றும் கேரளா இடையேயான வணிகம்.</td><td style="border:1px solid #cbd5e1; padding:6px 8px;">5. <b>எடுத்துக்காட்டு:</b> இந்தியா மற்றும் ஜப்பான் இடையேயான வணிகம்.</td></tr>
+  </table>
+  <div style="margin-top:6px; padding:6px 10px; background:#fefce8; border-left:3px solid #eab308; border-radius:6px; font-size:13px;"><b>💡 நினைவுக் குறிப்பு:</b> உள்நாட்டு = நாட்டிற்குள் | பன்னாட்டு = நாடுகளுக்கு இடையே</div>
 </div>`,
           mistake_warning: `⚠️ தேர்வு குறிப்பு:
 • நாட்டின் எல்லைக்குள் vs நாடுகளுக்கு இடையே; உள்நாட்டு நாணயம் vs வெளிநாட்டு செலாவணி என வேறுபடுத்துக.`,

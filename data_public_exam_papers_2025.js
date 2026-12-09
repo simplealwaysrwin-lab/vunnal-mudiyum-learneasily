@@ -149,86 +149,433 @@ window.PUBLIC_EXAM_PAPERS_DATA["maths_tm"].papers["2025"] = {
         {
           id: "pub_m_tm_25_q15", qNum: 15, type: "2m", mark: "2 மதிப்பெண்", topic: "கார்ட்டீசியன் பெருக்கல்",
           q: "A = {1, 2, 3} மற்றும் B = {x | x என்பது 10 -ஐ விடச் சிறிய பகா எண்} எனில், A × B -ஐக் காண்க.",
-          ans: "<b>தீர்வு:</b><br>A = {1, 2, 3}<br>B = {2, 3, 5, 7}<br><b>A × B = {(1, 2), (1, 3), (1, 5), (1, 7), (2, 2), (2, 3), (2, 5), (2, 7), (3, 2), (3, 3), (3, 5), (3, 7)}</b>.",
-          markingScheme: "கணங்கள் A, B: 1M, கார்ட்டீசியன் பெருக்கல் A × B: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          ans: "<b>தீர்வு:</b><br>A = {1, 2, 3}<br>B = {2, 3, 5, 7} (10-ஐ விடச் சிறிய பகா எண்கள்)<br><b>A × B = {(1, 2), (1, 3), (1, 5), (1, 7), (2, 2), (2, 3), (2, 5), (2, 7), (3, 2), (3, 3), (3, 5), (3, 7)}</b>.",
+          markingScheme: "கணங்கள் A, B: 1M, கார்ட்டீசியன் பெருக்கல் A × B: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "கார்ட்டீசியன் பெருக்கல் (A × B)",
+            engTitle: "Cartesian Product A × B",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: கணங்கள் A மற்றும் B", badgeEn: "Step 1: Identify Sets A and B",
+                chalkHtml: "கொடுக்கப்பட்டது: <b>A = {1, 2, 3}</b><br>10-ஐ விடச் சிறிய பகா எண்கள்: <b>B = {2, 3, 5, 7}</b>",
+                chalkHtmlEn: "Given: <b>A = {1, 2, 3}</b><br>Primes less than 10: <b>B = {2, 3, 5, 7}</b>",
+                audioScriptTa: "படி ஒன்று. கணம் ஏ சமம் 1, 2, 3. 10-ஐ விடச் சிறிய பகா எண்கள் கணம் பி சமம் 2, 3, 5, 7.",
+                audioScriptEn: "Step 1. Capital A equals 1, 2, 3. Primes less than 10 give capital B equals 2, 3, 5, 7."
+              },
+              {
+                stepNum: 2, badge: "படி 2: ஒவ்வொரு உறுப்பையும் இணைத்தல்", badgeEn: "Step 2: Form Ordered Pairs",
+                chalkHtml: "A-ன் ஒவ்வொரு உறுப்பையும் B-ன் உறுப்புகளுடன் இணைக்க:<br>• <b>1</b> உடன்: (1, 2), (1, 3), (1, 5), (1, 7)<br>• <b>2</b> உடன்: (2, 2), (2, 3), (2, 5), (2, 7)<br>• <b>3</b> உடன்: (3, 2), (3, 3), (3, 5), (3, 7)",
+                chalkHtmlEn: "Pair each element of A with every element of B:<br>• With <b>1</b>: (1, 2), (1, 3), (1, 5), (1, 7)<br>• With <b>2</b>: (2, 2), (2, 3), (2, 5), (2, 7)<br>• With <b>3</b>: (3, 2), (3, 3), (3, 5), (3, 7)",
+                audioScriptTa: "படி இரண்டு. ஏ கணத்தின் 1, 2, 3 ஆகிய ஒவ்வொரு உறுப்பையும் பி கணத்தின் 2, 3, 5, 7 ஆகிய உறுப்புகளுடன் வரிசைச் சோடிகளாக இணைப்போம்.",
+                audioScriptEn: "Step 2. Pair 1, 2, and 3 from capital A with each of 2, 3, 5, 7 from capital B."
+              },
+              {
+                stepNum: 3, badge: "படி 3: இறுதி விடை", badgeEn: "Step 3: Final Answer",
+                chalkHtml: "<b>A × B = {(1, 2), (1, 3), (1, 5), (1, 7),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2, 2), (2, 3), (2, 5), (2, 7),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3, 2), (3, 3), (3, 5), (3, 7)}</b>",
+                chalkHtmlEn: "<b>A × B = {(1, 2), (1, 3), (1, 5), (1, 7), (2, 2), (2, 3), (2, 5), (2, 7), (3, 2), (3, 3), (3, 5), (3, 7)}</b>",
+                audioScriptTa: "படி மூன்று. ஏ பெருக்கல் பி சமம் 12 வரிசைச் சோடிகள் கொண்ட கணம் கிடைக்கிறது.",
+                audioScriptEn: "Step 3. Capital A cross capital B has all 12 ordered pairs."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q16", qNum: 16, type: "2m", mark: "2 மதிப்பெண்", topic: "சார்புகளின் சேர்ப்பு",
           q: "f(x) = 2x + 1 மற்றும் g(x) = x² - 2 எனில் f ∘ g மற்றும் g ∘ f -ஐக் காண்க.",
           ans: "<b>தீர்வு:</b><br>1. (f ∘ g)(x) = f(g(x)) = f(x² - 2) = 2(x² - 2) + 1 = <b>2x² - 3</b>.<br>2. (g ∘ f)(x) = g(f(x)) = g(2x + 1) = (2x + 1)² - 2 = 4x² + 4x + 1 - 2 = <b>4x² + 4x - 1</b>.",
-          markingScheme: "f ∘ g: 1M, g ∘ f: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "f ∘ g: 1M, g ∘ f: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "சார்புகளின் சேர்ப்பு (f ∘ g, g ∘ f)",
+            engTitle: "Composition of Functions",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: கொடுக்கப்பட்ட சார்புகள்", badgeEn: "Step 1: Given Functions",
+                chalkHtml: "<b>f(x) = 2x + 1</b> &nbsp; மற்றும் &nbsp; <b>g(x) = x² - 2</b>",
+                chalkHtmlEn: "<b>f(x) = 2x + 1</b> &nbsp; and &nbsp; <b>g(x) = x² - 2</b>",
+                audioScriptTa: "படி ஒன்று. எஃப் ஆஃப் எக்ஸ் சமம் 2 எக்ஸ் கூட்டல் 1 மற்றும் ஜி ஆஃப் எக்ஸ் சமம் எக்ஸ் ஸ்கொயர் மைனஸ் 2.",
+                audioScriptEn: "Step 1. Given f of x equals 2x plus 1 and g of x equals x squared minus 2."
+              },
+              {
+                stepNum: 2, badge: "படி 2: f ∘ g காணல்", badgeEn: "Step 2: Find f ∘ g",
+                chalkHtml: "(f ∘ g)(x) = f(g(x)) = f(x² - 2)<br>= 2(x² - 2) + 1 = 2x² - 4 + 1 = <b>2x² - 3</b>",
+                chalkHtmlEn: "(f ∘ g)(x) = f(g(x)) = f(x² - 2) = 2(x² - 2) + 1 = <b>2x² - 3</b>",
+                audioScriptTa: "படி இரண்டு. எஃப் சேர்ப்பு ஜி என்பது எஃப் ஆஃப் எக்ஸ் ஸ்கொயர் மைனஸ் 2 ஆகும். சுருக்க 2 எக்ஸ் ஸ்கொயர் மைனஸ் 3 கிடைக்கும்.",
+                audioScriptEn: "Step 2. f composition g is f of x squared minus 2, giving 2x squared minus 3."
+              },
+              {
+                stepNum: 3, badge: "படி 3: g ∘ f காணல்", badgeEn: "Step 3: Find g ∘ f",
+                chalkHtml: "(g ∘ f)(x) = g(f(x)) = g(2x + 1)<br>= (2x + 1)² - 2 = (4x² + 4x + 1) - 2 = <b>4x² + 4x - 1</b>",
+                chalkHtmlEn: "(g ∘ f)(x) = g(f(x)) = g(2x + 1) = (2x + 1)² - 2 = <b>4x² + 4x - 1</b>",
+                audioScriptTa: "படி மூன்று. ஜி சேர்ப்பு எஃப் என்பது 2 எக்ஸ் கூட்டல் 1 ஹோல் ஸ்கொயர் மைனஸ் 2. விரித்துச் சுருக்க 4 எக்ஸ் ஸ்கொயர் கூட்டல் 4 எக்ஸ் மைனஸ் 1 ஆகும்.",
+                audioScriptEn: "Step 3. g composition f is 2x plus 1 whole squared minus 2, simplifying to 4x squared plus 4x minus 1."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q17", qNum: 17, type: "2m", mark: "2 மதிப்பெண்", topic: "யூக்ளிடின் வகுத்தல் வழிமுறை",
           q: "ஒரு நபரிடம் 532 பூந்தொட்டிகள் உள்ளன. அவர் வரிசைக்கு 21 பூந்தொட்டிகள் வீதம் அடுக்க விரும்பினார். எத்தனை வரிசைகள் முழுமை பெறும் எனவும் மற்றும் எத்தனை பூந்தொட்டிகள் மீதமிருக்கும் எனவும் காண்க.",
           ans: "<b>தீர்வு:</b><br>யூக்ளிடின் வகுத்தல் துணைத் தேற்றப்படி: a = bq + r<br>532 = 21(25) + 7<br>• முழுமை பெறும் வரிசைகளின் எண்ணிக்கை = <b>25</b><br>• மீதமிருக்கும் பூந்தொட்டிகளின் எண்ணிக்கை = <b>7</b>.",
-          markingScheme: "a = bq + r படி 532 = 21(25) + 7: 1M, விடைகள் 25 & 7: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "a = bq + r படி 532 = 21(25) + 7: 1M, விடைகள் 25 & 7: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "யூக்ளிடின் வகுத்தல் துணைத் தேற்றம்",
+            engTitle: "Euclid's Division Lemma",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: தேற்றம் & தரவுகள்", badgeEn: "Step 1: Formula & Given",
+                chalkHtml: "யூக்ளிடின் வகுத்தல் துணைத் தேற்றம்: <b>a = bq + r</b><br>மொத்தப் பூந்தொட்டிகள் a = <b>532</b>, ஒரு வரிசைக்கு b = <b>21</b>",
+                chalkHtmlEn: "Euclid's division lemma: <b>a = bq + r</b><br>Here a = <b>532</b>, b = <b>21</b>",
+                audioScriptTa: "படி ஒன்று. யூக்ளிடின் வகுத்தல் துணைத் தேற்றப்படி ஏ சமம் பி க்யூ கூட்டல் ஆர். இங்கு ஏ 532, பி 21.",
+                audioScriptEn: "Step 1. By Euclid's division lemma, a equals b q plus r, where a is 532 and b is 21."
+              },
+              {
+                stepNum: 2, badge: "படி 2: வகுத்தல் கணக்கீடு", badgeEn: "Step 2: Divide 532 by 21",
+                chalkHtml: "21 × 25 = 525; &nbsp; மீதி = 532 - 525 = 7<br><b>532 = 21(25) + 7</b><br>எனவே ஈவு q = 25, மீதி r = 7",
+                chalkHtmlEn: "21 × 25 = 525; remainder = 532 - 525 = 7<br><b>532 = 21(25) + 7</b>",
+                audioScriptTa: "படி இரண்டு. 532-ஐ 21-ஆல் வகுக்க ஈவு 25 மற்றும் மீதி 7 கிடைக்கிறது.",
+                audioScriptEn: "Step 2. Dividing 532 by 21 gives quotient 25 and remainder 7."
+              },
+              {
+                stepNum: 3, badge: "படி 3: விடை", badgeEn: "Step 3: Answer",
+                chalkHtml: "• முழுமை பெறும் வரிசைகள் = <b>25</b><br>• மீதமிருக்கும் பூந்தொட்டிகள் = <b>7</b>",
+                chalkHtmlEn: "• Completed rows = <b>25</b><br>• Leftover pots = <b>7</b>",
+                audioScriptTa: "படி மூன்று. முழுமை பெறும் வரிசைகள் 25 மற்றும் மீதமிருக்கும் பூந்தொட்டிகள் 7 ஆகும்.",
+                audioScriptEn: "Step 3. Completed rows equal 25, and leftover flower pots equal 7."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q18", qNum: 18, type: "2m", mark: "2 மதிப்பெண்", topic: "விகிதமுறு கோவைகள்",
           q: "கூட்டுக : x³ / (x - y) + y³ / (y - x)",
           ans: "<b>தீர்வு:</b><br>= x³ / (x - y) - y³ / (x - y)<br>= (x³ - y³) / (x - y)<br>= [(x - y)(x² + xy + y²)] / (x - y)<br>= <b>x² + xy + y²</b>.",
-          markingScheme: "பொதுப் பகுதி மாற்றம்: 1M, காரணிப்படுத்தி விடை: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "பொதுப் பகுதி மாற்றம்: 1M, காரணிப்படுத்தி விடை: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "விகிதமுறு கோவைகளின் கூட்டல்",
+            engTitle: "Adding Rational Expressions",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: பகுதியைச் சமப்படுத்துதல்", badgeEn: "Step 1: Equalize Denominators",
+                chalkHtml: "y - x = -(x - y) என்பதால்,<br>= x³ / (x - y) - y³ / (x - y) = <b>(x³ - y³) / (x - y)</b>",
+                chalkHtmlEn: "Since y - x = -(x - y):<br>= x³ / (x - y) - y³ / (x - y) = <b>(x³ - y³) / (x - y)</b>",
+                audioScriptTa: "படி ஒன்று. ஒய் மைனஸ் எக்ஸ் என்பதை மைனஸ் எக்ஸ் மைனஸ் ஒய் என மாற்ற, எக்ஸ் கனம் மைனஸ் ஒய் கனம் பை எக்ஸ் மைனஸ் ஒய் கிடைக்கும்.",
+                audioScriptEn: "Step 1. Using y minus x equals minus of x minus y, we get x cubed minus y cubed divided by x minus y."
+              },
+              {
+                stepNum: 2, badge: "படி 2: காரணிப்படுத்தி சுருக்குதல்", badgeEn: "Step 2: Factorize & Cancel",
+                chalkHtml: "a³ - b³ = (a - b)(a² + ab + b²) பயன்படுத்த:<br>= [(x - y)(x² + xy + y²)] / (x - y)<br>= <b>x² + xy + y²</b>",
+                chalkHtmlEn: "Factoring numerator:<br>= [(x - y)(x² + xy + y²)] / (x - y) = <b>x² + xy + y²</b>",
+                audioScriptTa: "படி இரண்டு. எக்ஸ் கனம் மைனஸ் ஒய் கனத்தைக் காரணிப்படுத்தி எக்ஸ் மைனஸ் ஒய்-ஐ நீக்க, விடை எக்ஸ் ஸ்கொயர் கூட்டல் எக்ஸ் ஒய் கூட்டல் ஒய் ஸ்கொயர் கிடைக்கிறது.",
+                audioScriptEn: "Step 2. Factorizing x cubed minus y cubed and cancelling x minus y gives x squared plus x y plus y squared."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q19", qNum: 19, type: "2m", mark: "2 மதிப்பெண்", topic: "அணிகளின் பெருக்கல்",
           q: "A = [[2, 1], [1, 3]], B = [[2, 0], [1, 3]] எனில் AB மற்றும் BA காண்க. மேலும் AB = BA என்பது சரியா என ஆராய்க.",
           ans: "<b>தீர்வு:</b><br>AB = [[2(2)+1(1), 2(0)+1(3)], [1(2)+3(1), 1(0)+3(3)]] = <b>[[5, 3], [5, 9]]</b>.<br>BA = [[2(2)+0(1), 2(1)+0(3)], [1(2)+3(1), 1(1)+3(3)]] = <b>[[4, 2], [5, 10]]</b>.<br>எனவே, <b>AB ≠ BA</b> (AB = BA என்பது சரியல்ல).",
-          markingScheme: "AB: 1M, BA & AB ≠ BA: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "AB: 1M, BA & AB ≠ BA: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "அணிகளின் பெருக்கல் (AB ≠ BA)",
+            engTitle: "Matrix Multiplication (AB vs BA)",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: AB பெருக்கல் காணல்", badgeEn: "Step 1: Compute AB",
+                chalkHtml: "AB = [[2(2)+1(1), 2(0)+1(3)], [1(2)+3(1), 1(0)+3(3)]]<br>= [[4+1, 0+3], [2+3, 0+9]] = <b>[[5, 3], [5, 9]]</b>",
+                chalkHtmlEn: "AB = [[4+1, 0+3], [2+3, 0+9]] = <b>[[5, 3], [5, 9]]</b>",
+                audioScriptTa: "படி ஒன்று. ஏ பி அணியை நிரை பெருக்கல் நிரல் முறையில் பெருக்க, முதல் நிரை 5, 3; இரண்டாம் நிரை 5, 9 எனக் கிடைக்கிறது.",
+                audioScriptEn: "Step 1. Multiplying A by B row by column gives row 1 as 5, 3 and row 2 as 5, 9."
+              },
+              {
+                stepNum: 2, badge: "படி 2: BA பெருக்கல் காணல்", badgeEn: "Step 2: Compute BA",
+                chalkHtml: "BA = [[2(2)+0(1), 2(1)+0(3)], [1(2)+3(1), 1(1)+3(3)]]<br>= [[4+0, 2+0], [2+3, 1+9]] = <b>[[4, 2], [5, 10]]</b>",
+                chalkHtmlEn: "BA = [[4+0, 2+0], [2+3, 1+9]] = <b>[[4, 2], [5, 10]]</b>",
+                audioScriptTa: "படி இரண்டு. பி ஏ அணியைப் பெருக்க, முதல் நிரை 4, 2; இரண்டாம் நிரை 5, 10 எனக் கிடைக்கிறது.",
+                audioScriptEn: "Step 2. Multiplying B by A gives row 1 as 4, 2 and row 2 as 5, 10."
+              },
+              {
+                stepNum: 3, badge: "படி 3: ஒப்பிடுதல் & முடிவு", badgeEn: "Step 3: Compare AB and BA",
+                chalkHtml: "[[5, 3], [5, 9]] ≠ [[4, 2], [5, 10]]<br>எனவே, <b>AB ≠ BA</b> (AB = BA என்பது சரியல்ல).",
+                chalkHtmlEn: "Since [[5, 3], [5, 9]] ≠ [[4, 2], [5, 10]], <b>AB ≠ BA</b>.",
+                audioScriptTa: "படி மூன்று. இரு அணிகளும் சமமல்ல என்பதால், ஏ பி சமமல்ல பி ஏ என்பது உறுதியாகிறது.",
+                audioScriptEn: "Step 3. The two matrices are unequal, so AB is not equal to BA."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q20", qNum: 20, type: "2m", mark: "2 மதிப்பெண்", topic: "கோண இருசமவெட்டித் தேற்றம்",
           q: "கொடுக்கப்பட்ட படத்தில் ∠A -யின் இருசமவெட்டி AD ஆகும். BD = 4 செ.மீ., DC = 3 செ.மீ. மற்றும் AB = 6 செ.மீ. எனில் AC -ஐக் காண்க.<br><div style='margin:8px 0; text-align:center;'><svg viewBox='0 0 260 175' style='max-width:250px; width:100%; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;'><polygon points='125,22 35,148 225,148' fill='#eff6ff' stroke='#1e293b' stroke-width='2.5'/><line x1='125' y1='22' x2='142' y2='148' stroke='#2563eb' stroke-width='2' stroke-dasharray='5,3'/><text x='125' y='15' font-size='13' font-weight='bold' text-anchor='middle' fill='#0f172a'>A</text><text x='22' y='152' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='142' y='166' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='232' y='152' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='62' y='82' font-size='12' font-weight='bold' fill='#dc2626' transform='rotate(-54 62 82)'>6 செ.மீ</text><text x='88' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>4 செ.மீ</text><text x='184' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>3 செ.மீ</text></svg></div>",
           ans: "<b>தீர்வு:</b><br>ΔABC-ல் ∠A-யின் இருசமவெட்டி AD என்பதால், கோண இருசமவெட்டித் தேற்றப்படி:<br>AB / AC = BD / DC<br>6 / AC = 4 / 3<br>AC = (6 × 3) / 4 = 18 / 4 = <b>9 / 2 செ.மீ (அல்லது) 4.5 செ.மீ</b>.",
-          markingScheme: "தேற்றத் தொடர்பு: 1M, விடை AC = 9/2 (அ) 4.5 செ.மீ: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "தேற்றத் தொடர்பு: 1M, விடை AC = 9/2 (அ) 4.5 செ.மீ: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          diagramSvg: "<svg viewBox='0 0 260 175' style='max-width:260px; width:100%; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;'><polygon points='125,22 35,148 225,148' fill='#eff6ff' stroke='#1e293b' stroke-width='2.5'/><line x1='125' y1='22' x2='142' y2='148' stroke='#2563eb' stroke-width='2' stroke-dasharray='5,3'/><text x='125' y='15' font-size='13' font-weight='bold' text-anchor='middle' fill='#0f172a'>A</text><text x='22' y='152' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='142' y='166' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='232' y='152' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='62' y='82' font-size='12' font-weight='bold' fill='#dc2626' transform='rotate(-54 62 82)'>6 செ.மீ</text><text x='88' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>4 செ.மீ</text><text x='184' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>3 செ.மீ</text></svg>",
+          diagramCaption: "முக்கோணம் ABC - கோண இருசமவெட்டி AD",
+          blackboard: {
+            title: "கோண இருசமவெட்டித் தேற்றம்",
+            engTitle: "Angle Bisector Theorem Application",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: படம் & கொடுக்கப்பட்டவை", badgeEn: "Step 1: Diagram & Given",
+                chalkHtml: "ΔABC-ல் ∠A-யின் இருசமவெட்டி AD.<br><b>BD = 4 செ.மீ, DC = 3 செ.மீ, AB = 6 செ.மீ</b><br><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 260 175' style='max-width:230px; width:100%; background:#f8fafc; border-radius:8px;'><polygon points='125,22 35,148 225,148' fill='#eff6ff' stroke='#1e293b' stroke-width='2.5'/><line x1='125' y1='22' x2='142' y2='148' stroke='#2563eb' stroke-width='2' stroke-dasharray='5,3'/><text x='125' y='15' font-size='13' font-weight='bold' text-anchor='middle' fill='#0f172a'>A</text><text x='22' y='152' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='142' y='166' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='232' y='152' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='62' y='82' font-size='12' font-weight='bold' fill='#dc2626' transform='rotate(-54 62 82)'>6 செ.மீ</text><text x='88' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>4 செ.மீ</text><text x='184' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>3 செ.மீ</text></svg></div>",
+                chalkHtmlEn: "In ΔABC, AD bisects ∠A.<br><b>BD = 4 cm, DC = 3 cm, AB = 6 cm</b>",
+                audioScriptTa: "படி ஒன்று. முக்கோணம் ஏ பி சி-யில் ஏ டி என்பது கோணம் ஏ-யின் இருசமவெட்டி. பி டி 4 சென்டிமீட்டர், டி சி 3 சென்டிமீட்டர், ஏ பி 6 சென்டிமீட்டர்.",
+                audioScriptEn: "Step 1. In triangle ABC, AD bisects angle A, with BD 4 cm, DC 3 cm, and AB 6 cm."
+              },
+              {
+                stepNum: 2, badge: "படி 2: தேற்றம் & பிரதியிடல்", badgeEn: "Step 2: Apply Theorem",
+                chalkHtml: "கோண இருசமவெட்டித் தேற்றப்படி:<br><b>AB / AC = BD / DC</b><br>6 / AC = 4 / 3",
+                chalkHtmlEn: "By Angle Bisector Theorem:<br><b>AB / AC = BD / DC</b> ⇒ 6 / AC = 4 / 3",
+                audioScriptTa: "படி இரண்டு. கோண இருசமவெட்டித் தேற்றப்படி ஏ பி பை ஏ சி சமம் பி டி பை டி சி. பிரதியிட 6 பை ஏ சி சமம் 4 பை 3.",
+                audioScriptEn: "Step 2. By Angle Bisector Theorem, AB over AC equals BD over DC, so 6 over AC equals 4 over 3."
+              },
+              {
+                stepNum: 3, badge: "படி 3: AC மதிப்பு காணல்", badgeEn: "Step 3: Solve for AC",
+                chalkHtml: "4 × AC = 6 × 3 = 18<br>AC = 18 / 4 = <b>9 / 2 செ.மீ</b> (அல்லது) <b>4.5 செ.மீ</b>",
+                chalkHtmlEn: "AC = (6 × 3) / 4 = 18 / 4 = <b>4.5 cm</b>",
+                audioScriptTa: "படி மூன்று. குறுக்குப் பெருக்கல் செய்ய ஏ சி சமம் 18 பை 4, அதாவது 4 புள்ளி 5 சென்டிமீட்டர்.",
+                audioScriptEn: "Step 3. Cross multiplying gives AC equals 18 by 4, which is 4 point 5 centimetres."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q21", qNum: 21, type: "2m", mark: "2 மதிப்பெண்", topic: "ஆயத்தொலை வடிவியல் (சாய்வு)",
           q: "(-2, a) மற்றும் (9, 3) என்ற புள்ளிகள் வழிச்செல்லும் நேர்க்கோட்டின் சாய்வு - 1 / 2 எனில் a -யின் மதிப்பு காண்க.",
           ans: "<b>தீர்வு:</b><br>சாய்வு m = (y₂ - y₁) / (x₂ - x₁) = (3 - a) / (9 - (-2)) = -1 / 2<br>(3 - a) / 11 = -1 / 2<br>6 - 2a = -11 ⇒ 2a = 17 ⇒ <b>a = 17 / 2 (அல்லது) 8.5</b>.",
-          markingScheme: "சூத்திரம்: 1M, விடை a = 17/2 (அ) 8.5: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "சூத்திரம்: 1M, விடை a = 17/2 (அ) 8.5: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "நேர்க்கோட்டின் சாய்வு",
+            engTitle: "Finding Unknown via Slope",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: சாய்வு சூத்திரம்", badgeEn: "Step 1: Slope Formula",
+                chalkHtml: "புள்ளிகள்: (x₁, y₁) = (-2, a), (x₂, y₂) = (9, 3), m = -1 / 2<br>சாய்வு <b>m = (y₂ - y₁) / (x₂ - x₁)</b>",
+                chalkHtmlEn: "Points (-2, a) and (9, 3), m = -1 / 2. Slope m = (y₂ - y₁) / (x₂ - x₁).",
+                audioScriptTa: "படி ஒன்று. சாய்வு எம் சமம் ஒய் 2 மைனஸ் ஒய் 1 பை எக்ஸ் 2 மைனஸ் எக்ஸ் 1.",
+                audioScriptEn: "Step 1. Slope m equals y2 minus y1 divided by x2 minus x1."
+              },
+              {
+                stepNum: 2, badge: "படி 2: பிரதியிடல்", badgeEn: "Step 2: Substitute Values",
+                chalkHtml: "(3 - a) / (9 - (-2)) = -1 / 2<br><b>(3 - a) / 11 = -1 / 2</b>",
+                chalkHtmlEn: "(3 - a) / (9 + 2) = -1 / 2 ⇒ <b>(3 - a) / 11 = -1 / 2</b>",
+                audioScriptTa: "படி இரண்டு. மதிப்புகளைப் பிரதியிட 3 மைனஸ் ஏ பை 11 சமம் மைனஸ் 1 பை 2 கிடைக்கும்.",
+                audioScriptEn: "Step 2. Substituting values gives 3 minus a over 11 equals minus 1 by 2."
+              },
+              {
+                stepNum: 3, badge: "படி 3: தீர்வு", badgeEn: "Step 3: Solve for a",
+                chalkHtml: "2(3 - a) = -11 ⇒ 6 - 2a = -11<br>2a = 17 ⇒ <b>a = 17 / 2 (அல்லது 8.5)</b>",
+                chalkHtmlEn: "6 - 2a = -11 ⇒ 2a = 17 ⇒ <b>a = 17 / 2 (or 8.5)</b>",
+                audioScriptTa: "படி மூன்று. குறுக்குப் பெருக்கல் செய்ய 6 மைனஸ் 2 ஏ சமம் மைனஸ் 11. ஆக ஏ சமம் 17 பை 2 அல்லது 8 புள்ளி 5.",
+                audioScriptEn: "Step 3. Cross multiplying gives 6 minus 2a equals minus 11, so small a equals 17 by 2 or 8 point 5."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q22", qNum: 22, type: "2m", mark: "2 மதிப்பெண்", topic: "செங்குத்துக் கோடுகள்",
           q: "x - 2y + 3 = 0, 6x + 3y + 8 = 0 ஆகிய நேர்க்கோடுகள் ஒன்றுக்கொன்று செங்குத்தானவை எனக் காட்டுக.",
           ans: "<b>தீர்வு:</b><br>x - 2y + 3 = 0 கோட்டின் சாய்வு m₁ = -1 / (-2) = <b>1 / 2</b>.<br>6x + 3y + 8 = 0 கோட்டின் சாய்வு m₂ = -6 / 3 = <b>-2</b>.<br>m₁ × m₂ = (1 / 2) × (-2) = <b>-1</b>.<br>எனவே இரு நேர்க்கோடுகளும் <b>ஒன்றுக்கொன்று செங்குத்தானவை</b>.",
-          markingScheme: "m₁ = 1/2, m₂ = -2: 1M, m₁ × m₂ = -1 & முடிவு: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "m₁ = 1/2, m₂ = -2: 1M, m₁ × m₂ = -1 & முடிவு: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "செங்குத்துக் கோடுகள் (m₁ × m₂ = -1)",
+            engTitle: "Perpendicular Straight Lines",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: முதல் கோட்டின் சாய்வு m₁", badgeEn: "Step 1: Slope m₁",
+                chalkHtml: "ax + by + c = 0 கோட்டின் சாய்வு m = -a / b<br>x - 2y + 3 = 0 ⇒ m₁ = -1 / (-2) = <b>1 / 2</b>",
+                chalkHtmlEn: "Slope m = -a / b. For x - 2y + 3 = 0, m₁ = -1 / (-2) = <b>1 / 2</b>",
+                audioScriptTa: "படி ஒன்று. முதல் நேர்க்கோட்டின் சாய்வு எம் 1 சமம் மைனஸ் 1 பை மைனஸ் 2, அதாவது 1 பை 2.",
+                audioScriptEn: "Step 1. Slope m1 of the first line equals minus 1 by minus 2, which is 1 by 2."
+              },
+              {
+                stepNum: 2, badge: "படி 2: இரண்டாம் கோட்டின் சாய்வு m₂", badgeEn: "Step 2: Slope m₂",
+                chalkHtml: "6x + 3y + 8 = 0 ⇒ m₂ = -6 / 3 = <b>-2</b>",
+                chalkHtmlEn: "For 6x + 3y + 8 = 0, m₂ = -6 / 3 = <b>-2</b>",
+                audioScriptTa: "படி இரண்டு. இரண்டாம் நேர்க்கோட்டின் சாய்வு எம் 2 சமம் மைனஸ் 6 பை 3, அதாவது மைனஸ் 2.",
+                audioScriptEn: "Step 2. Slope m2 of the second line equals minus 6 by 3, which is minus 2."
+              },
+              {
+                stepNum: 3, badge: "படி 3: செங்குத்து நிபந்தனை சரிபார்த்தல்", badgeEn: "Step 3: Check m₁ × m₂ = -1",
+                chalkHtml: "m₁ × m₂ = (1 / 2) × (-2) = <b>-1</b><br>எனவே, இரு கோடுகளும் <b>ஒன்றுக்கொன்று செங்குத்தானவை</b>.",
+                chalkHtmlEn: "m₁ × m₂ = (1 / 2) × (-2) = <b>-1</b> ⇒ Lines are <b>perpendicular</b>.",
+                audioScriptTa: "படி மூன்று. எம் 1 பெருக்கல் எம் 2 சமம் மைனஸ் 1 எனக் கிடைப்பதால் இரு நேர்க்கோடுகளும் ஒன்றுக்கொன்று செங்குத்தானவை.",
+                audioScriptEn: "Step 3. Since m1 times m2 equals minus 1, the two lines are perpendicular."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q23", qNum: 23, type: "2m", mark: "2 மதிப்பெண்", topic: "உயரங்களும் தொலைவுகளும்",
           q: "50√3 மீ. உயரமுள்ள ஒரு பாறையின் உச்சியிலிருந்து 30° இறக்கக் கோணத்தில் தரையிலுள்ள மகிழுந்து ஒன்று பார்க்கப்படுகிறது எனில், மகிழுந்திற்கும் பாறைக்கும் இடையேயுள்ள தொலைவைக் காண்க.",
           ans: "<b>தீர்வு:</b><br>பாறையின் உயரம் = 50√3 மீ, இறக்கக் கோணம் = ஏற்றக்கோணம் = 30°.<br>மகிழுந்திற்கும் பாறைக்கும் இடையே உள்ள தொலைவு x என்க.<br>tan 30° = எதிர்பக்கம் / அடுத்துள்ள பக்கம் ⇒ 1 / √3 = (50√3) / x<br>x = 50√3 × √3 = 50 × 3 = <b>150 மீ</b>.",
-          markingScheme: "விகிதம் & சமன்பாடு: 1M, விடை x = 150 மீ: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "விகிதம் & சமன்பாடு: 1M, விடை x = 150 மீ: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          diagramSvg: "<svg viewBox='0 0 280 165' style='max-width:270px; width:100%; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;'><line x1='55' y1='32' x2='245' y2='32' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='5,4'/><polygon points='55,32 55,138 245,138' fill='#eff6ff' stroke='#1e293b' stroke-width='2.2'/><rect x='55' y='128' width='10' height='10' fill='none' stroke='#1e293b' stroke-width='1.4'/><path d='M 98,32 A 43,43 0 0,1 91,56' fill='none' stroke='#dc2626' stroke-width='1.8'/><text x='103' y='48' font-size='11' font-weight='bold' fill='#dc2626'>30°</text><path d='M 205,138 A 40,40 0 0,1 211,116' fill='none' stroke='#2563eb' stroke-width='1.8'/><text x='182' y='131' font-size='11' font-weight='bold' fill='#2563eb'>30°</text><text x='28' y='88' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>50√3 மீ</text><text x='150' y='155' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>தொலைவு x = ?</text><text x='55' y='22' font-size='11' font-weight='bold' fill='#0f172a' text-anchor='middle'>பாறை உச்சி</text><text x='246' y='152' font-size='11' font-weight='bold' fill='#15803d' text-anchor='middle'>மகிழுந்து</text></svg>",
+          diagramCaption: "பாறை மற்றும் மகிழுந்து - இறக்கக் கோணம் 30°",
+          blackboard: {
+            title: "உயரங்களும் தொலைவுகளும் (tan 30°)",
+            engTitle: "Heights and Distances",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: படம் & தரவுகள்", badgeEn: "Step 1: Diagram & Given",
+                chalkHtml: "பாறையின் உயரம் AB = <b>50√3 மீ</b>, இறக்கக் கோணம் = ஏற்றக்கோணம் = <b>30°</b>, தொலைவு BC = <b>x</b><br><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 280 165' style='max-width:255px; width:100%; background:#f8fafc; border-radius:8px;'><line x1='55' y1='32' x2='245' y2='32' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='5,4'/><polygon points='55,32 55,138 245,138' fill='#eff6ff' stroke='#1e293b' stroke-width='2.2'/><rect x='55' y='128' width='10' height='10' fill='none' stroke='#1e293b' stroke-width='1.4'/><path d='M 98,32 A 43,43 0 0,1 91,56' fill='none' stroke='#dc2626' stroke-width='1.8'/><text x='103' y='48' font-size='11' font-weight='bold' fill='#dc2626'>30°</text><path d='M 205,138 A 40,40 0 0,1 211,116' fill='none' stroke='#2563eb' stroke-width='1.8'/><text x='182' y='131' font-size='11' font-weight='bold' fill='#2563eb'>30°</text><text x='28' y='88' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>50√3 மீ</text><text x='150' y='155' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>தொலைவு x = ?</text><text x='246' y='152' font-size='11' font-weight='bold' fill='#15803d' text-anchor='middle'>மகிழுந்து</text></svg></div>",
+                chalkHtmlEn: "Height = <b>50√3 m</b>, Angle of depression = elevation = <b>30°</b>, Distance = <b>x</b>.",
+                audioScriptTa: "படி ஒன்று. பாறையின் உயரம் 50 ரூட் 3 மீட்டர். இறக்கக் கோணம் 30 டிகிரி என்பதால் தரையிலுள்ள ஏற்றக் கோணமும் 30 டிகிரி.",
+                audioScriptEn: "Step 1. Height of rock is 50 root 3 meters, and angle of depression equals 30 degrees."
+              },
+              {
+                stepNum: 2, badge: "படி 2: tan 30° விகிதம்", badgeEn: "Step 2: Apply tan 30°",
+                chalkHtml: "tan 30° = எதிர்பக்கம் / அடுத்துள்ள பக்கம்<br><b>1 / √3 = (50√3) / x</b>",
+                chalkHtmlEn: "tan 30° = Opp / Adj ⇒ <b>1 / √3 = (50√3) / x</b>",
+                audioScriptTa: "படி இரண்டு. டேன் 30 டிகிரி சமம் எதிர்பக்கம் பை அடுத்துள்ள பக்கம். அதாவது 1 பை ரூட் 3 சமம் 50 ரூட் 3 பை எக்ஸ்.",
+                audioScriptEn: "Step 2. tan 30 equals 1 by root 3 equals 50 root 3 divided by x."
+              },
+              {
+                stepNum: 3, badge: "படி 3: தொலைவு x காணல்", badgeEn: "Step 3: Solve for x",
+                chalkHtml: "x = 50√3 × √3 = 50 × 3 = <b>150 மீ</b>",
+                chalkHtmlEn: "x = 50√3 × √3 = 50 × 3 = <b>150 m</b>",
+                audioScriptTa: "படி மூன்று. எக்ஸ் சமம் 50 ரூட் 3 பெருக்கல் ரூட் 3, அதாவது 150 மீட்டர்.",
+                audioScriptEn: "Step 3. Multiplying gives x equals 50 times 3, which is 150 meters."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q24", qNum: 24, type: "2m", mark: "2 மதிப்பெண்", topic: "கோளத்தின் கன அளவு",
           q: "இரு கோளங்களின் ஆரங்களின் விகிதம் 4 : 7 எனில் அவற்றின் கன அளவுகளின் விகிதம் காண்க.",
           ans: "<b>தீர்வு:</b><br>கோளத்தின் கன அளவு = (4 / 3) πr³.<br>V₁ : V₂ = (4/3)π(4)³ : (4/3)π(7)³ = 4³ : 7³ = <b>64 : 343</b>.",
-          markingScheme: "சூத்திரம்: 1M, விகிதம் 64 : 343: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "சூத்திரம்: 1M, விகிதம் 64 : 343: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "கோளங்களின் கன அளவு விகிதம்",
+            engTitle: "Ratio of Volumes of Two Spheres",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: சூத்திரம் & ஆரங்களின் விகிதம்", badgeEn: "Step 1: Formula & Radii Ratio",
+                chalkHtml: "r₁ : r₂ = 4 : 7<br>கோளத்தின் கன அளவு <b>V = (4 / 3)πr³</b>",
+                chalkHtmlEn: "r₁ : r₂ = 4 : 7, Volume V = (4 / 3)πr³",
+                audioScriptTa: "படி ஒன்று. இரு கோளங்களின் ஆரங்களின் விகிதம் 4 விகிதம் 7. கோளத்தின் கன அளவு 4 பை 3 பை ஆர் கனம்.",
+                audioScriptEn: "Step 1. Radii ratio is 4 is to 7. Volume of a sphere is 4 by 3 pi r cubed."
+              },
+              {
+                stepNum: 2, badge: "படி 2: கன அளவுகளின் விகிதம்", badgeEn: "Step 2: Volume Ratio",
+                chalkHtml: "V₁ : V₂ = (4/3)πr₁³ : (4/3)πr₂³ = <b>r₁³ : r₂³</b><br>= 4³ : 7³ = (4×4×4) : (7×7×7) = <b>64 : 343</b>",
+                chalkHtmlEn: "V₁ : V₂ = 4³ : 7³ = <b>64 : 343</b>",
+                audioScriptTa: "படி இரண்டு. கன அளவுகளின் விகிதம் 4 கனம் விகிதம் 7 கனம், அதாவது 64 விகிதம் 343 ஆகும்.",
+                audioScriptEn: "Step 2. Volume ratio equals 4 cubed is to 7 cubed, giving 64 is to 343."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q25", qNum: 25, type: "2m", mark: "2 மதிப்பெண்", topic: "இடைக்கண்டத்தின் வளைபரப்பு",
           q: "ஒரு கூம்பின் இடைக்கண்டச் சாயுயரம் 5 செ.மீ ஆகும். அதன் இரு ஆரங்கள் 4 செ.மீ மற்றும் 1 செ.மீ எனில், இடைக்கண்டத்தின் வளைபரப்பைக் காண்க.",
           ans: "<b>தீர்வு:</b><br>l = 5 செ.மீ, R = 4 செ.மீ, r = 1 செ.மீ.<br>இடைக்கண்டத்தின் வளைபரப்பு = π(R + r)l<br>= π(4 + 1) × 5 = <b>25π ச.செ.மீ</b> (அல்லது 25 × 22/7 = <b>550 / 7</b> ச.செ.மீ ≈ <b>78.57 ச.செ.மீ</b>).",
-          markingScheme: "சூத்திரம்: 1M, விடை 25π (அ) 78.57 ச.செ.மீ: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "சூத்திரம்: 1M, விடை 25π (அ) 78.57 ச.செ.மீ: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "இடைக்கண்டத்தின் வளைபரப்பு",
+            engTitle: "CSA of Frustum of a Cone",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: தரவுகள் & சூத்திரம்", badgeEn: "Step 1: Given & Formula",
+                chalkHtml: "R = 4 செ.மீ, r = 1 செ.மீ, l = 5 செ.மீ<br>வளைபரப்பு <b>C.S.A. = π(R + r)l</b>",
+                chalkHtmlEn: "R = 4 cm, r = 1 cm, l = 5 cm; C.S.A. = π(R + r)l",
+                audioScriptTa: "படி ஒன்று. பெரிய ஆரம் கேபிடல் ஆர் 4 சென்டிமீட்டர், சிறிய ஆரம் 1 சென்டிமீட்டர், சாயுயரம் எல் 5 சென்டிமீட்டர். வளைபரப்பு சமம் பை பெருக்கல் ஆர் கூட்டல் ஆர் பெருக்கல் எல்.",
+                audioScriptEn: "Step 1. Big radius R is 4 cm, small radius r is 1 cm, slant height l is 5 cm. CSA equals pi into R plus r into l."
+              },
+              {
+                stepNum: 2, badge: "படி 2: பிரதியிடல் & விடை", badgeEn: "Step 2: Calculate CSA",
+                chalkHtml: "C.S.A. = π(4 + 1) × 5 = <b>25π ச.செ.மீ</b><br>= 25 × (22 / 7) = 550 / 7 ≈ <b>78.57 ச.செ.மீ</b>",
+                chalkHtmlEn: "C.S.A. = π(5)(5) = <b>25π cm²</b> ≈ <b>78.57 Sq.cm</b>",
+                audioScriptTa: "படி இரண்டு. பிரதியிட 25 பை சதுர சென்டிமீட்டர் அல்லது 78 புள்ளி 5 7 சதுர சென்டிமீட்டர் கிடைக்கும்.",
+                audioScriptEn: "Step 2. Substituting values gives 25 pi or 78 point 5 7 square centimetres."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q26", qNum: 26, type: "2m", mark: "2 மதிப்பெண்", topic: "புள்ளியியல் (வீச்சு)",
           q: "கொடுக்கப்பட்ட பரவலின் வீச்சுக் காண்க:<br>வயது (வருடங்களில்): 16-18 (0), 18-20 (4), 20-22 (6), 22-24 (8), 24-26 (2), 26-28 (2)",
           ans: "<b>தீர்வு:</b><br>(16 - 18 பிரிவின் நிகழ்வெண் 0 என்பதால் மிகச் சிறிய மதிப்பு S = 18; மிகப் பெரிய மதிப்பு L = 28).<br>வீச்சு = L - S = 28 - 18 = <b>10</b>.",
-          markingScheme: "சூத்திரம் L - S: 1M, வீச்சு = 28 - 18 = 10: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "சூத்திரம் L - S: 1M, வீச்சு = 28 - 18 = 10: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "தொகுக்கப்பட்ட தரவின் வீச்சு",
+            engTitle: "Range of Grouped Distribution",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: L மற்றும் S மதிப்புகள்", badgeEn: "Step 1: Find L and S",
+                chalkHtml: "16-18 பிரிவில் நிகழ்வெண் <b>0</b> என்பதால் அதைத் தவிர்க்க வேண்டும்!<br>• மிகச் சிறிய கீழ் எல்லை <b>S = 18</b> (18-20 பிரிவு)<br>• மிகப் பெரிய மேல் எல்லை <b>L = 28</b> (26-28 பிரிவு)",
+                chalkHtmlEn: "Skip 16-18 since frequency is <b>0</b>! Thus <b>S = 18</b> and <b>L = 28</b>.",
+                audioScriptTa: "படி ஒன்று. 16 முதல் 18 பிரிவின் நிகழ்வெண் பூஜ்ஜியம் என்பதால் சிறிய மதிப்பு எஸ் சமம் 18, பெரிய மதிப்பு எல் சமம் 28.",
+                audioScriptEn: "Step 1. Since the frequency of 16 to 18 is zero, smallest value S is 18 and largest value L is 28."
+              },
+              {
+                stepNum: 2, badge: "படி 2: வீச்சு காணல்", badgeEn: "Step 2: Calculate Range",
+                chalkHtml: "வீச்சு = L - S = 28 - 18 = <b>10 வருடங்கள்</b>",
+                chalkHtmlEn: "Range = L - S = 28 - 18 = <b>10</b>",
+                audioScriptTa: "படி இரண்டு. வீச்சு சமம் எல் மைனஸ் எஸ், 28 கழித்தல் 18 சமம் 10.",
+                audioScriptEn: "Step 2. Range equals L minus S, 28 minus 18 equals 10."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q27", qNum: 27, type: "2m", mark: "2 மதிப்பெண்", topic: "நிகழ்தகவு",
           q: "ஒரு கூடையிலுள்ள 80 மஞ்சள், 70 சிவப்பு மற்றும் 50 வெள்ளைப் பூக்களிலிருந்து சமவாய்ப்பு முறையில் ஒரு பூ தேர்ந்தெடுக்கும் போது அது மஞ்சள் நிறப் பூவாக இருக்க நிகழ்தகவு காண்க.",
           ans: "<b>தீர்வு:</b><br>மொத்தப் பூக்கள் n(S) = 80 + 70 + 50 = 200.<br>மஞ்சள் பூக்கள் n(A) = 80.<br>P(A) = n(A) / n(S) = 80 / 200 = <b>2 / 5</b>.",
-          markingScheme: "n(S) = 200: 1M, P(A) = 80/200 (அ) 2/5: 1M = 2 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "n(S) = 200: 1M, P(A) = 80/200 (அ) 2/5: 1M = 2 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "நிகழ்தகவு கணக்கு (பூக்கள்)",
+            engTitle: "Probability of Selecting Yellow Flower",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: கூறுவெளி n(S)", badgeEn: "Step 1: Sample Space n(S)",
+                chalkHtml: "மொத்தப் பூக்கள் <b>n(S) = 80 + 70 + 50 = 200</b><br>மஞ்சள் பூக்கள் <b>n(A) = 80</b>",
+                chalkHtmlEn: "Total n(S) = 80 + 70 + 50 = 200; Yellow n(A) = 80",
+                audioScriptTa: "படி ஒன்று. மொத்தப் பூக்கள் என் ஆஃப் எஸ் சமம் 200. மஞ்சள் பூக்கள் என் ஆஃப் ஏ சமம் 80.",
+                audioScriptEn: "Step 1. Total flowers n of S equals 200, and yellow flowers n of capital A equals 80."
+              },
+              {
+                stepNum: 2, badge: "படி 2: நிகழ்தகவு P(A)", badgeEn: "Step 2: Probability P(A)",
+                chalkHtml: "<b>P(A) = n(A) / n(S)</b> = 80 / 200 = 8 / 20 = <b>2 / 5</b>",
+                chalkHtmlEn: "P(A) = 80 / 200 = <b>2 / 5</b>",
+                audioScriptTa: "படி இரண்டு. பி ஆஃப் ஏ சமம் 80 பை 200, சுருக்க 2 பை 5 கிடைக்கும்.",
+                audioScriptEn: "Step 2. P of capital A equals 80 by 200, simplifying to 2 by 5."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q28", qNum: 28, type: "2m", mark: "2 மதிப்பெண்", topic: "கூட்டுத்தொடர்வரிசை (கட்டாய வினா)",
           q: "<b>[கட்டாய வினா]</b><br>√2, √8, √18, √32, √50, ..... என்ற தொடர்வரிசை ஒரு கூட்டுத்தொடர்வரிசையா இல்லையா என்பதைச் சோதிக்க. இது ஒரு கூட்டுத்தொடர்வரிசை எனில் அதன் பொது வித்தியாசம் காண்க.",
           ans: "<b>தீர்வு (வினா 28 - கட்டாய வினா):</b><br>கொடுக்கப்பட்ட தொடர்வரிசை: √2, 2√2, 3√2, 4√2, 5√2, ...<br>t₂ - t₁ = 2√2 - √2 = √2<br>t₃ - t₂ = 3√2 - 2√2 = √2<br>பொது வித்தியாசம் சமமாக உள்ளதால், இது <b>ஒரு கூட்டுத்தொடர்வரிசை ஆகும்</b>.<br>பொது வித்தியாசம் <b>d = √2</b>.",
-          markingScheme: "சோதனை (t₂-t₁ = t₃-t₂ = √2): 1M, பொது வித்தியாசம் d = √2: 1M = 2 மதிப்பெண்கள்", isCompulsory: true
+          markingScheme: "சோதனை (t₂-t₁ = t₃-t₂ = √2): 1M, பொது வித்தியாசம் d = √2: 1M = 2 மதிப்பெண்கள்", isCompulsory: true,
+          blackboard: {
+            title: "கூட்டுத்தொடர்வரிசை சோதனை [கட்டாய வினா]",
+            engTitle: "Arithmetic Progression Check",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: உறுப்புகளைச் சுருக்குதல்", badgeEn: "Step 1: Simplify Square Roots",
+                chalkHtml: "t₁ = √2<br>t₂ = √8 = √(4×2) = <b>2√2</b><br>t₃ = √18 = √(9×2) = <b>3√2</b><br>t₄ = √32 = <b>4√2</b>, t₅ = √50 = <b>5√2</b>",
+                chalkHtmlEn: "√2, √8 = 2√2, √18 = 3√2, √32 = 4√2, √50 = 5√2",
+                audioScriptTa: "படி ஒன்று. உறுப்புகளைச் சுருக்க ரூட் 2, 2 ரூட் 2, 3 ரூட் 2, 4 ரூட் 2, 5 ரூட் 2 என கிடைக்கிறது.",
+                audioScriptEn: "Step 1. Simplifying each radical gives root 2, 2 root 2, 3 root 2, 4 root 2, 5 root 2."
+              },
+              {
+                stepNum: 2, badge: "படி 2: அடுத்தடுத்த உறுப்புகளின் வித்தியாசம்", badgeEn: "Step 2: Common Differences",
+                chalkHtml: "t₂ - t₁ = 2√2 - √2 = <b>√2</b><br>t₃ - t₂ = 3√2 - 2√2 = <b>√2</b>",
+                chalkHtmlEn: "t₂ - t₁ = √2 and t₃ - t₂ = √2",
+                audioScriptTa: "படி இரண்டு. டி 2 மைனஸ் டி 1 சமம் ரூட் 2, மற்றும் டி 3 மைனஸ் டி 2 சமம் ரூட் 2.",
+                audioScriptEn: "Step 2. Both t2 minus t1 and t3 minus t2 equal root 2."
+              },
+              {
+                stepNum: 3, badge: "படி 3: முடிவு", badgeEn: "Step 3: Conclusion",
+                chalkHtml: "பொது வித்தியாசம் சமம் என்பதால் இது <b>கூட்டுத்தொடர்வரிசை</b>.<br>பொது வித்தியாசம் <b>d = √2</b>.",
+                chalkHtmlEn: "Common difference is constant, so it is an A.P with <b>d = √2</b>.",
+                audioScriptTa: "படி மூன்று. வித்தியாசம் சமமாக உள்ளதால் இது கூட்டுத்தொடர்வரிசை ஆகும். பொது வித்தியாசம் டி சமம் ரூட் 2.",
+                audioScriptEn: "Step 3. The difference is constant, so it forms an AP with common difference d equals root 2."
+              }
+            ]
+          }
         }
       ]
     },
@@ -242,86 +589,524 @@ window.PUBLIC_EXAM_PAPERS_DATA["maths_tm"].papers["2025"] = {
         {
           id: "pub_m_tm_25_q29", qNum: 29, type: "5m", mark: "5 மதிப்பெண்", topic: "கார்ட்டீசியன் பெருக்கல்",
           q: "A என்பது 8 -ஐ விடக் குறைவான இயல் எண்களின் கணம், B என்பது 8 -ஐ விடக் குறைவான பகா எண்களின் கணம் மற்றும் C என்பது இரட்டைப் படை பகா எண்களின் கணம் எனில் (A ∩ B) × C = (A × C) ∩ (B × C) என்பதைச் சரிபார்.",
-          ans: "<b>தீர்வு:</b><br>A = {1, 2, 3, 4, 5, 6, 7}, B = {2, 3, 5, 7}, C = {2}<br>A ∩ B = {2, 3, 5, 7}<br>LHS = (A ∩ B) × C = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (1)<br>A × C = {(1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (7, 2)}<br>B × C = {(2, 2), (3, 2), (5, 2), (7, 2)}<br>RHS = (A × C) ∩ (B × C) = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (2)<br>(1) மற்றும் (2)-லிருந்து LHS = RHS சரிபார்க்கப்பட்டது.",
-          markingScheme: "கணங்கள்: 1M, A∩B: 1M, LHS: 1M, A×C & B×C: 1M, RHS: 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          ans: "<b>தீர்வு:</b><br>• 8-ஐ விடக் குறைவான இயல் எண்கள்: <b>A = {1, 2, 3, 4, 5, 6, 7}</b><br>• 8-ஐ விடக் குறைவான பகா எண்கள்: <b>B = {2, 3, 5, 7}</b><br>• இரட்டைப்படை பகா எண்: <b>C = {2}</b><br>A ∩ B = {2, 3, 5, 7}<br>LHS = (A ∩ B) × C = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (1)<br>A × C = {(1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (7, 2)}<br>B × C = {(2, 2), (3, 2), (5, 2), (7, 2)}<br>RHS = (A × C) ∩ (B × C) = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (2)<br>(1) மற்றும் (2)-லிருந்து LHS = RHS சரிபார்க்கப்பட்டது.",
+          markingScheme: "கணங்கள் A, B, C: 1M, A∩B: 1M, LHS: 1M, A×C & B×C: 1M, RHS: 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "கணங்களின் கார்ட்டீசியன் பெருக்கல் சரிபார்ப்பு",
+            engTitle: "Verify (A ∩ B) × C = (A × C) ∩ (B × C)",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: கணங்கள் A, B, C எழுதுதல்", badgeEn: "Step 1: Find Sets A, B, C",
+                chalkHtml: "• இயல் எண்கள் (&lt; 8): <b>A = {1, 2, 3, 4, 5, 6, 7}</b><br>• பகா எண்கள் (&lt; 8): <b>B = {2, 3, 5, 7}</b><br>• ஒரே இரட்டைப்படை பகா எண்: <b>C = {2}</b>",
+                chalkHtmlEn: "• Natural numbers &lt; 8: <b>A = {1, 2, 3, 4, 5, 6, 7}</b><br>• Primes &lt; 8: <b>B = {2, 3, 5, 7}</b><br>• Even prime: <b>C = {2}</b>",
+                audioScriptTa: "படி ஒன்று. கணங்கள் உருவாக்குவோம். 8-ஐ விடக் குறைவான இயல் எண்கள் கணம் ஏ சமம் 1, 2, 3, 4, 5, 6, 7. 8-ஐ விடக் குறைவான பகா எண்கள் கணம் பி சமம் 2, 3, 5, 7. ஒரே இரட்டைப்படை பகா எண் கணம் சி சமம் 2.",
+                audioScriptEn: "Step 1. Natural numbers below 8 give set capital A equals 1, 2, 3, 4, 5, 6, 7. Primes below 8 give set capital B equals 2, 3, 5, 7. Even prime gives capital C equals 2."
+              },
+              {
+                stepNum: 2, badge: "படி 2: A ∩ B காணல்", badgeEn: "Step 2: Find A ∩ B",
+                chalkHtml: "A மற்றும் B ஆகிய இரு கணங்களிலும் பொதுவான உறுப்புகள்:<br><b>A ∩ B = {2, 3, 5, 7}</b>",
+                chalkHtmlEn: "Common elements of A and B: <b>A ∩ B = {2, 3, 5, 7}</b>",
+                audioScriptTa: "படி இரண்டு. ஏ மற்றும் பி கணங்களின் பொதுவான உறுப்புகள் ஏ வெட்டு பி சமம் 2, 3, 5, 7.",
+                audioScriptEn: "Step 2. Common elements of A and B give capital A intersection capital B equals 2, 3, 5, 7."
+              },
+              {
+                stepNum: 3, badge: "படி 3: இடதுபக்கம் LHS = (A ∩ B) × C", badgeEn: "Step 3: Compute LHS",
+                chalkHtml: "LHS = {2, 3, 5, 7} × {2}<br>= <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (1)",
+                chalkHtmlEn: "LHS = {2, 3, 5, 7} × {2} = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (1)",
+                audioScriptTa: "படி மூன்று. இடது பக்கம் ஏ வெட்டு பி பெருக்கல் சி சமம் 2, 2; 3, 2; 5, 2; 7, 2 ஆகிய வரிசைச் சோடிகள். இது சமன்பாடு ஒன்று.",
+                audioScriptEn: "Step 3. Left hand side equals ordered pairs (2, 2), (3, 2), (5, 2), (7, 2). Call this equation 1."
+              },
+              {
+                stepNum: 4, badge: "படி 4: A × C மற்றும் B × C காணல்", badgeEn: "Step 4: Compute A × C and B × C",
+                chalkHtml: "• <b>A × C</b> = {(1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (7, 2)}<br>• <b>B × C</b> = {(2, 2), (3, 2), (5, 2), (7, 2)}",
+                chalkHtmlEn: "A × C = {(1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (7, 2)}<br>B × C = {(2, 2), (3, 2), (5, 2), (7, 2)}",
+                audioScriptTa: "படி நான்கு. கணம் ஏ-யின் 7 உறுப்புகளையும் 2 உடன் இணைக்க ஏ பெருக்கல் சி கிடைக்கும். கணம் பி-யின் 4 உறுப்புகளையும் 2 உடன் இணைக்க பி பெருக்கல் சி கிடைக்கும்.",
+                audioScriptEn: "Step 4. Pairing each element of A with 2 gives A cross C, and pairing B with 2 gives B cross C."
+              },
+              {
+                stepNum: 5, badge: "படி 5: வலதுபக்கம் RHS & முடிவு", badgeEn: "Step 5: Compute RHS & Verify",
+                chalkHtml: "இரு கணங்களிலும் பொதுவான வரிசைச் சோடிகள்:<br>RHS = (A × C) ∩ (B × C) = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (2)<br>(1) மற்றும் (2)-லிருந்து <b>LHS = RHS சரிபார்க்கப்பட்டது.</b>",
+                chalkHtmlEn: "RHS = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (2)<br>From (1) & (2), <b>LHS = RHS verified.</b>",
+                audioScriptTa: "படி ஐந்து. வலது பக்கம் ஏ பெருக்கல் சி வெட்டு பி பெருக்கல் சி சமம் 2, 2; 3, 2; 5, 2; 7, 2. சமன்பாடு 1 மற்றும் 2 சமம் என்பதால் சரிபார்க்கப்பட்டது.",
+                audioScriptEn: "Step 5. Right hand side equals (2, 2), (3, 2), (5, 2), (7, 2). Equations 1 and 2 match, hence verified."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q30", qNum: 30, type: "5m", mark: "5 மதிப்பெண்", topic: "சார்பைக் குறிக்கும் முறைகள்",
           q: "f : A → B என்ற சார்பானது f(x) = (x / 2) - 1, என வரையறுக்கப்படுகிறது. இங்கு, A = {2, 4, 6, 10, 12}, B = {0, 1, 2, 4, 5, 9} ஆக இருக்கும்போது சார்பு f -ஐ பின்வரும் முறைகளில் குறிக்க.<br>(i) வரிசைச் சோடிகளின் கணம் &nbsp; (ii) அட்டவணை &nbsp; (iii) அம்புக்குறி படம் &nbsp; (iv) வரைபடம்",
-          ans: "<b>தீர்வு:</b><br>f(2) = 2/2 - 1 = 0, &nbsp; f(4) = 1, &nbsp; f(6) = 2, &nbsp; f(10) = 4, &nbsp; f(12) = 5.<br><br><b>(i) வரிசைச் சோடிகளின் கணம்:</b><br>f = <b>{(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}</b><br><br><b>(ii) அட்டவணை:</b><br><table style='border-collapse:collapse; margin:6px 0; text-align:center;'><tr><th style='border:1px solid #94a3b8; padding:4px 10px;'>x</th><td style='border:1px solid #94a3b8; padding:4px 10px;'>2</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>4</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>6</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>10</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>12</td></tr><tr><th style='border:1px solid #94a3b8; padding:4px 10px;'>f(x)</th><td style='border:1px solid #94a3b8; padding:4px 10px;'>0</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>1</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>2</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>4</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>5</td></tr></table><br><b>(iii) அம்புக்குறி படம்:</b> (A → B): 2 → 0, 4 → 1, 6 → 2, 10 → 4, 12 → 5 (B-ல் உள்ள 9-க்கு முன்உரு இல்லை).<br><b>(iv) வரைபடம்:</b> (2,0), (4,1), (6,2), (10,4), (12,5) புள்ளிகளை ஆய அச்சுத் தளத்தில் குறித்தல்.<div style='margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;'><svg viewBox='0 0 210 155' style='max-width:205px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='105' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>அம்புக்குறி படம் (f: A→B)</text><ellipse cx='55' cy='85' rx='32' ry='55' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><ellipse cx='155' cy='85' rx='32' ry='58' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='55' y='26' font-size='10' font-weight='bold' text-anchor='middle'>A</text><text x='155' y='26' font-size='10' font-weight='bold' text-anchor='middle'>B</text><text x='46' y='52' font-size='10'>2</text><text x='46' y='69' font-size='10'>4</text><text x='46' y='86' font-size='10'>6</text><text x='44' y='103' font-size='10'>10</text><text x='44' y='120' font-size='10'>12</text><text x='158' y='50' font-size='10'>0</text><text x='158' y='66' font-size='10'>1</text><text x='158' y='82' font-size='10'>2</text><text x='158' y='98' font-size='10'>4</text><text x='158' y='114' font-size='10'>5</text><text x='158' y='130' font-size='10'>9</text><line x1='58' y1='49' x2='152' y2='47' stroke='#334155' stroke-width='1.2'/><line x1='58' y1='66' x2='152' y2='63' stroke='#334155' stroke-width='1.2'/><line x1='58' y1='83' x2='152' y2='79' stroke='#334155' stroke-width='1.2'/><line x1='58' y1='100' x2='152' y2='95' stroke='#334155' stroke-width='1.2'/><line x1='58' y1='117' x2='152' y2='111' stroke='#334155' stroke-width='1.2'/></svg><svg viewBox='0 0 210 155' style='max-width:205px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='105' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>வரைபடம் (Graph)</text><line x1='28' y1='130' x2='195' y2='130' stroke='#0f172a' stroke-width='1.5'/><line x1='28' y1='130' x2='28' y2='25' stroke='#0f172a' stroke-width='1.5'/><circle cx='53' cy='130' r='3.2' fill='#dc2626'/><text x='53' y='143' font-size='8' text-anchor='middle'>(2,0)</text><circle cx='78' cy='112' r='3.2' fill='#dc2626'/><text x='78' y='105' font-size='8' text-anchor='middle'>(4,1)</text><circle cx='103' cy='94' r='3.2' fill='#dc2626'/><text x='103' y='87' font-size='8' text-anchor='middle'>(6,2)</text><circle cx='153' cy='58' r='3.2' fill='#dc2626'/><text x='153' y='51' font-size='8' text-anchor='middle'>(10,4)</text><circle cx='178' cy='40' r='3.2' fill='#dc2626'/><text x='176' y='33' font-size='8' text-anchor='middle'>(12,5)</text></svg></div>",
-          markingScheme: "மதிப்புகள்: 1M, (i)-(iv) ஒவ்வொன்றிற்கும் தலா 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          ans: "<b>தீர்வு:</b><br>f(2) = 2/2 - 1 = 0, &nbsp; f(4) = 4/2 - 1 = 1, &nbsp; f(6) = 6/2 - 1 = 2, &nbsp; f(10) = 10/2 - 1 = 4, &nbsp; f(12) = 12/2 - 1 = 5.<br><br><b>(i) வரிசைச் சோடிகளின் கணம்:</b><br>f = <b>{(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}</b><br><br><b>(ii) அட்டவணை:</b><br><table style='border-collapse:collapse; margin:6px 0; text-align:center;'><tr><th style='border:1px solid #94a3b8; padding:4px 10px;'>x</th><td style='border:1px solid #94a3b8; padding:4px 10px;'>2</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>4</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>6</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>10</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>12</td></tr><tr><th style='border:1px solid #94a3b8; padding:4px 10px;'>f(x)</th><td style='border:1px solid #94a3b8; padding:4px 10px;'>0</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>1</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>2</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>4</td><td style='border:1px solid #94a3b8; padding:4px 10px;'>5</td></tr></table><br><b>(iii) அம்புக்குறி படம்:</b> 2 → 0, 4 → 1, 6 → 2, 10 → 4, 12 → 5 (B-ல் உள்ள 9-க்கு முன்உரு இல்லை).<br><b>(iv) வரைபடம்:</b> (2, 0), (4, 1), (6, 2), (10, 4), (12, 5) புள்ளிகளை ஆய அச்சுத் தளத்தில் குறித்தல்.<div style='margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;'><svg viewBox='0 0 220 160' style='max-width:215px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><defs><marker id='arrQ30Tm' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 10 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><text x='110' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>அம்புக்குறி படம் (f: A→B)</text><ellipse cx='55' cy='88' rx='32' ry='56' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><ellipse cx='165' cy='88' rx='32' ry='60' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='55' y='28' font-size='10.5' font-weight='bold' text-anchor='middle'>A</text><text x='165' y='28' font-size='10.5' font-weight='bold' text-anchor='middle'>B</text><text x='46' y='52' font-size='10' font-weight='bold'>2</text><text x='46' y='69' font-size='10' font-weight='bold'>4</text><text x='46' y='86' font-size='10' font-weight='bold'>6</text><text x='42' y='103' font-size='10' font-weight='bold'>10</text><text x='42' y='120' font-size='10' font-weight='bold'>12</text><text x='168' y='50' font-size='10' font-weight='bold'>0</text><text x='168' y='66' font-size='10' font-weight='bold'>1</text><text x='168' y='82' font-size='10' font-weight='bold'>2</text><text x='168' y='98' font-size='10' font-weight='bold'>4</text><text x='168' y='114' font-size='10' font-weight='bold'>5</text><text x='168' y='132' font-size='10' fill='#94a3b8'>9</text><line x1='58' y1='49' x2='160' y2='47' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Tm)'/><line x1='58' y1='66' x2='160' y2='63' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Tm)'/><line x1='58' y1='83' x2='160' y2='79' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Tm)'/><line x1='58' y1='100' x2='160' y2='95' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Tm)'/><line x1='58' y1='117' x2='160' y2='111' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Tm)'/></svg><svg viewBox='0 0 215 160' style='max-width:210px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='108' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>வரைபடம் (Graph)</text><line x1='28' y1='132' x2='198' y2='132' stroke='#0f172a' stroke-width='1.5'/><line x1='28' y1='132' x2='28' y2='24' stroke='#0f172a' stroke-width='1.5'/><circle cx='53' cy='132' r='3.5' fill='#dc2626'/><text x='53' y='146' font-size='8' text-anchor='middle'>(2,0)</text><circle cx='78' cy='114' r='3.5' fill='#dc2626'/><text x='78' y='107' font-size='8' text-anchor='middle'>(4,1)</text><circle cx='103' cy='96' r='3.5' fill='#dc2626'/><text x='103' y='89' font-size='8' text-anchor='middle'>(6,2)</text><circle cx='153' cy='60' r='3.5' fill='#dc2626'/><text x='153' y='53' font-size='8' text-anchor='middle'>(10,4)</text><circle cx='178' cy='42' r='3.5' fill='#dc2626'/><text x='176' y='35' font-size='8' text-anchor='middle'>(12,5)</text></svg></div>",
+          markingScheme: "மதிப்புகள்: 1M, (i)-(iv) ஒவ்வொன்றிற்கும் தலா 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "சார்பைக் குறிக்கும் 4 முறைகள்",
+            engTitle: "4 Representations of Function f",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: ஒவ்வொரு x மதிப்பிற்கும் f(x) காணல்", badgeEn: "Step 1: Evaluate f(x) for each x in A",
+                chalkHtml: "சார்பு விதி: <b>f(x) = (x / 2) - 1</b>, &nbsp; A = {2, 4, 6, 10, 12}<br>• x = 2 ⇒ f(2) = (2/2) - 1 = 1 - 1 = <b>0</b><br>• x = 4 ⇒ f(4) = (4/2) - 1 = 2 - 1 = <b>1</b><br>• x = 6 ⇒ f(6) = (6/2) - 1 = 3 - 1 = <b>2</b><br>• x = 10 ⇒ f(10) = (10/2) - 1 = 5 - 1 = <b>4</b><br>• x = 12 ⇒ f(12) = (12/2) - 1 = 6 - 1 = <b>5</b>",
+                chalkHtmlEn: "Rule: <b>f(x) = (x / 2) - 1</b><br>f(2)=0, f(4)=1, f(6)=2, f(10)=4, f(12)=5",
+                audioScriptTa: "படி ஒன்று. எஃப் ஆஃப் எக்ஸ் சமம் எக்ஸ் பை 2 மைனஸ் 1 சூத்திரத்தில் கணம் ஏ உறுப்புகளைப் பிரதியிட, எஃப் ஆஃப் 2 சமம் 0, எஃப் ஆஃப் 4 சமம் 1, எஃப் ஆஃப் 6 சமம் 2, எஃப் ஆஃப் 10 சமம் 4, எஃப் ஆஃப் 12 சமம் 5 எனக் கிடைக்கிறது.",
+                audioScriptEn: "Step 1. Substituting A equals 2, 4, 6, 10, 12 into x by 2 minus 1 gives images 0, 1, 2, 4, and 5."
+              },
+              {
+                stepNum: 2, badge: "படி 2: (i) வரிசைச் சோடிகளின் கணம்", badgeEn: "Step 2: (i) Set of Ordered Pairs",
+                chalkHtml: "ஒவ்வொரு (x, f(x)) சோடியையும் எழுத:<br><b>f = {(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}</b>",
+                chalkHtmlEn: "<b>f = {(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}</b>",
+                audioScriptTa: "படி இரண்டு. வரிசைச் சோடிகளின் கணம் எஃப் சமம் 2 கமா 0, 4 கமா 1, 6 கமா 2, 10 கமா 4, 12 கமா 5 ஆகிய ஐந்து சோடிகள் ஆகும்.",
+                audioScriptEn: "Step 2. Set of ordered pairs f is (2, 0), (4, 1), (6, 2), (10, 4), and (12, 5)."
+              },
+              {
+                stepNum: 3, badge: "படி 3: (ii) அட்டவணை முறை", badgeEn: "Step 3: (ii) Table Form",
+                chalkHtml: "<table style='border-collapse:collapse; margin:6px 0; text-align:center; background:#0f172a; color:#f8fafc;'><tr><th style='border:1px solid #64748b; padding:5px 12px;'>x</th><td style='border:1px solid #64748b; padding:5px 12px;'>2</td><td style='border:1px solid #64748b; padding:5px 12px;'>4</td><td style='border:1px solid #64748b; padding:5px 12px;'>6</td><td style='border:1px solid #64748b; padding:5px 12px;'>10</td><td style='border:1px solid #64748b; padding:5px 12px;'>12</td></tr><tr><th style='border:1px solid #64748b; padding:5px 12px;'>f(x)</th><td style='border:1px solid #64748b; padding:5px 12px;'>0</td><td style='border:1px solid #64748b; padding:5px 12px;'>1</td><td style='border:1px solid #64748b; padding:5px 12px;'>2</td><td style='border:1px solid #64748b; padding:5px 12px;'>4</td><td style='border:1px solid #64748b; padding:5px 12px;'>5</td></tr></table>",
+                chalkHtmlEn: "Table: x = 2, 4, 6, 10, 12 corresponds to f(x) = 0, 1, 2, 4, 5.",
+                audioScriptTa: "படி மூன்று. அட்டவணையில் மேல் வரிசையில் எக்ஸ் மதிப்புகள் 2, 4, 6, 10, 12 மற்றும் கீழ் வரிசையில் எஃப் ஆஃப் எக்ஸ் மதிப்புகள் 0, 1, 2, 4, 5 எழுதுவோம்.",
+                audioScriptEn: "Step 3. In the table, x values 2, 4, 6, 10, 12 map to f of x values 0, 1, 2, 4, 5."
+              },
+              {
+                stepNum: 4, badge: "படி 4: (iii) அம்புக்குறிகள் பொருத்தப்படும் விதம்", badgeEn: "Step 4: (iii) How Arrows Are Matched",
+                chalkHtml: "கணம் A-லிருந்து கணம் B-க்கு அம்புக்குறி இணைப்பு:<br>• <b>2 → 0</b> &nbsp;|&nbsp; <b>4 → 1</b> &nbsp;|&nbsp; <b>6 → 2</b> &nbsp;|&nbsp; <b>10 → 4</b> &nbsp;|&nbsp; <b>12 → 5</b><br>• B-ல் உள்ள <b>9</b>-க்கு A-ல் முன்உரு இல்லை (அம்பு இல்லை).<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 240 165' style='max-width:230px; width:100%; background:#fff; border-radius:8px;'><defs><marker id='arrStepQ30Tm' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 10 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><text x='120' y='15' font-size='11' font-weight='bold' text-anchor='middle' fill='#0f172a'>அம்புக்குறி படம் (f: A → B)</text><ellipse cx='58' cy='90' rx='34' ry='58' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><ellipse cx='182' cy='90' rx='34' ry='62' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.8'/><text x='58' y='28' font-size='11' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>A</text><text x='182' y='28' font-size='11' font-weight='bold' text-anchor='middle' fill='#15803d'>B</text><text x='48' y='52' font-size='10.5' font-weight='bold' fill='#0f172a'>2</text><text x='48' y='70' font-size='10.5' font-weight='bold' fill='#0f172a'>4</text><text x='48' y='88' font-size='10.5' font-weight='bold' fill='#0f172a'>6</text><text x='44' y='106' font-size='10.5' font-weight='bold' fill='#0f172a'>10</text><text x='44' y='124' font-size='10.5' font-weight='bold' fill='#0f172a'>12</text><text x='186' y='50' font-size='10.5' font-weight='bold' fill='#0f172a'>0</text><text x='186' y='67' font-size='10.5' font-weight='bold' fill='#0f172a'>1</text><text x='186' y='84' font-size='10.5' font-weight='bold' fill='#0f172a'>2</text><text x='186' y='101' font-size='10.5' font-weight='bold' fill='#0f172a'>4</text><text x='186' y='118' font-size='10.5' font-weight='bold' fill='#0f172a'>5</text><text x='186' y='136' font-size='10.5' fill='#dc2626'>9</text><line x1='62' y1='49' x2='176' y2='47' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Tm)'/><line x1='62' y1='67' x2='176' y2='64' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Tm)'/><line x1='62' y1='85' x2='176' y2='81' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Tm)'/><line x1='62' y1='103' x2='176' y2='98' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Tm)'/><line x1='62' y1='121' x2='176' y2='115' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Tm)'/></svg></div>",
+                chalkHtmlEn: "Arrows connect A to B: <b>2 → 0, 4 → 1, 6 → 2, 10 → 4, 12 → 5</b>; element <b>9</b> in B has no arrow.",
+                audioScriptTa: "படி நான்கு. அம்புக்குறி படத்தில் கணம் ஏ-யிலிருந்து பி-க்கு 2 முதல் 0, 4 முதல் 1, 6 முதல் 2, 10 முதல் 4, 12 முதல் 5 என அம்புகள் பொருத்தப்படும். பி கணத்தில் உள்ள 9-க்கு முன்உரு இல்லை.",
+                audioScriptEn: "Step 4. In the arrow diagram, arrows match 2 to 0, 4 to 1, 6 to 2, 10 to 4, and 12 to 5. Element 9 in B has no incoming arrow."
+              },
+              {
+                stepNum: 5, badge: "படி 5: (iv) வரைபடம்", badgeEn: "Step 5: (iv) Graph",
+                chalkHtml: "(2, 0), (4, 1), (6, 2), (10, 4), (12, 5) புள்ளிகளை வரைபடத் தளத்தில் குறித்தல்.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 215 160' style='max-width:225px; width:100%; background:#fff; border-radius:8px;'><text x='108' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>வரைபடம் (Graph)</text><line x1='28' y1='132' x2='198' y2='132' stroke='#0f172a' stroke-width='1.6'/><line x1='28' y1='132' x2='28' y2='24' stroke='#0f172a' stroke-width='1.6'/><circle cx='53' cy='132' r='3.6' fill='#dc2626'/><text x='53' y='146' font-size='8.5' font-weight='bold' text-anchor='middle'>(2,0)</text><circle cx='78' cy='114' r='3.6' fill='#dc2626'/><text x='78' y='107' font-size='8.5' font-weight='bold' text-anchor='middle'>(4,1)</text><circle cx='103' cy='96' r='3.6' fill='#dc2626'/><text x='103' y='89' font-size='8.5' font-weight='bold' text-anchor='middle'>(6,2)</text><circle cx='153' cy='60' r='3.6' fill='#dc2626'/><text x='153' y='53' font-size='8.5' font-weight='bold' text-anchor='middle'>(10,4)</text><circle cx='178' cy='42' r='3.6' fill='#dc2626'/><text x='176' y='35' font-size='8.5' font-weight='bold' text-anchor='middle'>(12,5)</text></svg></div>",
+                chalkHtmlEn: "Plot (2, 0), (4, 1), (6, 2), (10, 4), (12, 5) on the graph.",
+                audioScriptTa: "படி ஐந்து. இறுதியாக ஐந்து வரிசைச் சோடி புள்ளிகளையும் எக்ஸ் ஒய் ஆய அச்சுத் தளத்தில் குறித்துக் காட்டுவோம்.",
+                audioScriptEn: "Step 5. Finally, plot all five ordered pairs on the coordinate graph."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q31", qNum: 31, type: "5m", mark: "5 மதிப்பெண்", topic: "அடிப்படை எண்ணியல் தேற்றம்",
           q: "p₁ˣ¹ × p₂ˣ² × p₃ˣ³ × p₄ˣ⁴ = 113400 இங்கு p₁, p₂, p₃, p₄ என்பன ஏறு வரிசையில் அமைந்த பகா எண்கள் மற்றும் x₁, x₂, x₃, x₄ என்பன முழுக்கள் எனில் p₁, p₂, p₃, p₄ மற்றும் x₁, x₂, x₃, x₄ ஆகியவற்றின் மதிப்புகளைக் காண்க.",
-          ans: "<b>தீர்வு:</b><br>113400-ஐ பகா காரணிப்படுத்த:<br>113400 = <b>2³ × 3⁴ × 5² × 7¹</b><br>இங்கு p₁, p₂, p₃, p₄ ஏறுவரிசையில் உள்ளதால்:<br><b>p₁ = 2, p₂ = 3, p₃ = 5, p₄ = 7</b><br><b>x₁ = 3, x₂ = 4, x₃ = 2, x₄ = 1</b>.",
-          markingScheme: "பகா காரணிப்படுத்தல்: 1M, p மதிப்புகள்: 2M, x மதிப்புகள்: 2M = 5 மதிப்பெண்கள்", isCompulsory: false
+          ans: "<b>தீர்வு:</b><br>113400-ஐ பகா காரணிப்படுத்த:<br>113400 ÷ 2 = 56700; &nbsp; 56700 ÷ 2 = 28350; &nbsp; 28350 ÷ 2 = 14175<br>14175 ÷ 3 = 4725; &nbsp; 4725 ÷ 3 = 1575; &nbsp; 1575 ÷ 3 = 525; &nbsp; 525 ÷ 3 = 175<br>175 ÷ 5 = 35; &nbsp; 35 ÷ 5 = 7; &nbsp; 7 ÷ 7 = 1<br>113400 = <b>2³ × 3⁴ × 5² × 7¹</b><br>ஏறுவரிசையில் பகா எண்கள்: <b>p₁ = 2, p₂ = 3, p₃ = 5, p₄ = 7</b><br>அடுக்குகள்: <b>x₁ = 3, x₂ = 4, x₃ = 2, x₄ = 1</b>.",
+          markingScheme: "பகா காரணிப்படுத்தல்: 1M, p மதிப்புகள்: 2M, x மதிப்புகள்: 2M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "பகா காரணிப்படுத்தல் (113400)",
+            engTitle: "Fundamental Theorem of Arithmetic",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: பகா எண்கள் 2 மற்றும் 3-ஆல் வகுத்தல்", badgeEn: "Step 1: Divide by Primes 2 and 3",
+                chalkHtml: "• <b>2-ஆல் வகுக்க:</b> 113400 ÷ 2 = 56700 → ÷ 2 = 28350 → ÷ 2 = 14175 &nbsp;(மூன்று <b>2</b> ⇒ 2³)<br>• <b>3-ஆல் வகுக்க:</b> 14175 ÷ 3 = 4725 → ÷ 3 = 1575 → ÷ 3 = 525 → ÷ 3 = 175 &nbsp;(நான்கு <b>3</b> ⇒ 3⁴)",
+                chalkHtmlEn: "Divide by 2: 113400 → 56700 → 28350 → 14175 (three 2s)<br>Divide by 3: 14175 → 4725 → 1575 → 525 → 175 (four 3s)",
+                audioScriptTa: "படி ஒன்று. 113400-ஐ 2-ஆல் மூன்று முறை வகுக்க 14175 கிடைக்கும். பின் 3-ஆல் நான்கு முறை வகுக்க 175 கிடைக்கும்.",
+                audioScriptEn: "Step 1. Dividing 113400 by 2 three times gives 14175. Dividing by 3 four times gives 175."
+              },
+              {
+                stepNum: 2, badge: "படி 2: 5 மற்றும் 7-ஆல் வகுத்தல் (டானா வகுத்தல்)", badgeEn: "Step 2: Divide by 5 and 7 (Ladder)",
+                chalkHtml: "• <b>5-ஆல் வகுக்க:</b> 175 ÷ 5 = 35 → 35 ÷ 5 = 7 &nbsp;(இரண்டு <b>5</b> ⇒ 5²)<br>• <b>7-ஆல் வகுக்க:</b> 7 ÷ 7 = 1 &nbsp;(ஒரு <b>7</b> ⇒ 7¹)<br>எனவே <b>113400 = 2³ × 3⁴ × 5² × 7¹</b>",
+                chalkHtmlEn: "Divide by 5: 175 → 35 → 7 (two 5s); divide by 7 → 1 (one 7).<br>Thus <b>113400 = 2³ × 3⁴ × 5² × 7¹</b>.",
+                audioScriptTa: "படி இரண்டு. 175-ஐ 5-ஆல் இரண்டு முறை வகுக்க 7 கிடைக்கும். எனவே 113400 சமம் 2 கனம் பெருக்கல் 3 அடுக்கு 4 பெருக்கல் 5 வர்க்கம் பெருக்கல் 7 அடுக்கு 1.",
+                audioScriptEn: "Step 2. Dividing 175 by 5 twice gives 7. So 113400 equals 2 cubed times 3 to the 4 times 5 squared times 7 to the 1."
+              },
+              {
+                stepNum: 3, badge: "படி 3: p மதிப்புகளை ஒப்பிடுதல்", badgeEn: "Step 3: Identify Prime Bases p",
+                chalkHtml: "p₁ˣ¹ × p₂ˣ² × p₃ˣ³ × p₄ˣ⁴ = 2³ × 3⁴ × 5² × 7¹<br>ஏறுவரிசையில் அமைந்த பகா எண்கள்:<br><b>p₁ = 2, &nbsp; p₂ = 3, &nbsp; p₃ = 5, &nbsp; p₄ = 7</b>",
+                chalkHtmlEn: "Ascending prime bases: <b>p₁ = 2, p₂ = 3, p₃ = 5, p₄ = 7</b>",
+                audioScriptTa: "படி மூன்று. அடிமானப் பகா எண்களை ஏறுவரிசையில் ஒப்பிட பி 1 சமம் 2, பி 2 சமம் 3, பி 3 சமம் 5, பி 4 சமம் 7.",
+                audioScriptEn: "Step 3. Comparing prime bases in ascending order gives p1 equals 2, p2 equals 3, p3 equals 5, and p4 equals 7."
+              },
+              {
+                stepNum: 4, badge: "படி 4: x அடுக்குகள் காணல்", badgeEn: "Step 4: Identify Exponents x",
+                chalkHtml: "அடுக்குகளை ஒப்பிட:<br><b>x₁ = 3, &nbsp; x₂ = 4, &nbsp; x₃ = 2, &nbsp; x₄ = 1</b>",
+                chalkHtmlEn: "Comparing powers: <b>x₁ = 3, x₂ = 4, x₃ = 2, x₄ = 1</b>",
+                audioScriptTa: "படி நான்கு. அடுக்குகளை ஒப்பிட எக்ஸ் 1 சமம் 3, எக்ஸ் 2 சமம் 4, எக்ஸ் 3 சமம் 2, எக்ஸ் 4 சமம் 1 ஆகும்.",
+                audioScriptEn: "Step 4. Comparing exponents gives x1 equals 3, x2 equals 4, x3 equals 2, and x4 equals 1."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q32", qNum: 32, type: "5m", mark: "5 மதிப்பெண்", topic: "சிறப்புத் தொடர்கள்",
           q: "கூடுதல் காண்க. 6² + 7² + 8² + .... + 21².",
-          ans: "<b>தீர்வு:</b><br>Σn² = [n(n + 1)(2n + 1)] / 6<br>6² + 7² + ... + 21² = (1² + 2² + ... + 21²) - (1² + 2² + ... + 5²)<br>= (21 × 22 × 43) / 6 - (5 × 6 × 11) / 6<br>= 3311 - 55 = <b>3256</b>.",
-          markingScheme: "சூத்திரம்: 1M, தொடர் பிரிப்பு: 1M, பிரதியிடல்: 1M, 3311 - 55: 1M, விடை 3256: 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          ans: "<b>தீர்வு:</b><br>Σn² = [n(n + 1)(2n + 1)] / 6<br>6² + 7² + ... + 21² = (1² + 2² + ... + 21²) - (1² + 2² + ... + 5²)<br>= [(21 × 22 × 43) / 6] - [(5 × 6 × 11) / 6]<br>= (7 × 11 × 43) - (5 × 11) = 3311 - 55 = <b>3256</b>.",
+          markingScheme: "சூத்திரம்: 1M, தொடர் பிரிப்பு: 1M, பிரதியிடல்: 1M, 3311 - 55: 1M, விடை 3256: 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "வர்க்கங்களின் கூடுதல் (6² + ... + 21²)",
+            engTitle: "Sum of Squares Series",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: சிறப்புத் தொடர் சூத்திரம்", badgeEn: "Step 1: Sum of Squares Formula",
+                chalkHtml: "முதல் n இயல் எண்களின் வர்க்கங்களின் கூடுதல்:<br><b>Σn² = 1² + 2² + ... + n² = [n(n + 1)(2n + 1)] / 6</b>",
+                chalkHtmlEn: "Formula: <b>1² + 2² + ... + n² = n(n + 1)(2n + 1) / 6</b>",
+                audioScriptTa: "படி ஒன்று. முதல் என் இயல் எண்களின் வர்க்கங்களின் கூடுதல் சூத்திரம் என் பெருக்கல் என் கூட்டல் 1 பெருக்கல் 2 என் கூட்டல் 1 பை 6 ஆகும்.",
+                audioScriptEn: "Step 1. The formula for sum of squares from 1 to n is n into n plus 1 into 2n plus 1 divided by 6."
+              },
+              {
+                stepNum: 2, badge: "படி 2: தொடரை இரண்டாகப் பிரித்தல்", badgeEn: "Step 2: Rewrite Series from 1",
+                chalkHtml: "தொடர் 6²-ல் தொடங்குவதால்:<br>6² + 7² + ... + 21² = <b>(1² + 2² + ... + 21²) - (1² + 2² + ... + 5²)</b>",
+                chalkHtmlEn: "6² + ... + 21² = (1² + ... + 21²) - (1² + ... + 5²)",
+                audioScriptTa: "படி இரண்டு. தொடர் 6 வர்க்கத்தில் தொடங்குவதால், 1 முதல் 21 வர்க்கங்கள் கூடுதலிலிருந்து 1 முதல் 5 வர்க்கங்கள் கூடுதலைக் கழிக்க வேண்டும்.",
+                audioScriptEn: "Step 2. Subtract sum of squares from 1 to 5 from the sum of squares from 1 to 21."
+              },
+              {
+                stepNum: 3, badge: "படி 3: முதல் கூடுதல் (n = 21)", badgeEn: "Step 3: Compute First Sum (n = 21)",
+                chalkHtml: "n = 21 ⇒ [21 × 22 × (42 + 1)] / 6 = (21 × 22 × 43) / 6<br>6-ஆல் சுருக்க: 7 × 11 × 43 = 77 × 43 = <b>3311</b>",
+                chalkHtmlEn: "For n = 21: (21 × 22 × 43) / 6 = 7 × 11 × 43 = <b>3311</b>",
+                audioScriptTa: "படி மூன்று. என் சமம் 21 எனப் பிரதியிட 21 பெருக்கல் 22 பெருக்கல் 43 பை 6, சுருக்க 3311 கிடைக்கிறது.",
+                audioScriptEn: "Step 3. For n equals 21, 21 times 22 times 43 over 6 simplifies to 3311."
+              },
+              {
+                stepNum: 4, badge: "படி 4: இரண்டாவது கூடுதல் (n = 5)", badgeEn: "Step 4: Compute Second Sum (n = 5)",
+                chalkHtml: "n = 5 ⇒ [5 × 6 × (10 + 1)] / 6 = (5 × 6 × 11) / 6 = 5 × 11 = <b>55</b>",
+                chalkHtmlEn: "For n = 5: (5 × 6 × 11) / 6 = 5 × 11 = <b>55</b>",
+                audioScriptTa: "படி நான்கு. என் சமம் 5 எனப் பிரதியிட 5 பெருக்கல் 6 பெருக்கல் 11 பை 6 சமம் 55 கிடைக்கிறது.",
+                audioScriptEn: "Step 4. For n equals 5, 5 times 6 times 11 over 6 gives 55."
+              },
+              {
+                stepNum: 5, badge: "படி 5: கழித்தல் & இறுதி விடை", badgeEn: "Step 5: Subtract & Final Answer",
+                chalkHtml: "கூடுதல் = 3311 - 55 = <b>3256</b>",
+                chalkHtmlEn: "Sum = 3311 - 55 = <b>3256</b>",
+                audioScriptTa: "படி ஐந்து. 3311-லிருந்து 55-ஐக் கழிக்க, தேவையான கூடுதல் 3256 கிடைக்கிறது.",
+                audioScriptEn: "Step 5. Subtracting 55 from 3311 gives the final answer 3256."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q33", qNum: 33, type: "5m", mark: "5 மதிப்பெண்", topic: "அணிகள்",
           q: "A = [[1, 2, 1], [2, -1, 1]] மற்றும் B = [[2, -1], [-1, 4], [0, 2]] எனில் (AB)ᵀ = BᵀAᵀ என்பதைச் சரிபார்க்க.",
-          ans: "<b>தீர்வு:</b><br>AB = [[2-2+0, -1+8+2], [4+1+0, -2-4+2]] = [[0, 9], [5, -4]]<br>LHS = (AB)ᵀ = <b>[[0, 5], [9, -4]]</b> ---- (1)<br><br>Bᵀ = [[2, -1, 0], [-1, 4, 2]], &nbsp; Aᵀ = [[1, 2], [2, -1], [1, 1]]<br>RHS = BᵀAᵀ = [[2-2+0, 4+1+0], [-1+8+2, -2-4+2]] = <b>[[0, 5], [9, -4]]</b> ---- (2)<br>(1) மற்றும் (2)-லிருந்து (AB)ᵀ = BᵀAᵀ சரிபார்க்கப்பட்டது.",
-          markingScheme: "AB: 1M, (AB)ᵀ: 1M, Bᵀ: 1M, Aᵀ: 1M, BᵀAᵀ: 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          ans: "<b>தீர்வு:</b><br>AB = [[1(2)+2(-1)+1(0), 1(-1)+2(4)+1(2)], [2(2)+(-1)(-1)+1(0), 2(-1)+(-1)(4)+1(2)]] = [[0, 9], [5, -4]]<br>LHS = (AB)ᵀ = <b>[[0, 5], [9, -4]]</b> ---- (1)<br><br>Bᵀ = [[2, -1, 0], [-1, 4, 2]], &nbsp; Aᵀ = [[1, 2], [2, -1], [1, 1]]<br>RHS = BᵀAᵀ = [[2-2+0, 4+1+0], [-1+8+2, -2-4+2]] = <b>[[0, 5], [9, -4]]</b> ---- (2)<br>(1) மற்றும் (2)-லிருந்து (AB)ᵀ = BᵀAᵀ சரிபார்க்கப்பட்டது.",
+          markingScheme: "AB: 1M, (AB)ᵀ: 1M, Bᵀ: 1M, Aᵀ: 1M, BᵀAᵀ: 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "அணி நிரை-நிரல் மாற்றுச் சரிபார்ப்பு (AB)ᵀ = BᵀAᵀ",
+            engTitle: "Verify Matrix Transpose (AB)ᵀ = BᵀAᵀ",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: கொடுக்கப்பட்ட அணிகள் A & B", badgeEn: "Step 1: Given Matrices A & B",
+                chalkHtml: "<b>A</b> = [[1, 2, 1], [2, -1, 1]] (2×3) &nbsp;&nbsp; <b>B</b> = [[2, -1], [-1, 4], [0, 2]] (3×2)",
+                chalkHtmlEn: "<b>A</b> = [[1, 2, 1], [2, -1, 1]], <b>B</b> = [[2, -1], [-1, 4], [0, 2]]",
+                audioScriptTa: "படி ஒன்று. அணி ஏ-யின் முதல் நிரை 1, 2, 1; இரண்டாம் நிரை 2, மைனஸ் 1, 1. அணி பி-யின் முதல் நிரை 2, மைனஸ் 1; இரண்டாம் நிரை மைனஸ் 1, 4; மூன்றாம் நிரை 0, 2.",
+                audioScriptEn: "Step 1. Matrix capital A has row 1 as 1, 2, 1 and row 2 as 2, minus 1, 1. Matrix capital B has rows 2, minus 1; minus 1, 4; and 0, 2."
+              },
+              {
+                stepNum: 2, badge: "படி 2: AB பெருக்கல் (நிரை × நிரல்)", badgeEn: "Step 2: Multiply A × B",
+                chalkHtml: "• (நிரை 1 × நிரல் 1) = 1(2) + 2(-1) + 1(0) = 2 - 2 + 0 = <b>0</b><br>• (நிரை 1 × நிரல் 2) = 1(-1) + 2(4) + 1(2) = -1 + 8 + 2 = <b>9</b><br>• (நிரை 2 × நிரல் 1) = 2(2) + (-1)(-1) + 1(0) = 4 + 1 + 0 = <b>5</b><br>• (நிரை 2 × நிரல் 2) = 2(-1) + (-1)(4) + 1(2) = -2 - 4 + 2 = <b>-4</b><br><b>AB = [[0, 9], [5, -4]]</b>",
+                chalkHtmlEn: "Row-by-column multiplication gives <b>AB = [[0, 9], [5, -4]]</b>",
+                audioScriptTa: "படி இரண்டு. நிரை பெருக்கல் நிரல் மூலம் ஏ பி அணியின் முதல் நிரை 0, 9 மற்றும் இரண்டாம் நிரை 5, மைனஸ் 4 கிடைக்கிறது.",
+                audioScriptEn: "Step 2. Multiplying row by column, matrix AB has row 1 as 0 and 9, and row 2 as 5 and minus 4."
+              },
+              {
+                stepNum: 3, badge: "படி 3: இடதுபக்கம் LHS = (AB)ᵀ", badgeEn: "Step 3: Left Hand Side (AB)ᵀ",
+                chalkHtml: "நிரைகளை நிரல்களாக மாற்ற:<br>LHS = (AB)ᵀ = <b>[[0, 5], [9, -4]]</b> ---- (1)",
+                chalkHtmlEn: "Interchanging rows and columns: <b>(AB)ᵀ = [[0, 5], [9, -4]]</b> ---- (1)",
+                audioScriptTa: "படி மூன்று. ஏ பி ஹோல் டிரான்ஸ்போஸ் காண நிரைகளை நிரல்களாக மாற்ற, முதல் நிரை 0, 5 மற்றும் இரண்டாம் நிரை 9, மைனஸ் 4 கிடைக்கும்.",
+                audioScriptEn: "Step 3. Taking transpose of AB, row 1 becomes 0 and 5, and row 2 becomes 9 and minus 4."
+              },
+              {
+                stepNum: 4, badge: "படி 4: Bᵀ மற்றும் Aᵀ காணல்", badgeEn: "Step 4: Find Bᵀ and Aᵀ",
+                chalkHtml: "<b>Bᵀ</b> = [[2, -1, 0], [-1, 4, 2]] (2×3)<br><b>Aᵀ</b> = [[1, 2], [2, -1], [1, 1]] (3×2)",
+                chalkHtmlEn: "Bᵀ = [[2, -1, 0], [-1, 4, 2]], &nbsp; Aᵀ = [[1, 2], [2, -1], [1, 1]]",
+                audioScriptTa: "படி நான்கு. பி டிரான்ஸ்போஸ் அணியின் நிரைகள் 2, மைனஸ் 1, 0 மற்றும் மைனஸ் 1, 4, 2. ஏ டிரான்ஸ்போஸ் அணியின் நிரைகள் 1, 2; 2, மைனஸ் 1; மற்றும் 1, 1.",
+                audioScriptEn: "Step 4. B transpose has rows 2, minus 1, 0 and minus 1, 4, 2. A transpose has rows 1, 2; 2, minus 1; and 1, 1."
+              },
+              {
+                stepNum: 5, badge: "படி 5: RHS = BᵀAᵀ & சரிபார்ப்பு", badgeEn: "Step 5: Compute RHS & Verify",
+                chalkHtml: "BᵀAᵀ = [[2(1)-1(2)+0(1), 2(2)-1(-1)+0(1)], [-1(1)+4(2)+2(1), -1(2)+4(-1)+2(1)]]<br>RHS = <b>[[0, 5], [9, -4]]</b> ---- (2)<br>(1) மற்றும் (2)-லிருந்து <b>(AB)ᵀ = BᵀAᵀ சரிபார்க்கப்பட்டது.</b>",
+                chalkHtmlEn: "RHS = BᵀAᵀ = <b>[[0, 5], [9, -4]]</b> ---- (2). Verified!",
+                audioScriptTa: "படி ஐந்து. பி டிரான்ஸ்போஸ் பெருக்கல் ஏ டிரான்ஸ்போஸ் காண முதல் நிரை 0, 5 மற்றும் இரண்டாம் நிரை 9, மைனஸ் 4 கிடைக்கிறது. எனவே இடது பக்கம் சமம் வலது பக்கம் சரிபார்க்கப்பட்டது.",
+                audioScriptEn: "Step 5. Multiplying B transpose by A transpose also gives row 1 as 0 and 5, row 2 as 9 and minus 4. Hence verified."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q34", qNum: 34, type: "5m", mark: "5 மதிப்பெண்", topic: "வடிவியல் தேற்றம்",
           q: "கோண இருசமவெட்டித் தேற்றத்தை எழுதி நிறுவுக.",
-          ans: "<b>தேற்றம் (கூற்று):</b> ஒரு முக்கோணத்தின் ஒரு கோணத்தின் உட்புற இருசமவெட்டியானது அக்கோணத்தின் எதிர்ப் பக்கத்தை உட்புறமாக அக்கோணத்தினை அடக்கிய பக்கங்களின் விகிதத்தில் பிரிக்கும்.<br><b>நிறுவல்:</b> ΔABC-ல் AD ஆனது ∠A-யின் உட்புற இருசமவெட்டி. C வழி AB-க்கு இணையாக CE வரைந்து AD-ஐ நீட்ட E-ல் வெட்டுகிறது. ∠1 = ∠2 மற்றும் ∠ACE, ΔABD ~ ΔECD (அல்லது ஒத்த கோணங்கள் மூலம் AB = AE? இல்லையெனில் AC = CE!) என்பதால் AB / AC = BD / DC என நிறுவப்படுகிறது.",
-          markingScheme: "கூற்று: 2M, படம்: 1M, தரவு/நிரூபிக்க/அமைப்பு/நிறுவல்: 2M = 5 மதிப்பெண்கள்", isCompulsory: false
+          ans: "<b>கூற்று:</b> ஒரு முக்கோணத்தின் ஒரு கோணத்தின் உட்புற இருசமவெட்டியானது அக்கோணத்தின் எதிர்ப் பக்கத்தை உட்புறமாக அக்கோணத்தினை அடக்கிய பக்கங்களின் விகிதத்தில் பிரிக்கும்.<br><b>நிறுவல்:</b> ΔABC-ல் AD ஆனது ∠A-யின் உட்புற இருசமவெட்டி. BA-ஐ நீட்டி C வழியாக DA-க்கு இணையாக CE வரைய, அது E-ல் வெட்டும். ஒத்த மற்றும் ஒன்றுவிட்ட கோணங்களால் ∠ACE = ∠AEC ⇒ AE = AC. ΔBCE-ல் DA || CE என்பதால் தேல்ஸ் தேற்றப்படி AB / AC = BD / DC என நிறுவப்படுகிறது.",
+          markingScheme: "கூற்று: 2M, படம்: 1M, தரவு/நிரூபிக்க/அமைப்பு/நிறுவல்: 2M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          diagramSvg: "<svg viewBox='0 0 300 225' style='max-width:295px; width:100%; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px;'><polygon points='78,203 132,131 228,203' fill='#eff6ff' stroke='#0f172a' stroke-width='2.2'/><line x1='132' y1='131' x2='204' y2='35' stroke='#0f172a' stroke-width='1.8' stroke-dasharray='5,3'/><line x1='204' y1='35' x2='228' y2='203' stroke='#dc2626' stroke-width='2' stroke-dasharray='5,3'/><line x1='132' y1='131' x2='142' y2='203' stroke='#2563eb' stroke-width='2.3'/><path d='M 119,149 A 22,22 0 0,0 135,153' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 135,153 A 22,22 0 0,0 150,145' fill='none' stroke='#16a34a' stroke-width='1.8'/><path d='M 208,61 A 26,26 0 0,1 190,55' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 213,192 A 20,20 0 0,1 225,183' fill='none' stroke='#16a34a' stroke-width='1.8'/><text x='122' y='167' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='145' y='162' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='183' y='57' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='204' y='184' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='120' y='125' font-size='13' font-weight='bold' fill='#0f172a'>A</text><text x='64' y='211' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='234' y='211' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='142' y='219' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='208' y='29' font-size='13' font-weight='bold' fill='#dc2626'>E</text><text x='240' y='118' font-size='10' font-weight='bold' fill='#dc2626'>CE || DA</text></svg>",
+          diagramCaption: "கோண இருசமவெட்டித் தேற்றம் (CE || DA)",
+          blackboard: {
+            title: "கோண இருசமவெட்டித் தேற்றம் (5 மதிப்பெண்)",
+            engTitle: "Angle Bisector Theorem (Statement & Proof)",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: தேற்றத்தின் கூற்று", badgeEn: "Step 1: Theorem Statement",
+                chalkHtml: "<b>கூற்று:</b> ஒரு முக்கோணத்தின் ஒரு கோணத்தின் உட்புற இருசமவெட்டியானது அக்கோணத்தின் எதிர்ப் பக்கத்தை உட்புறமாக அக்கோணத்தினை அடக்கிய பக்கங்களின் விகிதத்தில் பிரிக்கும்.",
+                chalkHtmlEn: "<b>Statement:</b> The internal bisector of an angle of a triangle divides the opposite side internally in the ratio of the corresponding sides containing the angle.",
+                audioScriptTa: "படி ஒன்று. கூற்று. ஒரு முக்கோணத்தின் ஒரு கோணத்தின் உட்புற இருசமவெட்டியானது அக்கோணத்தின் எதிர்ப் பக்கத்தை உட்புறமாக அக்கோணத்தினை அடக்கிய பக்கங்களின் விகிதத்தில் பிரிக்கும்.",
+                audioScriptEn: "Step 1. Statement. The internal bisector of an angle of a triangle divides the opposite side internally in the ratio of the corresponding sides containing the angle."
+              },
+              {
+                stepNum: 2, badge: "படி 2: படம் & தரவு / நிரூபிக்க", badgeEn: "Step 2: Diagram, Given & To Prove",
+                chalkHtml: "• <b>தரவு:</b> ΔABC-ல் AD என்பது ∠A-யின் உட்புற இருசமவெட்டி (∠1 = ∠2).<br>• <b>நிரூபிக்க:</b> <b>AB / AC = BD / DC</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 300 225' style='max-width:265px; width:100%; background:#ffffff; border-radius:10px;'><polygon points='78,203 132,131 228,203' fill='#eff6ff' stroke='#0f172a' stroke-width='2.2'/><line x1='132' y1='131' x2='204' y2='35' stroke='#0f172a' stroke-width='1.8' stroke-dasharray='5,3'/><line x1='204' y1='35' x2='228' y2='203' stroke='#dc2626' stroke-width='2' stroke-dasharray='5,3'/><line x1='132' y1='131' x2='142' y2='203' stroke='#2563eb' stroke-width='2.3'/><path d='M 119,149 A 22,22 0 0,0 135,153' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 135,153 A 22,22 0 0,0 150,145' fill='none' stroke='#16a34a' stroke-width='1.8'/><path d='M 208,61 A 26,26 0 0,1 190,55' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 213,192 A 20,20 0 0,1 225,183' fill='none' stroke='#16a34a' stroke-width='1.8'/><text x='122' y='167' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='145' y='162' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='183' y='57' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='204' y='184' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='120' y='125' font-size='13' font-weight='bold' fill='#0f172a'>A</text><text x='64' y='211' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='234' y='211' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='142' y='219' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='208' y='29' font-size='13' font-weight='bold' fill='#dc2626'>E</text><text x='240' y='118' font-size='10' font-weight='bold' fill='#dc2626'>CE || DA</text></svg></div>",
+                chalkHtmlEn: "<b>Given:</b> In ΔABC, AD bisects ∠A (∠1 = ∠2). <b>To Prove:</b> AB / AC = BD / DC.",
+                audioScriptTa: "படி இரண்டு. படத்தில் முக்கோணம் ஏ பி சி-யில் ஏ டி என்பது கோணம் ஏ-யின் இருசமவெட்டி. கோணம் 1 சமம் கோணம் 2. நாம் ஏ பி பை ஏ சி சமம் பி டி பை டி சி என நிரூபிக்க வேண்டும்.",
+                audioScriptEn: "Step 2. In triangle ABC, AD bisects angle A so angle 1 equals angle 2. We have to prove AB by AC equals BD by DC."
+              },
+              {
+                stepNum: 3, badge: "படி 3: அமைப்பு", badgeEn: "Step 3: Construction",
+                chalkHtml: "C வழியாக DA-க்கு இணையாக CE என்ற கோடு வரைக. BA-ஐ நீட்ட அது CE-ஐ E-ல் வெட்டட்டும்.<br>அதாவது <b>CE || DA</b>.",
+                chalkHtmlEn: "Draw a line CE parallel to DA through C to meet BA produced at E.",
+                audioScriptTa: "படி மூன்று. அமைப்பு. சி வழியாக டி ஏ-க்கு இணையாக சி இ என்ற கோடு வரைந்து பி ஏ-யின் நீட்சி ஈ-யில் வெட்டுமாறு இணைப்போம்.",
+                audioScriptEn: "Step 3. Construction. Draw CE parallel to DA meeting BA produced at point E."
+              },
+              {
+                stepNum: 4, badge: "படி 4: கோணங்கள் மூலம் AE = AC பெறுதல்", badgeEn: "Step 4: Prove AE = AC",
+                chalkHtml: "CE || DA என்பதால்:<br>1. <b>∠AEC = ∠1</b> (ஒத்த கோணங்கள்)<br>2. <b>∠ACE = ∠2</b> (ஒன்றுவிட்ட உட்கோணங்கள்)<br>ஆனால் ∠1 = ∠2 என்பதால் <b>∠AEC = ∠ACE</b><br>எனவே இருசமபக்க ΔACE-ல் <b>AE = AC</b> ---- (1)",
+                chalkHtmlEn: "Since CE || DA: ∠AEC = ∠1 (corr.) and ∠ACE = ∠2 (alt.). Since ∠1 = ∠2, ∠ACE = ∠AEC ⇒ <b>AE = AC</b>.",
+                audioScriptTa: "படி நான்கு. சி இ இணையானது டி ஏ என்பதால் ஒத்த கோணங்கள் மற்றும் ஒன்றுவிட்ட கோணங்கள் சமமாகி கோணம் ஏ இ சி சமம் கோணம் ஏ சி இ கிடைக்கும். எனவே ஏ இ சமம் ஏ சி.",
+                audioScriptEn: "Step 4. Using parallel lines, corresponding and alternate angles give angle ACE equal to angle AEC, so AE equals AC."
+              },
+              {
+                stepNum: 5, badge: "படி 5: தேல்ஸ் தேற்றம் & முடிவு", badgeEn: "Step 5: Apply Thales Theorem & Result",
+                chalkHtml: "ΔBCE-ல் DA || CE என்பதால் தேல்ஸ் தேற்றப்படி:<br><b>AB / AE = BD / DC</b><br>(1)-லிருந்து AE = AC எனப் பிரதியிட:<br><b>AB / AC = BD / DC</b>. தேற்றம் நிரூபிக்கப்பட்டது.",
+                chalkHtmlEn: "In ΔBCE, DA || CE ⇒ by Thales Theorem AB / AE = BD / DC ⇒ <b>AB / AC = BD / DC</b>. Hence proved.",
+                audioScriptTa: "படி ஐந்து. முக்கோணம் பி சி இ-யில் தேல்ஸ் தேற்றப்படி ஏ பி பை ஏ இ சமம் பி டி பை டி சி. இதில் ஏ இ-க்குப் பதிலாக ஏ சி-ஐப் பிரதியிட ஏ பி பை ஏ சி சமம் பி டி பை டி சி என நிரூபிக்கப்பட்டது.",
+                audioScriptEn: "Step 5. In triangle BCE, by Thales theorem, AB over AE equals BD over DC. Substituting AE equals AC proves AB by AC equals BD by DC."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q35", qNum: 35, type: "5m", mark: "5 மதிப்பெண்", topic: "நாற்கரத்தின் பரப்பு",
           q: "(-4, -2), (-3, k), (3, -2) மற்றும் (2, 3) ஆகிய முனைகளை வரிசையாகக் கொண்ட நாற்கரத்தின் பரப்பு 28 ச. அலகுகள் எனில், k -யின் மதிப்பைக் காண்க.",
           ans: "<b>தீர்வு:</b><br>நாற்கரத்தின் பரப்பு = ½ {(x₁y₂ + x₂y₃ + x₃y₄ + x₄y₁) - (y₁x₂ + y₂x₃ + y₃x₄ + y₄x₁)} = 28<br>½ {(-4k + 6 + 9 - 4) - (6 + 3k - 4 - 12)} = 28<br>(-4k + 11) - (3k - 10) = 56<br>-7k + 21 = 56 ⇒ -7k = 35 ⇒ <b>k = -5</b>.",
-          markingScheme: "சூத்திரம்: 1M, பிரதியிடல்: 2M, -7k = 35: 1M, k = -5: 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "சூத்திரம்: 1M, பிரதியிடல்: 2M, -7k = 35: 1M, k = -5: 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "நாற்கரத்தின் பரப்பு மூலம் k காணல்",
+            engTitle: "Area of Quadrilateral - Find k",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: நாற்கரப் பரப்பு சூத்திரம்", badgeEn: "Step 1: Quadrilateral Area Formula",
+                chalkHtml: "புள்ளிகள் (-4,-2), (-3,k), (3,-2), (2,3) மற்றும் பரப்பு = 28<br>பரப்பு = ½ {(x₁y₂ + x₂y₃ + x₃y₄ + x₄y₁) - (y₁x₂ + y₂x₃ + y₃x₄ + y₄x₁)} = 28",
+                chalkHtmlEn: "Area = ½ {(x₁y₂ + x₂y₃ + x₃y₄ + x₄y₁) - (y₁x₂ + y₂x₃ + y₃x₄ + y₄x₁)} = 28",
+                audioScriptTa: "படி ஒன்று. நாற்கரத்தின் நான்கு முனைப் புள்ளிகள் இடஞ்சுழியாக எடுத்துக் கொண்டு பரப்பு சூத்திரத்தை 28-க்குச் சமப்படுத்துவோம்.",
+                audioScriptEn: "Step 1. Write the Shoelace area formula for the four vertices and equate it to 28."
+              },
+              {
+                stepNum: 2, badge: "படி 2: மதிப்புகளைப் பிரதியிடல்", badgeEn: "Step 2: Substitute Coordinates",
+                chalkHtml: "½ { [(-4)(k) + (-3)(-2) + 3(3) + 2(-2)] - [(-2)(-3) + k(3) + (-2)(2) + 3(-4)] } = 28<br><b>(-4k + 6 + 9 - 4) - (6 + 3k - 4 - 12) = 56</b>",
+                chalkHtmlEn: "(-4k + 11) - (3k - 10) = 56",
+                audioScriptTa: "படி இரண்டு. பெருக்கல் தொகைகளைப் பிரதியிட்டு 2-ஐ வலப்பக்கம் கொண்டு செல்ல மைனஸ் 4 கே கூட்டல் 11 கழித்தல் 3 கே மைனஸ் 10 சமம் 56 கிடைக்கும்.",
+                audioScriptEn: "Step 2. Substituting vertices and multiplying by 2 gives minus 4k plus 11 minus of 3k minus 10 equals 56."
+              },
+              {
+                stepNum: 3, badge: "படி 3: k மதிப்பு காணல்", badgeEn: "Step 3: Solve for k",
+                chalkHtml: "-4k + 11 - 3k + 10 = 56 ⇒ -7k + 21 = 56<br>-7k = 56 - 21 = 35 ⇒ <b>k = -5</b>",
+                chalkHtmlEn: "-7k + 21 = 56 ⇒ -7k = 35 ⇒ <b>k = -5</b>",
+                audioScriptTa: "படி மூன்று. மைனஸ் 7 கே கூட்டல் 21 சமம் 56. எனவே மைனஸ் 7 கே சமம் 35, கே சமம் மைனஸ் 5 ஆகும்.",
+                audioScriptEn: "Step 3. Minus 7k plus 21 equals 56, so minus 7k equals 35 and k equals minus 5."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q36", qNum: 36, type: "5m", mark: "5 மதிப்பெண்", topic: "நேர்க்கோட்டின் சமன்பாடு",
           q: "(-3, 8) என்ற புள்ளி வழிச் செல்வதும், ஆய அச்சுகளின் மிகை வெட்டுத் துண்டுகளின் கூடுதல் 7 உடையதுமான நேர்க்கோட்டின் சமன்பாட்டைக் காண்க.",
           ans: "<b>தீர்வு:</b><br>a + b = 7 ⇒ b = 7 - a. வெட்டுத்துண்டு வடிவம்: x/a + y/b = 1<br>x/a + y/(7 - a) = 1. இது (-3, 8) வழிச்செல்வதால்:<br>-3/a + 8/(7 - a) = 1 ⇒ -21 + 3a + 8a = 7a - a² ⇒ a² + 4a - 21 = 0<br>(a + 7)(a - 3) = 0 ⇒ a = -7 அல்லது a = 3.<br>மிகை வெட்டுத்துண்டுகள் என்பதால் <b>a = 3, b = 4</b>.<br>தேவையான சமன்பாடு: <b>x/3 + y/4 = 1</b> (அல்லது) <b>4x + 3y - 12 = 0</b>.",
-          markingScheme: "b = 7 - a: 1M, சமன்பாடு: 1M, a = 3: 1M, b = 4: 1M, இறுதிச் சமன்பாடு: 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "b = 7 - a: 1M, சமன்பாடு: 1M, a = 3: 1M, b = 4: 1M, இறுதிச் சமன்பாடு: 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "வெட்டுத்துண்டு வடிவ நேர்க்கோடு",
+            engTitle: "Intercept Form Equation",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: வெட்டுத்துண்டு வடிவம்", badgeEn: "Step 1: Intercept Form",
+                chalkHtml: "x/a + y/b = 1; &nbsp; a + b = 7 ⇒ <b>b = 7 - a</b><br>x/a + y/(7 - a) = 1",
+                chalkHtmlEn: "x/a + y/b = 1 with b = 7 - a ⇒ x/a + y/(7 - a) = 1",
+                audioScriptTa: "படி ஒன்று. வெட்டுத்துண்டு வடிவம் எக்ஸ் பை ஏ கூட்டல் ஒய் பை பி சமம் 1. இதில் பி சமம் 7 மைனஸ் ஏ.",
+                audioScriptEn: "Step 1. Using intercept form x by a plus y by b equals 1 with b equals 7 minus a."
+              },
+              {
+                stepNum: 2, badge: "படி 2: (-3, 8)-ஐப் பிரதியிட்டு இருபடிச் சமன்பாடு காணல்", badgeEn: "Step 2: Substitute (-3, 8)",
+                chalkHtml: "-3/a + 8/(7 - a) = 1<br>-3(7 - a) + 8a = a(7 - a) ⇒ -21 + 11a = 7a - a²<br><b>a² + 4a - 21 = 0</b>",
+                chalkHtmlEn: "-3/a + 8/(7 - a) = 1 ⇒ <b>a² + 4a - 21 = 0</b>",
+                audioScriptTa: "படி இரண்டு. மைனஸ் 3, 8 புள்ளியைப் பிரதியிட்டுச் சுருக்க ஏ ஸ்கொயர் கூட்டல் 4 ஏ மைனஸ் 21 சமம் 0 என்ற இருபடிச் சமன்பாடு கிடைக்கும்.",
+                audioScriptEn: "Step 2. Substituting minus 3, 8 yields a squared plus 4a minus 21 equals 0."
+              },
+              {
+                stepNum: 3, badge: "படி 3: மிகை a, b மற்றும் சமன்பாடு", badgeEn: "Step 3: Positive Intercepts & Equation",
+                chalkHtml: "(a + 7)(a - 3) = 0 ⇒ a = 3 (மிகை எண்), b = 7 - 3 = <b>4</b><br>சமன்பாடு: x/3 + y/4 = 1 ⇒ <b>4x + 3y - 12 = 0</b>",
+                chalkHtmlEn: "Positive intercepts: a = 3, b = 4 ⇒ x/3 + y/4 = 1 ⇒ <b>4x + 3y - 12 = 0</b>",
+                audioScriptTa: "படி மூன்று. மிகை வெட்டுத்துண்டுகள் ஏ சமம் 3, பி சமம் 4. ஆகச் சமன்பாடு 4 எக்ஸ் கூட்டல் 3 ஒய் மைனஸ் 12 சமம் 0.",
+                audioScriptEn: "Step 3. Taking positive intercepts a equals 3 and b equals 4 gives 4x plus 3y minus 12 equals 0."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q37", qNum: 37, type: "5m", mark: "5 மதிப்பெண்", topic: "முக்கோணவியல் முற்றொருமை",
           q: "நிரூபிக்க : [(sin³ A + cos³ A) / (sin A + cos A)] + [(sin³ A - cos³ A) / (sin A - cos A)] = 2",
           ans: "<b>நிரூபணம்:</b><br>a³ + b³ = (a + b)(a² - ab + b²) &nbsp; மற்றும் &nbsp; a³ - b³ = (a - b)(a² + ab + b²) பயன்படுத்துக.<br>LHS = [(sin A + cos A)(sin² A - sin A cos A + cos² A) / (sin A + cos A)] + [(sin A - cos A)(sin² A + sin A cos A + cos² A) / (sin A - cos A)]<br>= (1 - sin A cos A) + (1 + sin A cos A)<br>= <b>2 = RHS</b>. நிரூபிக்கப்பட்டது.",
-          markingScheme: "காரணிப்படுத்தல்: 2M, சுருக்கல் (1-sinAcosA + 1+sinAcosA): 2M, விடை 2: 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "காரணிப்படுத்தல்: 2M, சுருக்கல் (1-sinAcosA + 1+sinAcosA): 2M, விடை 2: 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "முக்கோணவியல் முற்றொருமை நிரூபணம்",
+            engTitle: "Trigonometric Identity Proof",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: கனக் கூட்டல் & வித்தியாச சூத்திரம்", badgeEn: "Step 1: Factor Cubes",
+                chalkHtml: "a³ + b³ = (a + b)(a² - ab + b²) &nbsp;|&nbsp; a³ - b³ = (a - b)(a² + ab + b²)<br>தொகுதிகளைக் காரணிப்படுத்திப் பகுதிகளை நீக்க:<br>LHS = (sin² A - sin A cos A + cos² A) + (sin² A + sin A cos A + cos² A)",
+                chalkHtmlEn: "Factorize and cancel denominators:<br>LHS = (sin² A - sin A cos A + cos² A) + (sin² A + sin A cos A + cos² A)",
+                audioScriptTa: "படி ஒன்று. ஏ கனம் கூட்டல் பி கனம் மற்றும் ஏ கனம் மைனஸ் பி கனம் சூத்திரங்களைப் பயன்படுத்தி பகுதிகளை நீக்குவோம்.",
+                audioScriptEn: "Step 1. Factorizing sum and difference of cubes cancels both denominators."
+              },
+              {
+                stepNum: 2, badge: "படி 2: sin² A + cos² A = 1 பிரதியிடல்", badgeEn: "Step 2: Apply sin²A + cos²A = 1",
+                chalkHtml: "= (1 - sin A cos A) + (1 + sin A cos A)<br>= 1 + 1 = <b>2 = RHS</b>. நிரூபிக்கப்பட்டது.",
+                chalkHtmlEn: "= (1 - sin A cos A) + (1 + sin A cos A) = <b>2 = RHS</b>",
+                audioScriptTa: "படி இரண்டு. சைன் ஸ்கொயர் ஏ கூட்டல் காஸ் ஸ்கொயர் ஏ சமம் 1 எனப் பிரதியிட 1 கூட்டல் 1 சமம் 2 என வலது பக்கம் நிரூபிக்கப்பட்டது.",
+                audioScriptEn: "Step 2. Substituting sin squared A plus cos squared A equals 1 gives 1 plus 1 equals 2."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q38", qNum: 38, type: "5m", mark: "5 மதிப்பெண்", topic: "கூட்டு உருவங்களின் கன அளவு",
           q: "நாதன் என்ற பொறியியல் மாணவர் ஓர் உருளையின் இருபுறமும் கூம்புகள் உள்ளவாறு மாதிரி ஒன்றை உருவாக்கினார். மாதிரியின் நீளம் 12 செ.மீ. மற்றும் விட்டம் 3 செ.மீ. ஆகும். ஒவ்வொரு கூம்பின் உயரமும் 2 செ.மீ. இருக்குமானால் நாதன் உருவாக்கிய மாதிரியின் கன அளவைக் காண்க.",
           ans: "<b>தீர்வு:</b><br>ஆரம் r = 3 / 2 செ.மீ, கூம்பின் உயரம் h = 2 செ.மீ.<br>உருளையின் உயரம் H = 12 - (2 + 2) = 8 செ.மீ.<br>மாதிரியின் கன அளவு = πr²H + 2 × (1/3)πr²h<br>= π(3/2)² × 8 + (2/3)π(3/2)² × 2<br>= 18π + 3π = <b>21π க.செ.மீ</b> (அல்லது) 21 × 22/7 = <b>66 க.செ.மீ</b>.",
-          markingScheme: "சூத்திரம் & உருளை உயரம் H=8: 2M, பிரதியிடல்: 2M, விடை 21π (அ) 66 க.செ.மீ: 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "சூத்திரம் & உருளை உயரம் H=8: 2M, பிரதியிடல்: 2M, விடை 21π (அ) 66 க.செ.மீ: 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          diagramSvg: "<svg viewBox='0 0 300 130' style='max-width:290px; width:100%; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;'><polygon points='25,65 75,30 75,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><rect x='75' y='30' width='150' height='70' fill='#dbeafe' stroke='#1d4ed8' stroke-width='2'/><polygon points='275,65 225,30 225,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><line x1='25' y1='115' x2='275' y2='115' stroke='#0f172a' stroke-width='1.4'/><text x='50' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h = 2</text><text x='150' y='69' font-size='11' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>H = 8 செ.மீ (உருளை)</text><text x='250' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h = 2</text><text x='150' y='126' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>மொத்த நீளம் = 12 செ.மீ | விட்டம் = 3 செ.மீ (r = 1.5)</text></svg>",
+          diagramCaption: "உருளையின் இருபுறமும் கூம்புகள் கொண்ட மாதிரி",
+          blackboard: {
+            title: "கூட்டு உருவத்தின் கன அளவு",
+            engTitle: "Volume of Combined Solid Model",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: படம் & உருளையின் உயரம் H", badgeEn: "Step 1: Dimensions & Cylinder Height",
+                chalkHtml: "ஆரம் <b>r = 3 / 2 செ.மீ</b>, கூம்பின் உயரம் <b>h = 2 செ.மீ</b><br>உருளையின் உயரம் <b>H = 12 - (2 + 2) = 8 செ.மீ</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 300 130' style='max-width:270px; width:100%; background:#f8fafc; border-radius:8px;'><polygon points='25,65 75,30 75,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><rect x='75' y='30' width='150' height='70' fill='#dbeafe' stroke='#1d4ed8' stroke-width='2'/><polygon points='275,65 225,30 225,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><text x='50' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h=2</text><text x='150' y='69' font-size='11' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>H = 8 செ.மீ</text><text x='250' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h=2</text><text x='150' y='122' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>மொத்த நீளம் = 12 செ.மீ | r = 3/2 செ.மீ</text></svg></div>",
+                chalkHtmlEn: "r = 3/2 cm, h = 2 cm, Cylinder H = 12 - 4 = <b>8 cm</b>.",
+                audioScriptTa: "படி ஒன்று. ஆரம் ஆர் சமம் 3 பை 2 சென்டிமீட்டர். இரு கூம்புகளின் உயரம் தலா 2 சென்டிமீட்டர் என்பதால் உருளையின் உயரம் எச் சமம் 12 கழித்தல் 4 சமம் 8 சென்டிமீட்டர்.",
+                audioScriptEn: "Step 1. Radius r is 3 by 2 cm, cone height h is 2 cm, so cylinder height H is 12 minus 4 equals 8 cm."
+              },
+              {
+                stepNum: 2, badge: "படி 2: கன அளவு சூத்திரம் & கணக்கீடு", badgeEn: "Step 2: Calculate Total Volume",
+                chalkHtml: "கன அளவு = πr²H + 2 × (1/3)πr²h = πr²(H + 2h/3)<br>= π(9/4) × [8 + 4/3] = π(9/4) × (28/3) = <b>21π க.செ.மீ</b><br>= 21 × (22 / 7) = <b>66 க.செ.மீ</b>",
+                chalkHtmlEn: "V = πr²(H + 2h/3) = π(9/4)(28/3) = <b>21π = 66 cm³</b>",
+                audioScriptTa: "படி இரண்டு. உருளையின் கன அளவையும் இரு கூம்புகளின் கன அளவையும் கூட்ட 21 பை அல்லது 66 கன சென்டிமீட்டர் கிடைக்கிறது.",
+                audioScriptEn: "Step 2. Adding the cylinder and two cone volumes gives 21 pi, or 66 cubic centimetres."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q39", qNum: 39, type: "5m", mark: "5 மதிப்பெண்", topic: "திண்மங்களை உருக்கி மாற்றுதல்",
           q: "16 செ.மீ. ஆரமுள்ள ஓர் உலோகப் பந்து, உருக்கப்பட்டு 2 செ.மீ. ஆரமுள்ள சிறு பந்துகளாக்கப்பட்டால், எத்தனை பந்துகள் கிடைக்கும் ?",
           ans: "<b>தீர்வு:</b><br>கோளத்தின் கன அளவு = (4/3)πr³.<br>சிறிய பந்துகளின் எண்ணிக்கை = பெரிய கோளத்தின் கன அளவு / சிறிய கோளத்தின் கன அளவு<br>= [(4/3)π × 16 × 16 × 16] / [(4/3)π × 2 × 2 × 2]<br>= 8 × 8 × 8 = <b>512 பந்துகள்</b>.",
-          markingScheme: "சூத்திரம்: 1M, விகிதம்: 1M, பிரதியிடல்: 2M, விடை 512: 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "சூத்திரம்: 1M, விகிதம்: 1M, பிரதியிடல்: 2M, விடை 512: 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "திண்மங்களை உருக்கி மாற்றுதல் (கோளங்கள்)",
+            engTitle: "Recasting Metal Sphere",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: பெரிய மற்றும் சிறிய கோள ஆரங்கள்", badgeEn: "Step 1: Given Radii",
+                chalkHtml: "பெரிய கோள ஆரம் <b>R = 16 செ.மீ</b>, சிறிய கோள ஆரம் <b>r = 2 செ.மீ</b><br>சிறிய பந்துகளின் எண்ணிக்கை = பெரிய கோள கன அளவு / சிறிய கோள கன அளவு",
+                chalkHtmlEn: "R = 16 cm, r = 2 cm. Number = Big Volume / Small Volume.",
+                audioScriptTa: "படி ஒன்று. பெரிய கோள ஆரம் 16 சென்டிமீட்டர், சிறிய கோள ஆரம் 2 சென்டிமீட்டர்.",
+                audioScriptEn: "Step 1. Big sphere radius R is 16 cm and small sphere radius r is 2 cm."
+              },
+              {
+                stepNum: 2, badge: "படி 2: கணக்கீடு & விடை", badgeEn: "Step 2: Divide Volumes",
+                chalkHtml: "= [(4/3)π × 16 × 16 × 16] / [(4/3)π × 2 × 2 × 2]<br>= 8 × 8 × 8 = <b>512 பந்துகள்</b>",
+                chalkHtmlEn: "= (16 × 16 × 16) / (2 × 2 × 2) = 8 × 8 × 8 = <b>512 spheres</b>",
+                audioScriptTa: "படி இரண்டு. கன அளவுகளை வகுக்க 8 பெருக்கல் 8 பெருக்கல் 8 சமம் 512 சிறிய பந்துகள் கிடைக்கும்.",
+                audioScriptEn: "Step 2. Dividing gives 8 times 8 times 8 equals 512 small spheres."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q40", qNum: 40, type: "5m", mark: "5 மதிப்பெண்", topic: "மாறுபாட்டுக் கெழு",
           q: "சத்யா மற்றும் வித்யா இருவரும் 5 பாடங்களில் பெற்ற மொத்த மதிப்பெண்கள் முறையே 460 மற்றும் 480 ஆகும். மேலும் அதன் திட்ட விலக்கங்கள் முறையே 4.6 மற்றும் 2.4 எனில், யாருடைய செயல்திறன், மிகுந்த நிலைத் தன்மை கொண்டது ?",
           ans: "<b>தீர்வு:</b><br>சராசரி x̄ = Σx / n; &nbsp; மாறுபாட்டுக் கெழு C.V. = (σ / x̄) × 100%<br>• <b>சத்யா:</b> x̄ = 460 / 5 = 92; &nbsp; C.V. = (4.6 / 92) × 100% = <b>5%</b><br>• <b>வித்யா:</b> x̄ = 480 / 5 = 96; &nbsp; C.V. = (2.4 / 96) × 100% = <b>2.5%</b><br>வித்யாவின் மாறுபாட்டுக் கெழு குறைவாக உள்ளதால், <b>வித்யாவின் செயல்திறன் மிகுந்த நிலைத் தன்மை கொண்டது</b>.",
-          markingScheme: "சராசரி & CV சூத்திரம்: 2M, சத்யா 5%: 1M, வித்யா 2.5%: 1M, முடிவு: 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "சராசரி & CV சூத்திரம்: 2M, சத்யா 5%: 1M, வித்யா 2.5%: 1M, முடிவு: 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "மாறுபாட்டுக் கெழு (நிலைத்தன்மை)",
+            engTitle: "Coefficient of Variation",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: சத்யாவின் C.V. காணல்", badgeEn: "Step 1: Sathya's Mean & C.V.",
+                chalkHtml: "பாடங்கள் n = 5, சத்யா Σx = 460, σ = 4.6<br>சராசரி x̄ = 460 / 5 = <b>92</b><br>C.V. = (4.6 / 92) × 100% = 460 / 92 = <b>5%</b>",
+                chalkHtmlEn: "Sathya: x̄ = 460 / 5 = 92, C.V. = (4.6 / 92) × 100% = <b>5%</b>",
+                audioScriptTa: "படி ஒன்று. சத்யாவின் சராசரி 460 பை 5 சமம் 92. மாறுபாட்டுக் கெழு 5 சதவீதம்.",
+                audioScriptEn: "Step 1. Sathya's mean is 92 and her coefficient of variation is 5 percent."
+              },
+              {
+                stepNum: 2, badge: "படி 2: வித்யாவின் C.V. காணல்", badgeEn: "Step 2: Vidhya's Mean & C.V.",
+                chalkHtml: "வித்யா Σx = 480, σ = 2.4<br>சராசரி x̄ = 480 / 5 = <b>96</b><br>C.V. = (2.4 / 96) × 100% = 240 / 96 = <b>2.5%</b>",
+                chalkHtmlEn: "Vidhya: x̄ = 480 / 5 = 96, C.V. = (2.4 / 96) × 100% = <b>2.5%</b>",
+                audioScriptTa: "படி இரண்டு. வித்யாவின் சராசரி 480 பை 5 சமம் 96. மாறுபாட்டுக் கெழு 2 புள்ளி 5 சதவீதம்.",
+                audioScriptEn: "Step 2. Vidhya's mean is 96 and her coefficient of variation is 2 point 5 percent."
+              },
+              {
+                stepNum: 3, badge: "படி 3: ஒப்பிடுதல் & முடிவு", badgeEn: "Step 3: Compare Consistency",
+                chalkHtml: "2.5% &lt; 5% ⇒ வித்யாவின் மாறுபாட்டுக் கெழு குறைவு.<br>எனவே <b>வித்யாவின் செயல்திறன் மிகுந்த நிலைத் தன்மை கொண்டது</b>.",
+                chalkHtmlEn: "Since 2.5% &lt; 5%, <b>Vidhya's performance is more consistent</b>.",
+                audioScriptTa: "படி மூன்று. வித்யாவின் மாறுபாட்டுக் கெழு குறைவாக உள்ளதால் வித்யாவின் செயல்திறன் மிகுந்த நிலைத்தன்மை கொண்டது.",
+                audioScriptEn: "Step 3. Since Vidhya has the lower C.V., Vidhya's performance is more consistent."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q41", qNum: 41, type: "5m", mark: "5 மதிப்பெண்", topic: "நிகழ்தகவு",
           q: "ஒரு பையில் 5 சிவப்பு நிறப் பந்துகளும், 6 வெள்ளை நிறப் பந்துகளும், 7 பச்சை நிறப் பந்துகளும், 8 கருப்பு நிறப் பந்துகளும் உள்ளன. சமவாய்ப்பு முறையில் பையிலிருந்து ஒரு பந்து எடுக்கப்படுகிறது. அந்தப் பந்து,<br>(i) வெள்ளை &nbsp; (ii) கருப்பு அல்லது சிவப்பு &nbsp; (iii) வெள்ளையாக இல்லாமல் &nbsp; (iv) வெள்ளையாகவும், கருப்பாகவும் இல்லாமல்<br>இருப்பதற்கான நிகழ்தகவுகளைக் காண்க.",
           ans: "<b>தீர்வு:</b><br>மொத்தப் பந்துகள் n(S) = 5 + 6 + 7 + 8 = <b>26</b>.<br>(i) வெள்ளை: P(A) = 6 / 26 = <b>3 / 13</b><br>(ii) கருப்பு அல்லது சிவப்பு: P(B) = (8 + 5) / 26 = 13 / 26 = <b>1 / 2</b><br>(iii) வெள்ளையாக இல்லாமல்: P(C) = 20 / 26 = <b>10 / 13</b><br>(iv) வெள்ளையாகவும், கருப்பாகவும் இல்லாமல் (சிவப்பு + பச்சை = 12): P(D) = 12 / 26 = <b>6 / 13</b>.",
-          markingScheme: "n(S)=26: 1M, (i)-(iv) ஒவ்வொன்றிற்கும் தலா 1M = 5 மதிப்பெண்கள்", isCompulsory: false
+          markingScheme: "n(S)=26: 1M, (i)-(iv) ஒவ்வொன்றிற்கும் தலா 1M = 5 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "நிகழ்தகவு (4 நிகழ்வுகள்)",
+            engTitle: "Probability of Drawing Balls",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: மொத்தப் பந்துகள் n(S)", badgeEn: "Step 1: Total Outcomes n(S)",
+                chalkHtml: "சிவப்பு=5, வெள்ளை=6, பச்சை=7, கருப்பு=8<br>மொத்தம் <b>n(S) = 5 + 6 + 7 + 8 = 26</b>",
+                chalkHtmlEn: "n(S) = 5 + 6 + 7 + 8 = <b>26</b>",
+                audioScriptTa: "படி ஒன்று. மொத்தப் பந்துகள் என் ஆஃப் எஸ் சமம் 26.",
+                audioScriptEn: "Step 1. Total number of balls n of S equals 26."
+              },
+              {
+                stepNum: 2, badge: "படி 2: (i) & (ii) நிகழ்தகவுகள்", badgeEn: "Step 2: Parts (i) & (ii)",
+                chalkHtml: "(i) வெள்ளை n(A) = 6 ⇒ P(A) = 6 / 26 = <b>3 / 13</b><br>(ii) கருப்பு அல்லது சிவப்பு n(B) = 8 + 5 = 13 ⇒ P(B) = 13 / 26 = <b>1 / 2</b>",
+                chalkHtmlEn: "(i) White: 6/26 = <b>3/13</b>; (ii) Black or red: 13/26 = <b>1/2</b>",
+                audioScriptTa: "படி இரண்டு. வெள்ளைப் பந்து நிகழ்தகவு 3 பை 13. கருப்பு அல்லது சிவப்புப் பந்து நிகழ்தகவு 1 பை 2.",
+                audioScriptEn: "Step 2. Probability of white is 3 by 13; black or red is 1 by 2."
+              },
+              {
+                stepNum: 3, badge: "படி 3: (iii) & (iv) நிகழ்தகவுகள்", badgeEn: "Step 3: Parts (iii) & (iv)",
+                chalkHtml: "(iii) வெள்ளையாக இல்லாமல் n(C) = 26 - 6 = 20 ⇒ P(C) = 20 / 26 = <b>10 / 13</b><br>(iv) வெள்ளையாகவும் கருப்பாகவும் இல்லாமல் (சிவப்பு 5 + பச்சை 7 = 12) ⇒ P(D) = 12 / 26 = <b>6 / 13</b>",
+                chalkHtmlEn: "(iii) Not white: 20/26 = <b>10/13</b>; (iv) Neither white nor black: 12/26 = <b>6/13</b>",
+                audioScriptTa: "படி மூன்று. வெள்ளையாக இல்லாமல் இருக்க நிகழ்தகவு 10 பை 13. வெள்ளையாகவும் கருப்பாகவும் இல்லாமல் இருக்க நிகழ்தகவு 6 பை 13.",
+                audioScriptEn: "Step 3. Not white is 10 by 13; neither white nor black is 6 by 13."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q42", qNum: 42, type: "5m", mark: "5 மதிப்பெண்", topic: "இருபடிச் சமன்பாடு (கட்டாய வினா)",
           q: "<b>[கட்டாய வினா]</b><br>(x - 1)² + (x - 2)² + (x - 3)² = 0 என்ற சமன்பாட்டின் மூலங்களின் தன்மையை ஆராய்க.",
           ans: "<b>தீர்வு (வினா 42 - கட்டாய வினா):</b><br>(x² - 2x + 1) + (x² - 4x + 4) + (x² - 6x + 9) = 0<br>3x² - 12x + 14 = 0<br>தன்மைக்காட்டி Δ = b² - 4ac<br>Δ = (-12)² - 4(3)(14) = 144 - 168 = <b>-24 < 0</b>.<br>Δ < 0 என்பதால் கொடுக்கப்பட்ட சமன்பாட்டிற்கு <b>மெய் மூலங்கள் இல்லை (கற்பனை மூலங்கள்)</b>.",
-          markingScheme: "3x² - 12x + 14 = 0: 2M, Δ சூத்திரம்: 1M, Δ = -24 < 0: 1M, முடிவு: 1M = 5 மதிப்பெண்கள்", isCompulsory: true
+          markingScheme: "3x² - 12x + 14 = 0: 2M, Δ சூத்திரம்: 1M, Δ = -24 < 0: 1M, முடிவு: 1M = 5 மதிப்பெண்கள்", isCompulsory: true,
+          blackboard: {
+            title: "மூலங்களின் தன்மை [கட்டாய வினா 42]",
+            engTitle: "Nature of Roots [Compulsory]",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: பொது இருபடி வடிவம்", badgeEn: "Step 1: Expand to Quadratic Form",
+                chalkHtml: "(x² - 2x + 1) + (x² - 4x + 4) + (x² - 6x + 9) = 0<br><b>3x² - 12x + 14 = 0</b><br>இங்கு <b>a = 3, b = -12, c = 14</b>",
+                chalkHtmlEn: "Expanding gives <b>3x² - 12x + 14 = 0</b> (a = 3, b = -12, c = 14)",
+                audioScriptTa: "படி ஒன்று. சமன்பாட்டை விரித்துச் சுருக்க 3 எக்ஸ் ஸ்கொயர் மைனஸ் 12 எக்ஸ் கூட்டல் 14 சமம் 0 கிடைக்கும். இங்கு ஏ சமம் 3, பி சமம் மைனஸ் 12, சி சமம் 14.",
+                audioScriptEn: "Step 1. Expanding gives 3x squared minus 12x plus 14 equals 0, so a equals 3, b equals minus 12, c equals 14."
+              },
+              {
+                stepNum: 2, badge: "படி 2: தன்மைக்காட்டி Δ காணல்", badgeEn: "Step 2: Discriminant Δ",
+                chalkHtml: "Δ = b² - 4ac = (-12)² - 4(3)(14)<br>= 144 - 168 = <b>-24</b>",
+                chalkHtmlEn: "Δ = (-12)² - 4(3)(14) = 144 - 168 = <b>-24</b>",
+                audioScriptTa: "படி இரண்டு. தன்மைக்காட்டி டெல்டா சமம் மைனஸ் 12 வர்க்கம் கழித்தல் 4 பெருக்கல் 3 பெருக்கல் 14, அதாவது 144 கழித்தல் 168 சமம் மைனஸ் 24.",
+                audioScriptEn: "Step 2. Discriminant delta equals 144 minus 168, which is minus 24."
+              },
+              {
+                stepNum: 3, badge: "படி 3: முடிவு", badgeEn: "Step 3: Nature of Roots",
+                chalkHtml: "Δ = -24 &lt; 0 என்பதால் சமன்பாட்டிற்கு <b>மெய் மூலங்கள் இல்லை (கற்பனை மூலங்கள்)</b>.",
+                chalkHtmlEn: "Since Δ &lt; 0, the equation has <b>no real roots</b>.",
+                audioScriptTa: "படி மூன்று. டெல்டா பூஜ்ஜியத்தை விடக் குறைவு என்பதால் மெய் மூலங்கள் இல்லை.",
+                audioScriptEn: "Step 3. Since delta is negative, there are no real roots."
+              }
+            ]
+          }
         }
       ]
     },
@@ -335,14 +1120,54 @@ window.PUBLIC_EXAM_PAPERS_DATA["maths_tm"].papers["2025"] = {
         {
           id: "pub_m_tm_25_q43", qNum: 43, type: "8m", mark: "8 மதிப்பெண்", topic: "செய்முறை வடிவியல்",
           q: "(அ) அடிப்பக்கம் BC = 8 செ.மீ, ∠A = 60° மற்றும் ∠A -யின் இருசமவெட்டியானது BC -ஐ D என்ற புள்ளியில் BD = 6 செ.மீ என்றவாறு சந்திக்கிறது எனில், முக்கோணம் ABC வரைக.<br><b>அல்லது</b><br>(ஆ) 4 செ.மீ ஆரமுள்ள வட்டம் வரைந்து அதன் மையத்திலிருந்து 11 செ.மீ தொலைவிலுள்ள ஒரு புள்ளியைக் குறித்து, அப்புள்ளியிலிருந்து வட்டத்திற்கு இரண்டு தொடுகோடுகள் வரைக.",
-          ans: "<b>(அ) முக்கோணம் வரைதல் (கோண இருசமவெட்டி):</b><br>1. உதவிப்படம் வரைந்து அளவுகளைக் குறிக்கவும்.<br>2. BC = 8 செ.மீ கோட்டுத்துண்டு வரைந்து ∠CBE = 60° மற்றும் ∠EBF = 90° வரைந்து மையம் O காண்க.<br>3. OC ஆரமுள்ள வட்டம் வரைந்து BD = 6 செ.மீ என D குறிக்கவும்; வட்டத்தின் கீழ் வில்லில் G வழியே GD-ஐ நீட்டி மேல் வில்லில் A பெறவும். AB, AC இணைக்க ΔABC கிடைக்கும்.<br><br><b>(ஆ) தொடுகோடுகள் வரைதல்:</b><br>1. உதவிப்படம்: ஆரம் r = 4 செ.மீ, OP = 11 செ.மீ.<br>2. O மையமாகக் கொண்டு 4 செ.மீ ஆரமுள்ள வட்டம் வரைந்து OP = 11 செ.மீ குறிக்கவும்.<br>3. OP-ன் மையக்குத்துக் கோடு M வழியே OM ஆரமுள்ள இரண்டாவது வட்டம் வரைந்து வெட்டும் புள்ளிகள் A, B குறிக்கவும்.<br>4. PA, PB தொடுகோடுகள் வரைக. தொடுகோட்டின் நீளம் PA = PB = √(11² - 4²) = √105 ≈ <b>10.2 செ.மீ</b>.",
-          markingScheme: "உதவிப்படம்: 1M, முதன்மைப் படம் & வரைமுறை: 7M = 8 மதிப்பெண்கள்", isCompulsory: false
+          ans: "<b>(அ) முக்கோணம் வரைதல் (கோண இருசமவெட்டி):</b><br>1. உதவிப்படம்: BC = 8 செ.மீ, ∠A = 60°, BD = 6 செ.மீ.<br>2. BC = 8 செ.மீ வரைந்து, C-க்குக் கீழ் ∠CBE = 60°, ∠EBF = 90° வரைந்து மையம் O காண்க.<br>3. O மையமாகக் கொண்டு OC ஆரமுள்ள வட்டம் வரைந்து D (BD = 6 செ.மீ) குறித்து, G வழியே GD-ஐ நீட்டி மேல் வில்லில் A பெற AB, AC இணைக்க.<br><br><b>(ஆ) தொடுகோடுகள் வரைதல்:</b><br>1. O மையமாக r = 4 செ.மீ வட்டம் வரைந்து OP = 11 செ.மீ குறிக்கவும்.<br>2. OP-ன் மையக்குத்துக் கோடு M கண்டு OM ஆரத்தில் வட்டம் வரைந்து வெட்டும் புள்ளிகள் A, B வழியே தொடுகோடுகள் PA, PB வரைக.<br>தொடுகோட்டின் நீளம் PA = PB = √(11² - 4²) = √105 ≈ <b>10.2 செ.மீ</b>.<div style='margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;'><svg viewBox='0 0 190 155' style='max-width:185px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='95' y='15' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>(அ) ΔABC உதவிப்படம்</text><circle cx='95' cy='80' r='50' fill='#eff6ff' stroke='#94a3b8' stroke-width='1.3' stroke-dasharray='4,3'/><polygon points='62,102 128,102 110,33' fill='none' stroke='#1e293b' stroke-width='2'/><line x1='110' y1='33' x2='112' y2='102' stroke='#2563eb' stroke-width='1.5' stroke-dasharray='4,2'/><text x='110' y='26' font-size='10' font-weight='bold' text-anchor='middle'>A(60°)</text><text x='53' y='108' font-size='10' font-weight='bold'>B</text><text x='132' y='108' font-size='10' font-weight='bold'>C</text><text x='112' y='114' font-size='9.5' font-weight='bold' fill='#2563eb' text-anchor='middle'>D</text><text x='85' y='125' font-size='9' text-anchor='middle' fill='#0f172a'>BC = 8 செ.மீ | BD = 6 செ.மீ</text></svg><svg viewBox='0 0 210 155' style='max-width:205px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='105' y='15' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>(ஆ) இரு தொடுகோடுகள்</text><circle cx='55' cy='80' r='30' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><circle cx='120' cy='80' r='65' fill='none' stroke='#94a3b8' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='55' y1='80' x2='185' y2='80' stroke='#0f172a' stroke-width='1.4'/><line x1='185' y1='80' x2='68' y2='53' stroke='#dc2626' stroke-width='1.8'/><line x1='185' y1='80' x2='68' y2='107' stroke='#dc2626' stroke-width='1.8'/><text x='48' y='83' font-size='10' font-weight='bold'>O</text><text x='188' y='83' font-size='10' font-weight='bold'>P</text><text x='67' y='47' font-size='10' font-weight='bold' fill='#dc2626'>A</text><text x='67' y='118' font-size='10' font-weight='bold' fill='#dc2626'>B</text><text x='105' y='145' font-size='9' text-anchor='middle' fill='#0f172a'>r = 4, OP = 11 ⇒ PA = PB ≈ 10.2 செ.மீ</text></svg></div>",
+          markingScheme: "உதவிப்படம்: 1M, முதன்மைப் படம் & வரைமுறை: 7M = 8 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "செய்முறை வடிவியல் (8 மதிப்பெண்)",
+            engTitle: "Practical Geometry (8 Marks)",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: (அ) முக்கோணம் வரைதல் - வரைமுறை", badgeEn: "Step 1: (a) Triangle Construction",
+                chalkHtml: "1. உதவிப்படம்: BC = 8 செ.மீ, ∠A = 60°, BD = 6 செ.மீ.<br>2. BC = 8 செ.மீ வரைந்து ∠CBE = 60°, ∠EBF = 90° வரைந்து மையம் O காண்க.<br>3. OC ஆரத்தில் வட்டம் வரைந்து BD = 6 செ.மீ குறிக்கவும்; GD நீட்டி A பெற்று ΔABC வரைக.",
+                chalkHtmlEn: "Draw BC = 8 cm, construct 60° segment circle, mark D at BD = 6 cm, locate A via bisector G-D and join ΔABC.",
+                audioScriptTa: "படி ஒன்று. அ பிரிவில் அடிப்பக்கம் பி சி 8 சென்டிமீட்டர் வரைந்து 60 டிகிரி கோண வட்டத்துண்டு அமைத்து பி டி சமம் 6 சென்டிமீட்டரில் கோண இருசமவெட்டி மூலம் முக்கோணம் ஏ பி சி வரைய வேண்டும்.",
+                audioScriptEn: "Step 1. In option a, draw base BC equals 8 cm, construct the 60 degree circular segment, mark D with BD equals 6 cm, and complete triangle ABC."
+              },
+              {
+                stepNum: 2, badge: "படி 2: (ஆ) தொடுகோடுகள் வரைமுறை & சரிபார்ப்பு", badgeEn: "Step 2: (b) Two Tangents Construction",
+                chalkHtml: "1. O மையம் r = 4 செ.மீ வட்டம் வரைந்து OP = 11 செ.மீ குறிக்கவும்.<br>2. OP மையக்குத்துக் கோடு M வழியே OM ஆரத்தில் வட்டம் வரைந்து A, B பெற PA, PB இணைக்க.<br>3. சரிபார்ப்பு: தொடுகோட்டின் நீளம் = √(11² - 4²) = √105 ≈ <b>10.2 செ.மீ</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 210 155' style='max-width:215px; width:100%; background:#fff; border-radius:8px;'><circle cx='55' cy='80' r='30' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><circle cx='120' cy='80' r='65' fill='none' stroke='#94a3b8' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='55' y1='80' x2='185' y2='80' stroke='#0f172a' stroke-width='1.4'/><line x1='185' y1='80' x2='68' y2='53' stroke='#dc2626' stroke-width='1.8'/><line x1='185' y1='80' x2='68' y2='107' stroke='#dc2626' stroke-width='1.8'/><text x='48' y='83' font-size='10' font-weight='bold'>O</text><text x='188' y='83' font-size='10' font-weight='bold'>P</text><text x='67' y='47' font-size='10' font-weight='bold' fill='#dc2626'>A</text><text x='67' y='118' font-size='10' font-weight='bold' fill='#dc2626'>B</text><text x='105' y='145' font-size='9' text-anchor='middle' fill='#0f172a'>PA = PB = √105 ≈ 10.2 செ.மீ</text></svg></div>",
+                chalkHtmlEn: "Draw circle r = 4 cm, OP = 11 cm, bisect OP at M, draw circle radius OM cutting at A, B; PA = PB ≈ <b>10.2 cm</b>.",
+                audioScriptTa: "படி இரண்டு. ஆ பிரிவில் 4 சென்டிமீட்டர் ஆரமுள்ள வட்டம் வரைந்து மையத்திலிருந்து 11 சென்டிமீட்டர் தொலைவில் பி புள்ளி குறித்து பி ஏ மற்றும் பி பி தொடுகோடுகள் வரைய நீளம் 10 புள்ளி 2 சென்டிமீட்டர் கிடைக்கும்.",
+                audioScriptEn: "Step 2. In option b, draw a circle of radius 4 cm, mark P at 11 cm, construct tangents PA and PB whose length is about 10 point 2 cm."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_tm_25_q44", qNum: 44, type: "8m", mark: "8 மதிப்பெண்", topic: "வரைபடங்கள்",
           q: "(அ) x² - 9x + 20 = 0 என்ற இருபடிச் சமன்பாட்டின் வரைபடம் வரைந்து அதன் மூலம் தீர்வுகளின் தன்மையைக் கூறுக.<br><b>அல்லது</b><br>(ஆ) ஒரு பேருந்து 50 கி.மீ / மணி என்ற சீரான வேகத்தில் பயணிக்கிறது. இத்தொடர்புக்கான தூரம் - நேரம் வரைபடம் வரைந்து, பின்வருவனவற்றைக் காண்க.<br>(i) விகிதசம மாறிலியைக் காண்க.<br>(ii) 90 நிமிடங்களில் பயணிக்கும் தூரம் எவ்வளவு ?<br>(iii) 300 கி.மீ தூரத்தை பயணிக்க எவ்வளவு நேரம் ஆகும் ?",
-          ans: "<b>(அ) இருபடிச் சமன்பாடு வரைபடம் (y = x² - 9x + 20):</b><br>அட்டவணை: x = -1→30, 0→20, 1→12, 2→6, 3→2, 4→0, 5→0, 6→2.<br>பரவளையம் X-அச்சை (4, 0) மற்றும் (5, 0) ஆகிய இரு புள்ளிகளில் வெட்டுகிறது.<br><b>தீர்வுகளின் தன்மை:</b> சமன்பாட்டின் மூலங்கள் <b>மெய் மற்றும் சமமற்றவை</b> (x = 4, 5).<br><br><b>(ஆ) தூரம் - நேரம் வரைபடம் (நேர் மாறுபாடு):</b><br>அட்டவணை: நேரம் (மணி) X: 1, 2, 3, 4, 5, 6 → தூரம் (கி.மீ) Y: 50, 100, 150, 200, 250, 300.<br>(i) விகிதசம மாறிலி <b>k = 50</b> (அல்லது 5/6, 1/50, 6/5)<br>(ii) 90 நிமிடங்களில் (1.5 மணி) பயணிக்கும் தூரம் = <b>75 கி.மீ</b><br>(iii) 300 கி.மீ தூரத்தை பயணிக்க ஆகும் நேரம் = <b>6 மணி (அல்லது) 360 நிமிடங்கள்</b>.",
-          markingScheme: "அச்சுகள் & அளவுத்திட்டம்: 2M, அட்டவணை & வரைபடம்: 3-4M, தீர்வுகள்: 2-3M = 8 மதிப்பெண்கள்", isCompulsory: false
+          ans: "<b>(அ) இருபடிச் சமன்பாடு வரைபடம் (y = x² - 9x + 20):</b><br>அட்டவணை: x = -1→30, 0→20, 1→12, 2→6, 3→2, 4→0, 5→0, 6→2.<br>பரவளையம் X-அச்சை (4, 0) மற்றும் (5, 0) ஆகிய இரு புள்ளிகளில் வெட்டுகிறது.<br><b>தீர்வுகளின் தன்மை:</b> சமன்பாட்டின் மூலங்கள் <b>மெய் மற்றும் சமமற்றவை</b> (x = 4, 5).<br><br><b>(ஆ) தூரம் - நேரம் வரைபடம் (நேர் மாறுபாடு):</b><br>அட்டவணை: நேரம் (மணி) X: 1, 2, 3, 4, 5, 6 → தூரம் (கி.மீ) Y: 50, 100, 150, 200, 250, 300.<br>(i) விகிதசம மாறிலி <b>k = 50</b> (அல்லது 5/6, 1/50, 6/5)<br>(ii) 90 நிமிடங்களில் (1.5 மணி) பயணிக்கும் தூரம் = <b>75 கி.மீ</b><br>(iii) 300 கி.மீ தூரத்தை பயணிக்க ஆகும் நேரம் = <b>6 மணி (அல்லது) 360 நிமிடங்கள்</b>.<div style='margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;'><svg viewBox='0 0 200 155' style='max-width:195px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='100' y='15' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>(அ) y = x² - 9x + 20</text><line x1='20' y1='115' x2='185' y2='115' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='140' x2='35' y2='24' stroke='#0f172a' stroke-width='1.5'/><path d='M 45,35 Q 112,175 162,48' fill='none' stroke='#2563eb' stroke-width='2'/><circle cx='98' cy='115' r='3.5' fill='#dc2626'/><circle cx='120' cy='115' r='3.5' fill='#dc2626'/><text x='92' y='128' font-size='8.5' font-weight='bold' fill='#dc2626'>(4,0)</text><text x='122' y='128' font-size='8.5' font-weight='bold' fill='#dc2626'>(5,0)</text><text x='100' y='145' font-size='8.5' text-anchor='middle' fill='#15803d'>மெய் மற்றும் சமமற்றவை</text></svg><svg viewBox='0 0 210 155' style='max-width:205px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='105' y='15' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>(ஆ) தூரம் - நேரம் (y = 50x)</text><line x1='35' y1='125' x2='190' y2='125' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='125' x2='35' y2='25' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='125' x2='180' y2='35' stroke='#16a34a' stroke-width='2.2'/><circle cx='71' cy='102.5' r='3.2' fill='#dc2626'/><line x1='71' y1='125' x2='71' y2='102.5' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='102.5' x2='71' y2='102.5' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='71' y='137' font-size='8' text-anchor='middle'>1.5 ம</text><text x='22' y='105' font-size='8'>75</text><circle cx='180' cy='35' r='3.2' fill='#dc2626'/><line x1='180' y1='125' x2='180' y2='35' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='35' x2='180' y2='35' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='180' y='137' font-size='8' text-anchor='middle'>6 ம</text><text x='18' y='38' font-size='8'>300</text></svg></div>",
+          markingScheme: "அச்சுகள் & அளவுத்திட்டம்: 2M, அட்டவணை & வரைபடம்: 3-4M, தீர்வுகள்: 2-3M = 8 மதிப்பெண்கள்", isCompulsory: false,
+          blackboard: {
+            title: "வரைபடங்கள் (8 மதிப்பெண்)",
+            engTitle: "Graphs - Quadratic & Direct Variation",
+            steps: [
+              {
+                stepNum: 1, badge: "படி 1: (அ) பரவளைய அட்டவணை & தன்மை", badgeEn: "Step 1: (a) Quadratic Graph & Roots",
+                chalkHtml: "y = x² - 9x + 20 அட்டவணை: (0, 20), (1, 12), (2, 6), (3, 2), (4, 0), (5, 0), (6, 2).<br>பரவளையம் X-அச்சை <b>(4, 0)</b> மற்றும் <b>(5, 0)</b>-ல் வெட்டுவதால் தீர்வுகள் <b>மெய் மற்றும் சமமற்றவை</b>.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 200 148' style='max-width:200px; width:100%; background:#fff; border-radius:8px;'><line x1='20' y1='110' x2='185' y2='110' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='136' x2='35' y2='18' stroke='#0f172a' stroke-width='1.5'/><path d='M 45,25 Q 112,170 162,40' fill='none' stroke='#2563eb' stroke-width='2'/><circle cx='98' cy='110' r='3.5' fill='#dc2626'/><circle cx='120' cy='110' r='3.5' fill='#dc2626'/><text x='90' y='124' font-size='8.5' font-weight='bold' fill='#dc2626'>(4,0)</text><text x='122' y='124' font-size='8.5' font-weight='bold' fill='#dc2626'>(5,0)</text></svg></div>",
+                chalkHtmlEn: "y = x² - 9x + 20 cuts X-axis at (4, 0) and (5, 0) ⇒ Roots are <b>real and unequal</b>.",
+                audioScriptTa: "படி ஒன்று. அ பிரிவில் ஒய் சமம் எக்ஸ் ஸ்கொயர் மைனஸ் 9 எக்ஸ் கூட்டல் 20 வரைபடம் எக்ஸ் அச்சை 4, 0 மற்றும் 5, 0 ஆகிய இரு புள்ளிகளில் வெட்டுவதால் மூலங்கள் மெய் மற்றும் சமமற்றவை ஆகும்.",
+                audioScriptEn: "Step 1. In option a, the parabola cuts the x axis at 4, 0 and 5, 0, so the roots are real and unequal."
+              },
+              {
+                stepNum: 2, badge: "படி 2: (ஆ) தூரம் - நேரம் வரைபட விடைகள்", badgeEn: "Step 2: (b) Direct Variation Graph Answers",
+                chalkHtml: "y = 50x (நேர் மாறுபாடு):<br>(i) விகிதசம மாறிலி <b>k = 50</b><br>(ii) 90 நிமிடத்தில் (1.5 மணி) தூரம் = 50 × 1.5 = <b>75 கி.மீ</b><br>(iii) 300 கி.மீ செல்ல ஆகும் நேரம் = 300 / 50 = <b>6 மணி (360 நிமிடம்)</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 210 148' style='max-width:210px; width:100%; background:#fff; border-radius:8px;'><line x1='35' y1='118' x2='190' y2='118' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='118' x2='35' y2='18' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='118' x2='180' y2='28' stroke='#16a34a' stroke-width='2.2'/><circle cx='71' cy='95.5' r='3.2' fill='#dc2626'/><line x1='71' y1='118' x2='71' y2='95.5' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='95.5' x2='71' y2='95.5' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='71' y='132' font-size='8' text-anchor='middle'>1.5 ம</text><text x='20' y='99' font-size='8'>75</text><circle cx='180' cy='28' r='3.2' fill='#dc2626'/><line x1='180' y1='118' x2='180' y2='28' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='28' x2='180' y2='28' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='180' y='132' font-size='8' text-anchor='middle'>6 ம</text><text x='16' y='31' font-size='8'>300</text></svg></div>",
+                chalkHtmlEn: "(i) k = 50; (ii) Distance in 90 min = <b>75 km</b>; (iii) Time for 300 km = <b>6 hrs (360 mins)</b>.",
+                audioScriptTa: "படி இரண்டு. ஆ பிரிவு நேர் மாறுபாடு வரைபடத்தில் விகிதசம மாறிலி 50. 90 நிமிடத்தில் பயணிக்கும் தூரம் 75 கிலோமீட்டர். 300 கிலோமீட்டர் செல்ல 6 மணி நேரம் ஆகும்.",
+                audioScriptEn: "Step 2. In option b, constant of variation k equals 50, distance in 90 minutes is 75 km, and time for 300 km is 6 hours."
+              }
+            ]
+          }
         }
       ]
     }
@@ -492,86 +1317,349 @@ window.PUBLIC_EXAM_PAPERS_DATA["maths_em"].papers["2025"] = {
         {
           id: "pub_m_em_25_q15", qNum: 15, type: "2m", mark: "2 Marks", topic: "Cartesian Product",
           q: "Let A = {1, 2, 3} and B = {x | x is a prime number less than 10}. Find A × B",
-          ans: "<b>Solution:</b><br>A = {1, 2, 3}, B = {2, 3, 5, 7}<br><b>A × B = {(1, 2), (1, 3), (1, 5), (1, 7), (2, 2), (2, 3), (2, 5), (2, 7), (3, 2), (3, 3), (3, 5), (3, 7)}</b>",
-          markingScheme: "Sets A, B: 1M, A × B: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>A = {1, 2, 3}<br>B = {2, 3, 5, 7} (prime numbers less than 10)<br><b>A × B = {(1, 2), (1, 3), (1, 5), (1, 7), (2, 2), (2, 3), (2, 5), (2, 7), (3, 2), (3, 3), (3, 5), (3, 7)}</b>",
+          markingScheme: "Sets A, B: 1M, A × B: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Cartesian Product A × B",
+            engTitle: "Cartesian Product A × B",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Identify Sets A and B", badgeEn: "Step 1: Identify Sets A and B",
+                chalkHtml: "Given: <b>A = {1, 2, 3}</b><br>Prime numbers less than 10: <b>B = {2, 3, 5, 7}</b>",
+                chalkHtmlEn: "Given: <b>A = {1, 2, 3}</b><br>Prime numbers less than 10: <b>B = {2, 3, 5, 7}</b>",
+                audioScriptTa: "படி ஒன்று. கணம் ஏ சமம் 1, 2, 3 மற்றும் கணம் பி சமம் 2, 3, 5, 7.",
+                audioScriptEn: "Step 1. Capital A equals 1, 2, 3 and primes less than 10 give capital B equals 2, 3, 5, 7."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Form Ordered Pairs", badgeEn: "Step 2: Form Ordered Pairs",
+                chalkHtml: "Pair each element of A with every element of B:<br>• With <b>1</b>: (1, 2), (1, 3), (1, 5), (1, 7)<br>• With <b>2</b>: (2, 2), (2, 3), (2, 5), (2, 7)<br>• With <b>3</b>: (3, 2), (3, 3), (3, 5), (3, 7)",
+                chalkHtmlEn: "Pair each element of A with every element of B:<br>• With <b>1</b>: (1, 2), (1, 3), (1, 5), (1, 7)<br>• With <b>2</b>: (2, 2), (2, 3), (2, 5), (2, 7)<br>• With <b>3</b>: (3, 2), (3, 3), (3, 5), (3, 7)",
+                audioScriptTa: "படி இரண்டு. ஏ-யின் ஒவ்வொரு உறுப்பையும் பி-யின் உறுப்புகளுடன் இணைப்போம்.",
+                audioScriptEn: "Step 2. Pair each of 1, 2, and 3 from capital A with 2, 3, 5, 7 from capital B."
+              },
+              {
+                stepNum: 3, badge: "Step 3: Final Set A × B", badgeEn: "Step 3: Final Set A × B",
+                chalkHtml: "<b>A × B = {(1, 2), (1, 3), (1, 5), (1, 7), (2, 2), (2, 3), (2, 5), (2, 7), (3, 2), (3, 3), (3, 5), (3, 7)}</b>",
+                chalkHtmlEn: "<b>A × B = {(1, 2), (1, 3), (1, 5), (1, 7), (2, 2), (2, 3), (2, 5), (2, 7), (3, 2), (3, 3), (3, 5), (3, 7)}</b>",
+                audioScriptTa: "படி மூன்று. ஏ பெருக்கல் பி-யில் மொத்தம் 12 வரிசைச் சோடிகள் உள்ளன.",
+                audioScriptEn: "Step 3. Capital A cross capital B contains all 12 ordered pairs."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q16", qNum: 16, type: "2m", mark: "2 Marks", topic: "Composition of Functions",
           q: "Find f ∘ g and g ∘ f when f(x) = 2x + 1 and g(x) = x² - 2.",
-          ans: "<b>Solution:</b><br>f ∘ g = 2(x² - 2) + 1 = <b>2x² - 3</b><br>g ∘ f = (2x + 1)² - 2 = <b>4x² + 4x - 1</b>",
-          markingScheme: "f ∘ g: 1M, g ∘ f: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>(f ∘ g)(x) = f(g(x)) = 2(x² - 2) + 1 = <b>2x² - 3</b><br>(g ∘ f)(x) = g(f(x)) = (2x + 1)² - 2 = 4x² + 4x + 1 - 2 = <b>4x² + 4x - 1</b>",
+          markingScheme: "f ∘ g: 1M, g ∘ f: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Composition of Functions",
+            engTitle: "Composition of Functions (f ∘ g & g ∘ f)",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Find (f ∘ g)(x)", badgeEn: "Step 1: Find (f ∘ g)(x)",
+                chalkHtml: "(f ∘ g)(x) = f(g(x)) = f(x² - 2)<br>= 2(x² - 2) + 1 = 2x² - 4 + 1 = <b>2x² - 3</b>",
+                chalkHtmlEn: "(f ∘ g)(x) = f(g(x)) = f(x² - 2) = 2(x² - 2) + 1 = <b>2x² - 3</b>",
+                audioScriptTa: "படி ஒன்று. எஃப் சேர்ப்பு ஜி சமம் 2 எக்ஸ் ஸ்கொயர் மைனஸ் 3.",
+                audioScriptEn: "Step 1. f composition g is f of x squared minus 2, which equals 2x squared minus 3."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Find (g ∘ f)(x)", badgeEn: "Step 2: Find (g ∘ f)(x)",
+                chalkHtml: "(g ∘ f)(x) = g(f(x)) = g(2x + 1)<br>= (2x + 1)² - 2 = 4x² + 4x + 1 - 2 = <b>4x² + 4x - 1</b>",
+                chalkHtmlEn: "(g ∘ f)(x) = g(f(x)) = g(2x + 1) = (2x + 1)² - 2 = <b>4x² + 4x - 1</b>",
+                audioScriptTa: "படி இரண்டு. ஜி சேர்ப்பு எஃப் சமம் 4 எக்ஸ் ஸ்கொயர் கூட்டல் 4 எக்ஸ் மைனஸ் 1.",
+                audioScriptEn: "Step 2. g composition f is 2x plus 1 whole squared minus 2, simplifying to 4x squared plus 4x minus 1."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q17", qNum: 17, type: "2m", mark: "2 Marks", topic: "Euclid's Division Lemma",
           q: "A man has 532 flower pots. He wants to arrange them in rows such that each row contains 21 flower pots. Find the number of completed rows and how many flower pots are left over.",
           ans: "<b>Solution:</b><br>By Euclid's division lemma: a = bq + r ⇒ 532 = 21(25) + 7<br>Number of completed rows = <b>25</b><br>Number of remaining flower pots = <b>7</b>",
-          markingScheme: "Division lemma 532 = 21(25)+7: 1M, Completed rows & remainder: 1M = 2 Marks", isCompulsory: false
+          markingScheme: "Division lemma 532 = 21(25)+7: 1M, Completed rows & remainder: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Euclid's Division Lemma",
+            engTitle: "Euclid's Division Lemma",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Apply a = bq + r", badgeEn: "Step 1: Apply a = bq + r",
+                chalkHtml: "Euclid's division lemma: <b>a = bq + r</b><br>Here a = 532, b = 21.<br>21 × 25 = 525; remainder r = 532 - 525 = 7 ⇒ <b>532 = 21(25) + 7</b>",
+                chalkHtmlEn: "<b>a = bq + r</b> ⇒ 532 = 21(25) + 7",
+                audioScriptTa: "படி ஒன்று. 532-ஐ 21-ஆல் வகுக்க ஈவு 25 மற்றும் மீதி 7.",
+                audioScriptEn: "Step 1. Using a equals b q plus r, dividing 532 by 21 gives 532 equals 21 times 25 plus 7."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Completed Rows & Leftover", badgeEn: "Step 2: Answer",
+                chalkHtml: "• Completed rows q = <b>25</b><br>• Left over flower pots r = <b>7</b>",
+                chalkHtmlEn: "• Completed rows = <b>25</b><br>• Leftover pots = <b>7</b>",
+                audioScriptTa: "படி இரண்டு. முழுமை பெறும் வரிசைகள் 25 மற்றும் மீதி 7 பூந்தொட்டிகள்.",
+                audioScriptEn: "Step 2. Completed rows equal 25 and leftover flower pots equal 7."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q18", qNum: 18, type: "2m", mark: "2 Marks", topic: "Rational Expressions",
           q: "Add : x³ / (x - y) + y³ / (y - x)",
           ans: "<b>Solution:</b><br>= x³ / (x - y) - y³ / (x - y) = (x³ - y³) / (x - y)<br>= [(x - y)(x² + xy + y²)] / (x - y) = <b>x² + xy + y²</b>",
-          markingScheme: "Common denominator: 1M, Result: 1M = 2 Marks", isCompulsory: false
+          markingScheme: "Common denominator: 1M, Result: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Adding Rational Expressions",
+            engTitle: "Adding Rational Expressions",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Common Denominator", badgeEn: "Step 1: Common Denominator",
+                chalkHtml: "Since y - x = -(x - y):<br>= x³ / (x - y) - y³ / (x - y) = <b>(x³ - y³) / (x - y)</b>",
+                chalkHtmlEn: "= x³ / (x - y) - y³ / (x - y) = <b>(x³ - y³) / (x - y)</b>",
+                audioScriptTa: "படி ஒன்று. பொதுப் பகுதி எக்ஸ் மைனஸ் ஒய் ஆக மாற்ற எக்ஸ் கனம் மைனஸ் ஒய் கனம் பை எக்ஸ் மைனஸ் ஒய் கிடைக்கும்.",
+                audioScriptEn: "Step 1. Rewriting y minus x as minus of x minus y gives x cubed minus y cubed over x minus y."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Factorize & Simplify", badgeEn: "Step 2: Factorize & Simplify",
+                chalkHtml: "= [(x - y)(x² + xy + y²)] / (x - y) = <b>x² + xy + y²</b>",
+                chalkHtmlEn: "= [(x - y)(x² + xy + y²)] / (x - y) = <b>x² + xy + y²</b>",
+                audioScriptTa: "படி இரண்டு. காரணிப்படுத்தி நீக்க எக்ஸ் ஸ்கொயர் கூட்டல் எக்ஸ் ஒய் கூட்டல் ஒய் ஸ்கொயர் கிடைக்கும்.",
+                audioScriptEn: "Step 2. Factorizing and cancelling x minus y leaves x squared plus x y plus y squared."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q19", qNum: 19, type: "2m", mark: "2 Marks", topic: "Matrices",
           q: "If A = [[2, 1], [1, 3]], B = [[2, 0], [1, 3]] find AB and BA. Verify if AB = BA.",
-          ans: "<b>Solution:</b><br>AB = <b>[[5, 3], [5, 9]]</b><br>BA = <b>[[4, 2], [5, 10]]</b><br>Therefore, <b>AB ≠ BA</b>.",
-          markingScheme: "AB: 1M, BA & AB ≠ BA: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>AB = [[2(2)+1(1), 2(0)+1(3)], [1(2)+3(1), 1(0)+3(3)]] = <b>[[5, 3], [5, 9]]</b><br>BA = [[2(2)+0(1), 2(1)+0(3)], [1(2)+3(1), 1(1)+3(3)]] = <b>[[4, 2], [5, 10]]</b><br>Therefore, <b>AB ≠ BA</b>.",
+          markingScheme: "AB: 1M, BA & AB ≠ BA: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Matrix Multiplication (AB vs BA)",
+            engTitle: "Matrix Multiplication AB vs BA",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Compute AB", badgeEn: "Step 1: Compute AB",
+                chalkHtml: "AB = [[2(2)+1(1), 2(0)+1(3)], [1(2)+3(1), 1(0)+3(3)]]<br>= <b>[[5, 3], [5, 9]]</b>",
+                chalkHtmlEn: "AB = [[2(2)+1(1), 2(0)+1(3)], [1(2)+3(1), 1(0)+3(3)]] = <b>[[5, 3], [5, 9]]</b>",
+                audioScriptTa: "படி ஒன்று. ஏ பி அணியின் முதல் நிரை 5, 3 மற்றும் இரண்டாம் நிரை 5, 9.",
+                audioScriptEn: "Step 1. Multiplying A by B row by column gives row 1 as 5 and 3, and row 2 as 5 and 9."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Compute BA & Compare", badgeEn: "Step 2: Compute BA & Compare",
+                chalkHtml: "BA = [[2(2)+0(1), 2(1)+0(3)], [1(2)+3(1), 1(1)+3(3)]] = <b>[[4, 2], [5, 10]]</b><br>Hence, <b>AB ≠ BA</b>.",
+                chalkHtmlEn: "BA = <b>[[4, 2], [5, 10]]</b>. Therefore, <b>AB ≠ BA</b>.",
+                audioScriptTa: "படி இரண்டு. பி ஏ அணியின் முதல் நிரை 4, 2; இரண்டாம் நிரை 5, 10. எனவே ஏ பி சமமல்ல பி ஏ.",
+                audioScriptEn: "Step 2. Multiplying B by A gives row 1 as 4 and 2, and row 2 as 5 and 10. Hence AB is not equal to BA."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q20", qNum: 20, type: "2m", mark: "2 Marks", topic: "Angle Bisector Theorem",
           q: "In the given diagram, AD is the bisector of ∠A. If BD = 4 cm, DC = 3 cm and AB = 6 cm, find AC.<br><div style='margin:8px 0; text-align:center;'><svg viewBox='0 0 260 175' style='max-width:250px; width:100%; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;'><polygon points='125,22 35,148 225,148' fill='#eff6ff' stroke='#1e293b' stroke-width='2.5'/><line x1='125' y1='22' x2='142' y2='148' stroke='#2563eb' stroke-width='2' stroke-dasharray='5,3'/><text x='125' y='15' font-size='13' font-weight='bold' text-anchor='middle' fill='#0f172a'>A</text><text x='22' y='152' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='142' y='166' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='232' y='152' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='62' y='82' font-size='12' font-weight='bold' fill='#dc2626' transform='rotate(-54 62 82)'>6 cm</text><text x='88' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>4 cm</text><text x='184' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>3 cm</text></svg></div>",
-          ans: "<b>Solution:</b><br>By Angle Bisector Theorem:<br>AB / AC = BD / DC ⇒ 6 / AC = 4 / 3<br>AC = <b>9 / 2 cm (or) 4.5 cm</b>",
-          markingScheme: "Theorem ratio: 1M, Answer 9/2 cm or 4.5 cm: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>By Angle Bisector Theorem:<br>AB / AC = BD / DC ⇒ 6 / AC = 4 / 3<br>AC = (6 × 3) / 4 = <b>9 / 2 cm (or) 4.5 cm</b>",
+          markingScheme: "Theorem ratio: 1M, Answer 9/2 cm or 4.5 cm: 1M = 2 Marks", isCompulsory: false,
+          diagramSvg: "<svg viewBox='0 0 260 175' style='max-width:260px; width:100%; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;'><polygon points='125,22 35,148 225,148' fill='#eff6ff' stroke='#1e293b' stroke-width='2.5'/><line x1='125' y1='22' x2='142' y2='148' stroke='#2563eb' stroke-width='2' stroke-dasharray='5,3'/><text x='125' y='15' font-size='13' font-weight='bold' text-anchor='middle' fill='#0f172a'>A</text><text x='22' y='152' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='142' y='166' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='232' y='152' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='62' y='82' font-size='12' font-weight='bold' fill='#dc2626' transform='rotate(-54 62 82)'>6 cm</text><text x='88' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>4 cm</text><text x='184' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>3 cm</text></svg>",
+          diagramCaption: "Triangle ABC - Angle Bisector AD",
+          blackboard: {
+            title: "Angle Bisector Theorem Application",
+            engTitle: "Angle Bisector Theorem Application",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Diagram & Given", badgeEn: "Step 1: Diagram & Given",
+                chalkHtml: "In ΔABC, AD bisects ∠A. <b>BD = 4 cm, DC = 3 cm, AB = 6 cm</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 260 175' style='max-width:230px; width:100%; background:#f8fafc; border-radius:8px;'><polygon points='125,22 35,148 225,148' fill='#eff6ff' stroke='#1e293b' stroke-width='2.5'/><line x1='125' y1='22' x2='142' y2='148' stroke='#2563eb' stroke-width='2' stroke-dasharray='5,3'/><text x='125' y='15' font-size='13' font-weight='bold' text-anchor='middle' fill='#0f172a'>A</text><text x='22' y='152' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='142' y='166' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='232' y='152' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='62' y='82' font-size='12' font-weight='bold' fill='#dc2626' transform='rotate(-54 62 82)'>6 cm</text><text x='88' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>4 cm</text><text x='184' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>3 cm</text></svg></div>",
+                chalkHtmlEn: "In ΔABC, AD bisects ∠A. <b>BD = 4 cm, DC = 3 cm, AB = 6 cm</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 260 175' style='max-width:230px; width:100%; background:#f8fafc; border-radius:8px;'><polygon points='125,22 35,148 225,148' fill='#eff6ff' stroke='#1e293b' stroke-width='2.5'/><line x1='125' y1='22' x2='142' y2='148' stroke='#2563eb' stroke-width='2' stroke-dasharray='5,3'/><text x='125' y='15' font-size='13' font-weight='bold' text-anchor='middle' fill='#0f172a'>A</text><text x='22' y='152' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='142' y='166' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='232' y='152' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='62' y='82' font-size='12' font-weight='bold' fill='#dc2626' transform='rotate(-54 62 82)'>6 cm</text><text x='88' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>4 cm</text><text x='184' y='164' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>3 cm</text></svg></div>",
+                audioScriptTa: "படி ஒன்று. பி டி 4 சென்டிமீட்டர், டி சி 3 சென்டிமீட்டர், ஏ பி 6 சென்டிமீட்டர்.",
+                audioScriptEn: "Step 1. In triangle ABC, AD bisects angle A, with BD 4 cm, DC 3 cm, and AB 6 cm."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Apply Ratio & Solve AC", badgeEn: "Step 2: Apply Ratio & Solve AC",
+                chalkHtml: "By Angle Bisector Theorem: <b>AB / AC = BD / DC</b><br>6 / AC = 4 / 3 ⇒ 4 AC = 18<br>AC = 18 / 4 = <b>9 / 2 cm (or) 4.5 cm</b>",
+                chalkHtmlEn: "<b>AB / AC = BD / DC</b> ⇒ 6 / AC = 4 / 3 ⇒ AC = <b>4.5 cm</b>",
+                audioScriptTa: "படி இரண்டு. ஏ பி பை ஏ சி சமம் பி டி பை டி சி என்பதால் ஏ சி சமம் 4 புள்ளி 5 சென்டிமீட்டர்.",
+                audioScriptEn: "Step 2. By Angle Bisector Theorem, AB over AC equals BD over DC, giving 6 over AC equals 4 over 3, so AC equals 4 point 5 centimetres."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q21", qNum: 21, type: "2m", mark: "2 Marks", topic: "Slope",
           q: "The line through the points (-2, a) and (9, 3) has slope - 1 / 2. Find the value of 'a'.",
-          ans: "<b>Solution:</b><br>Slope m = (y₂ - y₁) / (x₂ - x₁) ⇒ (3 - a) / (9 + 2) = -1 / 2<br>6 - 2a = -11 ⇒ <b>a = 17 / 2 (or) 8.5</b>",
-          markingScheme: "Slope formula: 1M, Answer a = 17/2 (or) 8.5: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>Slope m = (y₂ - y₁) / (x₂ - x₁) ⇒ (3 - a) / (9 - (-2)) = -1 / 2<br>(3 - a) / 11 = -1 / 2 ⇒ 6 - 2a = -11 ⇒ 2a = 17 ⇒ <b>a = 17 / 2 (or) 8.5</b>",
+          markingScheme: "Slope formula: 1M, Answer a = 17/2 (or) 8.5: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Slope Formula Application",
+            engTitle: "Finding Unknown Coordinate using Slope",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Substitute in Slope Formula", badgeEn: "Step 1: Substitute in Slope Formula",
+                chalkHtml: "Slope m = (y₂ - y₁) / (x₂ - x₁) = -1 / 2<br>(3 - a) / (9 - (-2)) = -1 / 2 ⇒ <b>(3 - a) / 11 = -1 / 2</b>",
+                chalkHtmlEn: "(3 - a) / (9 + 2) = -1 / 2 ⇒ <b>(3 - a) / 11 = -1 / 2</b>",
+                audioScriptTa: "படி ஒன்று. சாய்வு சூத்திரத்தில் பிரதியிட 3 மைனஸ் ஏ பை 11 சமம் மைனஸ் 1 பை 2.",
+                audioScriptEn: "Step 1. Substituting into the slope formula gives 3 minus small a over 11 equals minus 1 by 2."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Solve for a", badgeEn: "Step 2: Solve for a",
+                chalkHtml: "2(3 - a) = -11 ⇒ 6 - 2a = -11<br>2a = 17 ⇒ <b>a = 17 / 2 (or) 8.5</b>",
+                chalkHtmlEn: "6 - 2a = -11 ⇒ 2a = 17 ⇒ <b>a = 17 / 2 (or) 8.5</b>",
+                audioScriptTa: "படி இரண்டு. தீர்க்க ஏ சமம் 17 பை 2 அல்லது 8 புள்ளி 5.",
+                audioScriptEn: "Step 2. Cross multiplying gives 6 minus 2a equals minus 11, so small a equals 17 by 2 or 8 point 5."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q22", qNum: 22, type: "2m", mark: "2 Marks", topic: "Perpendicular Lines",
           q: "Show that the straight lines x - 2y + 3 = 0 and 6x + 3y + 8 = 0 are perpendicular.",
-          ans: "<b>Solution:</b><br>m₁ = 1 / 2, &nbsp; m₂ = -6 / 3 = -2<br>m₁ × m₂ = (1 / 2) × (-2) = <b>-1</b><br>Therefore, the two straight lines are <b>perpendicular</b>.",
-          markingScheme: "m₁, m₂: 1M, m₁ × m₂ = -1 & conclusion: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>Slope of line 1: m₁ = -1 / (-2) = 1 / 2<br>Slope of line 2: m₂ = -6 / 3 = -2<br>m₁ × m₂ = (1 / 2) × (-2) = <b>-1</b><br>Therefore, the two straight lines are <b>perpendicular</b>.",
+          markingScheme: "m₁, m₂: 1M, m₁ × m₂ = -1 & conclusion: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Perpendicular Straight Lines",
+            engTitle: "Perpendicular Lines (m₁ × m₂ = -1)",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Find Slopes m₁ and m₂", badgeEn: "Step 1: Find Slopes m₁ and m₂",
+                chalkHtml: "Using slope m = -a / b:<br>• x - 2y + 3 = 0 ⇒ m₁ = -1 / (-2) = <b>1 / 2</b><br>• 6x + 3y + 8 = 0 ⇒ m₂ = -6 / 3 = <b>-2</b>",
+                chalkHtmlEn: "m₁ = -1 / (-2) = <b>1 / 2</b>; &nbsp; m₂ = -6 / 3 = <b>-2</b>",
+                audioScriptTa: "படி ஒன்று. சாய்வுகள் எம் 1 சமம் 1 பை 2, எம் 2 சமம் மைனஸ் 2.",
+                audioScriptEn: "Step 1. Using minus a by b, slope m1 equals 1 by 2 and slope m2 equals minus 2."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Verify m₁ × m₂ = -1", badgeEn: "Step 2: Verify m₁ × m₂ = -1",
+                chalkHtml: "m₁ × m₂ = (1 / 2) × (-2) = <b>-1</b><br>Therefore, the lines are <b>perpendicular</b>.",
+                chalkHtmlEn: "m₁ × m₂ = (1 / 2) × (-2) = <b>-1</b> ⇒ Lines are <b>perpendicular</b>.",
+                audioScriptTa: "படி இரண்டு. பெருக்கல் மைனஸ் 1 என்பதால் கோடுகள் செங்குத்தானவை.",
+                audioScriptEn: "Step 2. Product m1 times m2 equals minus 1, so the lines are perpendicular."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q23", qNum: 23, type: "2m", mark: "2 Marks", topic: "Heights and Distances",
           q: "From the top of a rock 50√3 m high, the angle of depression of a car on the ground is observed to be 30°. Find the distance of the car from the rock.",
-          ans: "<b>Solution:</b><br>tan θ = Opp. side / Adj. side ⇒ 1 / √3 = (50√3) / x<br><b>x = 150 m</b>",
-          markingScheme: "tan 30° equation: 1M, Answer x = 150 m: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>tan 30° = Opp. side / Adj. side ⇒ 1 / √3 = (50√3) / x<br>x = 50√3 × √3 = 50 × 3 = <b>150 m</b>",
+          markingScheme: "tan 30° equation: 1M, Answer x = 150 m: 1M = 2 Marks", isCompulsory: false,
+          diagramSvg: "<svg viewBox='0 0 280 165' style='max-width:270px; width:100%; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;'><line x1='55' y1='32' x2='245' y2='32' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='5,4'/><polygon points='55,32 55,138 245,138' fill='#eff6ff' stroke='#1e293b' stroke-width='2.2'/><rect x='55' y='128' width='10' height='10' fill='none' stroke='#1e293b' stroke-width='1.4'/><path d='M 98,32 A 43,43 0 0,1 91,56' fill='none' stroke='#dc2626' stroke-width='1.8'/><text x='103' y='48' font-size='11' font-weight='bold' fill='#dc2626'>30°</text><path d='M 205,138 A 40,40 0 0,1 211,116' fill='none' stroke='#2563eb' stroke-width='1.8'/><text x='182' y='131' font-size='11' font-weight='bold' fill='#2563eb'>30°</text><text x='28' y='88' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>50√3 m</text><text x='150' y='155' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>Distance x = ?</text><text x='55' y='22' font-size='11' font-weight='bold' fill='#0f172a' text-anchor='middle'>Rock Top</text><text x='246' y='152' font-size='11' font-weight='bold' fill='#15803d' text-anchor='middle'>Car</text></svg>",
+          diagramCaption: "Angle of Depression from Rock Top (30°)",
+          blackboard: {
+            title: "Heights and Distances (tan 30°)",
+            engTitle: "Heights and Distances",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Diagram & Given", badgeEn: "Step 1: Diagram & Given",
+                chalkHtml: "Height of rock = <b>50√3 m</b>, Angle of depression = elevation = <b>30°</b>.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 280 165' style='max-width:255px; width:100%; background:#f8fafc; border-radius:8px;'><line x1='55' y1='32' x2='245' y2='32' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='5,4'/><polygon points='55,32 55,138 245,138' fill='#eff6ff' stroke='#1e293b' stroke-width='2.2'/><rect x='55' y='128' width='10' height='10' fill='none' stroke='#1e293b' stroke-width='1.4'/><path d='M 98,32 A 43,43 0 0,1 91,56' fill='none' stroke='#dc2626' stroke-width='1.8'/><text x='103' y='48' font-size='11' font-weight='bold' fill='#dc2626'>30°</text><path d='M 205,138 A 40,40 0 0,1 211,116' fill='none' stroke='#2563eb' stroke-width='1.8'/><text x='182' y='131' font-size='11' font-weight='bold' fill='#2563eb'>30°</text><text x='28' y='88' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>50√3 m</text><text x='150' y='155' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>x = ?</text><text x='246' y='152' font-size='11' font-weight='bold' fill='#15803d' text-anchor='middle'>Car</text></svg></div>",
+                chalkHtmlEn: "Height = <b>50√3 m</b>, Angle of depression = elevation = <b>30°</b>.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 280 165' style='max-width:255px; width:100%; background:#f8fafc; border-radius:8px;'><line x1='55' y1='32' x2='245' y2='32' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='5,4'/><polygon points='55,32 55,138 245,138' fill='#eff6ff' stroke='#1e293b' stroke-width='2.2'/><rect x='55' y='128' width='10' height='10' fill='none' stroke='#1e293b' stroke-width='1.4'/><path d='M 98,32 A 43,43 0 0,1 91,56' fill='none' stroke='#dc2626' stroke-width='1.8'/><text x='103' y='48' font-size='11' font-weight='bold' fill='#dc2626'>30°</text><path d='M 205,138 A 40,40 0 0,1 211,116' fill='none' stroke='#2563eb' stroke-width='1.8'/><text x='182' y='131' font-size='11' font-weight='bold' fill='#2563eb'>30°</text><text x='28' y='88' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>50√3 m</text><text x='150' y='155' font-size='11.5' font-weight='bold' fill='#0f172a' text-anchor='middle'>x = ?</text><text x='246' y='152' font-size='11' font-weight='bold' fill='#15803d' text-anchor='middle'>Car</text></svg></div>",
+                audioScriptTa: "படி ஒன்று. பாறையின் உயரம் 50 ரூட் 3 மீட்டர், கோணம் 30 டிகிரி.",
+                audioScriptEn: "Step 1. Height of rock is 50 root 3 meters and angle of depression equals 30 degrees."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Apply tan 30° & Solve", badgeEn: "Step 2: Apply tan 30° & Solve",
+                chalkHtml: "tan 30° = Opp / Adj ⇒ 1 / √3 = (50√3) / x<br>x = 50√3 × √3 = 50 × 3 = <b>150 m</b>",
+                chalkHtmlEn: "1 / √3 = (50√3) / x ⇒ x = 50 × 3 = <b>150 m</b>",
+                audioScriptTa: "படி இரண்டு. எக்ஸ் சமம் 150 மீட்டர்.",
+                audioScriptEn: "Step 2. tan 30 equals 1 by root 3, so x equals 50 times 3 equals 150 meters."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q24", qNum: 24, type: "2m", mark: "2 Marks", topic: "Mensuration",
           q: "If the ratio of radii of two spheres is 4 : 7, find the ratio of their volumes.",
-          ans: "<b>Solution:</b><br>Volume of the Sphere = (4 / 3) πr³<br>V₁ : V₂ = (4/3)π(4)³ : (4/3)π(7)³ = <b>64 : 343</b>",
-          markingScheme: "Formula: 1M, Ratio 64 : 343: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>Volume of Sphere = (4 / 3) πr³<br>V₁ : V₂ = 4³ : 7³ = <b>64 : 343</b>",
+          markingScheme: "Formula: 1M, Ratio 64 : 343: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Ratio of Volumes of Two Spheres",
+            engTitle: "Ratio of Volumes of Two Spheres",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Formula & Ratio", badgeEn: "Step 1: Formula & Ratio",
+                chalkHtml: "r₁ : r₂ = 4 : 7; Volume V = (4/3)πr³<br>V₁ : V₂ = (4/3)πr₁³ : (4/3)πr₂³ = r₁³ : r₂³ = 4³ : 7³ = <b>64 : 343</b>",
+                chalkHtmlEn: "V₁ : V₂ = r₁³ : r₂³ = 4³ : 7³ = <b>64 : 343</b>",
+                audioScriptTa: "படி ஒன்று. கன அளவுகளின் விகிதம் 4 கனம் விகிதம் 7 கனம், அதாவது 64 விகிதம் 343.",
+                audioScriptEn: "Step 1. Ratio of sphere volumes is r1 cubed to r2 cubed, which is 4 cubed to 7 cubed, giving 64 to 343."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q25", qNum: 25, type: "2m", mark: "2 Marks", topic: "Frustum CSA",
           q: "The slant height of a frustum of a cone is 5 cm and the radii of its ends are 4 cm and 1 cm. Find its curved surface area.",
-          ans: "<b>Solution:</b><br>C.S.A. of frustum of a cone = π[R + r]l = π[4 + 1] × 5<br>= <b>25π (or) 550 / 7 (or) 78.57 Sq.cm</b>",
-          markingScheme: "Formula: 1M, Answer 25π / 78.57 Sq.cm: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>C.S.A. of frustum of a cone = π(R + r)l = π(4 + 1) × 5<br>= <b>25π (or) 550 / 7 (or) 78.57 Sq.cm</b>",
+          markingScheme: "Formula: 1M, Answer 25π / 78.57 Sq.cm: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "CSA of Frustum of a Cone",
+            engTitle: "CSA of Frustum of a Cone",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Formula & Substitution", badgeEn: "Step 1: Formula & Substitution",
+                chalkHtml: "R = 4 cm, r = 1 cm, l = 5 cm<br>C.S.A. = π(R + r)l = π(4 + 1) × 5 = <b>25π cm²</b> ≈ <b>78.57 Sq.cm</b>",
+                chalkHtmlEn: "C.S.A. = π(4 + 1) × 5 = <b>25π</b> = 550/7 ≈ <b>78.57 Sq.cm</b>",
+                audioScriptTa: "படி ஒன்று. வளைபரப்பு 25 பை அல்லது 78 புள்ளி 5 7 சதுர சென்டிமீட்டர்.",
+                audioScriptEn: "Step 1. Curved surface area equals pi into R plus r into l, giving 25 pi or 78 point 5 7 square centimetres."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q26", qNum: 26, type: "2m", mark: "2 Marks", topic: "Range",
           q: "Find the range of the following distribution :<br>Age (in years): 16-18 (0), 18-20 (4), 20-22 (6), 22-24 (8), 24-26 (2), 26-28 (2)",
           ans: "<b>Solution:</b><br>(Since frequency of 16-18 is 0, smallest value S = 18; largest L = 28).<br>Range = L - S = 28 - 18 = <b>10</b>",
-          markingScheme: "Formula L - S: 1M, Range = 28 - 18 = 10: 1M = 2 Marks", isCompulsory: false
+          markingScheme: "Formula L - S: 1M, Range = 28 - 18 = 10: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Range of Distribution",
+            engTitle: "Range of Grouped Distribution",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Identify L, S & Compute Range", badgeEn: "Step 1: Identify L, S & Compute Range",
+                chalkHtml: "Frequency of 16-18 is 0, so smallest lower limit <b>S = 18</b>; largest upper limit <b>L = 28</b>.<br>Range = L - S = 28 - 18 = <b>10 years</b>",
+                chalkHtmlEn: "S = 18, L = 28 ⇒ Range = L - S = 28 - 18 = <b>10</b>",
+                audioScriptTa: "படி ஒன்று. 16-18 நிகழ்வெண் 0 என்பதால் எஸ் சமம் 18, எல் சமம் 28. வீச்சு 10.",
+                audioScriptEn: "Step 1. Since 16 to 18 has zero frequency, S is 18 and L is 28. Range equals 28 minus 18 equals 10."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q27", qNum: 27, type: "2m", mark: "2 Marks", topic: "Probability",
           q: "A flower is selected at random from a basket containing 80 yellow, 70 red and 50 white flowers. Find the probability of selecting a yellow coloured flower.",
-          ans: "<b>Solution:</b><br>n(S) = 80 + 70 + 50 = 200<br>P(A) = n(A) / n(S) = 80 / 200 (or) <b>2 / 5</b>",
-          markingScheme: "n(S) = 200: 1M, P(A) = 2/5: 1M = 2 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>n(S) = 80 + 70 + 50 = 200; n(A) = 80<br>P(A) = n(A) / n(S) = 80 / 200 (or) <b>2 / 5</b>",
+          markingScheme: "n(S) = 200: 1M, P(A) = 2/5: 1M = 2 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Probability - Selecting Yellow Flower",
+            engTitle: "Probability of Yellow Flower",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Sample Space & Event", badgeEn: "Step 1: Sample Space & Event",
+                chalkHtml: "n(S) = 80 + 70 + 50 = <b>200</b>; Yellow flowers n(A) = <b>80</b><br>P(A) = n(A) / n(S) = 80 / 200 = <b>2 / 5</b>",
+                chalkHtmlEn: "n(S) = 200, n(A) = 80 ⇒ P(A) = 80 / 200 = <b>2 / 5</b>",
+                audioScriptTa: "படி ஒன்று. மொத்தப் பூக்கள் 200, மஞ்சள் 80, நிகழ்தகவு 2 பை 5.",
+                audioScriptEn: "Step 1. Total flowers n of S is 200 and yellow flowers n of capital A is 80, so probability is 2 by 5."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q28", qNum: 28, type: "2m", mark: "2 Marks", topic: "Arithmetic Progression / Compulsory",
           q: "<b>[COMPULSORY QUESTION]</b><br>Check whether the sequence √2, √8, √18, √32, √50, ..... is an A.P or not ? If it is an A.P, then find the common difference.",
           ans: "<b>Solution (Question 28 - Compulsory Question):</b><br>√2, 2√2, 3√2, 4√2, 5√2, ...<br>t₂ - t₁ = t₃ - t₂ = √2 ⇒ Given sequence is an <b>A.P</b>.<br>Common difference <b>d = √2</b>.",
-          markingScheme: "Verification: 1M, Common difference d = √2: 1M = 2 Marks", isCompulsory: true
+          markingScheme: "Verification: 1M, Common difference d = √2: 1M = 2 Marks", isCompulsory: true,
+          blackboard: {
+            title: "Arithmetic Progression Check [Compulsory]",
+            engTitle: "Arithmetic Progression Check",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Simplify Square Roots", badgeEn: "Step 1: Simplify Square Roots",
+                chalkHtml: "√2, √8 = <b>2√2</b>, √18 = <b>3√2</b>, √32 = <b>4√2</b>, √50 = <b>5√2</b>",
+                chalkHtmlEn: "Terms: √2, 2√2, 3√2, 4√2, 5√2",
+                audioScriptTa: "படி ஒன்று. உறுப்புகள் ரூட் 2, 2 ரூட் 2, 3 ரூட் 2 என எளிமையாகும்.",
+                audioScriptEn: "Step 1. Simplifying the terms gives root 2, 2 root 2, 3 root 2, 4 root 2, 5 root 2."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Common Difference & Result", badgeEn: "Step 2: Common Difference & Result",
+                chalkHtml: "t₂ - t₁ = 2√2 - √2 = <b>√2</b>; &nbsp; t₃ - t₂ = 3√2 - 2√2 = <b>√2</b><br>Hence it is an <b>A.P</b> with common difference <b>d = √2</b>.",
+                chalkHtmlEn: "t₂ - t₁ = t₃ - t₂ = √2 ⇒ A.P with <b>d = √2</b>",
+                audioScriptTa: "படி இரண்டு. பொது வித்தியாசம் சமம் என்பதால் இது கூட்டுத்தொடர்வரிசை, டி சமம் ரூட் 2.",
+                audioScriptEn: "Step 2. Both differences equal root 2, so it is an AP with common difference d equals root 2."
+              }
+            ]
+          }
         }
       ]
     },
@@ -585,86 +1673,482 @@ window.PUBLIC_EXAM_PAPERS_DATA["maths_em"].papers["2025"] = {
         {
           id: "pub_m_em_25_q29", qNum: 29, type: "5m", mark: "5 Marks", topic: "Cartesian Product",
           q: "Let A = The set of all natural numbers less than 8, B = The set of all prime numbers less than 8, C = The set of even prime numbers. Verify that (A ∩ B) × C = (A × C) ∩ (B × C).",
-          ans: "<b>Solution:</b><br>A = {1, 2, 3, 4, 5, 6, 7}, B = {2, 3, 5, 7}, C = {2}<br>A ∩ B = {2, 3, 5, 7}<br>(A ∩ B) × C = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b><br>A × C = {(1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (7, 2)}<br>B × C = {(2, 2), (3, 2), (5, 2), (7, 2)}<br>(A × C) ∩ (B × C) = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b><br>Hence verified.",
-          markingScheme: "Sets A, B, C: 1M, A∩B: 1M, LHS: 1M, A×C & B×C: 1M, RHS: 1M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>• Natural numbers &lt; 8: <b>A = {1, 2, 3, 4, 5, 6, 7}</b><br>• Prime numbers &lt; 8: <b>B = {2, 3, 5, 7}</b><br>• Even prime number: <b>C = {2}</b><br>A ∩ B = {2, 3, 5, 7}<br>LHS = (A ∩ B) × C = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> --- (1)<br>A × C = {(1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (7, 2)}<br>B × C = {(2, 2), (3, 2), (5, 2), (7, 2)}<br>RHS = (A × C) ∩ (B × C) = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> --- (2)<br>Hence verified.",
+          markingScheme: "Sets A, B, C: 1M, A∩B: 1M, LHS: 1M, A×C & B×C: 1M, RHS: 1M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Verify (A ∩ B) × C = (A × C) ∩ (B × C)",
+            engTitle: "Verify (A ∩ B) × C = (A × C) ∩ (B × C)",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Find Sets A, B and C", badgeEn: "Step 1: Find Sets A, B and C",
+                chalkHtml: "• Natural numbers &lt; 8: <b>A = {1, 2, 3, 4, 5, 6, 7}</b><br>• Prime numbers &lt; 8: <b>B = {2, 3, 5, 7}</b><br>• Only even prime number: <b>C = {2}</b>",
+                chalkHtmlEn: "• Natural numbers &lt; 8: <b>A = {1, 2, 3, 4, 5, 6, 7}</b><br>• Prime numbers &lt; 8: <b>B = {2, 3, 5, 7}</b><br>• Only even prime number: <b>C = {2}</b>",
+                audioScriptTa: "படி ஒன்று. கணம் ஏ சமம் 1, 2, 3, 4, 5, 6, 7; பி சமம் 2, 3, 5, 7; சி சமம் 2.",
+                audioScriptEn: "Step 1. Natural numbers less than 8 give set capital A equals 1, 2, 3, 4, 5, 6, 7. Primes below 8 give capital B equals 2, 3, 5, 7. The only even prime gives capital C equals 2."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Find A ∩ B", badgeEn: "Step 2: Find A ∩ B",
+                chalkHtml: "Common elements in A and B:<br><b>A ∩ B = {2, 3, 5, 7}</b>",
+                chalkHtmlEn: "<b>A ∩ B = {2, 3, 5, 7}</b>",
+                audioScriptTa: "படி இரண்டு. ஏ வெட்டு பி சமம் 2, 3, 5, 7.",
+                audioScriptEn: "Step 2. Common elements of capital A and capital B give A intersection B equals 2, 3, 5, 7."
+              },
+              {
+                stepNum: 3, badge: "Step 3: Compute LHS = (A ∩ B) × C", badgeEn: "Step 3: Compute LHS = (A ∩ B) × C",
+                chalkHtml: "LHS = {2, 3, 5, 7} × {2} = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (1)",
+                chalkHtmlEn: "LHS = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (1)",
+                audioScriptTa: "படி மூன்று. இடது பக்கம் (2, 2), (3, 2), (5, 2), (7, 2) ஆகும்.",
+                audioScriptEn: "Step 3. Left hand side equals ordered pairs (2, 2), (3, 2), (5, 2), (7, 2). Call this equation 1."
+              },
+              {
+                stepNum: 4, badge: "Step 4: Find A × C and B × C", badgeEn: "Step 4: Find A × C and B × C",
+                chalkHtml: "• <b>A × C</b> = {(1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (7, 2)}<br>• <b>B × C</b> = {(2, 2), (3, 2), (5, 2), (7, 2)}",
+                chalkHtmlEn: "A × C = {(1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (7, 2)}<br>B × C = {(2, 2), (3, 2), (5, 2), (7, 2)}",
+                audioScriptTa: "படி நான்கு. ஏ பெருக்கல் சி மற்றும் பி பெருக்கல் சி காண்போம்.",
+                audioScriptEn: "Step 4. Next find A cross C with 7 pairs and B cross C with 4 pairs."
+              },
+              {
+                stepNum: 5, badge: "Step 5: Compute RHS & Verify", badgeEn: "Step 5: Compute RHS & Verify",
+                chalkHtml: "RHS = (A × C) ∩ (B × C) = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (2)<br>From (1) and (2), <b>LHS = RHS. Hence verified.</b>",
+                chalkHtmlEn: "RHS = <b>{(2, 2), (3, 2), (5, 2), (7, 2)}</b> ---- (2). From (1) & (2), <b>LHS = RHS</b>.",
+                audioScriptTa: "படி ஐந்து. வலது பக்கமும் சமம் என்பதால் சரிபார்க்கப்பட்டது.",
+                audioScriptEn: "Step 5. Intersection gives the same 4 ordered pairs, so LHS equals RHS. Hence verified."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q30", qNum: 30, type: "5m", mark: "5 Marks", topic: "Representation of Functions",
           q: "Let f : A → B be a function defined by f(x) = (x / 2) - 1, where A = {2, 4, 6, 10, 12}, B = {0, 1, 2, 4, 5, 9}. Represent f by<br>(i) set of ordered pairs &nbsp; (ii) a table &nbsp; (iii) an arrow diagram &nbsp; (iv) a graph",
-          ans: "<b>Solution:</b><br>f(2) = 0, f(4) = 1, f(6) = 2, f(10) = 4, f(12) = 5.<br><b>(i) Set of Ordered Pairs:</b> f = {(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}<br><b>(ii) Table:</b> x: 2, 4, 6, 10, 12 | f(x): 0, 1, 2, 4, 5<br><b>(iii) Arrow diagram & (iv) Graph:</b><div style='margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;'><svg viewBox='0 0 210 155' style='max-width:205px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='105' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>Arrow Diagram (f: A→B)</text><ellipse cx='55' cy='85' rx='32' ry='55' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><ellipse cx='155' cy='85' rx='32' ry='58' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='55' y='26' font-size='10' font-weight='bold' text-anchor='middle'>A</text><text x='155' y='26' font-size='10' font-weight='bold' text-anchor='middle'>B</text><text x='46' y='52' font-size='10'>2</text><text x='46' y='69' font-size='10'>4</text><text x='46' y='86' font-size='10'>6</text><text x='44' y='103' font-size='10'>10</text><text x='44' y='120' font-size='10'>12</text><text x='158' y='50' font-size='10'>0</text><text x='158' y='66' font-size='10'>1</text><text x='158' y='82' font-size='10'>2</text><text x='158' y='98' font-size='10'>4</text><text x='158' y='114' font-size='10'>5</text><text x='158' y='130' font-size='10'>9</text><line x1='58' y1='49' x2='152' y2='47' stroke='#334155' stroke-width='1.2'/><line x1='58' y1='66' x2='152' y2='63' stroke='#334155' stroke-width='1.2'/><line x1='58' y1='83' x2='152' y2='79' stroke='#334155' stroke-width='1.2'/><line x1='58' y1='100' x2='152' y2='95' stroke='#334155' stroke-width='1.2'/><line x1='58' y1='117' x2='152' y2='111' stroke='#334155' stroke-width='1.2'/></svg><svg viewBox='0 0 210 155' style='max-width:205px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='105' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>Graph</text><line x1='28' y1='130' x2='195' y2='130' stroke='#0f172a' stroke-width='1.5'/><line x1='28' y1='130' x2='28' y2='25' stroke='#0f172a' stroke-width='1.5'/><circle cx='53' cy='130' r='3.2' fill='#dc2626'/><text x='53' y='143' font-size='8' text-anchor='middle'>(2,0)</text><circle cx='78' cy='112' r='3.2' fill='#dc2626'/><text x='78' y='105' font-size='8' text-anchor='middle'>(4,1)</text><circle cx='103' cy='94' r='3.2' fill='#dc2626'/><text x='103' y='87' font-size='8' text-anchor='middle'>(6,2)</text><circle cx='153' cy='58' r='3.2' fill='#dc2626'/><text x='153' y='51' font-size='8' text-anchor='middle'>(10,4)</text><circle cx='178' cy='40' r='3.2' fill='#dc2626'/><text x='176' y='33' font-size='8' text-anchor='middle'>(12,5)</text></svg></div>",
-          markingScheme: "Images: 1M, (i)-(iv): 1M each = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>f(2) = 0, f(4) = 1, f(6) = 2, f(10) = 4, f(12) = 5.<br><b>(i) Set of Ordered Pairs:</b> f = {(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}<br><b>(ii) Table:</b> x: 2, 4, 6, 10, 12 | f(x): 0, 1, 2, 4, 5<br><b>(iii) Arrow diagram:</b> 2 → 0, 4 → 1, 6 → 2, 10 → 4, 12 → 5 (9 in B has no pre-image)<br><b>(iv) Graph:</b><div style='margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;'><svg viewBox='0 0 220 160' style='max-width:215px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><defs><marker id='arrQ30Em' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M 0 1 L 10 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><text x='110' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>Arrow Diagram (f: A→B)</text><ellipse cx='55' cy='88' rx='32' ry='56' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><ellipse cx='165' cy='88' rx='32' ry='60' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='55' y='28' font-size='10.5' font-weight='bold' text-anchor='middle'>A</text><text x='165' y='28' font-size='10.5' font-weight='bold' text-anchor='middle'>B</text><text x='46' y='52' font-size='10' font-weight='bold'>2</text><text x='46' y='69' font-size='10' font-weight='bold'>4</text><text x='46' y='86' font-size='10' font-weight='bold'>6</text><text x='42' y='103' font-size='10' font-weight='bold'>10</text><text x='42' y='120' font-size='10' font-weight='bold'>12</text><text x='168' y='50' font-size='10' font-weight='bold'>0</text><text x='168' y='66' font-size='10' font-weight='bold'>1</text><text x='168' y='82' font-size='10' font-weight='bold'>2</text><text x='168' y='98' font-size='10' font-weight='bold'>4</text><text x='168' y='114' font-size='10' font-weight='bold'>5</text><text x='168' y='132' font-size='10' fill='#94a3b8'>9</text><line x1='58' y1='49' x2='160' y2='47' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Em)'/><line x1='58' y1='66' x2='160' y2='63' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Em)'/><line x1='58' y1='83' x2='160' y2='79' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Em)'/><line x1='58' y1='100' x2='160' y2='95' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Em)'/><line x1='58' y1='117' x2='160' y2='111' stroke='#1d4ed8' stroke-width='1.3' marker-end='url(#arrQ30Em)'/></svg><svg viewBox='0 0 215 160' style='max-width:210px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='108' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>Graph</text><line x1='28' y1='132' x2='198' y2='132' stroke='#0f172a' stroke-width='1.5'/><line x1='28' y1='132' x2='28' y2='24' stroke='#0f172a' stroke-width='1.5'/><circle cx='53' cy='132' r='3.5' fill='#dc2626'/><text x='53' y='146' font-size='8' text-anchor='middle'>(2,0)</text><circle cx='78' cy='114' r='3.5' fill='#dc2626'/><text x='78' y='107' font-size='8' text-anchor='middle'>(4,1)</text><circle cx='103' cy='96' r='3.5' fill='#dc2626'/><text x='103' y='89' font-size='8' text-anchor='middle'>(6,2)</text><circle cx='153' cy='60' r='3.5' fill='#dc2626'/><text x='153' y='53' font-size='8' text-anchor='middle'>(10,4)</text><circle cx='178' cy='42' r='3.5' fill='#dc2626'/><text x='176' y='35' font-size='8' text-anchor='middle'>(12,5)</text></svg></div>",
+          markingScheme: "Images: 1M, (i)-(iv): 1M each = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "4 Representations of Function f",
+            engTitle: "4 Representations of Function f",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Evaluate f(x) for each x in A", badgeEn: "Step 1: Evaluate f(x) for each x in A",
+                chalkHtml: "Given <b>f(x) = (x / 2) - 1</b> for A = {2, 4, 6, 10, 12}:<br>• f(2) = (2/2) - 1 = 1 - 1 = <b>0</b><br>• f(4) = (4/2) - 1 = 2 - 1 = <b>1</b><br>• f(6) = (6/2) - 1 = 3 - 1 = <b>2</b><br>• f(10) = (10/2) - 1 = 5 - 1 = <b>4</b><br>• f(12) = (12/2) - 1 = 6 - 1 = <b>5</b>",
+                chalkHtmlEn: "f(2) = 0, f(4) = 1, f(6) = 2, f(10) = 4, f(12) = 5",
+                audioScriptTa: "படி ஒன்று. எஃப் ஆஃப் 2 சமம் 0, எஃப் ஆஃப் 4 சமம் 1, எஃப் ஆஃப் 6 சமம் 2, எஃப் ஆஃப் 10 சமம் 4, எஃப் ஆஃப் 12 சமம் 5.",
+                audioScriptEn: "Step 1. Evaluating f of x equals x by 2 minus 1 for A equals 2, 4, 6, 10, 12 gives 0, 1, 2, 4, and 5."
+              },
+              {
+                stepNum: 2, badge: "Step 2: (i) Set of Ordered Pairs", badgeEn: "Step 2: (i) Set of Ordered Pairs",
+                chalkHtml: "<b>f = {(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}</b>",
+                chalkHtmlEn: "<b>f = {(2, 0), (4, 1), (6, 2), (10, 4), (12, 5)}</b>",
+                audioScriptTa: "படி இரண்டு. வரிசைச் சோடிகளின் கணம் எஃப் சமம் 2 கமா 0 முதல் 12 கமா 5 வரை.",
+                audioScriptEn: "Step 2. Set of ordered pairs f equals (2, 0), (4, 1), (6, 2), (10, 4), (12, 5)."
+              },
+              {
+                stepNum: 3, badge: "Step 3: (ii) Table Representation", badgeEn: "Step 3: (ii) Table Representation",
+                chalkHtml: "<table style='border-collapse:collapse; margin:6px 0; text-align:center; background:#0f172a; color:#f8fafc;'><tr><th style='border:1px solid #64748b; padding:5px 12px;'>x</th><td style='border:1px solid #64748b; padding:5px 12px;'>2</td><td style='border:1px solid #64748b; padding:5px 12px;'>4</td><td style='border:1px solid #64748b; padding:5px 12px;'>6</td><td style='border:1px solid #64748b; padding:5px 12px;'>10</td><td style='border:1px solid #64748b; padding:5px 12px;'>12</td></tr><tr><th style='border:1px solid #64748b; padding:5px 12px;'>f(x)</th><td style='border:1px solid #64748b; padding:5px 12px;'>0</td><td style='border:1px solid #64748b; padding:5px 12px;'>1</td><td style='border:1px solid #64748b; padding:5px 12px;'>2</td><td style='border:1px solid #64748b; padding:5px 12px;'>4</td><td style='border:1px solid #64748b; padding:5px 12px;'>5</td></tr></table>",
+                chalkHtmlEn: "<table style='border-collapse:collapse; margin:6px 0; text-align:center; background:#0f172a; color:#f8fafc;'><tr><th style='border:1px solid #64748b; padding:5px 12px;'>x</th><td style='border:1px solid #64748b; padding:5px 12px;'>2</td><td style='border:1px solid #64748b; padding:5px 12px;'>4</td><td style='border:1px solid #64748b; padding:5px 12px;'>6</td><td style='border:1px solid #64748b; padding:5px 12px;'>10</td><td style='border:1px solid #64748b; padding:5px 12px;'>12</td></tr><tr><th style='border:1px solid #64748b; padding:5px 12px;'>f(x)</th><td style='border:1px solid #64748b; padding:5px 12px;'>0</td><td style='border:1px solid #64748b; padding:5px 12px;'>1</td><td style='border:1px solid #64748b; padding:5px 12px;'>2</td><td style='border:1px solid #64748b; padding:5px 12px;'>4</td><td style='border:1px solid #64748b; padding:5px 12px;'>5</td></tr></table>",
+                audioScriptTa: "படி மூன்று. அட்டவணை முறையில் எக்ஸ் மதிப்புகளுக்கு நேரான எஃப் ஆஃப் எக்ஸ் மதிப்புகள் எழுதுவோம்.",
+                audioScriptEn: "Step 3. The table lists inputs 2, 4, 6, 10, 12 paired with outputs 0, 1, 2, 4, 5."
+              },
+              {
+                stepNum: 4, badge: "Step 4: (iii) How Arrows Are Matched (Diagram)", badgeEn: "Step 4: (iii) How Arrows Are Matched",
+                chalkHtml: "Draw arrows from each element of Set A to its image in Set B:<br>• <b>2 → 0</b> &nbsp;|&nbsp; <b>4 → 1</b> &nbsp;|&nbsp; <b>6 → 2</b> &nbsp;|&nbsp; <b>10 → 4</b> &nbsp;|&nbsp; <b>12 → 5</b><br>• Note: Element <b>9</b> in Set B has NO pre-image (no incoming arrow).<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 240 165' style='max-width:230px; width:100%; background:#fff; border-radius:8px;'><defs><marker id='arrStepQ30Em' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 10 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><text x='120' y='15' font-size='11' font-weight='bold' text-anchor='middle' fill='#0f172a'>Arrow Diagram (f: A → B)</text><ellipse cx='58' cy='90' rx='34' ry='58' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><ellipse cx='182' cy='90' rx='34' ry='62' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.8'/><text x='58' y='28' font-size='11' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>A</text><text x='182' y='28' font-size='11' font-weight='bold' text-anchor='middle' fill='#15803d'>B</text><text x='48' y='52' font-size='10.5' font-weight='bold' fill='#0f172a'>2</text><text x='48' y='70' font-size='10.5' font-weight='bold' fill='#0f172a'>4</text><text x='48' y='88' font-size='10.5' font-weight='bold' fill='#0f172a'>6</text><text x='44' y='106' font-size='10.5' font-weight='bold' fill='#0f172a'>10</text><text x='44' y='124' font-size='10.5' font-weight='bold' fill='#0f172a'>12</text><text x='186' y='50' font-size='10.5' font-weight='bold' fill='#0f172a'>0</text><text x='186' y='67' font-size='10.5' font-weight='bold' fill='#0f172a'>1</text><text x='186' y='84' font-size='10.5' font-weight='bold' fill='#0f172a'>2</text><text x='186' y='101' font-size='10.5' font-weight='bold' fill='#0f172a'>4</text><text x='186' y='118' font-size='10.5' font-weight='bold' fill='#0f172a'>5</text><text x='186' y='136' font-size='10.5' fill='#dc2626'>9</text><line x1='62' y1='49' x2='176' y2='47' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/><line x1='62' y1='67' x2='176' y2='64' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/><line x1='62' y1='85' x2='176' y2='81' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/><line x1='62' y1='103' x2='176' y2='98' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/><line x1='62' y1='121' x2='176' y2='115' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/></svg></div>",
+                chalkHtmlEn: "Arrows match A to B: <b>2 → 0, 4 → 1, 6 → 2, 10 → 4, 12 → 5</b>; 9 in B has no arrow.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 240 165' style='max-width:230px; width:100%; background:#fff; border-radius:8px;'><defs><marker id='arrStepQ30Em' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M 0 1 L 10 5 L 0 9 z' fill='#1d4ed8'/></marker></defs><text x='120' y='15' font-size='11' font-weight='bold' text-anchor='middle' fill='#0f172a'>Arrow Diagram (f: A → B)</text><ellipse cx='58' cy='90' rx='34' ry='58' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><ellipse cx='182' cy='90' rx='34' ry='62' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.8'/><text x='58' y='28' font-size='11' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>A</text><text x='182' y='28' font-size='11' font-weight='bold' text-anchor='middle' fill='#15803d'>B</text><text x='48' y='52' font-size='10.5' font-weight='bold' fill='#0f172a'>2</text><text x='48' y='70' font-size='10.5' font-weight='bold' fill='#0f172a'>4</text><text x='48' y='88' font-size='10.5' font-weight='bold' fill='#0f172a'>6</text><text x='44' y='106' font-size='10.5' font-weight='bold' fill='#0f172a'>10</text><text x='44' y='124' font-size='10.5' font-weight='bold' fill='#0f172a'>12</text><text x='186' y='50' font-size='10.5' font-weight='bold' fill='#0f172a'>0</text><text x='186' y='67' font-size='10.5' font-weight='bold' fill='#0f172a'>1</text><text x='186' y='84' font-size='10.5' font-weight='bold' fill='#0f172a'>2</text><text x='186' y='101' font-size='10.5' font-weight='bold' fill='#0f172a'>4</text><text x='186' y='118' font-size='10.5' font-weight='bold' fill='#0f172a'>5</text><text x='186' y='136' font-size='10.5' fill='#dc2626'>9</text><line x1='62' y1='49' x2='176' y2='47' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/><line x1='62' y1='67' x2='176' y2='64' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/><line x1='62' y1='85' x2='176' y2='81' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/><line x1='62' y1='103' x2='176' y2='98' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/><line x1='62' y1='121' x2='176' y2='115' stroke='#1d4ed8' stroke-width='1.6' marker-end='url(#arrStepQ30Em)'/></svg></div>",
+                audioScriptTa: "படி நான்கு. அம்புக்குறி படத்தில் 2 முதல் 0, 4 முதல் 1, 6 முதல் 2, 10 முதல் 4, 12 முதல் 5 என அம்புகள் பொருத்தப்படும்.",
+                audioScriptEn: "Step 4. Arrows match 2 to 0, 4 to 1, 6 to 2, 10 to 4, and 12 to 5. Element 9 in capital B has no arrow."
+              },
+              {
+                stepNum: 5, badge: "Step 5: (iv) Graph", badgeEn: "Step 5: (iv) Graph",
+                chalkHtml: "Plot (2, 0), (4, 1), (6, 2), (10, 4), (12, 5) on the coordinate plane.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 215 160' style='max-width:225px; width:100%; background:#fff; border-radius:8px;'><text x='108' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>Graph</text><line x1='28' y1='132' x2='198' y2='132' stroke='#0f172a' stroke-width='1.6'/><line x1='28' y1='132' x2='28' y2='24' stroke='#0f172a' stroke-width='1.6'/><circle cx='53' cy='132' r='3.6' fill='#dc2626'/><text x='53' y='146' font-size='8.5' font-weight='bold' text-anchor='middle'>(2,0)</text><circle cx='78' cy='114' r='3.6' fill='#dc2626'/><text x='78' y='107' font-size='8.5' font-weight='bold' text-anchor='middle'>(4,1)</text><circle cx='103' cy='96' r='3.6' fill='#dc2626'/><text x='103' y='89' font-size='8.5' font-weight='bold' text-anchor='middle'>(6,2)</text><circle cx='153' cy='60' r='3.6' fill='#dc2626'/><text x='153' y='53' font-size='8.5' font-weight='bold' text-anchor='middle'>(10,4)</text><circle cx='178' cy='42' r='3.6' fill='#dc2626'/><text x='176' y='35' font-size='8.5' font-weight='bold' text-anchor='middle'>(12,5)</text></svg></div>",
+                chalkHtmlEn: "Plot (2, 0), (4, 1), (6, 2), (10, 4), (12, 5) on the coordinate plane.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 215 160' style='max-width:225px; width:100%; background:#fff; border-radius:8px;'><text x='108' y='15' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>Graph</text><line x1='28' y1='132' x2='198' y2='132' stroke='#0f172a' stroke-width='1.6'/><line x1='28' y1='132' x2='28' y2='24' stroke='#0f172a' stroke-width='1.6'/><circle cx='53' cy='132' r='3.6' fill='#dc2626'/><text x='53' y='146' font-size='8.5' font-weight='bold' text-anchor='middle'>(2,0)</text><circle cx='78' cy='114' r='3.6' fill='#dc2626'/><text x='78' y='107' font-size='8.5' font-weight='bold' text-anchor='middle'>(4,1)</text><circle cx='103' cy='96' r='3.6' fill='#dc2626'/><text x='103' y='89' font-size='8.5' font-weight='bold' text-anchor='middle'>(6,2)</text><circle cx='153' cy='60' r='3.6' fill='#dc2626'/><text x='153' y='53' font-size='8.5' font-weight='bold' text-anchor='middle'>(10,4)</text><circle cx='178' cy='42' r='3.6' fill='#dc2626'/><text x='176' y='35' font-size='8.5' font-weight='bold' text-anchor='middle'>(12,5)</text></svg></div>",
+                audioScriptTa: "படி ஐந்து. அனைத்துப் புள்ளிகளையும் ஆய அச்சுத் தளத்தில் குறிப்போம்.",
+                audioScriptEn: "Step 5. Plot all five points on the x y coordinate graph."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q31", qNum: 31, type: "5m", mark: "5 Marks", topic: "Fundamental Theorem of Arithmetic",
           q: "If p₁ˣ¹ × p₂ˣ² × p₃ˣ³ × p₄ˣ⁴ = 113400 where p₁, p₂, p₃, p₄ are primes in ascending order and x₁, x₂, x₃, x₄ are integers, find the value of p₁, p₂, p₃, p₄ and x₁, x₂, x₃, x₄.",
-          ans: "<b>Solution:</b><br>113400 = <b>2³ × 3⁴ × 5² × 7¹</b><br><b>p₁ = 2, p₂ = 3, p₃ = 5, p₄ = 7</b><br><b>x₁ = 3, x₂ = 4, x₃ = 2, x₄ = 1</b>",
-          markingScheme: "Factorization: 1M, p values: 2M, x values: 2M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>Prime factorization of 113400:<br>113400 ÷ 2 = 56700; 56700 ÷ 2 = 28350; 28350 ÷ 2 = 14175<br>14175 ÷ 3 = 4725; 4725 ÷ 3 = 1575; 1575 ÷ 3 = 525; 525 ÷ 3 = 175<br>175 ÷ 5 = 35; 35 ÷ 5 = 7; 7 ÷ 7 = 1<br>113400 = <b>2³ × 3⁴ × 5² × 7¹</b><br><b>p₁ = 2, p₂ = 3, p₃ = 5, p₄ = 7</b><br><b>x₁ = 3, x₂ = 4, x₃ = 2, x₄ = 1</b>",
+          markingScheme: "Factorization: 1M, p values: 2M, x values: 2M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Prime Factorization of 113400",
+            engTitle: "Fundamental Theorem of Arithmetic",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Divide 113400 by 2 and 3", badgeEn: "Step 1: Divide 113400 by 2 and 3",
+                chalkHtml: "• Divide by <b>2</b>: 113400 → 56700 → 28350 → 14175 &nbsp;(three 2s ⇒ <b>2³</b>)<br>• Divide by <b>3</b>: 14175 → 4725 → 1575 → 525 → 175 &nbsp;(four 3s ⇒ <b>3⁴</b>)",
+                chalkHtmlEn: "• Divide by <b>2</b>: 113400 → 56700 → 28350 → 14175 &nbsp;(three 2s ⇒ <b>2³</b>)<br>• Divide by <b>3</b>: 14175 → 4725 → 1575 → 525 → 175 &nbsp;(four 3s ⇒ <b>3⁴</b>)",
+                audioScriptTa: "படி ஒன்று. 113400-ஐ 2-ஆல் மூன்று முறையும் 3-ஆல் நான்கு முறையும் வகுக்க 175 கிடைக்கும்.",
+                audioScriptEn: "Step 1. Divide 113400 by 2 three times to get 14175, then divide by 3 four times to get 175."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Divide by 5 and 7 (Power Form)", badgeEn: "Step 2: Divide by 5 and 7 (Power Form)",
+                chalkHtml: "• Divide by <b>5</b>: 175 → 35 → 7 &nbsp;(two 5s ⇒ <b>5²</b>)<br>• Divide by <b>7</b>: 7 → 1 &nbsp;(one 7 ⇒ <b>7¹</b>)<br>Therefore, <b>113400 = 2³ × 3⁴ × 5² × 7¹</b>",
+                chalkHtmlEn: "• Divide by <b>5</b>: 175 → 35 → 7 (<b>5²</b>); divide by <b>7</b> → 1 (<b>7¹</b>)<br><b>113400 = 2³ × 3⁴ × 5² × 7¹</b>",
+                audioScriptTa: "படி இரண்டு. 175-ஐ 5-ஆல் இரண்டு முறை வகுக்க 7 கிடைக்கும். ஆக 2 கனம் பெருக்கல் 3 அடுக்கு 4 பெருக்கல் 5 வர்க்கம் பெருக்கல் 7.",
+                audioScriptEn: "Step 2. Dividing 175 by 5 twice gives 7, so 113400 equals 2 cubed times 3 to the power 4 times 5 squared times 7 to the 1."
+              },
+              {
+                stepNum: 3, badge: "Step 3: Compare Primes p₁..p₄", badgeEn: "Step 3: Compare Primes p₁..p₄",
+                chalkHtml: "Comparing bases in ascending order:<br><b>p₁ = 2, &nbsp; p₂ = 3, &nbsp; p₃ = 5, &nbsp; p₄ = 7</b>",
+                chalkHtmlEn: "<b>p₁ = 2, &nbsp; p₂ = 3, &nbsp; p₃ = 5, &nbsp; p₄ = 7</b>",
+                audioScriptTa: "படி மூன்று. அடிமானப் பகா எண்கள் 2, 3, 5, 7 ஆகும்.",
+                audioScriptEn: "Step 3. Comparing prime bases in ascending order gives p1 equals 2, p2 equals 3, p3 equals 5, and p4 equals 7."
+              },
+              {
+                stepNum: 4, badge: "Step 4: Compare Exponents x₁..x₄", badgeEn: "Step 4: Compare Exponents x₁..x₄",
+                chalkHtml: "Comparing powers:<br><b>x₁ = 3, &nbsp; x₂ = 4, &nbsp; x₃ = 2, &nbsp; x₄ = 1</b>",
+                chalkHtmlEn: "<b>x₁ = 3, &nbsp; x₂ = 4, &nbsp; x₃ = 2, &nbsp; x₄ = 1</b>",
+                audioScriptTa: "படி நான்கு. அடுக்குகள் 3, 4, 2, 1 ஆகும்.",
+                audioScriptEn: "Step 4. Comparing exponents gives x1 equals 3, x2 equals 4, x3 equals 2, and x4 equals 1."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q32", qNum: 32, type: "5m", mark: "5 Marks", topic: "Special Series",
           q: "Find the sum of the series 6² + 7² + 8² + .... + 21².",
-          ans: "<b>Solution:</b><br>Σn² = n(n + 1)(2n + 1) / 6<br>6² + 7² + ... + 21² = (1² + 2² + ... + 21²) - (1² + 2² + ... + 5²)<br>= (21 × 22 × 43) / 6 - (5 × 6 × 11) / 6<br>= 3311 - 55 = <b>3256</b>",
-          markingScheme: "Formula & splitting: 2M, Substitution & calc: 2M, Answer 3256: 1M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>Σn² = n(n + 1)(2n + 1) / 6<br>6² + 7² + ... + 21² = (1² + 2² + ... + 21²) - (1² + 2² + ... + 5²)<br>= [(21 × 22 × 43) / 6] - [(5 × 6 × 11) / 6]<br>= (7 × 11 × 43) - (5 × 11) = 3311 - 55 = <b>3256</b>",
+          markingScheme: "Formula & splitting: 2M, Substitution & calc: 2M, Answer 3256: 1M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Sum of Squares (6² + ... + 21²)",
+            engTitle: "Special Series - Sum of Squares",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Standard Formula", badgeEn: "Step 1: Standard Formula",
+                chalkHtml: "<b>1² + 2² + ... + n² = n(n + 1)(2n + 1) / 6</b>",
+                chalkHtmlEn: "<b>1² + 2² + ... + n² = n(n + 1)(2n + 1) / 6</b>",
+                audioScriptTa: "படி ஒன்று. வர்க்கங்களின் கூடுதல் சூத்திரம் என் பெருக்கல் என் கூட்டல் 1 பெருக்கல் 2 என் கூட்டல் 1 பை 6.",
+                audioScriptEn: "Step 1. The formula for sum of first n squares is n into n plus 1 into 2n plus 1 divided by 6."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Split from 1²", badgeEn: "Step 2: Split from 1²",
+                chalkHtml: "6² + 7² + ... + 21² = <b>(1² + 2² + ... + 21²) - (1² + 2² + ... + 5²)</b>",
+                chalkHtmlEn: "6² + 7² + ... + 21² = <b>(1² + 2² + ... + 21²) - (1² + 2² + ... + 5²)</b>",
+                audioScriptTa: "படி இரண்டு. 1 முதல் 21 வர்க்கங்களிலிருந்து 1 முதல் 5 வர்க்கங்களைக் கழிப்போம்.",
+                audioScriptEn: "Step 2. Rewrite the series as sum of squares up to 21 minus sum of squares up to 5."
+              },
+              {
+                stepNum: 3, badge: "Step 3: First Term (n = 21)", badgeEn: "Step 3: First Term (n = 21)",
+                chalkHtml: "n = 21 ⇒ (21 × 22 × 43) / 6 = 7 × 11 × 43 = <b>3311</b>",
+                chalkHtmlEn: "n = 21 ⇒ (21 × 22 × 43) / 6 = 7 × 11 × 43 = <b>3311</b>",
+                audioScriptTa: "படி மூன்று. முதல் பகுதி 3311 ஆகும்.",
+                audioScriptEn: "Step 3. For n equals 21, 21 times 22 times 43 over 6 simplifies to 3311."
+              },
+              {
+                stepNum: 4, badge: "Step 4: Second Term (n = 5)", badgeEn: "Step 4: Second Term (n = 5)",
+                chalkHtml: "n = 5 ⇒ (5 × 6 × 11) / 6 = 5 × 11 = <b>55</b>",
+                chalkHtmlEn: "n = 5 ⇒ (5 × 6 × 11) / 6 = 5 × 11 = <b>55</b>",
+                audioScriptTa: "படி நான்கு. இரண்டாவது பகுதி 55 ஆகும்.",
+                audioScriptEn: "Step 4. For n equals 5, 5 times 6 times 11 over 6 gives 55."
+              },
+              {
+                stepNum: 5, badge: "Step 5: Subtract & Final Sum", badgeEn: "Step 5: Subtract & Final Sum",
+                chalkHtml: "Sum = 3311 - 55 = <b>3256</b>",
+                chalkHtmlEn: "Sum = 3311 - 55 = <b>3256</b>",
+                audioScriptTa: "படி ஐந்து. 3311 கழித்தல் 55 சமம் 3256.",
+                audioScriptEn: "Step 5. Subtracting 55 from 3311 gives 3256."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q33", qNum: 33, type: "5m", mark: "5 Marks", topic: "Matrices",
           q: "If A = [[1, 2, 1], [2, -1, 1]] and B = [[2, -1], [-1, 4], [0, 2]], show that (AB)ᵀ = BᵀAᵀ",
-          ans: "<b>Solution:</b><br>AB = [[0, 9], [5, -4]] ⇒ (AB)ᵀ = <b>[[0, 5], [9, -4]]</b><br>Bᵀ = [[2, -1, 0], [-1, 4, 2]], &nbsp; Aᵀ = [[1, 2], [2, -1], [1, 1]]<br>BᵀAᵀ = <b>[[0, 5], [9, -4]]</b><br>Hence (AB)ᵀ = BᵀAᵀ.",
-          markingScheme: "AB: 1M, (AB)ᵀ: 1M, Bᵀ: 1M, Aᵀ: 1M, BᵀAᵀ: 1M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>AB = [[1(2)+2(-1)+1(0), 1(-1)+2(4)+1(2)], [2(2)+(-1)(-1)+1(0), 2(-1)+(-1)(4)+1(2)]] = [[0, 9], [5, -4]]<br>LHS = (AB)ᵀ = <b>[[0, 5], [9, -4]]</b> --- (1)<br>Bᵀ = [[2, -1, 0], [-1, 4, 2]], &nbsp; Aᵀ = [[1, 2], [2, -1], [1, 1]]<br>RHS = BᵀAᵀ = [[2-2+0, 4+1+0], [-1+8+2, -2-4+2]] = <b>[[0, 5], [9, -4]]</b> --- (2)<br>From (1) & (2), <b>(AB)ᵀ = BᵀAᵀ</b>.",
+          markingScheme: "AB: 1M, (AB)ᵀ: 1M, Bᵀ: 1M, Aᵀ: 1M, BᵀAᵀ: 1M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Verify Matrix Transpose (AB)ᵀ = BᵀAᵀ",
+            engTitle: "Verify (AB)ᵀ = BᵀAᵀ",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Given Matrices A & B", badgeEn: "Step 1: Given Matrices A & B",
+                chalkHtml: "<b>A</b> = [[1, 2, 1], [2, -1, 1]] &nbsp; (2×3) &nbsp;&nbsp; <b>B</b> = [[2, -1], [-1, 4], [0, 2]] &nbsp; (3×2)",
+                chalkHtmlEn: "<b>A</b> = [[1, 2, 1], [2, -1, 1]], &nbsp; <b>B</b> = [[2, -1], [-1, 4], [0, 2]]",
+                audioScriptTa: "படி ஒன்று. அணி ஏ மற்றும் அணி பி தரப்பட்டுள்ளன.",
+                audioScriptEn: "Step 1. Matrix capital A has row 1 as 1, 2, 1 and row 2 as 2, minus 1, 1. Matrix capital B has rows 2, minus 1; minus 1, 4; and 0, 2."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Multiply A × B (Row × Column)", badgeEn: "Step 2: Multiply A × B",
+                chalkHtml: "• (Row 1 × Col 1) = 1(2) + 2(-1) + 1(0) = <b>0</b><br>• (Row 1 × Col 2) = 1(-1) + 2(4) + 1(2) = <b>9</b><br>• (Row 2 × Col 1) = 2(2) + (-1)(-1) + 1(0) = <b>5</b><br>• (Row 2 × Col 2) = 2(-1) + (-1)(4) + 1(2) = <b>-4</b><br><b>AB = [[0, 9], [5, -4]]</b>",
+                chalkHtmlEn: "<b>AB = [[0, 9], [5, -4]]</b>",
+                audioScriptTa: "படி இரண்டு. ஏ பி பெருக்க முதல் நிரை 0, 9; இரண்டாம் நிரை 5, மைனஸ் 4.",
+                audioScriptEn: "Step 2. Row by column multiplication gives AB with row 1 as 0 and 9, and row 2 as 5 and minus 4."
+              },
+              {
+                stepNum: 3, badge: "Step 3: Left Hand Side (AB)ᵀ", badgeEn: "Step 3: Left Hand Side (AB)ᵀ",
+                chalkHtml: "Interchanging rows and columns:<br><b>LHS = (AB)ᵀ = [[0, 5], [9, -4]]</b> ---- (1)",
+                chalkHtmlEn: "<b>LHS = (AB)ᵀ = [[0, 5], [9, -4]]</b> ---- (1)",
+                audioScriptTa: "படி மூன்று. ஏ பி டிரான்ஸ்போஸ் முதல் நிரை 0, 5; இரண்டாம் நிரை 9, மைனஸ் 4.",
+                audioScriptEn: "Step 3. Taking transpose of AB, row 1 is 0 and 5, and row 2 is 9 and minus 4."
+              },
+              {
+                stepNum: 4, badge: "Step 4: Find Bᵀ and Aᵀ", badgeEn: "Step 4: Find Bᵀ and Aᵀ",
+                chalkHtml: "<b>Bᵀ</b> = [[2, -1, 0], [-1, 4, 2]] &nbsp; (2×3)<br><b>Aᵀ</b> = [[1, 2], [2, -1], [1, 1]] &nbsp; (3×2)",
+                chalkHtmlEn: "<b>Bᵀ</b> = [[2, -1, 0], [-1, 4, 2]], &nbsp; <b>Aᵀ</b> = [[1, 2], [2, -1], [1, 1]]",
+                audioScriptTa: "படி நான்கு. பி டிரான்ஸ்போஸ் மற்றும் ஏ டிரான்ஸ்போஸ் அணிகளை எழுதுவோம்.",
+                audioScriptEn: "Step 4. B transpose has rows 2, minus 1, 0 and minus 1, 4, 2. A transpose has rows 1, 2; 2, minus 1; and 1, 1."
+              },
+              {
+                stepNum: 5, badge: "Step 5: Compute RHS = BᵀAᵀ & Verify", badgeEn: "Step 5: Compute RHS = BᵀAᵀ & Verify",
+                chalkHtml: "BᵀAᵀ = [[2(1)-1(2)+0(1), 2(2)-1(-1)+0(1)], [-1(1)+4(2)+2(1), -1(2)+4(-1)+2(1)]]<br><b>RHS = [[0, 5], [9, -4]]</b> ---- (2)<br>From (1) & (2), <b>(AB)ᵀ = BᵀAᵀ</b>. Verified.",
+                chalkHtmlEn: "<b>RHS = BᵀAᵀ = [[0, 5], [9, -4]]</b> ---- (2). Verified!",
+                audioScriptTa: "படி ஐந்து. பி டிரான்ஸ்போஸ் பெருக்கல் ஏ டிரான்ஸ்போஸ் முதல் நிரை 0, 5; இரண்டாம் நிரை 9, மைனஸ் 4. எனவே சரிபார்க்கப்பட்டது.",
+                audioScriptEn: "Step 5. Multiplying B transpose by A transpose gives row 1 as 0 and 5, and row 2 as 9 and minus 4. Thus LHS equals RHS, hence verified."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q34", qNum: 34, type: "5m", mark: "5 Marks", topic: "Angle Bisector Theorem",
           q: "State and prove Angle Bisector Theorem.",
-          ans: "<b>Statement:</b> The internal bisector of an angle of a triangle divides the opposite side internally in the ratio of the corresponding sides containing the angle.<br><b>Proof:</b> Draw CE || DA to meet BA produced at E. Then ∠2 = ∠ACE and ∠1 = ∠AEC. Since ∠1 = ∠2, AC = AE. In ΔBCE, since DA || CE, by Thales Theorem BD/DC = BA/AE = AB/AC.",
-          markingScheme: "Statement: 2M, Diagram: 1M, Given/To prove/Const/Proof: 2M = 5 Marks", isCompulsory: false
+          ans: "<b>Statement:</b> The internal bisector of an angle of a triangle divides the opposite side internally in the ratio of the corresponding sides containing the angle.<br><b>Proof:</b> Draw CE || DA to meet BA produced at E. Then ∠2 = ∠ACE (alternate interior) and ∠1 = ∠AEC (corresponding). Since ∠1 = ∠2, ∠ACE = ∠AEC ⇒ AE = AC. In ΔBCE, since DA || CE, by Thales Theorem AB / AE = BD / DC ⇒ <b>AB / AC = BD / DC</b>.",
+          markingScheme: "Statement: 2M, Diagram: 1M, Given/To prove/Const/Proof: 2M = 5 Marks", isCompulsory: false,
+          diagramSvg: "<svg viewBox='0 0 300 225' style='max-width:295px; width:100%; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px;'><polygon points='78,203 132,131 228,203' fill='#eff6ff' stroke='#0f172a' stroke-width='2.2'/><line x1='132' y1='131' x2='204' y2='35' stroke='#0f172a' stroke-width='1.8' stroke-dasharray='5,3'/><line x1='204' y1='35' x2='228' y2='203' stroke='#dc2626' stroke-width='2' stroke-dasharray='5,3'/><line x1='132' y1='131' x2='142' y2='203' stroke='#2563eb' stroke-width='2.3'/><path d='M 119,149 A 22,22 0 0,0 135,153' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 135,153 A 22,22 0 0,0 150,145' fill='none' stroke='#16a34a' stroke-width='1.8'/><path d='M 208,61 A 26,26 0 0,1 190,55' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 213,192 A 20,20 0 0,1 225,183' fill='none' stroke='#16a34a' stroke-width='1.8'/><text x='122' y='167' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='145' y='162' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='183' y='57' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='204' y='184' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='120' y='125' font-size='13' font-weight='bold' fill='#0f172a'>A</text><text x='64' y='211' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='234' y='211' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='142' y='219' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='208' y='29' font-size='13' font-weight='bold' fill='#dc2626'>E</text><text x='240' y='118' font-size='10' font-weight='bold' fill='#dc2626'>CE || DA</text></svg>",
+          diagramCaption: "Angle Bisector Theorem (CE || DA)",
+          blackboard: {
+            title: "Angle Bisector Theorem (Statement & Proof)",
+            engTitle: "Angle Bisector Theorem (Statement & Proof)",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Theorem Statement", badgeEn: "Step 1: Theorem Statement",
+                chalkHtml: "<b>Statement:</b> The internal bisector of an angle of a triangle divides the opposite side internally in the ratio of the corresponding sides containing the angle.",
+                chalkHtmlEn: "<b>Statement:</b> The internal bisector of an angle of a triangle divides the opposite side internally in the ratio of the corresponding sides containing the angle.",
+                audioScriptTa: "படி ஒன்று. தேற்றத்தின் கூற்று: முக்கோணத்தின் ஒரு கோணத்தின் உட்புற இருசமவெட்டியானது எதிர்ப் பக்கத்தை உட்புறமாகப் பிரிக்கும்.",
+                audioScriptEn: "Step 1. Statement. The internal bisector of an angle of a triangle divides the opposite side internally in the ratio of the corresponding sides containing the angle."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Diagram, Given & To Prove", badgeEn: "Step 2: Diagram, Given & To Prove",
+                chalkHtml: "• <b>Given:</b> In ΔABC, AD is the internal bisector of ∠BAC (∠1 = ∠2).<br>• <b>To Prove:</b> <b>AB / AC = BD / DC</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 300 225' style='max-width:265px; width:100%; background:#ffffff; border-radius:10px;'><polygon points='78,203 132,131 228,203' fill='#eff6ff' stroke='#0f172a' stroke-width='2.2'/><line x1='132' y1='131' x2='204' y2='35' stroke='#0f172a' stroke-width='1.8' stroke-dasharray='5,3'/><line x1='204' y1='35' x2='228' y2='203' stroke='#dc2626' stroke-width='2' stroke-dasharray='5,3'/><line x1='132' y1='131' x2='142' y2='203' stroke='#2563eb' stroke-width='2.3'/><path d='M 119,149 A 22,22 0 0,0 135,153' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 135,153 A 22,22 0 0,0 150,145' fill='none' stroke='#16a34a' stroke-width='1.8'/><path d='M 208,61 A 26,26 0 0,1 190,55' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 213,192 A 20,20 0 0,1 225,183' fill='none' stroke='#16a34a' stroke-width='1.8'/><text x='122' y='167' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='145' y='162' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='183' y='57' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='204' y='184' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='120' y='125' font-size='13' font-weight='bold' fill='#0f172a'>A</text><text x='64' y='211' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='234' y='211' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='142' y='219' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='208' y='29' font-size='13' font-weight='bold' fill='#dc2626'>E</text><text x='240' y='118' font-size='10' font-weight='bold' fill='#dc2626'>CE || DA</text></svg></div>",
+                chalkHtmlEn: "• <b>Given:</b> In ΔABC, AD is the internal bisector of ∠BAC (∠1 = ∠2).<br>• <b>To Prove:</b> <b>AB / AC = BD / DC</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 300 225' style='max-width:265px; width:100%; background:#ffffff; border-radius:10px;'><polygon points='78,203 132,131 228,203' fill='#eff6ff' stroke='#0f172a' stroke-width='2.2'/><line x1='132' y1='131' x2='204' y2='35' stroke='#0f172a' stroke-width='1.8' stroke-dasharray='5,3'/><line x1='204' y1='35' x2='228' y2='203' stroke='#dc2626' stroke-width='2' stroke-dasharray='5,3'/><line x1='132' y1='131' x2='142' y2='203' stroke='#2563eb' stroke-width='2.3'/><path d='M 119,149 A 22,22 0 0,0 135,153' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 135,153 A 22,22 0 0,0 150,145' fill='none' stroke='#16a34a' stroke-width='1.8'/><path d='M 208,61 A 26,26 0 0,1 190,55' fill='none' stroke='#2563eb' stroke-width='1.8'/><path d='M 213,192 A 20,20 0 0,1 225,183' fill='none' stroke='#16a34a' stroke-width='1.8'/><text x='122' y='167' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='145' y='162' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='183' y='57' font-size='10.5' font-weight='bold' fill='#2563eb'>1</text><text x='204' y='184' font-size='10.5' font-weight='bold' fill='#16a34a'>2</text><text x='120' y='125' font-size='13' font-weight='bold' fill='#0f172a'>A</text><text x='64' y='211' font-size='13' font-weight='bold' fill='#0f172a'>B</text><text x='234' y='211' font-size='13' font-weight='bold' fill='#0f172a'>C</text><text x='142' y='219' font-size='13' font-weight='bold' text-anchor='middle' fill='#2563eb'>D</text><text x='208' y='29' font-size='13' font-weight='bold' fill='#dc2626'>E</text><text x='240' y='118' font-size='10' font-weight='bold' fill='#dc2626'>CE || DA</text></svg></div>",
+                audioScriptTa: "படி இரண்டு. படத்தில் ஏ டி என்பது கோணம் ஏ-யின் இருசமவெட்டி. நாம் ஏ பி பை ஏ சி சமம் பி டி பை டி சி என நிரூபிக்க வேண்டும்.",
+                audioScriptEn: "Step 2. Given in triangle ABC, AD bisects angle BAC so angle 1 equals angle 2. We must prove AB over AC equals BD over DC."
+              },
+              {
+                stepNum: 3, badge: "Step 3: Construction", badgeEn: "Step 3: Construction",
+                chalkHtml: "Draw a line through C parallel to DA (<b>CE || DA</b>). Extend BA to meet this line at E.",
+                chalkHtmlEn: "Draw a line CE parallel to DA meeting BA produced at E.",
+                audioScriptTa: "படி மூன்று. சி வழியே டி ஏ-க்கு இணையாக சி இ என்ற கோடு வரைவோம்.",
+                audioScriptEn: "Step 3. Construction. Draw line CE parallel to DA, and extend BA to meet it at E."
+              },
+              {
+                stepNum: 4, badge: "Step 4: Equal Angles ⇒ AE = AC", badgeEn: "Step 4: Equal Angles ⇒ AE = AC",
+                chalkHtml: "Since CE || DA:<br>• <b>∠AEC = ∠1</b> (Corresponding angles)<br>• <b>∠ACE = ∠2</b> (Alternate interior angles)<br>Since ∠1 = ∠2, we get ∠ACE = ∠AEC.<br>Therefore, in ΔACE, <b>AE = AC</b> ---- (1)",
+                chalkHtmlEn: "∠AEC = ∠1 and ∠ACE = ∠2. Since ∠1 = ∠2 ⇒ ∠ACE = ∠AEC ⇒ <b>AE = AC</b> ---- (1)",
+                audioScriptTa: "படி நான்கு. ஒத்த மற்றும் ஒன்றுவிட்ட கோணங்கள் சமம் என்பதால் ஏ இ சமம் ஏ சி.",
+                audioScriptEn: "Step 4. Using corresponding and alternate angles with angle 1 equal to angle 2, we get angle ACE equals angle AEC, so AE equals AC."
+              },
+              {
+                stepNum: 5, badge: "Step 5: Apply Thales Theorem & Conclude", badgeEn: "Step 5: Apply Thales Theorem & Conclude",
+                chalkHtml: "In ΔBCE, since DA || CE, by Thales Theorem:<br><b>AB / AE = BD / DC</b><br>Substituting AE = AC from (1):<br><b>AB / AC = BD / DC</b>. Hence proved.",
+                chalkHtmlEn: "In ΔBCE, by Thales Theorem, AB / AE = BD / DC ⇒ <b>AB / AC = BD / DC</b>. Hence proved.",
+                audioScriptTa: "படி ஐந்து. தேல்ஸ் தேற்றப்படி ஏ பி பை ஏ சி சமம் பி டி பை டி சி என நிரூபிக்கப்பட்டது.",
+                audioScriptEn: "Step 5. In triangle BCE, by Thales theorem, AB over AE equals BD over DC. Replacing AE with AC proves AB by AC equals BD by DC."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q35", qNum: 35, type: "5m", mark: "5 Marks", topic: "Area of Quadrilateral",
           q: "Find the value of k, if the area of a quadrilateral is 28 sq. units, whose vertices are taken in the order (-4, -2), (-3, k), (3, -2) and (2, 3).",
-          ans: "<b>Solution:</b><br>Area = ½ {x₁y₂ + ... - (...)} = 28<br>½ {(-4k + 6 + 9 - 4) - (6 + 3k - 4 - 12)} = 28<br>-7k = 35 ⇒ <b>k = -5</b>",
-          markingScheme: "Formula: 1M, Substitution: 2M, -7k=35: 1M, k=-5: 1M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>Area = ½ {(x₁y₂ + x₂y₃ + x₃y₄ + x₄y₁) - (y₁x₂ + y₂x₃ + y₃x₄ + y₄x₁)} = 28<br>½ {(-4k + 6 + 9 - 4) - (6 + 3k - 4 - 12)} = 28<br>(-4k + 11) - (3k - 10) = 56 ⇒ -7k + 21 = 56 ⇒ -7k = 35 ⇒ <b>k = -5</b>",
+          markingScheme: "Formula: 1M, Substitution: 2M, -7k=35: 1M, k=-5: 1M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Area of Quadrilateral - Find k",
+            engTitle: "Area of Quadrilateral - Find k",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Formula & Substitution", badgeEn: "Step 1: Formula & Substitution",
+                chalkHtml: "Area = ½ {(-4k + 6 + 9 - 4) - (6 + 3k - 4 - 12)} = 28<br>(-4k + 11) - (3k - 10) = 56",
+                chalkHtmlEn: "(-4k + 11) - (3k - 10) = 56",
+                audioScriptTa: "படி ஒன்று. நாற்கரப் பரப்பு சூத்திரத்தில் புள்ளிகளைப் பிரதியிடுவோம்.",
+                audioScriptEn: "Step 1. Substituting the four vertices into the quadrilateral area formula equals 28, giving minus 4k plus 11 minus of 3k minus 10 equals 56."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Solve for k", badgeEn: "Step 2: Solve for k",
+                chalkHtml: "-7k + 21 = 56 ⇒ -7k = 35 ⇒ <b>k = -5</b>",
+                chalkHtmlEn: "-7k + 21 = 56 ⇒ -7k = 35 ⇒ <b>k = -5</b>",
+                audioScriptTa: "படி இரண்டு. மைனஸ் 7 கே சமம் 35, எனவே கே சமம் மைனஸ் 5.",
+                audioScriptEn: "Step 2. Simplifying gives minus 7k equals 35, so k equals minus 5."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q36", qNum: 36, type: "5m", mark: "5 Marks", topic: "Equation of Straight Line",
           q: "A line makes positive intercepts on coordinate axes whose sum is 7 and it passes through (-3, 8). Find its equation.",
-          ans: "<b>Solution:</b><br>a + b = 7 ⇒ b = 7 - a. x/a + y/(7 - a) = 1.<br>Passes through (-3, 8): a² + 4a - 21 = 0 ⇒ a = -7 or a = 3.<br>Since intercepts are positive: a = 3, b = 4.<br>Equation: <b>x/3 + y/4 = 1</b> (or) <b>4x + 3y - 12 = 0</b>",
-          markingScheme: "b=7-a & form: 2M, a=3: 1M, b=4: 1M, Equation: 1M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>a + b = 7 ⇒ b = 7 - a. Intercept form: x/a + y/(7 - a) = 1.<br>Passes through (-3, 8): -3/a + 8/(7 - a) = 1 ⇒ a² + 4a - 21 = 0 ⇒ a = -7 or a = 3.<br>Since intercepts are positive: <b>a = 3, b = 4</b>.<br>Equation: <b>x/3 + y/4 = 1</b> (or) <b>4x + 3y - 12 = 0</b>",
+          markingScheme: "b=7-a & form: 2M, a=3: 1M, b=4: 1M, Equation: 1M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Equation of Straight Line (Intercept Form)",
+            engTitle: "Intercept Form Equation",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Intercept Form & Point (-3, 8)", badgeEn: "Step 1: Intercept Form & Point (-3, 8)",
+                chalkHtml: "x/a + y/b = 1 and b = 7 - a ⇒ x/a + y/(7 - a) = 1<br>Passes through (-3, 8) ⇒ -3/a + 8/(7 - a) = 1 ⇒ <b>a² + 4a - 21 = 0</b>",
+                chalkHtmlEn: "-3/a + 8/(7 - a) = 1 ⇒ <b>a² + 4a - 21 = 0</b>",
+                audioScriptTa: "படி ஒன்று. வெட்டுத்துண்டு வடிவத்தில் மைனஸ் 3, 8 புள்ளியைப் பிரதியிட ஏ ஸ்கொயர் கூட்டல் 4 ஏ மைனஸ் 21 சமம் 0 கிடைக்கும்.",
+                audioScriptEn: "Step 1. Using x by a plus y by 7 minus a equals 1 at point minus 3, 8 gives a squared plus 4a minus 21 equals 0."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Solve for Positive a, b & Equation", badgeEn: "Step 2: Solve for Positive a, b & Equation",
+                chalkHtml: "(a + 7)(a - 3) = 0 ⇒ a = 3 (positive), b = 4<br>Equation: x/3 + y/4 = 1 ⇒ <b>4x + 3y - 12 = 0</b>",
+                chalkHtmlEn: "a = 3, b = 4 ⇒ <b>4x + 3y - 12 = 0</b>",
+                audioScriptTa: "படி இரண்டு. ஏ சமம் 3, பி சமம் 4. நேர்க்கோட்டுச் சமன்பாடு 4 எக்ஸ் கூட்டல் 3 ஒய் மைனஸ் 12 சமம் 0.",
+                audioScriptEn: "Step 2. Positive intercepts are small a equals 3 and b equals 4, giving equation 4x plus 3y minus 12 equals 0."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q37", qNum: 37, type: "5m", mark: "5 Marks", topic: "Trigonometric Identities",
           q: "Prove that : [(sin³ A + cos³ A) / (sin A + cos A)] + [(sin³ A - cos³ A) / (sin A - cos A)] = 2",
           ans: "<b>Proof:</b><br>Using a³ ± b³ = (a ± b)(a² ∓ ab + b²):<br>LHS = [(sin A + cos A)(sin² A - sin A cos A + cos² A) / (sin A + cos A)] + [(sin A - cos A)(sin² A + sin A cos A + cos² A) / (sin A - cos A)]<br>= (1 - sin A cos A) + (1 + sin A cos A) = <b>2 = RHS</b>.",
-          markingScheme: "Identities & factoring: 2M, Simplification: 2M, Result 2: 1M = 5 Marks", isCompulsory: false
+          markingScheme: "Identities & factoring: 2M, Simplification: 2M, Result 2: 1M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Trigonometric Identity Proof",
+            engTitle: "Trigonometric Identity Proof",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Factor Cubes & Cancel", badgeEn: "Step 1: Factor Cubes & Cancel",
+                chalkHtml: "Using a³ ± b³ = (a ± b)(a² ∓ ab + b²):<br>LHS = (sin² A - sin A cos A + cos² A) + (sin² A + sin A cos A + cos² A)",
+                chalkHtmlEn: "LHS = (sin² A - sin A cos A + cos² A) + (sin² A + sin A cos A + cos² A)",
+                audioScriptTa: "படி ஒன்று. கனக் கூட்டல் மற்றும் கழித்தல் சூத்திரங்களால் பகுதிகளை நீக்குவோம்.",
+                audioScriptEn: "Step 1. Factoring sum and difference of cubes cancels both denominators."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Apply sin²A + cos²A = 1", badgeEn: "Step 2: Apply sin²A + cos²A = 1",
+                chalkHtml: "= (1 - sin A cos A) + (1 + sin A cos A) = 1 + 1 = <b>2 = RHS</b>",
+                chalkHtmlEn: "= (1 - sin A cos A) + (1 + sin A cos A) = <b>2 = RHS</b>",
+                audioScriptTa: "படி இரண்டு. சைன் ஸ்கொயர் ஏ கூட்டல் காஸ் ஸ்கொயர் ஏ சமம் 1 என்பதால் 1 கூட்டல் 1 சமம் 2.",
+                audioScriptEn: "Step 2. Substituting sin squared A plus cos squared A equals 1 simplifies directly to 2, equals RHS."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q38", qNum: 38, type: "5m", mark: "5 Marks", topic: "Volume of Combined Solid",
           q: "Nathan, an engineering student was asked to make a model shaped like a cylinder with two cones attached at its two ends. The diameter of the model is 3 cm and its length is 12 cm. If each cone has a height of 2 cm, find the volume of the model that Nathan made.",
-          ans: "<b>Solution:</b><br>r = 3 / 2 cm, cone height h = 2 cm, cylinder height H = 12 - 2(2) = 8 cm.<br>Volume = πr²H + 2 × (1/3)πr²h = (22/7)(3/2)²(8) + (2/3)(22/7)(3/2)²(2)<br>= <b>21π cm³ (or) 66 cm³</b>",
-          markingScheme: "Formula & H=8: 2M, Substitution: 2M, Answer 21π or 66 cm³: 1M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>r = 3 / 2 cm, cone height h = 2 cm, cylinder height H = 12 - 2(2) = 8 cm.<br>Volume = πr²H + 2 × (1/3)πr²h = π(3/2)²(8) + (2/3)π(3/2)²(2) = 18π + 3π = <b>21π cm³ (or) 66 cm³</b>",
+          markingScheme: "Formula & H=8: 2M, Substitution: 2M, Answer 21π or 66 cm³: 1M = 5 Marks", isCompulsory: false,
+          diagramSvg: "<svg viewBox='0 0 300 130' style='max-width:290px; width:100%; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;'><polygon points='25,65 75,30 75,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><rect x='75' y='30' width='150' height='70' fill='#dbeafe' stroke='#1d4ed8' stroke-width='2'/><polygon points='275,65 225,30 225,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><line x1='25' y1='115' x2='275' y2='115' stroke='#0f172a' stroke-width='1.4'/><text x='50' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h = 2</text><text x='150' y='69' font-size='11' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>H = 8 cm (Cylinder)</text><text x='250' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h = 2</text><text x='150' y='126' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>Total length = 12 cm | Diameter = 3 cm (r = 1.5)</text></svg>",
+          diagramCaption: "Cylinder with Two Cones Model",
+          blackboard: {
+            title: "Volume of Combined Solid Model",
+            engTitle: "Volume of Combined Solid Model",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Diagram & Cylinder Height H", badgeEn: "Step 1: Diagram & Cylinder Height H",
+                chalkHtml: "r = 3 / 2 cm, cone height h = 2 cm, cylinder height <b>H = 12 - 2(2) = 8 cm</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 300 130' style='max-width:270px; width:100%; background:#f8fafc; border-radius:8px;'><polygon points='25,65 75,30 75,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><rect x='75' y='30' width='150' height='70' fill='#dbeafe' stroke='#1d4ed8' stroke-width='2'/><polygon points='275,65 225,30 225,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><text x='50' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h=2</text><text x='150' y='69' font-size='11' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>H = 8 cm</text><text x='250' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h=2</text><text x='150' y='122' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>Length = 12 cm | r = 3/2 cm</text></svg></div>",
+                chalkHtmlEn: "r = 3 / 2 cm, cone h = 2 cm, cylinder <b>H = 12 - 4 = 8 cm</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 300 130' style='max-width:270px; width:100%; background:#f8fafc; border-radius:8px;'><polygon points='25,65 75,30 75,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><rect x='75' y='30' width='150' height='70' fill='#dbeafe' stroke='#1d4ed8' stroke-width='2'/><polygon points='275,65 225,30 225,100' fill='#fde68a' stroke='#b45309' stroke-width='2'/><text x='50' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h=2</text><text x='150' y='69' font-size='11' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>H = 8 cm</text><text x='250' y='22' font-size='10' font-weight='bold' text-anchor='middle' fill='#b45309'>h=2</text><text x='150' y='122' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>Length = 12 cm | r = 3/2 cm</text></svg></div>",
+                audioScriptTa: "படி ஒன்று. ஆரம் 3 பை 2 சென்டிமீட்டர், உருளையின் உயரம் 8 சென்டிமீட்டர்.",
+                audioScriptEn: "Step 1. Radius r is 3 by 2 cm, cone height h is 2 cm, so cylinder height H is 12 minus 4 equals 8 cm."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Calculate Total Volume", badgeEn: "Step 2: Calculate Total Volume",
+                chalkHtml: "Volume = πr²H + 2 × (1/3)πr²h = π(9/4)(8) + (2/3)π(9/4)(2)<br>= 18π + 3π = <b>21π cm³</b> = 21 × (22/7) = <b>66 cm³</b>",
+                chalkHtmlEn: "Volume = 18π + 3π = <b>21π cm³ (or) 66 cm³</b>",
+                audioScriptTa: "படி இரண்டு. மொத்தக் கன அளவு 21 பை அல்லது 66 கன சென்டிமீட்டர்.",
+                audioScriptEn: "Step 2. Adding cylinder volume 18 pi and two cones 3 pi gives 21 pi or 66 cubic centimetres."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q39", qNum: 39, type: "5m", mark: "5 Marks", topic: "Recasting Spheres",
           q: "A metallic sphere of radius 16 cm is melted and recast into small spheres each of radius 2 cm. How many small spheres can be obtained ?",
-          ans: "<b>Solution:</b><br>Number of small spheres = Volume of Big Sphere / Volume of Small Sphere<br>= [(4/3)π × 16 × 16 × 16] / [(4/3)π × 2 × 2 × 2] = <b>512</b>",
-          markingScheme: "Formula & ratio: 2M, Calculation: 2M, Answer 512: 1M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>Number of small spheres = Volume of Big Sphere / Volume of Small Sphere<br>= [(4/3)π × 16 × 16 × 16] / [(4/3)π × 2 × 2 × 2] = 8 × 8 × 8 = <b>512</b>",
+          markingScheme: "Formula & ratio: 2M, Calculation: 2M, Answer 512: 1M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Recasting Metal Sphere",
+            engTitle: "Recasting Metal Sphere",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Volume Ratio Formula", badgeEn: "Step 1: Volume Ratio Formula",
+                chalkHtml: "R = 16 cm, r = 2 cm<br>Number of small spheres = (4/3)πR³ / (4/3)πr³<br>= (16 × 16 × 16) / (2 × 2 × 2) = 8 × 8 × 8 = <b>512</b>",
+                chalkHtmlEn: "Number = (16/2)³ = 8³ = <b>512 spheres</b>",
+                audioScriptTa: "படி ஒன்று. பெரிய கோளக் கன அளவை சிறிய கோளக் கன அளவால் வகுக்க 512 கோளங்கள் கிடைக்கும்.",
+                audioScriptEn: "Step 1. Dividing big sphere volume by small sphere volume gives 8 cubed, which is 512 small spheres."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q40", qNum: 40, type: "5m", mark: "5 Marks", topic: "Coefficient of Variation",
           q: "The total marks scored by two students, Sathya and Vidhya in 5 subjects are 460 and 480 with standard deviation 4.6 and 2.4 respectively. Who is more consistent in performance ?",
-          ans: "<b>Solution:</b><br>x̄ = Σx / n; &nbsp; C.V = (σ / x̄) × 100%<br>Sathya: x̄ = 92, &nbsp; C.V = (4.6 / 92) × 100% = <b>5%</b><br>Vidhya: x̄ = 96, &nbsp; C.V = (2.4 / 96) × 100% = <b>2.5%</b><br><b>Vidhya's performance is more consistent.</b>",
-          markingScheme: "Formulae: 2M, Sathya CV: 1M, Vidhya CV: 1M, Conclusion: 1M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>x̄ = Σx / n; &nbsp; C.V = (σ / x̄) × 100%<br>Sathya: x̄ = 460 / 5 = 92, &nbsp; C.V = (4.6 / 92) × 100% = <b>5%</b><br>Vidhya: x̄ = 480 / 5 = 96, &nbsp; C.V = (2.4 / 96) × 100% = <b>2.5%</b><br><b>Vidhya's performance is more consistent.</b>",
+          markingScheme: "Formulae: 2M, Sathya CV: 1M, Vidhya CV: 1M, Conclusion: 1M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Coefficient of Variation (Consistency)",
+            engTitle: "Coefficient of Variation",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Compute C.V. of Sathya & Vidhya", badgeEn: "Step 1: Compute C.V. of Sathya & Vidhya",
+                chalkHtml: "• <b>Sathya:</b> x̄ = 460 / 5 = 92; &nbsp; C.V. = (4.6 / 92) × 100% = <b>5%</b><br>• <b>Vidhya:</b> x̄ = 480 / 5 = 96; &nbsp; C.V. = (2.4 / 96) × 100% = <b>2.5%</b>",
+                chalkHtmlEn: "Sathya C.V. = <b>5%</b>; Vidhya C.V. = <b>2.5%</b>",
+                audioScriptTa: "படி ஒன்று. சத்யாவின் மாறுபாட்டுக் கெழு 5 சதவீதம், வித்யாவின் மாறுபாட்டுக் கெழு 2 புள்ளி 5 சதவீதம்.",
+                audioScriptEn: "Step 1. Sathya's mean is 92 with CV 5 percent. Vidhya's mean is 96 with CV 2 point 5 percent."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Compare Consistency", badgeEn: "Step 2: Compare Consistency",
+                chalkHtml: "Since 2.5% &lt; 5%, <b>Vidhya's performance is more consistent</b>.",
+                chalkHtmlEn: "<b>Vidhya's performance is more consistent.</b>",
+                audioScriptTa: "படி இரண்டு. வித்யாவின் மாறுபாட்டுக் கெழு குறைவு என்பதால் வித்யாவின் செயல்திறன் மிகுந்த நிலைத்தன்மை கொண்டது.",
+                audioScriptEn: "Step 2. Since 2 point 5 percent is less than 5 percent, Vidhya's performance is more consistent."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q41", qNum: 41, type: "5m", mark: "5 Marks", topic: "Probability",
           q: "A bag contains 5 red balls, 6 white balls, 7 green balls, 8 black balls. One ball is drawn at random from the bag. Find the probability that the ball drawn is<br>(i) white &nbsp; (ii) black or red &nbsp; (iii) not white &nbsp; (iv) neither white nor black",
-          ans: "<b>Solution:</b><br>n(S) = 26<br>(i) P(A) = 6 / 26 (or) <b>3 / 13</b><br>(ii) P(B) = 13 / 26 (or) <b>1 / 2</b><br>(iii) P(C) = 20 / 26 (or) <b>10 / 13</b><br>(iv) P(D) = 12 / 26 (or) <b>6 / 13</b>",
-          markingScheme: "n(S): 1M, 4 parts × 1M = 5 Marks", isCompulsory: false
+          ans: "<b>Solution:</b><br>n(S) = 5 + 6 + 7 + 8 = 26<br>(i) P(A) = 6 / 26 = <b>3 / 13</b><br>(ii) P(B) = (8 + 5) / 26 = 13 / 26 = <b>1 / 2</b><br>(iii) P(C) = 20 / 26 = <b>10 / 13</b><br>(iv) P(D) = 12 / 26 = <b>6 / 13</b>",
+          markingScheme: "n(S): 1M, 4 parts × 1M = 5 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Probability of Drawing Balls",
+            engTitle: "Probability of Drawing Balls",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Total Balls & Parts (i), (ii)", badgeEn: "Step 1: Total Balls & Parts (i), (ii)",
+                chalkHtml: "n(S) = 5 + 6 + 7 + 8 = <b>26</b><br>(i) White: 6 / 26 = <b>3 / 13</b><br>(ii) Black or red: (8 + 5) / 26 = 13 / 26 = <b>1 / 2</b>",
+                chalkHtmlEn: "n(S) = 26; (i) <b>3 / 13</b>; (ii) <b>1 / 2</b>",
+                audioScriptTa: "படி ஒன்று. மொத்தப் பந்துகள் 26. வெள்ளை 3 பை 13, கருப்பு அல்லது சிவப்பு 1 பை 2.",
+                audioScriptEn: "Step 1. Total n of S is 26. Probability of white is 3 by 13, and black or red is 1 by 2."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Parts (iii) & (iv)", badgeEn: "Step 2: Parts (iii) & (iv)",
+                chalkHtml: "(iii) Not white: (26 - 6) / 26 = 20 / 26 = <b>10 / 13</b><br>(iv) Neither white nor black (red + green = 12): 12 / 26 = <b>6 / 13</b>",
+                chalkHtmlEn: "(iii) <b>10 / 13</b>; (iv) <b>6 / 13</b>",
+                audioScriptTa: "படி இரண்டு. வெள்ளை இல்லாமல் 10 பை 13, வெள்ளையும் கருப்பும் இல்லாமல் 6 பை 13.",
+                audioScriptEn: "Step 2. Not white is 10 by 13, and neither white nor black is 6 by 13."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q42", qNum: 42, type: "5m", mark: "5 Marks", topic: "Nature of Roots / Compulsory",
           q: "<b>[COMPULSORY QUESTION]</b><br>Determine the nature of the roots of the equation : (x - 1)² + (x - 2)² + (x - 3)² = 0",
           ans: "<b>Solution (Question 42 - Compulsory Question):</b><br>(x² - 2x + 1) + (x² - 4x + 4) + (x² - 6x + 9) = 0<br>3x² - 12x + 14 = 0<br>Δ = b² - 4ac = (-12)² - 4(3)(14) = 144 - 168 = <b>-24 < 0</b><br>The given equation will have <b>no real roots</b>.",
-          markingScheme: "Quadratic form: 2M, Δ formula: 1M, Δ=-24<0: 1M, No real roots: 1M = 5 Marks", isCompulsory: true
+          markingScheme: "Quadratic form: 2M, Δ formula: 1M, Δ=-24<0: 1M, No real roots: 1M = 5 Marks", isCompulsory: true,
+          blackboard: {
+            title: "Nature of Roots [Compulsory Q.42]",
+            engTitle: "Nature of Roots [Compulsory]",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: Expand to Quadratic Form", badgeEn: "Step 1: Expand to Quadratic Form",
+                chalkHtml: "(x² - 2x + 1) + (x² - 4x + 4) + (x² - 6x + 9) = 0<br><b>3x² - 12x + 14 = 0</b> ⇒ a = 3, b = -12, c = 14",
+                chalkHtmlEn: "<b>3x² - 12x + 14 = 0</b> (a = 3, b = -12, c = 14)",
+                audioScriptTa: "படி ஒன்று. சமன்பாட்டைச் சுருக்க 3 எக்ஸ் ஸ்கொயர் மைனஸ் 12 எக்ஸ் கூட்டல் 14 சமம் 0.",
+                audioScriptEn: "Step 1. Expanding gives 3x squared minus 12x plus 14 equals 0, so a is 3, b is minus 12, c is 14."
+              },
+              {
+                stepNum: 2, badge: "Step 2: Discriminant Δ & Conclusion", badgeEn: "Step 2: Discriminant Δ & Conclusion",
+                chalkHtml: "Δ = b² - 4ac = (-12)² - 4(3)(14) = 144 - 168 = <b>-24 &lt; 0</b><br>Therefore, the equation has <b>no real roots</b>.",
+                chalkHtmlEn: "Δ = -24 &lt; 0 ⇒ <b>No real roots</b>",
+                audioScriptTa: "படி இரண்டு. டெல்டா சமம் மைனஸ் 24 என்பதால் மெய் மூலங்கள் இல்லை.",
+                audioScriptEn: "Step 2. Discriminant delta equals minus 24, less than zero, so there are no real roots."
+              }
+            ]
+          }
         }
       ]
     },
@@ -678,14 +2162,54 @@ window.PUBLIC_EXAM_PAPERS_DATA["maths_em"].papers["2025"] = {
         {
           id: "pub_m_em_25_q43", qNum: 43, type: "8m", mark: "8 Marks", topic: "Practical Geometry",
           q: "(a) Draw a triangle ABC of base BC = 8 cm, ∠A = 60° and the bisector of ∠A meets BC at D such that BD = 6 cm.<br><b>OR</b><br>(b) Take a point which is 11 cm away from the centre of a circle of radius 4 cm and draw the two tangents to the circle from that point.",
-          ans: "<b>(a) Construction of Triangle:</b><br>Rough Diagram (1M), Line segment BC = 8 cm (1M), Circle with ∠A = 60° segment (3M), Angle bisector through D where BD = 6 cm (1M), Completing triangle ABC (2M).<br><br><b>(b) Tangents to a Circle:</b><br>Rough Diagram (1M), Circle radius 4 cm (2M), Line segment OP = 11 cm from centre (2M), Second circle on OP as diameter (2M), Two tangents PA, PB ≈ <b>10.2 cm</b> (1M).",
-          markingScheme: "Rough Diagram: 1M, Construction steps & final figure: 7M = 8 Marks", isCompulsory: false
+          ans: "<b>(a) Construction of Triangle:</b><br>Rough Diagram, Line segment BC = 8 cm, Circle segment with ∠A = 60°, Angle bisector through D where BD = 6 cm, Completing triangle ABC.<br><br><b>(b) Tangents to a Circle:</b><br>Rough Diagram, Circle radius 4 cm, OP = 11 cm, Perpendicular bisector M of OP, Second circle radius OM cutting at A, B; Tangents PA = PB = √(11² - 4²) = √105 ≈ <b>10.2 cm</b>.<div style='margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;'><svg viewBox='0 0 190 155' style='max-width:185px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='95' y='15' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>(a) ΔABC Rough Sketch</text><circle cx='95' cy='80' r='50' fill='#eff6ff' stroke='#94a3b8' stroke-width='1.3' stroke-dasharray='4,3'/><polygon points='62,102 128,102 110,33' fill='none' stroke='#1e293b' stroke-width='2'/><line x1='110' y1='33' x2='112' y2='102' stroke='#2563eb' stroke-width='1.5' stroke-dasharray='4,2'/><text x='110' y='26' font-size='10' font-weight='bold' text-anchor='middle'>A(60°)</text><text x='53' y='108' font-size='10' font-weight='bold'>B</text><text x='132' y='108' font-size='10' font-weight='bold'>C</text><text x='112' y='114' font-size='9.5' font-weight='bold' fill='#2563eb' text-anchor='middle'>D</text><text x='85' y='125' font-size='9' text-anchor='middle' fill='#0f172a'>BC = 8 cm | BD = 6 cm</text></svg><svg viewBox='0 0 210 155' style='max-width:205px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='105' y='15' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>(b) Two Tangents</text><circle cx='55' cy='80' r='30' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><circle cx='120' cy='80' r='65' fill='none' stroke='#94a3b8' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='55' y1='80' x2='185' y2='80' stroke='#0f172a' stroke-width='1.4'/><line x1='185' y1='80' x2='68' y2='53' stroke='#dc2626' stroke-width='1.8'/><line x1='185' y1='80' x2='68' y2='107' stroke='#dc2626' stroke-width='1.8'/><text x='48' y='83' font-size='10' font-weight='bold'>O</text><text x='188' y='83' font-size='10' font-weight='bold'>P</text><text x='67' y='47' font-size='10' font-weight='bold' fill='#dc2626'>A</text><text x='67' y='118' font-size='10' font-weight='bold' fill='#dc2626'>B</text><text x='105' y='145' font-size='9' text-anchor='middle' fill='#0f172a'>r = 4, OP = 11 ⇒ PA = PB ≈ 10.2 cm</text></svg></div>",
+          markingScheme: "Rough Diagram: 1M, Construction steps & final figure: 7M = 8 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Practical Geometry (8 Marks)",
+            engTitle: "Practical Geometry (8 Marks)",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: (a) Triangle Construction", badgeEn: "Step 1: (a) Triangle Construction",
+                chalkHtml: "1. Draw base BC = 8 cm, construct ∠CBE = 60° below BC and ∠EBF = 90° to locate centre O.<br>2. Draw circle radius OC, mark D on BC with BD = 6 cm, extend G-D to cut circle at A, join AB & AC.",
+                chalkHtmlEn: "Draw BC = 8 cm, construct 60° segment circle, mark D at BD = 6 cm, join bisector to find A.",
+                audioScriptTa: "படி ஒன்று. 8 சென்டிமீட்டர் அடிப்பக்கம் கொண்டு 60 டிகிரி கோணத்துடன் முக்கோணம் ஏ பி சி வரைய வேண்டும்.",
+                audioScriptEn: "Step 1. In option a, draw base BC equals 8 cm, construct the 60 degree circular segment, mark D at 6 cm, and complete triangle ABC."
+              },
+              {
+                stepNum: 2, badge: "Step 2: (b) Two Tangents to a Circle", badgeEn: "Step 2: (b) Two Tangents to a Circle",
+                chalkHtml: "1. Draw circle of radius 4 cm with centre O, mark OP = 11 cm.<br>2. Draw perpendicular bisector of OP to find midpoint M; draw circle radius OM cutting given circle at A, B.<br>3. Join PA, PB. Tangent length = √(11² - 4²) = √105 ≈ <b>10.2 cm</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 210 155' style='max-width:215px; width:100%; background:#fff; border-radius:8px;'><circle cx='55' cy='80' r='30' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><circle cx='120' cy='80' r='65' fill='none' stroke='#94a3b8' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='55' y1='80' x2='185' y2='80' stroke='#0f172a' stroke-width='1.4'/><line x1='185' y1='80' x2='68' y2='53' stroke='#dc2626' stroke-width='1.8'/><line x1='185' y1='80' x2='68' y2='107' stroke='#dc2626' stroke-width='1.8'/><text x='48' y='83' font-size='10' font-weight='bold'>O</text><text x='188' y='83' font-size='10' font-weight='bold'>P</text><text x='67' y='47' font-size='10' font-weight='bold' fill='#dc2626'>A</text><text x='67' y='118' font-size='10' font-weight='bold' fill='#dc2626'>B</text><text x='105' y='145' font-size='9' text-anchor='middle' fill='#0f172a'>PA = PB = √105 ≈ 10.2 cm</text></svg></div>",
+                chalkHtmlEn: "Draw circle r = 4 cm, OP = 11 cm, bisect OP at M, draw circle on OP as diameter cutting at A, B; PA = PB ≈ <b>10.2 cm</b>.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 210 155' style='max-width:215px; width:100%; background:#fff; border-radius:8px;'><circle cx='55' cy='80' r='30' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><circle cx='120' cy='80' r='65' fill='none' stroke='#94a3b8' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='55' y1='80' x2='185' y2='80' stroke='#0f172a' stroke-width='1.4'/><line x1='185' y1='80' x2='68' y2='53' stroke='#dc2626' stroke-width='1.8'/><line x1='185' y1='80' x2='68' y2='107' stroke='#dc2626' stroke-width='1.8'/><text x='48' y='83' font-size='10' font-weight='bold'>O</text><text x='188' y='83' font-size='10' font-weight='bold'>P</text><text x='67' y='47' font-size='10' font-weight='bold' fill='#dc2626'>A</text><text x='67' y='118' font-size='10' font-weight='bold' fill='#dc2626'>B</text><text x='105' y='145' font-size='9' text-anchor='middle' fill='#0f172a'>PA = PB = √105 ≈ 10.2 cm</text></svg></div>",
+                audioScriptTa: "படி இரண்டு. 4 சென்டிமீட்டர் வட்டத்திற்கு 11 சென்டிமீட்டர் தொலைவிலுள்ள பி புள்ளியிலிருந்து இரு தொடுகோடுகள் வரைய நீளம் 10 புள்ளி 2 சென்டிமீட்டர்.",
+                audioScriptEn: "Step 2. In option b, draw a circle of radius 4 cm, mark P 11 cm from centre, bisect OP, and draw tangents PA and PB of length 10 point 2 cm."
+              }
+            ]
+          }
         },
         {
           id: "pub_m_em_25_q44", qNum: 44, type: "8m", mark: "8 Marks", topic: "Graphs",
           q: "(a) Graph the quadratic equation x² - 9x + 20 = 0 and state the nature of solution.<br><b>OR</b><br>(b) A bus is travelling at a uniform speed of 50 km/hr. Draw the distance - time graph and hence find.<br>(i) the constant of variation.<br>(ii) how far will it travel in 90 minutes ?<br>(iii) the time required to cover a distance of 300 km.",
-          ans: "<b>(a) Graph of y = x² - 9x + 20:</b><br>Points: (-1, 30), (0, 20), (1, 12), (2, 6), (3, 2), (4, 0), (5, 0), (6, 2).<br>Parabola cuts X-axis at (4, 0) and (5, 0).<br><b>The roots are real and unequal (x = 4, 5).</b><br><br><b>(b) Distance - Time Graph:</b><br>Time X (hrs / mins): 1hr(60m), 2hr(120m), 3hr(180m), 4hr(240m), 5hr(300m), 6hr(360m) → Distance Y (km): 50, 100, 150, 200, 250, 300.<br>(i) Constant of variation: <b>50</b> (or 5/6, 1/50, 6/5)<br>(ii) Distance in 90 min = <b>75 km</b><br>(iii) Time for 300 km = <b>6 hrs (or) 360 mins</b>",
-          markingScheme: "Axes & Scale: 2M, Table & Graph: 3M, Sub-answers / Nature: 3M = 8 Marks", isCompulsory: false
+          ans: "<b>(a) Graph of y = x² - 9x + 20:</b><br>Points: (-1, 30), (0, 20), (1, 12), (2, 6), (3, 2), (4, 0), (5, 0), (6, 2).<br>Parabola cuts X-axis at (4, 0) and (5, 0). <b>The roots are real and unequal (x = 4, 5).</b><br><br><b>(b) Distance - Time Graph:</b><br>Time X (hrs): 1, 2, 3, 4, 5, 6 → Distance Y (km): 50, 100, 150, 200, 250, 300.<br>(i) Constant of variation: <b>50</b> &nbsp; (ii) Distance in 90 min = <b>75 km</b> &nbsp; (iii) Time for 300 km = <b>6 hrs (or) 360 mins</b>.<div style='margin-top:8px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;'><svg viewBox='0 0 200 155' style='max-width:195px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='100' y='15' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>(a) y = x² - 9x + 20</text><line x1='20' y1='115' x2='185' y2='115' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='140' x2='35' y2='24' stroke='#0f172a' stroke-width='1.5'/><path d='M 45,35 Q 112,175 162,48' fill='none' stroke='#2563eb' stroke-width='2'/><circle cx='98' cy='115' r='3.5' fill='#dc2626'/><circle cx='120' cy='115' r='3.5' fill='#dc2626'/><text x='92' y='128' font-size='8.5' font-weight='bold' fill='#dc2626'>(4,0)</text><text x='122' y='128' font-size='8.5' font-weight='bold' fill='#dc2626'>(5,0)</text><text x='100' y='145' font-size='8.5' text-anchor='middle' fill='#15803d'>Real &amp; unequal</text></svg><svg viewBox='0 0 210 155' style='max-width:205px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px;'><text x='105' y='15' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>(b) Distance-Time (y = 50x)</text><line x1='35' y1='125' x2='190' y2='125' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='125' x2='35' y2='25' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='125' x2='180' y2='35' stroke='#16a34a' stroke-width='2.2'/><circle cx='71' cy='102.5' r='3.2' fill='#dc2626'/><line x1='71' y1='125' x2='71' y2='102.5' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='102.5' x2='71' y2='102.5' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='71' y='137' font-size='8' text-anchor='middle'>1.5h</text><text x='22' y='105' font-size='8'>75</text><circle cx='180' cy='35' r='3.2' fill='#dc2626'/><line x1='180' y1='125' x2='180' y2='35' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='35' x2='180' y2='35' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='180' y='137' font-size='8' text-anchor='middle'>6h</text><text x='18' y='38' font-size='8'>300</text></svg></div>",
+          markingScheme: "Axes & Scale: 2M, Table & Graph: 3M, Sub-answers / Nature: 3M = 8 Marks", isCompulsory: false,
+          blackboard: {
+            title: "Graphs - Quadratic & Direct Variation",
+            engTitle: "Graphs (8 Marks)",
+            steps: [
+              {
+                stepNum: 1, badge: "Step 1: (a) Quadratic Graph & Roots", badgeEn: "Step 1: (a) Quadratic Graph & Roots",
+                chalkHtml: "Table for y = x² - 9x + 20: (0, 20), (1, 12), (2, 6), (3, 2), (4, 0), (5, 0), (6, 2).<br>Cuts X-axis at <b>(4, 0) and (5, 0)</b> ⇒ Roots are <b>real and unequal</b>.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 200 148' style='max-width:200px; width:100%; background:#fff; border-radius:8px;'><line x1='20' y1='110' x2='185' y2='110' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='136' x2='35' y2='18' stroke='#0f172a' stroke-width='1.5'/><path d='M 45,25 Q 112,170 162,40' fill='none' stroke='#2563eb' stroke-width='2'/><circle cx='98' cy='110' r='3.5' fill='#dc2626'/><circle cx='120' cy='110' r='3.5' fill='#dc2626'/><text x='90' y='124' font-size='8.5' font-weight='bold' fill='#dc2626'>(4,0)</text><text x='122' y='124' font-size='8.5' font-weight='bold' fill='#dc2626'>(5,0)</text></svg></div>",
+                chalkHtmlEn: "Parabola cuts X-axis at (4, 0) and (5, 0) ⇒ Roots are <b>real and unequal</b>.<div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 200 148' style='max-width:200px; width:100%; background:#fff; border-radius:8px;'><line x1='20' y1='110' x2='185' y2='110' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='136' x2='35' y2='18' stroke='#0f172a' stroke-width='1.5'/><path d='M 45,25 Q 112,170 162,40' fill='none' stroke='#2563eb' stroke-width='2'/><circle cx='98' cy='110' r='3.5' fill='#dc2626'/><circle cx='120' cy='110' r='3.5' fill='#dc2626'/><text x='90' y='124' font-size='8.5' font-weight='bold' fill='#dc2626'>(4,0)</text><text x='122' y='124' font-size='8.5' font-weight='bold' fill='#dc2626'>(5,0)</text></svg></div>",
+                audioScriptTa: "படி ஒன்று. அ பிரிவில் பரவளையம் எக்ஸ் அச்சை 4, 0 மற்றும் 5, 0-ல் வெட்டுவதால் மூலங்கள் மெய் மற்றும் சமமற்றவை.",
+                audioScriptEn: "Step 1. In option a, the parabola y equals x squared minus 9x plus 20 cuts the x axis at (4, 0) and (5, 0), so roots are real and unequal."
+              },
+              {
+                stepNum: 2, badge: "Step 2: (b) Distance-Time Variation Graph", badgeEn: "Step 2: (b) Distance-Time Variation Graph",
+                chalkHtml: "y = 50x (Direct Variation):<br>(i) Constant of variation <b>k = 50</b><br>(ii) Distance in 90 min (1.5 hr) = <b>75 km</b><br>(iii) Time for 300 km = <b>6 hrs (or 360 mins)</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 210 148' style='max-width:210px; width:100%; background:#fff; border-radius:8px;'><line x1='35' y1='118' x2='190' y2='118' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='118' x2='35' y2='18' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='118' x2='180' y2='28' stroke='#16a34a' stroke-width='2.2'/><circle cx='71' cy='95.5' r='3.2' fill='#dc2626'/><line x1='71' y1='118' x2='71' y2='95.5' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='95.5' x2='71' y2='95.5' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='71' y='132' font-size='8' text-anchor='middle'>1.5h</text><text x='20' y='99' font-size='8'>75</text><circle cx='180' cy='28' r='3.2' fill='#dc2626'/><line x1='180' y1='118' x2='180' y2='28' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='28' x2='180' y2='28' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='180' y='132' font-size='8' text-anchor='middle'>6h</text><text x='16' y='31' font-size='8'>300</text></svg></div>",
+                chalkHtmlEn: "(i) k = 50; (ii) <b>75 km</b>; (iii) <b>6 hrs (360 mins)</b><div style='margin-top:8px; text-align:center;'><svg viewBox='0 0 210 148' style='max-width:210px; width:100%; background:#fff; border-radius:8px;'><line x1='35' y1='118' x2='190' y2='118' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='118' x2='35' y2='18' stroke='#0f172a' stroke-width='1.5'/><line x1='35' y1='118' x2='180' y2='28' stroke='#16a34a' stroke-width='2.2'/><circle cx='71' cy='95.5' r='3.2' fill='#dc2626'/><line x1='71' y1='118' x2='71' y2='95.5' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='95.5' x2='71' y2='95.5' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='71' y='132' font-size='8' text-anchor='middle'>1.5h</text><text x='20' y='99' font-size='8'>75</text><circle cx='180' cy='28' r='3.2' fill='#dc2626'/><line x1='180' y1='118' x2='180' y2='28' stroke='#94a3b8' stroke-dasharray='3,2'/><line x1='35' y1='28' x2='180' y2='28' stroke='#94a3b8' stroke-dasharray='3,2'/><text x='180' y='132' font-size='8' text-anchor='middle'>6h</text><text x='16' y='31' font-size='8'>300</text></svg></div>",
+                audioScriptTa: "படி இரண்டு. ஆ பிரிவில் மாறிலி 50, 90 நிமிடத்தில் தூரம் 75 கிலோமீட்டர், 300 கிலோமீட்டருக்கு 6 மணி நேரம்.",
+                audioScriptEn: "Step 2. In option b, constant of variation k is 50, distance in 90 minutes is 75 km, and time for 300 km is 6 hours."
+              }
+            ]
+          }
         }
       ]
     }
@@ -1516,7 +3040,34 @@ window.PUBLIC_EXAM_PAPERS_DATA["social_tm"].papers["2025"] = {
         {
           id: "pub_soc_tm_25_q32", qNum: 32, type: "5m", mark: "5 மதிப்பெண்", topic: "புவியியல் (வேறுபடுத்துக & காரணம்)",
           q: "(அ) வேறுபடுத்துக.<br>(i) வேளாண் சார்ந்த மற்றும் கனிமம் சார்ந்த தொழிலகங்கள்<br>(ii) உள்நாட்டு வணிகம் மற்றும் பன்னாட்டு வணிகம்<br>(ஆ) காரணம் கூறுக.<br>வட இந்திய ஆறுகள் வற்றாத ஆறுகள்.",
-          ans: "<b>(அ)(i) வேளாண் சார்ந்த vs கனிமம் சார்ந்த தொழிலகங்கள் (ஏதேனும் 2):</b> வேளாண் துறையிலிருந்து மூலப்பொருள் & தொழிலாளர் சார்ந்தது (எ.கா. கரும்பு, பருத்தி ஆலைகள்) vs உலோக/அலோக மூலப்பொருள் & இயந்திரம் சார்ந்தது (எ.கா. இரும்பு எஃகு, சிமெண்ட்).<br><b>(ii) உள்நாட்டு vs பன்னாட்டு வணிகம் (ஏதேனும் 2):</b> ஒரு நாட்டின் எல்லைக்குள் உள்நாட்டு நாணயம் & நிலவழிப் போக்குவரத்து vs இரு/பல நாடுகளுக்கிடையே அந்நியச் செலாவணி & கடல்/வான்வழிப் போக்குவரத்து.<br><b>(ஆ) காரணம்:</b> வட இந்திய ஆறுகள் இமயமலையில் உற்பத்தியாகி மழைக்காலத்திலும், பனி உருகுவதால் கோடைக்காலத்திலும் நீரைப் பெறுவதால் வற்றாத ஆறுகளாக உள்ளன.",
+          ans: "<b>(அ) வேறுபடுத்துக:</b><br><br><b>(i) வேளாண் சார்ந்த தொழிலகங்கள் மற்றும் கனிமம் சார்ந்த தொழிலகங்கள்:</b><table style='width:100%; border-collapse:collapse; margin:6px 0; font-size:13.5px;'><tr style='background:#eff6ff;'><th style='border:1px solid #94a3b8; padding:6px 8px; text-align:left;'>வேளாண் சார்ந்த தொழிலகங்கள்</th><th style='border:1px solid #94a3b8; padding:6px 8px; text-align:left;'>கனிமம் சார்ந்த தொழிலகங்கள்</th></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>1. இவை <b>வேளாண் பொருட்களை</b> மூலப்பொருட்களாகப் பயன்படுத்துகின்றன.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>1. இவை <b>கனிமங்களை</b> மூலப்பொருட்களாகப் பயன்படுத்துகின்றன.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>2. இவை <b>வேளாண்மையைச்</b> சார்ந்துள்ளன.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>2. இவை <b>சுரங்கத் தொழிலைச்</b> சார்ந்துள்ளன.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>3. இவை பெரும்பாலும் வேளாண்மைப் பகுதிகளுக்கு அருகில் அமைந்துள்ளன.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>3. இவை பெரும்பாலும் கனிம வளமிக்க பகுதிகளுக்கு அருகில் அமைந்துள்ளன.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>4. இவை விவசாயிகள் மற்றும் தொழிலாளர்களுக்கு வேலைவாய்ப்பு அளிக்கின்றன.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>4. இவை தொழிற்சாலைத் தொழிலாளர்களுக்கு வேலைவாய்ப்பு அளிக்கின்றன.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>5. <b>எடுத்துக்காட்டுகள்:</b> பருத்தி நெசவாலை, சர்க்கரை மற்றும் சணல் தொழிலகங்கள்.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>5. <b>எடுத்துக்காட்டுகள்:</b> இரும்பு மற்றும் எஃகு, சிமெண்ட் மற்றும் அலுமினியத் தொழிலகங்கள்.</td></tr></table><div style='margin:6px 0 10px; padding:6px 10px; background:#fefce8; border-left:3px solid #eab308; border-radius:6px; font-size:13px;'><b>💡 நினைவுக் குறிப்பு:</b> வேளாண் = விவசாயம் | கனிமம் = பூமியிலிருந்து கிடைக்கும் கனிமங்கள்</div><b>(ii) உள்நாட்டு வணிகம் மற்றும் பன்னாட்டு வணிகம்:</b><table style='width:100%; border-collapse:collapse; margin:6px 0; font-size:13.5px;'><tr style='background:#f0fdf4;'><th style='border:1px solid #94a3b8; padding:6px 8px; text-align:left;'>உள்நாட்டு வணிகம்</th><th style='border:1px solid #94a3b8; padding:6px 8px; text-align:left;'>பன்னாட்டு வணிகம்</th></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>1. ஒரு நாட்டிற்குள் பொருட்களை வாங்குவதும் விற்பதும் <b>உள்நாட்டு வணிகம்</b> எனப்படும்.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>1. வெவ்வேறு நாடுகளுக்கு இடையே பொருட்களை வாங்குவதும் விற்பதும் <b>பன்னாட்டு வணிகம்</b> எனப்படும்.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>2. இது நாட்டின் எல்லைக்குள் நடைபெறுகிறது.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>2. இது நாட்டின் எல்லைகளைக் கடந்து நடைபெறுகிறது.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>3. இது ஒரே <b>உள்நாட்டு நாணயத்தைப்</b> பயன்படுத்துகிறது.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>3. இது வெவ்வேறு <b>வெளிநாட்டு நாணயங்களை</b> உள்ளடக்கியிருக்கலாம்.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>4. இது ஒரு நாட்டின் வணிக விதிகளைப் பின்பற்றுகிறது.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>4. இது சர்வதேச வணிக விதிகள் மற்றும் ஒப்பந்தங்களைப் பின்பற்றுகிறது.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>5. <b>எடுத்துக்காட்டு:</b> தமிழ்நாடு மற்றும் கேரளா இடையேயான வணிகம்.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>5. <b>எடுத்துக்காட்டு:</b> இந்தியா மற்றும் ஜப்பான் இடையேயான வணிகம்.</td></tr></table><div style='margin:6px 0 10px; padding:6px 10px; background:#fefce8; border-left:3px solid #eab308; border-radius:6px; font-size:13px;'><b>💡 நினைவுக் குறிப்பு:</b> உள்நாட்டு = நாட்டிற்குள் | பன்னாட்டு = நாடுகளுக்கு இடையே</div><b>(ஆ) காரணம் கூறுக — வட இந்திய ஆறுகள் வற்றாத ஆறுகள்:</b><br>1. வட இந்திய ஆறுகள் முக்கியமாக <b>இமயமலைத் தொடர்களில்</b> தோன்றுகின்றன.<br>2. இமயமலைப் பகுதி பருவமழைக் காலத்தில் கனமழையைப் பெறுகிறது.<br>3. இம்மலைகள் பனி மற்றும் பனியாறுகளால் மூடப்பட்டுள்ளன.<br>4. கோடைக் காலத்தில் பனி மற்றும் பனியாறுகள் உருகுவதால் இவ்வாறுகளுக்கு நீர் கிடைக்கிறது.<br>5. எனவே, வட இந்திய ஆறுகளில் <b>ஆண்டு முழுவதும் நீர்</b> ஓடுவதால் இவை <b>வற்றாத ஆறுகள்</b> எனப்படுகின்றன.<br><b>எடுத்துக்காட்டுகள்:</b> கங்கை, சிந்து மற்றும் பிரம்மபுத்திரா.",
+          blackboard: {
+            title: "வேறுபடுத்துக & காரணம் கூறுக (5 மதிப்பெண்)",
+            engTitle: "Distinguish Between & Give Reason",
+            steps: [
+              {
+                stepNum: 1, badge: "பகுதி (அ)(i): வேளாண் vs கனிமம் சார்ந்த தொழிலகங்கள்", badgeEn: "Part (a)(i): Agro-based vs Mineral-based",
+                chalkHtml: "1. மூலப்பொருள்: வேளாண் பொருட்கள் vs கனிமங்கள்.<br>2. சார்பு: வேளாண்மை vs சுரங்கத் தொழில்.<br>3. அமைவிடம்: வேளாண் பகுதி அருகில் vs கனிமப் பகுதி அருகில்.<br>4. வேலைவாய்ப்பு: விவசாயிகள்/தொழிலாளர்கள் vs தொழிற்சாலைத் தொழிலாளர்கள்.<br>5. எ.கா: பருத்தி, சர்க்கரை, சணல் vs இரும்பு எஃகு, சிமெண்ட், அலுமினியம்.",
+                chalkHtmlEn: "Agro-based (agriculture raw material, farming areas, cotton/sugar) vs Mineral-based (minerals, mining areas, iron & steel/cement).",
+                audioScriptTa: "முதலில் வேளாண் சார்ந்த மற்றும் கனிமம் சார்ந்த தொழிலகங்கள் வேறுபாடு. வேளாண் சார்ந்த தொழிலகங்கள் வேளாண் பொருட்களையும், கனிமம் சார்ந்த தொழிலகங்கள் கனிமங்களையும் மூலப்பொருட்களாகப் பயன்படுத்துகின்றன. எடுத்துக்காட்டு: பருத்தி, சர்க்கரை மற்றும் இரும்பு, சிமெண்ட்.",
+                audioScriptEn: "First, agro-based industries use agricultural products whereas mineral-based industries use minerals from mining."
+              },
+              {
+                stepNum: 2, badge: "பகுதி (அ)(ii): உள்நாட்டு vs பன்னாட்டு வணிகம்", badgeEn: "Part (a)(ii): Internal vs International Trade",
+                chalkHtml: "1. எல்லை: நாட்டிற்குள் vs நாடுகளுக்கு இடையே.<br>2. நாணயம்: ஒரே உள்நாட்டு நாணயம் vs வெவ்வேறு நாணயங்கள்.<br>3. விதிகள்: ஒரு நாட்டின் விதிகள் vs சர்வதேச விதிகள் & ஒப்பந்தங்கள்.<br>4. எ.கா: தமிழ்நாடு – கேரளா வணிகம் vs இந்தியா – ஜப்பான் வணிகம்.",
+                chalkHtmlEn: "Internal trade (within boundaries, domestic currency, TN-Kerala) vs International trade (across borders, different currencies, India-Japan).",
+                audioScriptTa: "இரண்டாவதாக உள்நாட்டு மற்றும் பன்னாட்டு வணிகம். நாட்டின் எல்லைக்குள் ஒரே நாணயத்தில் நடைபெறுவது உள்நாட்டு வணிகம்; நாடுகளுக்கு இடையே நடைபெறுவது பன்னாட்டு வணிகம்.",
+                audioScriptEn: "Second, internal trade happens within national borders using domestic currency, while international trade happens between countries."
+              },
+              {
+                stepNum: 3, badge: "பகுதி (ஆ): காரணம் — வட இந்திய ஆறுகள் வற்றாதவை", badgeEn: "Part (b): North Indian Rivers are Perennial",
+                chalkHtml: "1. இமயமலையில் உற்பத்தியாகின்றன.<br>2. பருவமழைக் காலத்தில் கனமழையால் நீர்.<br>3. கோடைக் காலத்தில் பனி மற்றும் பனியாறுகள் உருகி நீர்.<br>4. இதனால் ஆண்டு முழுவதும் நீர் இருப்பதால் வற்றாத ஆறுகள் (எ.கா: கங்கை, சிந்து, பிரம்மபுத்திரா).",
+                chalkHtmlEn: "Originate in Himalayas, fed by monsoon rain and melting snow/glaciers in summer ⇒ water all year round (Ganga, Indus, Brahmaputra).",
+                audioScriptTa: "மூன்றாவதாக காரணம் கூறுக. வட இந்திய ஆறுகள் இமயமலையில் தோன்றி பருவமழையாலும், கோடையில் பனியாறுகள் உருகுவதாலும் ஆண்டு முழுவதும் நீரைப் பெறுவதால் வற்றாத ஆறுகள் எனப்படுகின்றன.",
+                audioScriptEn: "Third, North Indian rivers are perennial because they receive both monsoon rain and summer snowmelt from the Himalayas."
+              }
+            ]
+          },
           markingScheme: "(i) 2M, (ii) 2M, (ஆ) 1M = 5 மதிப்பெண்கள்", isCompulsory: false
         },
         {
@@ -1558,7 +3109,34 @@ window.PUBLIC_EXAM_PAPERS_DATA["social_tm"].papers["2025"] = {
         {
           id: "pub_soc_tm_25_q39", qNum: 39, type: "5m", mark: "5 மதிப்பெண்", topic: "பொருளியல் (GDP)",
           q: "மொத்த உள்நாட்டு உற்பத்தி (GDP) கணக்கிடும் முறைகள் யாவை ? அவைகளை விவரிக்கவும்.",
-          ans: "<b>GDP கணக்கிடும் 3 முறைகள்:</b><br>1. <b>செலவின முறை:</b> ஒரு நாட்டில் குறிப்பிட்ட காலத்தில் உற்பத்தி செய்த இறுதிப் பண்ட பணிகளுக்கு மேற்கொள்ளும் மொத்த செலவு: <b>GDP = C + I + G + (X - M)</b>.<br>2. <b>வருமான முறை:</b> பண்டங்கள்/பணிகள் உற்பத்தியில் ஈடுபடுவோர் ஈட்டும் வருமானக் கூடுதல்: <b>GDP = கூலி + வாரம் + வட்டி + லாபம்</b>.<br>3. <b>மதிப்புக் கூட்டு முறை:</b> அனைத்து இடைநிலைப்பண்டங்களின் மதிப்பைச் சேர்க்கும்போது கிடைக்கும் இறுதிப் பண்டத்தின் மொத்த மதிப்பு (டீ தூள் + பால் + சர்க்கரை = தேநீர்).",
+          ans: "மொத்த உள்நாட்டு உற்பத்தியை (GDP) கணக்கிட <b>மூன்று முறைகள்</b> உள்ளன. அவை:<br><br><b>1. செலவின முறை (Expenditure Approach):</b><br>• ஒரு குறிப்பிட்ட காலத்தில் நாட்டில் உற்பத்தி செய்யப்பட்ட அனைத்து <b><u>இறுதிப் பண்டங்கள் மற்றும் பணிகள்</u></b> மீது செய்யப்படும் செலவினங்களைக் கூட்டி GDP கணக்கிடப்படுகிறது.<br>• இதில் <u>நுகர்வு (C)</u>, <u>முதலீடு (I)</u>, <u>அரசு செலவு (G)</u> மற்றும் <u>நிகர ஏற்றுமதி (X - M)</u> ஆகியவை அடங்கும்.<br><div style='margin:5px 0 10px; padding:6px 10px; background:#eff6ff; border-left:3px solid #2563eb; border-radius:6px;'><b>சூத்திரம்: Y = C + I + G + (X - M)</b></div><b>2. வருமான முறை (Income Approach):</b><br>• பண்டங்கள் மற்றும் பணிகள் உற்பத்தியில் ஈடுபட்டுள்ள <b><u>ஆண்கள் மற்றும் பெண்களின் வருமானத்தைக்</u></b> கூட்டி இம்முறையில் GDP கணக்கிடப்படுகிறது.<br>• இதில் <u>கூலி (W)</u>, <u>வாரம் (R)</u>, <u>வட்டி (I)</u> மற்றும் <u>லாபம் (P)</u> ஆகியவை அடங்கும்.<br><div style='margin:5px 0 10px; padding:6px 10px; background:#f0fdf4; border-left:3px solid #16a34a; border-radius:6px;'><b>சூத்திரம்: Y = W + R + I + P</b></div><b>3. மதிப்பு கூட்டு முறை (Value-Added Approach):</b><br>• இம்முறையில் ஒவ்வொரு <b><u>இடைநிலைப் பண்டத்தாலும் சேர்க்கப்படும் மதிப்பு</u></b> கணக்கிடப்படுகிறது.<br>• உற்பத்தியின் அனைத்து நிலைகளிலும் சேர்க்கப்பட்ட மதிப்புகளின் கூட்டுத்தொகை பொருளாதாரத்தில் உற்பத்தி செய்யப்பட்ட இறுதிப் பண்டங்களின் மொத்த மதிப்பைத் தருகிறது.<br>• <b>எடுத்துக்காட்டு:</b> ஒரு கோப்பை தேநீர் தயாரிக்க தேயிலைத் தூள், பால் மற்றும் சர்க்கரை பயன்படுத்தப்படுகின்றன. இவ்வாறு ஒவ்வொரு நிலையிலும் சேர்க்கப்பட்ட மதிப்பு கணக்கிடப்பட்டு இறுதி மதிப்பு கண்டறியப்படுகிறது.<br><div style='margin:10px 0 6px; padding:8px 12px; background:#fefce8; border-left:3px solid #eab308; border-radius:6px; font-size:13px;'><b>⚡ எளிய திருப்புதல் (3 முக்கியச் சொற்கள்):</b><br>1. செலவின முறை = செலவிடப்பட்ட பணம் &nbsp;|&nbsp; 2. வருமான முறை = ஈட்டிய வருமானம் &nbsp;|&nbsp; 3. மதிப்பு கூட்டு முறை = உயர்ந்த மதிப்பு</div><div style='margin:6px 0; padding:8px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;'><b>📌 முக்கிய சூத்திரங்கள்:</b><br>• செலவின முறை: <b>C + I + G + (X - M)</b> &nbsp;|&nbsp; வருமான முறை: <b>கூலி + வாரம் + வட்டி + லாபம்</b><br><b>🎯 பொதுத்தேர்வு குறிப்பு:</b> மூன்று முறைகளின் பெயர்களையும் எழுதி, ஒவ்வொன்றையும் இரு கருத்துகளில் விளக்கி இரு சூத்திரங்களையும் எழுதி முக்கியச் சொற்களை அடிக்கோடிடவும்.</div>",
+          blackboard: {
+            title: "GDP கணக்கிடும் 3 முறைகள் (5 மதிப்பெண்)",
+            engTitle: "Methods of Calculating GDP",
+            steps: [
+              {
+                stepNum: 1, badge: "முறை 1: செலவின முறை (Expenditure Approach)", badgeEn: "1. Expenditure Approach",
+                chalkHtml: "• ஒரு குறிப்பிட்ட காலத்தில் உற்பத்தி செய்யப்பட்ட அனைத்து <b>இறுதிப் பண்டங்கள் மற்றும் பணிகள்</b> மீதான செலவுகளின் கூடுதல்.<br>• நுகர்வு (C), முதலீடு (I), அரசு செலவு (G), நிகர ஏற்றுமதி (X - M) அடங்கும்.<br>• <b>சூத்திரம்: Y = C + I + G + (X - M)</b>",
+                chalkHtmlEn: "Adds expenditure on all final goods & services (Consumption, Investment, Govt spending, Net exports).<br><b>Formula: Y = C + I + G + (X - M)</b>",
+                audioScriptTa: "முதல் முறை செலவின முறை. இறுதிப் பண்ட பணிகள் மீது செய்யப்படும் நுகர்வு, முதலீடு, அரசு செலவு மற்றும் நிகர ஏற்றுமதி ஆகியவற்றின் கூடுதல். சூத்திரம் ஒய் சமம் சி கூட்டல் ஐ கூட்டல் ஜி கூட்டல் எக்ஸ் மைனஸ் எம்.",
+                audioScriptEn: "First, Expenditure Approach sums spending on final goods and services: Y equals C plus I plus G plus X minus M."
+              },
+              {
+                stepNum: 2, badge: "முறை 2: வருமான முறை (Income Approach)", badgeEn: "2. Income Approach",
+                chalkHtml: "• உற்பத்தியில் ஈடுபடும் ஆண்கள் மற்றும் பெண்களின் மொத்த வருமானத்தின் கூடுதல்.<br>• கூலி (W), வாரம் (R), வட்டி (I), லாபம் (P) ஆகியவை அடங்கும்.<br>• <b>சூத்திரம்: Y = W + R + I + P</b>",
+                chalkHtmlEn: "Adds earnings of all men and women in production (Wages, Rent, Interest, Profit).<br><b>Formula: Y = W + R + I + P</b>",
+                audioScriptTa: "இரண்டாவது வருமான முறை. உற்பத்தியில் ஈடுபடுவோரின் கூலி, வாரம், வட்டி மற்றும் லாபம் ஆகியவற்றின் கூடுதல். சூத்திரம் ஒய் சமம் டபிள்யு கூட்டல் ஆர் கூட்டல் ஐ கூட்டல் பி.",
+                audioScriptEn: "Second, Income Approach sums earnings including wages, rent, interest, and profit: Y equals W plus R plus I plus P."
+              },
+              {
+                stepNum: 3, badge: "முறை 3: மதிப்பு கூட்டு முறை & எளிய குறிப்பு", badgeEn: "3. Value-Added Approach & Revision",
+                chalkHtml: "• ஒவ்வொரு <b>இடைநிலைப் பண்டத்தாலும் சேர்க்கப்படும் மதிப்புகளின்</b> கூடுதல் இறுதி மதிப்பைத் தரும்.<br>• <b>எ.கா:</b> தேநீர் தயாரிக்க தேயிலைத் தூள் + பால் + சர்க்கரை ஒவ்வொரு நிலை மதிப்புக் கூட்டல்.<br>• <b>நினைவுச் சொற்கள்:</b> செலவினம் (செலவிட்ட பணம்), வருமானம் (ஈட்டிய பணம்), மதிப்பு கூட்டு (உயர்ந்த மதிப்பு).",
+                chalkHtmlEn: "Sum of value added by each intermediate good (e.g., tea powder + milk + sugar to make tea). Keywords: Spent, Earned, Value increased.",
+                audioScriptTa: "மூன்றாவது மதிப்பு கூட்டு முறை. ஒவ்வொரு உற்பத்தி நிலையிலும் சேர்க்கப்படும் மதிப்புகளின் கூடுதல். எடுத்துக்காட்டு: தேயிலைத் தூள், பால் மற்றும் சர்க்கரையால் தேநீர் தயாரித்தல்.",
+                audioScriptEn: "Third, Value-Added Approach sums value added by intermediate goods across stages, like tea powder, milk, and sugar used to prepare tea."
+              }
+            ]
+          },
           markingScheme: "3 முறைகள் பெயர்: 2M, விளக்கம்: 3M = 5 மதிப்பெண்கள்", isCompulsory: false
         },
         {
@@ -1859,7 +3437,34 @@ window.PUBLIC_EXAM_PAPERS_DATA["social_em"].papers["2025"] = {
         {
           id: "pub_soc_em_25_q32", qNum: 32, type: "5m", mark: "5 Marks", topic: "Geography (Distinguish & Give Reason)",
           q: "(a) Distinguish between :<br>(i) Agro-based industry and mineral-based industry<br>(ii) Internal trade and International trade<br>(b) Give Reason :<br>North Indian Rivers are perennial.",
-          ans: "<b>(a)(i) Agro-based vs Mineral-based (Any 2):</b> Raw materials from agriculture & labour intensive (Sugar, Cotton) vs Metallic/non-metallic minerals & capital/machine intensive (Iron & steel, Cement).<br><b>(ii) Internal vs International trade (Any 2):</b> Within a country using domestic currency & land transport vs Between two or more countries using foreign currency & sea/air transport.<br><b>(b) Give Reason:</b> North Indian rivers originate in the Himalayas and receive water both from rain during monsoon and from melting snow during summer, making them perennial.",
+          ans: "<b>(a) Distinguish between:</b><br><br><b>(i) Agro-based industry and Mineral-based industry:</b><table style='width:100%; border-collapse:collapse; margin:6px 0; font-size:13.5px;'><tr style='background:#eff6ff;'><th style='border:1px solid #94a3b8; padding:6px 8px; text-align:left;'>Agro-based industry</th><th style='border:1px solid #94a3b8; padding:6px 8px; text-align:left;'>Mineral-based industry</th></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>1. These industries use <b>agricultural products</b> as raw materials.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>1. These industries use <b>minerals</b> as raw materials.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>2. They depend on <b>agriculture</b>.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>2. They depend on <b>mining</b>.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>3. They are mostly located near agricultural areas.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>3. They are mostly located near mineral-rich areas.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>4. They provide employment to farmers and workers.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>4. They provide employment to industrial workers.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>5. <b>Examples:</b> Cotton textile, sugar and jute industries.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>5. <b>Examples:</b> Iron and steel, cement and aluminium industries.</td></tr></table><div style='margin:6px 0 10px; padding:6px 10px; background:#fefce8; border-left:3px solid #eab308; border-radius:6px; font-size:13px;'><b>💡 Memory Tip:</b> Agro = Agriculture &nbsp;|&nbsp; Mineral = Minerals from the earth</div><b>(ii) Internal trade and International trade:</b><table style='width:100%; border-collapse:collapse; margin:6px 0; font-size:13.5px;'><tr style='background:#f0fdf4;'><th style='border:1px solid #94a3b8; padding:6px 8px; text-align:left;'>Internal trade</th><th style='border:1px solid #94a3b8; padding:6px 8px; text-align:left;'>International trade</th></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>1. Buying and selling of goods <b>within a country</b> is called internal trade.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>1. Buying and selling of goods <b>between different countries</b> is called international trade.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>2. It takes place within the national boundaries.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>2. It takes place across national boundaries.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>3. It uses the same <b>national currency</b>.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>3. It may involve <b>different currencies</b>.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>4. It follows the trade rules of one country.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>4. It follows international trade rules and agreements.</td></tr><tr><td style='border:1px solid #cbd5e1; padding:6px 8px;'>5. <b>Example:</b> Trade between Tamil Nadu and Kerala.</td><td style='border:1px solid #cbd5e1; padding:6px 8px;'>5. <b>Example:</b> Trade between India and Japan.</td></tr></table><div style='margin:6px 0 10px; padding:6px 10px; background:#fefce8; border-left:3px solid #eab308; border-radius:6px; font-size:13px;'><b>💡 Memory Tip:</b> Internal = Within the country &nbsp;|&nbsp; International = Between countries</div><b>(b) Give Reason — North Indian Rivers are perennial:</b><br>1. North Indian rivers originate mainly from the <b>Himalayan mountain ranges</b>.<br>2. The Himalayas receive heavy rainfall during the monsoon season.<br>3. These mountains are covered with snow and glaciers.<br>4. During summer, the melting of snow and glaciers supplies water to the rivers.<br>5. Therefore, North Indian rivers have water throughout the year. Hence, they are called <b>perennial rivers</b>.<br><b>Examples:</b> Ganga, Indus and Brahmaputra.",
+          blackboard: {
+            title: "Distinguish Between & Give Reason (5 Marks)",
+            engTitle: "Distinguish Between & Give Reason",
+            steps: [
+              {
+                stepNum: 1, badge: "Part (a)(i): Agro-based vs Mineral-based Industry", badgeEn: "Part (a)(i): Agro-based vs Mineral-based",
+                chalkHtml: "1. Raw materials: Agricultural products vs Minerals.<br>2. Dependence: Agriculture vs Mining.<br>3. Location: Near agricultural areas vs Mineral-rich areas.<br>4. Employment: Farmers and workers vs Industrial workers.<br>5. Examples: Cotton textile, sugar, jute vs Iron & steel, cement, aluminium.",
+                chalkHtmlEn: "1. Raw materials: Agricultural products vs Minerals.<br>2. Dependence: Agriculture vs Mining.<br>3. Location: Near agricultural areas vs Mineral-rich areas.<br>4. Employment: Farmers/workers vs Industrial workers.<br>5. Examples: Cotton, sugar, jute vs Iron & steel, cement, aluminium.",
+                audioScriptTa: "முதலில் வேளாண் சார்ந்த மற்றும் கனிமம் சார்ந்த தொழிலகங்கள் வேறுபாடு.",
+                audioScriptEn: "First, agro-based industries use agricultural raw materials and depend on farming, like cotton textile and sugar. Mineral-based industries use minerals from mining, like iron and steel and cement."
+              },
+              {
+                stepNum: 2, badge: "Part (a)(ii): Internal vs International Trade", badgeEn: "Part (a)(ii): Internal vs International Trade",
+                chalkHtml: "1. Scope: Within a country vs Between different countries.<br>2. Boundaries: Within national borders vs Across national borders.<br>3. Currency: Same national currency vs Different currencies.<br>4. Rules: National trade rules vs International trade rules & agreements.<br>5. Examples: Tamil Nadu & Kerala vs India & Japan.",
+                chalkHtmlEn: "Internal trade (within national boundaries, same currency, TN-Kerala) vs International trade (across borders, different currencies, India-Japan).",
+                audioScriptTa: "இரண்டாவதாக உள்நாட்டு வணிகம் மற்றும் பன்னாட்டு வணிகம் வேறுபாடு.",
+                audioScriptEn: "Second, internal trade occurs within a country using one currency, like between Tamil Nadu and Kerala. International trade occurs across borders using foreign currencies, like between India and Japan."
+              },
+              {
+                stepNum: 3, badge: "Part (b): North Indian Rivers are Perennial", badgeEn: "Part (b): North Indian Rivers are Perennial",
+                chalkHtml: "1. Originate from Himalayan mountain ranges.<br>2. Himalayas receive heavy monsoon rainfall.<br>3. Covered with snow and glaciers.<br>4. Summer snowmelt supplies water to the rivers.<br>5. Water flows throughout the year ⇒ Perennial rivers (e.g., Ganga, Indus, Brahmaputra).",
+                chalkHtmlEn: "1. Himalayan origin; 2. Heavy monsoon rain; 3. Snow & glaciers; 4. Summer snowmelt; 5. Water flows all year (Ganga, Indus, Brahmaputra).",
+                audioScriptTa: "மூன்றாவதாக வட இந்திய ஆறுகள் வற்றாத ஆறுகள் என்பதற்கான காரணம்.",
+                audioScriptEn: "Third, North Indian rivers are perennial because they originate in the Himalayas and get water both from monsoon rain and summer melting of snow and glaciers, such as Ganga, Indus, and Brahmaputra."
+              }
+            ]
+          },
           markingScheme: "(a)(i) 2M, (ii) 2M, (b) 1M = 5 Marks", isCompulsory: false
         },
         {
@@ -1901,7 +3506,34 @@ window.PUBLIC_EXAM_PAPERS_DATA["social_em"].papers["2025"] = {
         {
           id: "pub_soc_em_25_q39", qNum: 39, type: "5m", mark: "5 Marks", topic: "Economics (GDP)",
           q: "What are the methods of calculating Gross Domestic Product (GDP) ? Explain them.",
-          ans: "<b>Three Methods of GDP:</b><br>1. <b>Expenditure Approach:</b> Sum of expenditure incurred on all final goods & services: <b>Y = C + I + G + (X - M)</b>.<br>2. <b>Income Approach:</b> Sum of factor incomes: <b>Income = Wages + Rent + Interest + Profit</b>.<br>3. <b>Value Added Approach:</b> Sum of value added at every intermediate stage equals the value of the final good (Tea powder + Milk + Sugar = Tea).",
+          ans: "There are <b>three methods</b> of calculating Gross Domestic Product (GDP). They are:<br><br><b>1. Expenditure Approach (செலவின முறை):</b><br>• GDP is measured by adding the expenditure on all the <b><u>final goods and services</u></b> produced in the country during a specific period.<br>• It includes <u>consumption (C)</u>, <u>investment (I)</u>, <u>government expenditure (G)</u> and <u>net exports (X - M)</u>.<br><div style='margin:5px 0 10px; padding:6px 10px; background:#eff6ff; border-left:3px solid #2563eb; border-radius:6px;'><b>Formula: Y = C + I + G + (X - M)</b></div><b>2. Income Approach (வருமான முறை):</b><br>• This method calculates GDP by adding the <b><u>earnings of all men and women</u></b> involved in producing goods and services.<br>• It includes <u>wages (W)</u>, <u>rent (R)</u>, <u>interest (I)</u> and <u>profit (P)</u>.<br><div style='margin:5px 0 10px; padding:6px 10px; background:#f0fdf4; border-left:3px solid #16a34a; border-radius:6px;'><b>Formula: Y = W + R + I + P</b></div><b>3. Value-Added Approach (மதிப்பு கூட்டு முறை):</b><br>• In this method, the <b><u>value added by each intermediate good</u></b> is calculated.<br>• The sum of the value added at all stages of production gives the total value of final goods produced in the economy.<br>• <b>Example:</b> Tea powder, milk and sugar are used to prepare a cup of tea. Thus, the value added at each stage is calculated to find the final value.<br><div style='margin:10px 0 6px; padding:8px 12px; background:#fefce8; border-left:3px solid #eab308; border-radius:6px; font-size:13px;'><b>⚡ Easy Revision (3 Keywords):</b><br>1. Expenditure = Money spent &nbsp;|&nbsp; 2. Income = Money earned &nbsp;|&nbsp; 3. Value Added = Value increased</div><div style='margin:6px 0; padding:8px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;'><b>📌 Important Formulas:</b><br>• Expenditure: <b>C + I + G + (X - M)</b> &nbsp;|&nbsp; Income: <b>Wages + Rent + Interest + Profit</b><br><b>🎯 Public Exam Tip:</b> Write all three method names, explain each in two points, include both formulas, and underline the keywords.</div>",
+          blackboard: {
+            title: "Methods of Calculating GDP (5 Marks)",
+            engTitle: "Methods of Calculating GDP",
+            steps: [
+              {
+                stepNum: 1, badge: "1. Expenditure Approach", badgeEn: "1. Expenditure Approach",
+                chalkHtml: "• Adds expenditure on all <b><u>final goods and services</u></b> produced during a specific period.<br>• Includes <u>consumption</u>, <u>investment</u>, <u>government expenditure</u> & <u>net exports</u>.<br>• <b>Formula: Y = C + I + G + (X - M)</b>",
+                chalkHtmlEn: "• Adds expenditure on all <b><u>final goods and services</u></b> produced during a specific period.<br>• Includes consumption, investment, government expenditure & net exports.<br>• <b>Formula: Y = C + I + G + (X - M)</b>",
+                audioScriptTa: "முதல் முறை செலவின முறை. ஒய் சமம் சி கூட்டல் ஐ கூட்டல் ஜி கூட்டல் எக்ஸ் மைனஸ் எம்.",
+                audioScriptEn: "Step 1. Expenditure Approach measures GDP by adding expenditure on all final goods and services, including consumption, investment, government spending, and net exports. Formula: Y equals C plus I plus G plus X minus M."
+              },
+              {
+                stepNum: 2, badge: "2. Income Approach", badgeEn: "2. Income Approach",
+                chalkHtml: "• Adds the <b><u>earnings of all men and women</u></b> involved in producing goods and services.<br>• Includes <u>wages</u>, <u>rent</u>, <u>interest</u> and <u>profit</u>.<br>• <b>Formula: Y = W + R + I + P</b>",
+                chalkHtmlEn: "• Adds the <b><u>earnings of all men and women</u></b> in production.<br>• Includes wages, rent, interest & profit.<br>• <b>Formula: Y = W + R + I + P</b>",
+                audioScriptTa: "இரண்டாவது வருமான முறை. ஒய் சமம் டபிள்யு கூட்டல் ஆர் கூட்டல் ஐ கூட்டல் பி.",
+                audioScriptEn: "Step 2. Income Approach calculates GDP by adding earnings of all men and women in production, including wages, rent, interest, and profit. Formula: Y equals W plus R plus I plus P."
+              },
+              {
+                stepNum: 3, badge: "3. Value-Added Approach & Exam Revision", badgeEn: "3. Value-Added Approach & Revision",
+                chalkHtml: "• Sums <b><u>value added by each intermediate good</u></b> at all stages of production.<br>• <b>Example:</b> Tea powder, milk & sugar used to prepare a cup of tea.<br>• <b>Revision Keywords:</b> 1. Expenditure = Money spent | 2. Income = Money earned | 3. Value Added = Value increased",
+                chalkHtmlEn: "• Sums value added at every intermediate stage (e.g., tea powder, milk & sugar to prepare tea).<br>• Keywords: Expenditure = Money spent | Income = Money earned | Value Added = Value increased",
+                audioScriptTa: "மூன்றாவது மதிப்பு கூட்டு முறை. ஒவ்வொரு உற்பத்தி நிலையிலும் சேர்க்கப்படும் மதிப்பைக் கூட்டினால் இறுதி மதிப்பு கிடைக்கும்.",
+                audioScriptEn: "Step 3. Value-Added Approach calculates value added by each intermediate good across production stages, such as tea powder, milk, and sugar used to prepare tea. Remember the keywords: money spent, money earned, and value increased."
+              }
+            ]
+          },
           markingScheme: "Methods: 2M, Explanation: 3M = 5 Marks", isCompulsory: false
         },
         {

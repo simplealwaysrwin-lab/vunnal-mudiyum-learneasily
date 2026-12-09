@@ -1,4 +1,4 @@
-﻿// 10th Standard Social Science - Economics Unit 1: Gross Domestic Product and its Growth (English Medium)
+// 10th Standard Social Science - Economics Unit 1: Gross Domestic Product and its Growth (English Medium)
 // Tamil Nadu State Board Samacheer Kalvi Question Bank & Solutions
 
 const SOCIAL_EM_UNIT_4_DATA = {
@@ -92,10 +92,23 @@ const SOCIAL_EM_UNIT_4_DATA = {
           examYear: "2024",
           examTag: "2024*",
           q: "Name the three methods used to calculate Gross Domestic Product (GDP).",
-          ans: `<b>Methods of Calculating GDP:</b><br>
-          1. <b>Expenditure Approach:</b> Sum of consumption (C), investment (I), government spending (G), and net exports (X - M).<br>
-          2. <b>Income Approach:</b> Sum of wages, rent, interest, and profits earned by factors of production.<br>
-          3. <b>Value-Added Approach:</b> Sum of value added at each intermediate stage of production of goods and services.`,
+          ans: `<div style="line-height:1.8;">
+            There are <b>three methods</b> of calculating Gross Domestic Product (GDP). They are:<br><br>
+            <b>1. Expenditure Approach (செலவின முறை):</b><br>
+            • GDP is measured by adding the expenditure on all the <b><u>final goods and services</u></b> produced in the country during a specific period.<br>
+            • It includes <u>consumption (C)</u>, <u>investment (I)</u>, <u>government expenditure (G)</u> and <u>net exports (X - M)</u>.<br>
+            <div style="margin:5px 0 10px; padding:6px 10px; background:#eff6ff; border-left:3px solid #2563eb; border-radius:6px;"><b>Formula: Y = C + I + G + (X - M)</b></div>
+            <b>2. Income Approach (வருமான முறை):</b><br>
+            • This method calculates GDP by adding the <b><u>earnings of all men and women</u></b> involved in producing goods and services.<br>
+            • It includes <u>wages (W)</u>, <u>rent (R)</u>, <u>interest (I)</u> and <u>profit (P)</u>.<br>
+            <div style="margin:5px 0 10px; padding:6px 10px; background:#f0fdf4; border-left:3px solid #16a34a; border-radius:6px;"><b>Formula: Y = W + R + I + P</b></div>
+            <b>3. Value-Added Approach (மதிப்பு கூட்டு முறை):</b><br>
+            • In this method, the <b><u>value added by each intermediate good</u></b> is calculated.<br>
+            • The sum of the value added at all stages of production gives the total value of final goods produced in the economy.<br>
+            • <b>Example:</b> Tea powder, milk and sugar are used to prepare a cup of tea. Thus, the value added at each stage is calculated to find the final value.<br>
+            <div style="margin:10px 0 6px; padding:8px 12px; background:#fefce8; border-left:3px solid #eab308; border-radius:6px; font-size:13px;"><b>⚡ Easy Revision (3 Keywords):</b> 1. Expenditure = Money spent &nbsp;|&nbsp; 2. Income = Money earned &nbsp;|&nbsp; 3. Value Added = Value increased</div>
+            <div style="margin:6px 0; padding:8px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;"><b>📌 Important Formulas:</b> Expenditure: <b>C + I + G + (X - M)</b> &nbsp;|&nbsp; Income: <b>Wages + Rent + Interest + Profit</b><br><b>🎯 Public Exam Tip:</b> Write all three method names, explain each in two points, include both formulas, and underline the keywords.</div>
+          </div>`,
           explanation: "Expenditure, Income, and Value-added methods yield equivalent GDP estimates."
         },
         {

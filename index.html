@@ -286,9 +286,9 @@
   <script src="data_social_em_u25.js?v=20261204_v174"></script>
   <script src="data_social_em_u26.js?v=20261204_v174"></script>
   <script src="data_social_em_u27.js?v=20261204_v174"></script>
-  <script src="data_public_exam_papers.js?v=20261204_v177"></script>
-  <script src="data_public_exam_papers_2026.js?v=20261209_v199"></script>
-  <script src="data_public_exam_papers_2025.js?v=20261209_v199"></script>
+  <script src="data_public_exam_papers.js?v=20261210_v201"></script>
+  <script src="data_public_exam_papers_2026.js?v=20261210_v201"></script>
+  <script src="data_public_exam_papers_2025.js?v=20261210_v201"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
 <style>
@@ -12724,6 +12724,8 @@ function resumeLastVisitedLesson() {
       // International organizations & standard abbreviations
       text = text.replace(/\b(?:UNESCO|Unesco|U\.?\s*N\.?\s*E\.?\s*S\.?\s*C\.?\s*O\.?)(?=\s|$|[^a-zA-Z0-9])/g, 'Younesco')
                  .replace(/\bW\.?\s*H\.?\s*O\.?(?=\s|$|[^a-zA-Z0-9])/g, ' W H O ')
+                 .replace(/\bArts\.?\s*(?=\d)/gi, 'Articles ')
+                 .replace(/\bArt\.?\s*(?=\d)/gi, 'Article ')
                  .replace(/\best\.?(?=\s+\d)/gi, 'established')
                  .replace(/\best\.(?=\s|$|[^a-zA-Z0-9])/gi, 'established')
                  .replace(/\bvs\.?(?=\s|$|[^a-zA-Z0-9])/gi, 'versus')
@@ -13357,12 +13359,12 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   if (isEnglish) {
     text = text.replace(/\b(1[5-9]\d{2}|20\d{2})\s*[-\u2013\u2014]\s*(1[5-9]\d{2}|20\d{2})\b/g, '$1 to $2');
     if (!isMathSubject) {
-      text = text.replace(/\b(\d{1,3})[-\u2013\u2014](\d{1,3})\b/g, (m, a, b) => Number(a) < Number(b) ? `${a} to ${b}` : m);
+      text = text.replace(/\b(\d{1,3})\s*[-\u2013\u2014]\s*(\d{1,3})\b/g, (m, a, b) => Number(a) < Number(b) ? `${a} to ${b}` : m);
     }
   } else {
     text = text.replace(/\b(1[5-9]\d{2}|20\d{2})\s*[-\u2013\u2014]\s*(1[5-9]\d{2}|20\d{2})\b/g, ' $1 \u0BAE\u0BC1\u0BA4\u0BB2\u0BCD $2 \u0BB5\u0BB0\u0BC8 ');
     if (!isMathSubject) {
-      text = text.replace(/\b(\d{1,3})[-\u2013\u2014](\d{1,3})\b/g, (m, a, b) => Number(a) < Number(b) ? ` ${a} \u0BAE\u0BC1\u0BA4\u0BB2\u0BCD ${b} \u0BB5\u0BB0\u0BC8 ` : m);
+      text = text.replace(/\b(\d{1,3})\s*[-\u2013\u2014]\s*(\d{1,3})\b/g, (m, a, b) => Number(a) < Number(b) ? ` ${a} \u0BAE\u0BC1\u0BA4\u0BB2\u0BCD ${b} \u0BB5\u0BB0\u0BC8 ` : m);
     }
   }
 
@@ -17687,6 +17689,14 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           isEm: em
         })
       ];
+    }
+
+    if (qItem.diagramSvg && typeof qItem.diagramSvg === 'string' && qItem.diagramSvg.trim()) {
+      return [{
+        caption: qItem.diagramCaption || (em ? 'Visual Diagram' : 'விளக்க வரைபடம்'),
+        tabLabel: em ? '📐 View Diagram' : '📐 வரைபடத்தைக் காண்க',
+        svg: cleanMathEncoding(qItem.diagramSvg)
+      }];
     }
 
     return [];

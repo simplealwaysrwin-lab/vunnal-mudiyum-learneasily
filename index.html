@@ -289,6 +289,7 @@
   <script src="data_public_exam_papers.js?v=20261210_v201"></script>
   <script src="data_public_exam_papers_2026.js?v=20261210_v201"></script>
   <script src="data_public_exam_papers_2025.js?v=20261210_v201"></script>
+  <script src="data_public_exam_repeated.js?v=20261210_v205"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
 <style>
@@ -7960,13 +7961,18 @@ function resumeLastVisitedLesson() {
                   அரசுப் பொதுத்தேர்வு வினாத்தாள்கள் (Public Exam Question Papers)
                 </h2>
                 <div style="font-size:12px; color:#c7d2fe;">
-                  2026, 2025, 2024, 2023, 2022 • அசல் தேர்வு வினாத்தாள் வடிவம் • அனைத்துப் பாடங்களும் ஒரே இடத்தில்
+                  2026, 2025, 2024, 2023, 2022 • அசல் தேர்வு வினாத்தாள் வடிவம் • 🔥 அடிக்கடி கேட்ட வினாக்கள் (Repeated)
                 </div>
               </div>
             </div>
-            <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('maths_tm', '2026')" style="background:linear-gradient(135deg, #10b981, #059669); color:#fff; font-weight:800; padding:9px 18px; border-radius:10px; border:none; cursor:pointer; font-size:13px; box-shadow:0 3px 10px rgba(16,185,129,0.3);">
-              🚀 வினாத்தாள் பகுதிக்குச் செல்க ➔
-            </button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('maths_tm', 'repeated')" style="background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; padding:9px 16px; border-radius:10px; border:none; cursor:pointer; font-size:13px; box-shadow:0 3px 10px rgba(234,88,12,0.35);">
+                🔥 அடிக்கடி கேட்டவை (2022–2026)
+              </button>
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('maths_tm', '2026')" style="background:linear-gradient(135deg, #10b981, #059669); color:#fff; font-weight:800; padding:9px 18px; border-radius:10px; border:none; cursor:pointer; font-size:13px; box-shadow:0 3px 10px rgba(16,185,129,0.3);">
+                🚀 வினாத்தாள் பகுதிக்குச் செல்க ➔
+              </button>
+            </div>
           </div>
 
           <!-- Subject Cards Grid -->
@@ -7994,6 +8000,7 @@ function resumeLastVisitedLesson() {
                 <button type="button" onclick="openSubjectPublicExamHub('tamil', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('tamil', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
               </div>
+              <button type="button" onclick="openSubjectPublicExamHub('tamil', 'repeated')" style="margin-top:7px; width:100%; background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:11.5px; padding:6px 8px; border:none; border-radius:7px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 6px rgba(234,88,12,0.28);">🔥 அடிக்கடி கேட்ட வினாக்கள் (Repeated 2022–2026)</button>
             </div>
 
             <!-- English -->
@@ -8015,6 +8022,7 @@ function resumeLastVisitedLesson() {
                 <button type="button" onclick="openSubjectPublicExamHub('english', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('english', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
               </div>
+              <button type="button" onclick="openSubjectPublicExamHub('english', 'repeated')" style="margin-top:7px; width:100%; background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:11.5px; padding:6px 8px; border:none; border-radius:7px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 6px rgba(234,88,12,0.28);">🔥 Repeatedly Asked (2022–2026)</button>
             </div>
 
             <!-- Maths TM -->
@@ -8036,6 +8044,7 @@ function resumeLastVisitedLesson() {
                 <button type="button" onclick="openSubjectPublicExamHub('maths_tm', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('maths_tm', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
               </div>
+              <button type="button" onclick="openSubjectPublicExamHub('maths_tm', 'repeated')" style="margin-top:7px; width:100%; background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:11.5px; padding:6px 8px; border:none; border-radius:7px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 6px rgba(234,88,12,0.28);">🔥 அடிக்கடி கேட்ட வினாக்கள் (Repeated 2022–2026)</button>
             </div>
 
             <!-- Maths EM -->
@@ -8057,6 +8066,7 @@ function resumeLastVisitedLesson() {
                 <button type="button" onclick="openSubjectPublicExamHub('maths_em', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('maths_em', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
               </div>
+              <button type="button" onclick="openSubjectPublicExamHub('maths_em', 'repeated')" style="margin-top:7px; width:100%; background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:11.5px; padding:6px 8px; border:none; border-radius:7px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 6px rgba(234,88,12,0.28);">🔥 Repeatedly Asked (2022–2026)</button>
             </div>
 
             <!-- Science TM -->
@@ -8078,6 +8088,7 @@ function resumeLastVisitedLesson() {
                 <button type="button" onclick="openSubjectPublicExamHub('science_tm', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('science_tm', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
               </div>
+              <button type="button" onclick="openSubjectPublicExamHub('science_tm', 'repeated')" style="margin-top:7px; width:100%; background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:11.5px; padding:6px 8px; border:none; border-radius:7px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 6px rgba(234,88,12,0.28);">🔥 அடிக்கடி கேட்ட வினாக்கள் (Repeated 2022–2026)</button>
             </div>
 
             <!-- Science EM -->
@@ -8099,6 +8110,7 @@ function resumeLastVisitedLesson() {
                 <button type="button" onclick="openSubjectPublicExamHub('science_em', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('science_em', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
               </div>
+              <button type="button" onclick="openSubjectPublicExamHub('science_em', 'repeated')" style="margin-top:7px; width:100%; background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:11.5px; padding:6px 8px; border:none; border-radius:7px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 6px rgba(234,88,12,0.28);">🔥 Repeatedly Asked (2022–2026)</button>
             </div>
 
             <!-- Social TM -->
@@ -8120,6 +8132,7 @@ function resumeLastVisitedLesson() {
                 <button type="button" onclick="openSubjectPublicExamHub('social_tm', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('social_tm', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
               </div>
+              <button type="button" onclick="openSubjectPublicExamHub('social_tm', 'repeated')" style="margin-top:7px; width:100%; background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:11.5px; padding:6px 8px; border:none; border-radius:7px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 6px rgba(234,88,12,0.28);">🔥 அடிக்கடி கேட்ட வினாக்கள் (Repeated 2022–2026)</button>
             </div>
 
             <!-- Social EM -->
@@ -8141,6 +8154,7 @@ function resumeLastVisitedLesson() {
                 <button type="button" onclick="openSubjectPublicExamHub('social_em', '2023')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2023</button>
                 <button type="button" onclick="openSubjectPublicExamHub('social_em', '2022')" style="flex:1; background:rgba(255,255,255,0.15); color:#fff; font-weight:700; font-size:11.5px; padding:6px 0; border:1px solid rgba(255,255,255,0.3); border-radius:6px; cursor:pointer;">📅 2022</button>
               </div>
+              <button type="button" onclick="openSubjectPublicExamHub('social_em', 'repeated')" style="margin-top:7px; width:100%; background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:11.5px; padding:6px 8px; border:none; border-radius:7px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 2px 6px rgba(234,88,12,0.28);">🔥 Repeatedly Asked (2022–2026)</button>
             </div>
 
           </div>
@@ -8402,6 +8416,21 @@ function resumeLastVisitedLesson() {
           <span>🔍</span>
           <span>${isEm ? 'View Pattern (Blueprint) ➔' : 'வினாத்தாள் வடிவம் காண்க ➔'}</span>
         </button>
+      </div>
+
+      <!-- 5-Year Public Exam Papers & Repeatedly Asked Banner -->
+      <div style="background:linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border:1.5px solid #f59e0b; border-radius:14px; padding:14px 18px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; box-shadow:0 4px 12px rgba(245,158,11,0.15);">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-size:32px;">🔥</span>
+          <div>
+            <div style="font-size:15px; font-weight:900; color:#92400e;">${isEm ? '5-Year Public Exam Papers (2022–2026) & Repeatedly Asked Questions' : '5 ஆண்டு பொதுத்தேர்வு வினாத்தாள்கள் (2022–2026) & அடிக்கடி கேட்ட வினாக்கள்'}</div>
+            <div style="font-size:12px; color:#b45309; margin-top:2px;">${isEm ? 'Same Chapter Answers • Exam Year Tags • ⚠️ Twist / Differently-Asked Alerts' : 'பாடப்பகுதி அதே விடைகள் • தேர்வு ஆண்டுக் குறிப்புகள் • ⚠️ மாற்றி கேட்கும் வினா எச்சரிக்கை'}</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub(currentSubject ? currentSubject.id : '', 'repeated')" style="background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:13px; padding:9px 16px; border-radius:10px; border:none; cursor:pointer; box-shadow:0 3px 8px rgba(234,88,12,0.3);">🔥 ${isEm ? 'Repeatedly Asked ➔' : 'அடிக்கடி கேட்ட வினாக்கள் ➔'}</button>
+          <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub(currentSubject ? currentSubject.id : '', '2026')" style="background:linear-gradient(135deg, #2563eb, #1d4ed8); color:#fff; font-weight:800; font-size:13px; padding:9px 16px; border-radius:10px; border:none; cursor:pointer; box-shadow:0 3px 8px rgba(37,99,235,0.28);">📄 ${isEm ? '5-Year Papers' : '5 ஆண்டு வினாத்தாள்கள்'}</button>
+        </div>
       </div>
 
       
@@ -16598,6 +16627,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   window.pubExamState = {
     subjectId: 'maths_tm',
     year: '2026',
+    repeatedFilter: 'all',     // 'all', '3plus', 'twist', '1m', '2m3m', '4m5m', '7m8m'
     viewMode: 'paper',         // DEFAULT: 'paper' (2 Questions Per Page pagination mode)
     page: 1,                   // Current page for 2 questions per page
     perPage: 2,                // 2 questions per page
@@ -16632,12 +16662,15 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     var subjData = data[targetId];
     var availYears = subjData && subjData.papers ? Object.keys(subjData.papers).sort(function(a, b) { return Number(b) - Number(a); }) : ['2026', '2024', '2023', '2022'];
-    if (targetYear && availYears.includes(targetYear)) {
+    if (targetYear === 'repeated') {
+      pubExamState.year = 'repeated';
+    } else if (targetYear && availYears.includes(targetYear)) {
       pubExamState.year = targetYear;
     } else {
       pubExamState.year = availYears[0] || '2026';
     }
 
+    pubExamState.repeatedFilter = 'all';
     pubExamState.viewMode = 'paper'; // Default to 2 Questions Per Page mode!
     pubExamState.page = 1;           // Reset to page 1
     pubExamState.activePart = 'all';
@@ -16676,9 +16709,19 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   window.setPubExamYear = function(year) {
     var _prevY = window.scrollY;
     pubExamState.year = year;
+    pubExamState.repeatedFilter = 'all';
     try { history.replaceState(null, '', '#' + pubExamState.subjectId + '/public_exam_bank/' + year); } catch(e) {}
     pubExamState.page = 1;
     pubExamState.activePart = 'all';
+    renderSubjectPublicExamHub();
+    window.scrollTo({ top: _prevY, behavior: 'auto' });
+    requestAnimationFrame(function() { window.scrollTo({ top: _prevY, behavior: 'auto' }); });
+  };
+
+  window.setPubExamRepeatedFilter = function(filterKey) {
+    var _prevY = window.scrollY;
+    pubExamState.repeatedFilter = filterKey || 'all';
+    pubExamState.page = 1;
     renderSubjectPublicExamHub();
     window.scrollTo({ top: _prevY, behavior: 'auto' });
     requestAnimationFrame(function() { window.scrollTo({ top: _prevY, behavior: 'auto' }); });
@@ -17347,7 +17390,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
   function getPubExamVisualEntries(qItem, isEm) {
     if (!qItem || !qItem.id) return [];
-    const id = qItem.id;
+    const id = qItem.sourceQId || qItem.id;
     const em = id.includes('_em_') ? true : (id.includes('_tm_') ? false : !!isEm);
 
     // 2026 Timeline (1930 - 1950)
@@ -17801,7 +17844,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   function getPubExamVisualHtml(qItem, isEm, isDarkModal) {
     const entries = getPubExamVisualEntries(qItem, isEm);
     if (!entries || entries.length === 0) return '';
-    const em = qItem && qItem.id ? (qItem.id.includes('_em_') ? true : (qItem.id.includes('_tm_') ? false : !!isEm)) : !!isEm;
+    const visRefId = qItem ? (qItem.sourceQId || qItem.id || '') : '';
+    const em = visRefId ? (visRefId.includes('_em_') ? true : (visRefId.includes('_tm_') ? false : !!isEm)) : !!isEm;
     const wrapId = `pubExamVisWrap_${qItem.id}_${isDarkModal ? 'm' : 'c'}`;
     const tabsHtml = (entries.length > 1) ? `
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px; padding:8px 10px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px;">
@@ -17821,10 +17865,118 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   function renderPubExamQuestionCard(qItem, isPaperMode, isSolutionsMode, isEm) {
     var isCompulsory = !!qItem.isCompulsory;
     var isRevealed = isSolutionsMode || (!isPaperMode && !!pubExamState.revealedAnswers[qItem.id]) || (isPaperMode && !!pubExamState.revealedAnswers[qItem.id]);
-    var qCardBorder = isCompulsory ? '2px solid #ef4444' : '1px solid #cbd5e1';
-    var qCardBg = isCompulsory ? '#fffafb' : '#ffffff';
+    var isRepCard = !!(Array.isArray(qItem.years) && qItem.years.length > 0);
+    var qMeta = (!isRepCard && window.PUBLIC_EXAM_QUESTION_META) ? window.PUBLIC_EXAM_QUESTION_META[qItem.id] : null;
+    var qMetaClusters = (qMeta && Array.isArray(qMeta.clusters)) ? qMeta.clusters : [];
+    var qMetaYears = [];
+    var qMetaMaxRep = 0;
+    var qMetaHasCh = false;
+    qMetaClusters.forEach(function(mc) {
+      if ((mc.repeatCount || 0) > qMetaMaxRep) qMetaMaxRep = mc.repeatCount || 0;
+      if (mc.chapterRef) qMetaHasCh = true;
+      (mc.years || []).forEach(function(y) { if (!qMetaYears.includes(y)) qMetaYears.push(y); });
+    });
+    qMetaYears.sort(function(a, b) { return Number(b) - Number(a); });
+
+    var qCardBorder = isCompulsory ? '2px solid #ef4444' : (isRepCard && qItem.repeatCount >= 3 ? '2px solid #f59e0b' : '1px solid #cbd5e1');
+    var qCardBg = isCompulsory ? '#fffafb' : (isRepCard && qItem.repeatCount >= 3 ? '#fffdf5' : '#ffffff');
     var visualEntries = (typeof getPubExamVisualEntries === 'function') ? getPubExamVisualEntries(qItem, isEm) : [];
     var practiceEntries = visualEntries.filter(function(e) { return !!e.isPractice; });
+
+    // Build Year & Chapter badges near Question Number
+    var yearMetaBadgesHtml = '';
+    if (isRepCard) {
+      yearMetaBadgesHtml += `
+        <span style="background:linear-gradient(135deg, #f59e0b, #ea580c); color:#ffffff; font-size:11.5px; font-weight:900; padding:2px 9px; border-radius:7px; display:inline-flex; align-items:center; gap:4px; box-shadow:0 2px 5px rgba(234,88,12,0.22);">
+          🔥 ${isEm ? (qItem.repeatCount + '× Repeated (' + qItem.years.join(', ') + ')') : (qItem.repeatCount + ' முறை (' + qItem.years.join(', ') + ')')}
+        </span>
+      `;
+      if (qItem.chapterRef) {
+        yearMetaBadgesHtml += `
+          <span title="${qItem.chapterRef.unitName || ''}" style="background:#dcfce7; color:#166534; border:1px solid #86efac; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
+            📖 ${isEm ? 'Same Answer as in Chapter' : 'பாடப்பகுதி அதே விடை'}
+          </span>
+        `;
+      }
+    } else {
+      yearMetaBadgesHtml += `
+        <span class="badge-2025" style="font-size:11px; padding:2px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:3px;">
+          ⭐ ${pubExamState.year} ${isEm ? 'Public Exam' : 'பொதுத்தேர்வு'}
+        </span>
+      `;
+      if (qMetaClusters.length > 0) {
+        yearMetaBadgesHtml += `
+          <button type="button" onclick="setPubExamYear('repeated')" title="${isEm ? 'View in Repeatedly Asked Hub' : 'அடிக்கடி கேட்ட வினாக்கள் பகுதியில் காண்க'}" style="background:linear-gradient(135deg, #f59e0b, #d97706); color:#ffffff; border:none; font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:3px;">
+            🔥 ${isEm ? ('Repeated ' + qMetaMaxRep + '× (' + qMetaYears.join(', ') + ')') : (qMetaMaxRep + ' முறை (' + qMetaYears.join(', ') + ')')}
+          </button>
+        `;
+        if (qMetaHasCh) {
+          yearMetaBadgesHtml += `
+            <span style="background:#dcfce7; color:#166534; border:1px solid #86efac; font-size:11px; font-weight:800; padding:2px 7px; border-radius:6px; display:inline-flex; align-items:center; gap:3px;">
+              📖 ${isEm ? 'Same Chapter Ans' : 'பாட அதே விடை'}
+            </span>
+          `;
+        }
+      }
+    }
+
+    // Build Appearances + Exam Twist Alert block
+    var twistAndYearsHtml = '';
+    if (isRepCard) {
+      var appsHtml = (qItem.appearances || []).map(function(ap) {
+        var lbl = (isEm ? (ap.year + ' Q.' + ap.qNum) : (ap.year + ' வினா ' + ap.qNum)) + (ap.subPart ? (' ' + ap.subPart) : '') + (ap.mark ? (' (' + ap.mark + ')') : '');
+        return `<button type="button" onclick="openSubjectPublicExamHub('${pubExamState.subjectId}', '${ap.year}')" style="background:#ffffff; color:#1e40af; border:1px solid #93c5fd; border-radius:6px; padding:3px 8px; font-size:11.5px; font-weight:800; cursor:pointer;" title="${isEm ? 'Open ' + ap.year + ' Paper' : ap.year + ' வினாத்தாள் திறக்க'}">📅 ${lbl}</button>`;
+      }).join('');
+
+      twistAndYearsHtml += `
+        <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:8px 12px; margin-bottom:10px; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span style="font-size:11.5px; font-weight:900; color:#1e3a8a;">📅 ${isEm ? 'Asked in Papers:' : 'கேட்கப்பட்ட வினாத்தாள்கள்:'}</span>
+          ${appsHtml}
+        </div>
+      `;
+
+      if (qItem.hasTwist) {
+        var twistMsg = isEm ? (qItem.twistNoteEn || qItem.twistNoteTa) : (qItem.twistNoteTa || qItem.twistNoteEn);
+        var wordingsHtml = (qItem.appearances || []).filter(function(ap) { return !!ap.q; }).map(function(ap) {
+          var cleanQ = String(ap.q).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          if (cleanQ.length > 175) cleanQ = cleanQ.slice(0, 172) + '...';
+          return `<li style="margin-bottom:3px;"><strong style="color:#9a3412;">${ap.year} Q.${ap.qNum}${ap.subPart ? ' ' + ap.subPart : ''}:</strong> <span style="color:#451a03;">${cleanQ}</span></li>`;
+        }).join('');
+
+        twistAndYearsHtml += `
+          <div style="background:linear-gradient(135deg, #fffbeb, #ffedd5); border:1.5px solid #f97316; border-left:5px solid #ea580c; border-radius:10px; padding:10px 14px; margin-bottom:10px;">
+            <div style="font-size:12px; font-weight:900; color:#c2410c; display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+              <span>⚠️</span>
+              <span>${isEm ? 'EXAM TWIST ALERT — Same Answer Also Can Be Asked Like This:' : 'வினா மாற்ற எச்சரிக்கை — ஒரே விடைக்கு இப்படியும் மாற்றி கேட்கலாம்:'}</span>
+            </div>
+            ${twistMsg ? `<div style="font-size:12.5px; font-weight:700; color:#7c2d12; margin-bottom:6px; line-height:1.5;">${twistMsg}</div>` : ''}
+            ${wordingsHtml ? `<ul style="margin:0; padding-left:18px; font-size:12px; line-height:1.45;">${wordingsHtml}</ul>` : ''}
+          </div>
+        `;
+      }
+    } else if (qMetaClusters.length > 0) {
+      var paperAlertsHtml = qMetaClusters.map(function(mc) {
+        var twistMsg = isEm ? (mc.twistNoteEn || mc.twistNoteTa) : (mc.twistNoteTa || mc.twistNoteEn);
+        var altListHtml = (mc.altAppearances || []).map(function(al) {
+          var cleanAlQ = String(al.q || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          if (cleanAlQ.length > 155) cleanAlQ = cleanAlQ.slice(0, 152) + '...';
+          return `<li style="margin-bottom:2px;"><strong style="color:#9a3412;">${al.year} Q.${al.qNum}${al.subPart ? ' ' + al.subPart : ''}:</strong> ${cleanAlQ}</li>`;
+        }).join('');
+        var alertTitle = mc.hasTwist
+          ? (isEm ? '⚠️ Repeated Question Twist Alert — Also Can Be Asked Like This:' : '⚠️ அடிக்கடி கேட்ட வினா எச்சரிக்கை — இப்படியும் மாற்றி கேட்கலாம்:')
+          : (isEm ? '🔁 Repeated Public Exam Question (Same Answer Asked Again):' : '🔁 பொதுத்தேர்வில் மீண்டும் கேட்ட வினா (அதே விடை):');
+        return `
+          <div style="background:${mc.hasTwist ? '#fff7ed' : '#eff6ff'}; border:1px solid ${mc.hasTwist ? '#fb923c' : '#93c5fd'}; border-left:4px solid ${mc.hasTwist ? '#ea580c' : '#2563eb'}; border-radius:9px; padding:8px 12px; margin-bottom:8px;">
+            <div style="font-size:11.5px; font-weight:900; color:${mc.hasTwist ? '#c2410c' : '#1e40af'}; margin-bottom:3px;">
+              ${mc.subPart ? '[' + mc.subPart + '] ' : ''}${alertTitle}
+            </div>
+            ${twistMsg ? `<div style="font-size:12px; font-weight:700; color:${mc.hasTwist ? '#7c2d12' : '#1e3a8a'}; margin-bottom:4px; line-height:1.45;">${twistMsg}</div>` : ''}
+            ${altListHtml ? `<ul style="margin:0; padding-left:16px; font-size:11.5px; color:#334155; line-height:1.4;">${altListHtml}</ul>` : ''}
+          </div>
+        `;
+      }).join('');
+      twistAndYearsHtml = paperAlertsHtml;
+    }
 
     return `
       <div class="pub-exam-qcard" id="qcard_${qItem.id}" style="background:${qCardBg}; border:${qCardBorder}; border-radius:14px; padding:16px 20px; box-shadow:0 2px 8px rgba(0,0,0,0.04); position:relative;">
@@ -17833,8 +17985,9 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; border-bottom:1px solid #f1f5f9; padding-bottom:8px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span style="font-size:15px; font-weight:900; color:#0f172a; background:#e2e8f0; padding:2px 10px; border-radius:8px;">
-              ${isEm ? 'Q.' + qItem.qNum : 'வினா எண் ' + qItem.qNum}
+              ${isRepCard ? (isEm ? 'Repeated #' + qItem.qNum : 'அடிக்கடி #' + qItem.qNum) : (isEm ? 'Q.' + qItem.qNum : 'வினா எண் ' + qItem.qNum)}
             </span>
+            ${yearMetaBadgesHtml}
             ${isCompulsory ? `
               <span style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; font-size:11.5px; font-weight:900; padding:2px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px; animation:pulse 2s infinite;">
                 🔴 ${isEm ? 'COMPULSORY QUESTION' : 'கட்டாய வினா'}
@@ -17855,7 +18008,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               <span id="audioIcon_${qItem.id}">🔊</span>
               <span id="audioText_${qItem.id}">${isEm ? 'Listen' : 'ஒலி விளக்கம்'}</span>
             </button>
-            ${(qItem.type === '5m' || qItem.type === '8m' || qItem.type === '2m' || qItem.type === '4m' || qItem.type === '7m') ? `
+            ${(qItem.type === '5m' || qItem.type === '8m' || qItem.type === '2m' || qItem.type === '4m' || qItem.type === '7m' || qItem.blackboard) ? `
               <button type="button" class="tab-btn" onclick="openPubExamBlackboard('${qItem.id}')" style="background:#0f172a; color:#fde047; border:none; padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:800; cursor:pointer;" title="Blackboard Chalk Demo">
                 👨‍🏫 ${isEm ? 'Teaching Mode' : 'கற்பித்தல் முறை'}
               </button>
@@ -17867,6 +18020,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         <div class="pub-exam-question-text" style="font-size:15px; font-weight:700; color:#0f172a; line-height:1.6; margin-bottom:10px;">
           ${qItem.q}
         </div>
+        ${twistAndYearsHtml}
 
         <!-- Options if 1m MCQ -->
         ${(qItem.options && qItem.options.length) ? `
@@ -17989,11 +18143,43 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     var isEm = currentSubId.endsWith('_em') || currentSubId === 'english';
     var availYears = Object.keys(subjData.papers || {}).sort(function(a, b) { return Number(b) - Number(a); });
-    if (!availYears.includes(pubExamState.year)) {
+    var repAllList = (window.PUBLIC_EXAM_REPEATED_DATA && window.PUBLIC_EXAM_REPEATED_DATA[currentSubId]) || [];
+    if (pubExamState.year !== 'repeated' && !availYears.includes(pubExamState.year)) {
       pubExamState.year = availYears[0] || '2026';
     }
+    var isRepeatedHub = (pubExamState.year === 'repeated');
+    var repFilteredList = repAllList;
+    if (isRepeatedHub) {
+      var rf = pubExamState.repeatedFilter || 'all';
+      repFilteredList = repAllList.filter(function(item) {
+        if (rf === '3plus') return (item.repeatCount || 0) >= 3;
+        if (rf === 'twist') return !!item.hasTwist;
+        if (rf === '1m') return item.type === '1m';
+        if (rf === '2m3m') return item.type === '2m' || item.type === '3m';
+        if (rf === '4m5m') return item.type === '4m' || item.type === '5m';
+        if (rf === '7m8m') return item.type === '6m' || item.type === '7m' || item.type === '8m';
+        return true;
+      });
+    }
 
-    var paper = subjData.papers ? subjData.papers[pubExamState.year] : null;
+    var paper = isRepeatedHub ? {
+      year: 'repeated',
+      month: '2022–2026',
+      examTitle: isEm
+        ? (subjData.subjectName + ' — Repeatedly Asked Public Exam Questions (2022–2026)')
+        : (subjData.subjectName + ' — அரசுப் பொதுத்தேர்வில் அடிக்கடி கேட்ட வினாக்கள் (2022–2026)'),
+      parts: [{
+        partId: 'part_repeated',
+        partTitle: isEm
+          ? ('🔥 REPEATEDLY ASKED IMPORTANT QUESTIONS (' + repFilteredList.length + ' Topics)')
+          : ('🔥 அடிக்கடி கேட்ட முக்கிய வினாக்கள் (' + repFilteredList.length + ' தலைப்புகள்)'),
+        instruction: isEm
+          ? 'Exact Chapter Answers • Exam Years Near Every Question • ⚠️ Twist Alerts Show How Same Answer Was Asked Differently'
+          : 'பாடப்பகுதி அதே விடைகள் • ஒவ்வொரு வினாவிற்கும் ஆண்டுக் குறிப்பு • ⚠️ ஒரே விடைக்கு மாற்றி கேட்ட வடிவங்கள்',
+        totalMarks: null,
+        questions: repFilteredList
+      }]
+    } : (subjData.papers ? subjData.papers[pubExamState.year] : null);
 
     // Collect all questions with part metadata for audio, blackboard & pagination lookup
     var allQInPaper = [];
@@ -18122,6 +18308,44 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }).join('');
     }
 
+    var repBannerHtml = '';
+    if (isRepeatedHub) {
+      var rfCur = pubExamState.repeatedFilter || 'all';
+      var c3p = repAllList.filter(function(x){ return (x.repeatCount||0) >= 3; }).length;
+      var cTw = repAllList.filter(function(x){ return !!x.hasTwist; }).length;
+      var cCh = repAllList.filter(function(x){ return !!x.chapterRef; }).length;
+      var filterDefs = [
+        { k: 'all', lbl: (isEm ? 'All (' + repAllList.length + ')' : 'அனைத்தும் (' + repAllList.length + ')') },
+        { k: '3plus', lbl: (isEm ? '🔥 3+ Times (' + c3p + ')' : '🔥 3+ முறை (' + c3p + ')') },
+        { k: 'twist', lbl: (isEm ? '⚠️ Twist Alerts (' + cTw + ')' : '⚠️ வினா மாற்றம் (' + cTw + ')') },
+        { k: '1m', lbl: (isEm ? '1 Mark' : '1 மதிப்பெண்') },
+        { k: '2m3m', lbl: (isEm ? '2M / 3M' : '2M / 3M') },
+        { k: '4m5m', lbl: (isEm ? '4M / 5M' : '4M / 5M') },
+        { k: '7m8m', lbl: (isEm ? '7M / 8M' : '7M / 8M') }
+      ];
+      var filterBtnsHtml = filterDefs.map(function(fb) {
+        var act = (rfCur === fb.k);
+        return '<button type="button" onclick="setPubExamRepeatedFilter(\'' + fb.k + '\')" style="background:' + (act ? '#ea580c' : '#ffffff') + '; color:' + (act ? '#ffffff' : '#7c2d12') + '; border:1px solid ' + (act ? '#c2410c' : '#fdba74') + '; border-radius:8px; padding:5px 11px; font-size:12px; font-weight:800; cursor:pointer;">' + fb.lbl + '</button>';
+      }).join('');
+      repBannerHtml =
+        '<div style="background:linear-gradient(135deg, #fffbeb, #ffedd5); border:1.5px solid #f59e0b; border-radius:12px; padding:14px 16px; margin-bottom:14px;">' +
+          '<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">' +
+            '<div style="font-size:13.5px; font-weight:900; color:#9a3412;">🔥 ' +
+              (isEm ? 'HIGH-PROBABILITY PUBLIC EXAM QUESTIONS (2022–2026)' : 'பொதுத்தேர்வில் அதிக முறை கேட்கப்பட்ட மிக முக்கிய வினாக்கள் (2022–2026)') +
+            '</div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap; font-size:11.5px; font-weight:800;">' +
+              '<span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:6px; border:1px solid #fcd34d;">🔁 ' + c3p + ' (3+×)</span>' +
+              '<span style="background:#ffedd5; color:#c2410c; padding:2px 8px; border-radius:6px; border:1px solid #fb923c;">⚠️ ' + cTw + ' ' + (isEm ? 'Twist Alerts' : 'மாற்ற எச்சரிக்கை') + '</span>' +
+              '<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:6px; border:1px solid #86efac;">📖 ' + cCh + ' ' + (isEm ? 'Same Chapter Ans' : 'பாட அதே விடை') + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">' +
+            '<span style="font-size:11.5px; font-weight:800; color:#9a3412;">' + (isEm ? 'Filter:' : 'வடிகட்டி:') + '</span>' +
+            filterBtnsHtml +
+          '</div>' +
+        '</div>';
+    }
+
     var html = `
       <div class="pub-exam-hub-container" style="max-width:1150px; margin:0 auto; padding-bottom:50px;">
         <div id="pubExamListAnchor"></div>
@@ -18187,6 +18411,9 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
             <span style="font-size:12px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">
               📅 ${isEm ? 'Select Year:' : 'அரசுத் தேர்வு ஆண்டு:'}
             </span>
+            <button type="button" class="tab-btn" onclick="setPubExamYear('repeated')" style="background:${isRepeatedHub ? 'linear-gradient(135deg, #ea580c, #dc2626)' : '#fff7ed'}; color:${isRepeatedHub ? '#ffffff' : '#c2410c'}; border:${isRepeatedHub ? 'none' : '1.5px solid #fb923c'}; border-radius:8px; font-weight:900; padding:7px 14px; font-size:12.5px; cursor:pointer; box-shadow:${isRepeatedHub ? '0 3px 10px rgba(234,88,12,0.35)' : 'none'};">
+              🔥 ${isEm ? ('Repeatedly Asked (' + repAllList.length + ')') : ('அடிக்கடி கேட்டவை (' + repAllList.length + ')')}
+            </button>
             ${availYears.map(function(yr) {
               var isActiveYear = yr === pubExamState.year;
               var yrBg = isActiveYear ? 'linear-gradient(135deg, #f59e0b, #d97706)' : '#f1f5f9';
@@ -18247,8 +18474,9 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
             </div>
           </div>
 
+          ${repBannerHtml}
           <!-- General Instructions Box -->
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 16px; margin-bottom:16px; font-size:12.5px; color:#334155; line-height:1.5;">
+          <div style="display:${isRepeatedHub ? 'none' : 'block'}; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 16px; margin-bottom:16px; font-size:12.5px; color:#334155; line-height:1.5;">
             <div style="font-weight:800; color:#0f172a; margin-bottom:4px;">
               📌 ${isEm ? 'General Instructions to Candidates:' : 'பொதுவான அறிவுரைகள்:'}
             </div>
@@ -18266,7 +18494,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           </div>
 
           <!-- Quick Navigation Jump Bar for Parts (Buttons calculate target page in 2-Qn mode!) -->
-          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 14px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div style="display:${isRepeatedHub ? 'none' : 'flex'}; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 14px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
             <span style="font-size:12px; font-weight:800; color:#1e40af; text-transform:uppercase;">
               ⚡ ${isEm ? 'Jump to Part:' : 'பகுதிக்கு நேரடியாகச் செல்க:'}
             </span>

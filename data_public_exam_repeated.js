@@ -2241,6 +2241,41 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
           "mark": "1 Mark"
         }
       ]
+    },
+    {
+      "id": "rep_m_em_14",
+      "topic": "MCQ (1M): If 6×(6th term) = 7×(7th term) in AP, 13th term = 0",
+      "type": "1m",
+      "mark": "1 Mark",
+      "years": [
+        "2025",
+        "2024"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_m_em_25_q4",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_m_em_25_q4",
+          "year": "2025",
+          "qNum": 4,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        },
+        {
+          "qId": "pub_m_em_24_q10",
+          "year": "2024",
+          "qNum": 10,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        }
+      ]
     }
   ],
   "maths_tm": [
@@ -2873,6 +2908,41 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
           "qId": "pub_m_tm_23_q5",
           "year": "2023",
           "qNum": 5,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        }
+      ]
+    },
+    {
+      "id": "rep_m_tm_14",
+      "topic": "ஒரு மதிப்பெண்: கூட்டுத்தொடர் 6×(6-ம் உறுப்பு) = 7×(7-ம் உறுப்பு) எனில் 13-ம் உறுப்பு = 0",
+      "type": "1m",
+      "mark": "1 மதிப்பெண்",
+      "years": [
+        "2025",
+        "2024"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_m_tm_25_q4",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_m_tm_25_q4",
+          "year": "2025",
+          "qNum": 4,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        },
+        {
+          "qId": "pub_m_tm_24_q10",
+          "year": "2024",
+          "qNum": 10,
           "isCompulsory": false,
           "type": "1m",
           "mark": "1 மதிப்பெண்"
@@ -3946,6 +4016,111 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
           "mark": "1 Mark"
         }
       ]
+    },
+    {
+      "id": "rep_sci_em_26",
+      "topic": "MCQ (1M): Mendelian Monohybrid Cross Phenotypic Ratio (3:1)",
+      "type": "1m",
+      "mark": "1 Mark",
+      "years": [
+        "2024",
+        "2022"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_sci_em_24_q11",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_sci_em_24_q11",
+          "year": "2024",
+          "qNum": 11,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        },
+        {
+          "qId": "pub_sci_em_22_q11",
+          "year": "2022",
+          "qNum": 11,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        }
+      ]
+    },
+    {
+      "id": "rep_sci_em_27",
+      "topic": "MCQ (1M): Inertia of a Body Depends on Mass",
+      "type": "1m",
+      "mark": "1 Mark",
+      "years": [
+        "2024",
+        "2022"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_sci_em_24_q1",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_sci_em_24_q1",
+          "year": "2024",
+          "qNum": 1,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        },
+        {
+          "qId": "pub_sci_em_22_q1",
+          "year": "2022",
+          "qNum": 1,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        }
+      ]
+    },
+    {
+      "id": "rep_sci_em_28",
+      "topic": "MCQ (1M): Presbyopia Corrected by Bifocal Lens",
+      "type": "1m",
+      "mark": "1 Mark",
+      "years": [
+        "2025",
+        "2023"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_sci_em_25_q2",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_sci_em_25_q2",
+          "year": "2025",
+          "qNum": 2,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        },
+        {
+          "qId": "pub_sci_em_23_q1",
+          "year": "2023",
+          "qNum": 1,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        }
+      ]
     }
   ],
   "science_tm": [
@@ -4784,33 +4959,42 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
     },
     {
       "id": "rep_sci_tm_20",
-      "topic": "ஒரு மதிப்பெண்: பொது வாயு மாறிலி R = 8.31 J mol⁻¹ K⁻¹",
+      "topic": "ஒரு மதிப்பெண்: விழி ஏற்பமைவுத் திறன் குறைபாடு — இருகுவிய லென்ஸ் (3 முறை!)",
       "type": "1m",
       "mark": "1 மதிப்பெண்",
       "years": [
+        "2025",
         "2024",
-        "2022"
+        "2023"
       ],
-      "repeatCount": 2,
+      "repeatCount": 3,
       "isCompulsory": false,
-      "sourceQId": "pub_sci_tm_24_q3",
+      "sourceQId": "pub_sci_tm_25_q2",
       "chapterRef": null,
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
       "appearances": [
         {
-          "qId": "pub_sci_tm_24_q3",
-          "year": "2024",
-          "qNum": 3,
+          "qId": "pub_sci_tm_25_q2",
+          "year": "2025",
+          "qNum": 2,
           "isCompulsory": false,
           "type": "1m",
           "mark": "1 மதிப்பெண்"
         },
         {
-          "qId": "pub_sci_tm_22_q3",
-          "year": "2022",
-          "qNum": 3,
+          "qId": "pub_sci_tm_24_q2",
+          "year": "2024",
+          "qNum": 2,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        },
+        {
+          "qId": "pub_sci_tm_23_q1",
+          "year": "2023",
+          "qNum": 1,
           "isCompulsory": false,
           "type": "1m",
           "mark": "1 மதிப்பெண்"
@@ -4819,7 +5003,7 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
     },
     {
       "id": "rep_sci_tm_21",
-      "topic": "ஒரு மதிப்பெண்: கிரப்ஸ் சுழற்சி — மைட்டோகாண்ட்ரியாவின் மேட்ரிக்ஸ்",
+      "topic": "ஒரு மதிப்பெண்: மெண்டலின் ஒரு பண்புக் கலப்பு புறத்தோற்ற விகிதம் (3:1)",
       "type": "1m",
       "mark": "1 மதிப்பெண்",
       "years": [
@@ -4828,24 +5012,24 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       ],
       "repeatCount": 2,
       "isCompulsory": false,
-      "sourceQId": "pub_sci_tm_24_q8",
+      "sourceQId": "pub_sci_tm_24_q11",
       "chapterRef": null,
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
       "appearances": [
         {
-          "qId": "pub_sci_tm_24_q8",
+          "qId": "pub_sci_tm_24_q11",
           "year": "2024",
-          "qNum": 8,
+          "qNum": 11,
           "isCompulsory": false,
           "type": "1m",
           "mark": "1 மதிப்பெண்"
         },
         {
-          "qId": "pub_sci_tm_22_q9",
+          "qId": "pub_sci_tm_22_q11",
           "year": "2022",
-          "qNum": 9,
+          "qNum": 11,
           "isCompulsory": false,
           "type": "1m",
           "mark": "1 மதிப்பெண்"
@@ -4854,39 +5038,33 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
     },
     {
       "id": "rep_sci_tm_22",
-      "topic": "ஒரு மதிப்பெண்: நவீன ஆவர்த்தன அட்டவணை — 7 தொடர்கள் & 18 தொகுதிகள்",
+      "topic": "ஒரு மதிப்பெண்: பொருளின் நிலைமம் எதனைச் சார்ந்தது? (பொருளின் நிறை)",
       "type": "1m",
       "mark": "1 மதிப்பெண்",
       "years": [
         "2024",
-        "2023"
+        "2022"
       ],
       "repeatCount": 2,
       "isCompulsory": false,
-      "sourceQId": "pub_sci_tm_24_q5",
-      "chapterRef": {
-        "qId": "sci_8_1",
-        "unitId": "sci_u8",
-        "unitName": "அலகு 8: தனிமங்களின் ஆவர்த்தன வகைப்பாடு",
-        "file": "data_science_u8.js",
-        "sameAns": false
-      },
+      "sourceQId": "pub_sci_tm_24_q1",
+      "chapterRef": null,
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
       "appearances": [
         {
-          "qId": "pub_sci_tm_24_q5",
+          "qId": "pub_sci_tm_24_q1",
           "year": "2024",
-          "qNum": 5,
+          "qNum": 1,
           "isCompulsory": false,
           "type": "1m",
           "mark": "1 மதிப்பெண்"
         },
         {
-          "qId": "pub_sci_tm_23_q5",
-          "year": "2023",
-          "qNum": 5,
+          "qId": "pub_sci_tm_22_q1",
+          "year": "2022",
+          "qNum": 1,
           "isCompulsory": false,
           "type": "1m",
           "mark": "1 மதிப்பெண்"
@@ -6106,6 +6284,146 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
           "mark": "1 Mark"
         }
       ]
+    },
+    {
+      "id": "rep_soc_em_29",
+      "topic": "MCQ (1M): Leader of State Council of Ministers — Chief Minister",
+      "type": "1m",
+      "mark": "1 Mark",
+      "years": [
+        "2025",
+        "2022"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_soc_em_25_q12",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_soc_em_25_q12",
+          "year": "2025",
+          "qNum": 12,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        },
+        {
+          "qId": "pub_soc_em_22_q10",
+          "year": "2022",
+          "qNum": 10,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        }
+      ]
+    },
+    {
+      "id": "rep_soc_em_30",
+      "topic": "MCQ (1M): Warsaw Pact Dissolved in 1991",
+      "type": "1m",
+      "mark": "1 Mark",
+      "years": [
+        "2026",
+        "2025"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_soc_em_26_q3",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_soc_em_26_q3",
+          "year": "2026",
+          "qNum": 3,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        },
+        {
+          "qId": "pub_soc_em_25_q4",
+          "year": "2025",
+          "qNum": 4,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        }
+      ]
+    },
+    {
+      "id": "rep_soc_em_31",
+      "topic": "MCQ (1M): Soils Formed by Rivers — Alluvial Soil",
+      "type": "1m",
+      "mark": "1 Mark",
+      "years": [
+        "2026",
+        "2025"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_soc_em_26_q7",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_soc_em_26_q7",
+          "year": "2026",
+          "qNum": 7,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        },
+        {
+          "qId": "pub_soc_em_25_q6",
+          "year": "2025",
+          "qNum": 6,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        }
+      ]
+    },
+    {
+      "id": "rep_soc_em_32",
+      "topic": "MCQ (1M): Soil Ideal for Cotton Cultivation — Black Soil",
+      "type": "1m",
+      "mark": "1 Mark",
+      "years": [
+        "2024",
+        "2023"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_soc_em_24_q7",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_soc_em_24_q7",
+          "year": "2024",
+          "qNum": 7,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        },
+        {
+          "qId": "pub_soc_em_23_q7",
+          "year": "2023",
+          "qNum": 7,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 Mark"
+        }
+      ]
     }
   ],
   "social_tm": [
@@ -7238,6 +7556,181 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
           "qId": "pub_soc_tm_23_q14",
           "year": "2023",
           "qNum": 14,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        }
+      ]
+    },
+    {
+      "id": "rep_soc_tm_27",
+      "topic": "ஒரு மதிப்பெண்: மாநில அமைச்சரவையின் தலைவர் — முதலமைச்சர்",
+      "type": "1m",
+      "mark": "1 மதிப்பெண்",
+      "years": [
+        "2025",
+        "2022"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_soc_tm_25_q12",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_soc_tm_25_q12",
+          "year": "2025",
+          "qNum": 12,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        },
+        {
+          "qId": "pub_soc_tm_22_q10",
+          "year": "2022",
+          "qNum": 10,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        }
+      ]
+    },
+    {
+      "id": "rep_soc_tm_28",
+      "topic": "ஒரு மதிப்பெண்: இந்திய அரசியலமைப்பின் பாதுகாவலன் — உச்ச நீதிமன்றம்",
+      "type": "1m",
+      "mark": "1 மதிப்பெண்",
+      "years": [
+        "2024",
+        "2023"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_soc_tm_24_q7",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_soc_tm_24_q7",
+          "year": "2024",
+          "qNum": 7,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        },
+        {
+          "qId": "pub_soc_tm_23_q9",
+          "year": "2023",
+          "qNum": 9,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        }
+      ]
+    },
+    {
+      "id": "rep_soc_tm_29",
+      "topic": "ஒரு மதிப்பெண்: பிரம்ம சமாஜத்தைத் தோற்றுவித்தவர் — ராஜாராம் மோகன் ராய்",
+      "type": "1m",
+      "mark": "1 மதிப்பெண்",
+      "years": [
+        "2024",
+        "2023"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_soc_tm_24_q2",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_soc_tm_24_q2",
+          "year": "2024",
+          "qNum": 2,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        },
+        {
+          "qId": "pub_soc_tm_23_q3",
+          "year": "2023",
+          "qNum": 3,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        }
+      ]
+    },
+    {
+      "id": "rep_soc_tm_30",
+      "topic": "ஒரு மதிப்பெண்: வார்சா ஒப்பந்தம் கலைக்கப்பட்ட ஆண்டு (1991)",
+      "type": "1m",
+      "mark": "1 மதிப்பெண்",
+      "years": [
+        "2026",
+        "2025"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_soc_tm_26_q3",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_soc_tm_26_q3",
+          "year": "2026",
+          "qNum": 3,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        },
+        {
+          "qId": "pub_soc_tm_25_q4",
+          "year": "2025",
+          "qNum": 4,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        }
+      ]
+    },
+    {
+      "id": "rep_soc_tm_31",
+      "topic": "ஒரு மதிப்பெண்: ஆறுகளின் மூலம் உருவாகும் மண் — வண்டல் மண்",
+      "type": "1m",
+      "mark": "1 மதிப்பெண்",
+      "years": [
+        "2026",
+        "2025"
+      ],
+      "repeatCount": 2,
+      "isCompulsory": false,
+      "sourceQId": "pub_soc_tm_26_q7",
+      "chapterRef": null,
+      "hasTwist": false,
+      "twistNoteTa": "",
+      "twistNoteEn": "",
+      "appearances": [
+        {
+          "qId": "pub_soc_tm_26_q7",
+          "year": "2026",
+          "qNum": 7,
+          "isCompulsory": false,
+          "type": "1m",
+          "mark": "1 மதிப்பெண்"
+        },
+        {
+          "qId": "pub_soc_tm_25_q6",
+          "year": "2025",
+          "qNum": 6,
           "isCompulsory": false,
           "type": "1m",
           "mark": "1 மதிப்பெண்"

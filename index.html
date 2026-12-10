@@ -13723,6 +13723,106 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       return false;
     },
 
+    buildPubExamRepeatVoiceInfo: function(item) {
+      if (!item || !item.id) return null;
+      const stripQ = (s) => String(s || '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&')
+        .replace(/\[(?:COMPULSORY QUESTION|கட்டாய வினா)\]/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      let clusters = [];
+      const isRepCard = Array.isArray(item.years) && item.years.length > 0;
+      if (isRepCard) {
+        clusters = [{
+          topic: item.topic || '',
+          years: item.years,
+          repeatCount: item.repeatCount || item.years.length,
+          hasTwist: !!item.hasTwist,
+          twistNoteEn: item.twistNoteEn || '',
+          twistNoteTa: item.twistNoteTa || '',
+          altAppearances: (item.appearances || [])
+        }];
+      } else if (window.PUBLIC_EXAM_QUESTION_META && window.PUBLIC_EXAM_QUESTION_META[item.id]) {
+        const meta = window.PUBLIC_EXAM_QUESTION_META[item.id];
+        if (meta && Array.isArray(meta.clusters)) clusters = meta.clusters;
+      }
+      if (!clusters.length) return null;
+
+      const enParts = [];
+      const taParts = [];
+      const chalkItemsEn = [];
+      const chalkItemsTa = [];
+      const curQNorm = stripQ(item.q).toLowerCase();
+
+      clusters.forEach((cl) => {
+        const yrsAsc = [...(cl.years || [])].sort((a, b) => Number(a) - Number(b));
+        const repN = cl.repeatCount || yrsAsc.length;
+        const yrText = yrsAsc.join(', ');
+
+        if (repN >= 2) {
+          enParts.push('Exam Alert: Asked ' + repN + ' times in public exams: ' + yrText + '.');
+          taParts.push('தேர்வு முக்கிய அறிவிப்பு: இந்த வினா ' + yrText + ' ஆகிய ' + repN + ' பொதுத்தேர்வுகளில் கேட்கப்பட்டுள்ளது.');
+        }
+
+        const noteEn = stripQ(cl.twistNoteEn || cl.twistNoteTa);
+        const noteTa = stripQ(cl.twistNoteTa || cl.twistNoteEn);
+        if (cl.hasTwist && noteEn) {
+          enParts.push('Notice how it can also be asked: ' + noteEn + '.');
+        }
+        if (cl.hasTwist && noteTa) {
+          taParts.push('இப்படியும் மாற்றி கேட்கலாம்: ' + noteTa + '.');
+        }
+
+        // Add distinct alternate question wordings so Listen & Teaching Mode speak how else it was asked!
+        const altTexts = [];
+        const seenNorm = new Set(isRepCard ? [] : [curQNorm]);
+        (cl.altAppearances || []).forEach((ap) => {
+          const aq = stripQ(ap.q);
+          if (!aq) return;
+          const aqLow = aq.toLowerCase();
+          if (!isRepCard && seenNorm.has(aqLow)) return;
+          seenNorm.add(aqLow);
+          const snippet = aq.length > 150 ? (aq.slice(0, 147) + '...') : aq;
+          const yrTag = ap.year + (ap.qNum ? (' Question ' + ap.qNum) : '');
+          const yrTagTa = ap.year + (ap.qNum ? (' வினா எண் ' + ap.qNum) : '');
+          if (altTexts.length < 2) {
+            enParts.push('In ' + yrTag + ', asked as: ' + snippet + '.');
+            taParts.push(yrTagTa + '-இல் இவ்வாறு கேட்கப்பட்டது: ' + snippet + '.');
+          }
+          altTexts.push({ yr: ap.year, qNum: ap.qNum, subPart: ap.subPart || '', q: snippet });
+        });
+
+        const altHtmlList = altTexts.map((a) =>
+          '<div style="font-size:12.5px; color:#fef3c7; margin-top:3px;">• <b>' + a.yr + ' Q.' + a.qNum + (a.subPart ? ' ' + a.subPart : '') + ':</b> ' + a.q + '</div>'
+        ).join('');
+        chalkItemsEn.push(
+          '<div style="margin-bottom:6px;">' +
+            '<div style="font-weight:800; color:#fde047; font-size:13px;">🔥 Repeated ' + repN + '× (' + yrText + ')' + (cl.hasTwist ? ' — Also Can Be Asked Like This:' : '') + '</div>' +
+            (cl.hasTwist && noteEn ? '<div style="font-size:12.5px; color:#fed7aa; margin-top:3px;">⚠️ ' + noteEn + '</div>' : '') +
+            altHtmlList +
+          '</div>'
+        );
+        chalkItemsTa.push(
+          '<div style="margin-bottom:6px;">' +
+            '<div style="font-weight:800; color:#fde047; font-size:13px;">🔥 ' + repN + ' முறை (' + yrText + ')' + (cl.hasTwist ? ' — இப்படியும் மாற்றி கேட்கலாம்:' : '') + '</div>' +
+            (cl.hasTwist && noteTa ? '<div style="font-size:12.5px; color:#fed7aa; margin-top:3px;">⚠️ ' + noteTa + '</div>' : '') +
+            altHtmlList +
+          '</div>'
+        );
+      });
+
+      const boxStyle = 'margin-top:10px; padding:10px 12px; background:rgba(234,88,12,0.18); border:1.5px solid #fb923c; border-radius:8px;';
+      return {
+        voiceTextEn: enParts.join(' '),
+        voiceTextTa: taParts.join(' '),
+        chalkHtmlEn: '<div style="' + boxStyle + '">' + chalkItemsEn.join('') + '</div>',
+        chalkHtmlTa: '<div style="' + boxStyle + '">' + chalkItemsTa.join('') + '</div>'
+      };
+    },
+
     executeSpeech: function(item, isEnglish, lang) {
       if (!this.isPlaying || this.currentId !== item.id) return;
       if (!('speechSynthesis' in window)) return;
@@ -13750,6 +13850,17 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         speechText = hasIntro ? formattedAns : `${qHeading}, ${formattedQ}. ${aHeading}. ${formattedAns}.`;
       } else {
         speechText = `${qHeading}, ${formattedQ}. ${aHeading}. ${formattedAns}.`;
+      }
+
+      const repVoiceInfo = (typeof this.buildPubExamRepeatVoiceInfo === 'function') ? this.buildPubExamRepeatVoiceInfo(item) : null;
+      if (repVoiceInfo) {
+        const repIntroRaw = isEnglish ? (repVoiceInfo.voiceTextEn || repVoiceInfo.voiceTextTa) : (repVoiceInfo.voiceTextTa || repVoiceInfo.voiceTextEn);
+        if (repIntroRaw) {
+          const formattedRepIntro = this.formatMathForSpeech(repIntroRaw, lang).replace(/[\.,:;\s]+$/, '');
+          if (formattedRepIntro) {
+            speechText = `${formattedRepIntro}. ${speechText}`;
+          }
+        }
       }
 
       // 1. Ensure the question and answer text ends with a solid full stop '.'
@@ -15038,6 +15149,11 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       if (!item.blackboard.steps.some(s => s.isQuestion)) {
         const cleanQ = this.cleanText(item.q);
         const phoneticQ = this.phoneticMath(cleanQ, isEm);
+        const repBbInfo = (window.teacherAudioPlayer && typeof teacherAudioPlayer.buildPubExamRepeatVoiceInfo === 'function')
+          ? teacherAudioPlayer.buildPubExamRepeatVoiceInfo(item)
+          : null;
+        const repVoiceEn = (repBbInfo && (repBbInfo.voiceTextEn || repBbInfo.voiceTextTa)) ? this.phoneticMath(repBbInfo.voiceTextEn || repBbInfo.voiceTextTa, true) : '';
+        const repVoiceTa = (repBbInfo && (repBbInfo.voiceTextTa || repBbInfo.voiceTextEn)) ? this.phoneticMath(repBbInfo.voiceTextTa || repBbInfo.voiceTextEn, false) : '';
 
         const questionStep = {
           isQuestion: true,
@@ -15053,6 +15169,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; line-height:1.75;">
                 ${item.q}
               </div>
+              ${repBbInfo ? (isEm ? repBbInfo.chalkHtmlEn : repBbInfo.chalkHtmlTa) : ''}
             </div>
           `,
           chalkHtmlEn: `
@@ -15063,18 +15180,19 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               <div class="bb-line" style="font-size:16px; font-weight:700; color:#ffffff; line-height:1.75;">
                 ${item.q}
               </div>
+              ${repBbInfo ? repBbInfo.chalkHtmlEn : ''}
             </div>
           `,
-          audioScriptEn: this.isTwoMarkQ(item)
+          audioScriptEn: (repVoiceEn ? (repVoiceEn + ' ') : '') + (this.isTwoMarkQ(item)
             ? `Question: ${phoneticQ}.`
             : (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
             ? `Question: ${phoneticQ}. Let us see what is given and what we need to find.`
-            : `Question: ${phoneticQ}. Let us learn the answer step by step.`,
-          audioScriptTa: this.isTwoMarkQ(item)
+            : `Question: ${phoneticQ}. Let us learn the answer step by step.`),
+          audioScriptTa: (repVoiceTa ? (repVoiceTa + ' ') : '') + (this.isTwoMarkQ(item)
             ? `வினா: ${phoneticQ}.`
             : (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
             ? `வினா: ${phoneticQ}. இங்கு கொடுக்கப்பட்டது என்ன, கண்டுபிடிக்க வேண்டியது என்ன என்பதைப் பார்ப்போம்.`
-            : `வினா: ${phoneticQ}. விடையை படிப்படியாகப் பார்ப்போம்.`
+            : `வினா: ${phoneticQ}. விடையை படிப்படியாகப் பார்ப்போம்.`)
         };
 
         item.blackboard.steps.unshift(questionStep);

@@ -122,7 +122,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261116_v84';
+    const CURRENT_BUILD = '20261210_v207';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -289,7 +289,7 @@
   <script src="data_public_exam_papers.js?v=20261210_v201"></script>
   <script src="data_public_exam_papers_2026.js?v=20261210_v201"></script>
   <script src="data_public_exam_papers_2025.js?v=20261210_v201"></script>
-  <script src="data_public_exam_repeated.js?v=20261210_v205"></script>
+  <script src="data_public_exam_repeated.js?v=20261210_v207"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
 <style>
@@ -13510,6 +13510,12 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   }
 
   // Strip true bullet markers at start of lines ONLY
+  // Convert non-acronym ALL-CAPS English words (like "LIFE", "COMPULSORY", "QUESTION", "TIMELINE") so TTS reads them as normal words instead of spelling letters (e.g., L.I.F.E.)
+  text = text.replace(/\b(LIFE|LOVE|HOPE|WOMAN|NATURE|FAILURE|COMPULSORY|QUESTION|QUESTIONS|ANSWER|TIMELINE|IMPORTANT|BOTH|FULL|ONLY|PART|SECTION|EXAM|TWIST|ALERT|SUMMARY|POEM|PROSE|OR|AND)\b/g, (w) => {
+    const lw = w.toLowerCase();
+    return (lw === 'and' || lw === 'or' || lw === 'both' || lw === 'full' || lw === 'only') ? lw : (lw.charAt(0).toUpperCase() + lw.slice(1));
+  });
+
   text = text.replace(/(?:^|\n)\s*[•*]\s+/g, '. ');
 
   // Slashes between words (e.g. true/false) -> "or" / "அல்லது"
@@ -13778,24 +13784,26 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
         // Add distinct alternate question wordings so Listen & Teaching Mode speak how else it was asked!
         const altTexts = [];
-        const seenNorm = new Set(isRepCard ? [] : [curQNorm]);
+        const allAppRows = [];
+        const seenVoiceNorm = new Set(curQNorm ? [curQNorm] : []);
         (cl.altAppearances || []).forEach((ap) => {
           const aq = stripQ(ap.q);
           if (!aq) return;
           const aqLow = aq.toLowerCase();
-          if (!isRepCard && seenNorm.has(aqLow)) return;
-          seenNorm.add(aqLow);
           const snippet = aq.length > 150 ? (aq.slice(0, 147) + '...') : aq;
+          allAppRows.push({ yr: ap.year, qNum: ap.qNum, subPart: ap.subPart || '', q: snippet });
+          if (seenVoiceNorm.has(aqLow)) return;
+          seenVoiceNorm.add(aqLow);
           const yrTag = ap.year + (ap.qNum ? (' Question ' + ap.qNum) : '');
           const yrTagTa = ap.year + (ap.qNum ? (' வினா எண் ' + ap.qNum) : '');
-          if (altTexts.length < 2) {
+          if (altTexts.length < 3) {
             enParts.push('In ' + yrTag + ', asked as: ' + snippet + '.');
             taParts.push(yrTagTa + '-இல் இவ்வாறு கேட்கப்பட்டது: ' + snippet + '.');
+            altTexts.push(ap);
           }
-          altTexts.push({ yr: ap.year, qNum: ap.qNum, subPart: ap.subPart || '', q: snippet });
         });
 
-        const altHtmlList = altTexts.map((a) =>
+        const altHtmlList = allAppRows.map((a) =>
           '<div style="font-size:12.5px; color:#fef3c7; margin-top:3px;">• <b>' + a.yr + ' Q.' + a.qNum + (a.subPart ? ' ' + a.subPart : '') + ':</b> ' + a.q + '</div>'
         ).join('');
         chalkItemsEn.push(
@@ -15152,8 +15160,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         const repBbInfo = (window.teacherAudioPlayer && typeof teacherAudioPlayer.buildPubExamRepeatVoiceInfo === 'function')
           ? teacherAudioPlayer.buildPubExamRepeatVoiceInfo(item)
           : null;
-        const repVoiceEn = (repBbInfo && (repBbInfo.voiceTextEn || repBbInfo.voiceTextTa)) ? this.phoneticMath(repBbInfo.voiceTextEn || repBbInfo.voiceTextTa, true) : '';
-        const repVoiceTa = (repBbInfo && (repBbInfo.voiceTextTa || repBbInfo.voiceTextEn)) ? this.phoneticMath(repBbInfo.voiceTextTa || repBbInfo.voiceTextEn, false) : '';
+        const repVoiceEn = (repBbInfo && (repBbInfo.voiceTextEn || repBbInfo.voiceTextTa)) ? this.phoneticMath(repBbInfo.voiceTextEn || repBbInfo.voiceTextTa, true).replace(/[\.,:;\s]+$/, '') : '';
+        const repVoiceTa = (repBbInfo && (repBbInfo.voiceTextTa || repBbInfo.voiceTextEn)) ? this.phoneticMath(repBbInfo.voiceTextTa || repBbInfo.voiceTextEn, false).replace(/[\.,:;\s]+$/, '') : '';
 
         const questionStep = {
           isQuestion: true,
@@ -15183,12 +15191,12 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               ${repBbInfo ? repBbInfo.chalkHtmlEn : ''}
             </div>
           `,
-          audioScriptEn: (repVoiceEn ? (repVoiceEn + ' ') : '') + (this.isTwoMarkQ(item)
+          audioScriptEn: (repVoiceEn ? (repVoiceEn + '. ') : '') + (this.isTwoMarkQ(item)
             ? `Question: ${phoneticQ}.`
             : (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
             ? `Question: ${phoneticQ}. Let us see what is given and what we need to find.`
             : `Question: ${phoneticQ}. Let us learn the answer step by step.`),
-          audioScriptTa: (repVoiceTa ? (repVoiceTa + ' ') : '') + (this.isTwoMarkQ(item)
+          audioScriptTa: (repVoiceTa ? (repVoiceTa + '. ') : '') + (this.isTwoMarkQ(item)
             ? `வினா: ${phoneticQ}.`
             : (currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')))
             ? `வினா: ${phoneticQ}. இங்கு கொடுக்கப்பட்டது என்ன, கண்டுபிடிக்க வேண்டியது என்ன என்பதைப் பார்ப்போம்.`
@@ -18730,7 +18738,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261209_v196')
+        navigator.serviceWorker.register('./sw.js?v=20261210_v207')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

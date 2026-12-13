@@ -122,7 +122,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261213_v208';
+    const CURRENT_BUILD = '20261213_v210';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -147,6 +147,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta+Malar:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard_ui.css?v=20261213_v210">
 <script src="data_tamil_u1.js?v=20261124_v128"></script>
 <script src="data_tamil_u2.js?v=20261124_v128"></script>
 <script src="data_tamil_u3.js?v=20261124_v128"></script>
@@ -6592,6 +6593,11 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
 
   let homeSearchQuery = '';
   let homeMediumFilter = 'all'; // 'all', 'tm', 'em'
+  window.__vmGetSearchQueryRaw = function() { return homeSearchQuery; };
+  window.__vmSetSearchQueryRaw = function(v) { homeSearchQuery = v || ''; };
+  window.__vmGetMediumFilterRaw = function() { return homeMediumFilter; };
+  window.__vmSetMediumFilterRaw = function(v) { homeMediumFilter = v || 'all'; };
+  window.__vmSetBookmarksRaw = function(arr) { bookmarks = Array.isArray(arr) ? arr : []; };
 
   function isSubjectTamilMedium(s) {
     if (!s) return false;
@@ -6654,7 +6660,7 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
   function jumpToQuestion(subId, lesId, qId) {
     const targetHash = `${subId}/${lesId}/card_${qId}`;
     if (window.location.hash === '#' + targetHash) {
-      handleHashNavigation();
+      if (window.handleHashNavigation) window.handleHashNavigation();
     } else {
       window.location.hash = targetHash;
     }
@@ -7744,7 +7750,7 @@ function resumeLastVisitedLesson() {
     return false;
   }
 
-  function renderHome() {
+  function renderHome() { if (window.DashboardUI && window.DashboardUI.ready) { window.DashboardUI.renderHome(); return; }
     var recBox = document.getElementById('emergencyRecoveryBox'); if (recBox) recBox.style.display = 'none';
     currentSubject = null;
     currentLesson = null;
@@ -7828,7 +7834,7 @@ function resumeLastVisitedLesson() {
     updateHomeContent();
   }
 
-  function updateHomeContent() {
+  function updateHomeContent() { if (window.DashboardUI && window.DashboardUI.ready && !(homeSearchQuery || '').trim()) { window.DashboardUI.updateHomeContent(); return; }
     const contentArea = document.getElementById('homeContentArea');
     if (!contentArea) return;
 
@@ -16326,7 +16332,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     if (targetSubjectId && targetLessonId) {
       const newHash = `${targetSubjectId}/${targetLessonId}`;
       if (window.location.hash === "#" + newHash) {
-        handleHashNavigation();
+        if (window.handleHashNavigation) window.handleHashNavigation();
       } else {
         window.location.hash = newHash;
       }
@@ -16711,9 +16717,9 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
       return;
     }
-    handleHashNavigation();
+    if (window.handleHashNavigation) window.handleHashNavigation();
   });
-  window.addEventListener('hashchange', handleHashNavigation);
+  window.addEventListener('hashchange', function() { if (window.handleHashNavigation) window.handleHashNavigation(); });
 
   // Re-synchronize when restored from mobile background / bfcache
   window.addEventListener('pageshow', (e) => {
@@ -16727,7 +16733,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         return;
       }
       if (window.location.hash) {
-        handleHashNavigation();
+        if (window.handleHashNavigation) window.handleHashNavigation();
       } else if (!restoreActiveWorkingState()) {
         renderHome();
       }
@@ -18679,7 +18685,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   if (window.location.hash) {
     const savedSt = readSavedWorkingState();
     __vmRestoringState = true;
-    handleHashNavigation();
+    if (window.handleHashNavigation) window.handleHashNavigation();
     try {
       let restoredSubView = false;
       if (savedSt) {
@@ -18738,7 +18744,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261213_v208')
+        navigator.serviceWorker.register('./sw.js?v=20261213_v210')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 
@@ -24513,5 +24519,6 @@ Important:
   </div>
 </div>
 
+<script src="dashboard_ui.js?v=20261213_v210"></script>
 </body>
 </html>

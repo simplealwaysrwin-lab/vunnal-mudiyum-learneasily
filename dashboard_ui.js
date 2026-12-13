@@ -671,7 +671,11 @@
           leftWrap.className = 'vm-header-left';
           leftWrap.innerHTML = `
             <button type="button" class="vm-mobile-menu-btn" onclick="window.DashboardUI.toggleSidebar()" aria-label="Menu">☰</button>
+            <div class="vm-header-brand-mini" onclick="window.DashboardUI.navigate('dashboard')" title="உன்னால் முடியும் (Vunnal Mudiyum)">
+              <img src="icon-192.png" onerror="if(this.src.indexOf('images/')===-1)this.src='images/icon-192.png'" alt="உன்னால் முடியும்" class="vm-header-mini-logo">
+            </div>
             <div class="vm-header-title-wrap">
+              <div class="vm-header-app-name" onclick="window.DashboardUI.navigate('dashboard')">உன்னால் முடியும் <span class="vm-header-app-en">(Vunnal Mudiyum)</span></div>
               <div class="vm-header-view-title" id="vmTopBarTitle">Dashboard</div>
             </div>
           `;

@@ -1319,7 +1319,14 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_eng_26_q22",
-      "chapterRef": null,
+      "ans": "(a) The poet is not in a hurry because he wants to live every phase of life steadily with optimism and courage.<br>(b) We should not mourn or weep for things and lost opportunities that have vanished in the dim past.",
+      "chapterRef": {
+        "qId": "eng1_2_8",
+        "unitId": "",
+        "unitName": "Unit 1: Prose - His First Flight | Poem - Life | Supplementary - The Tempest | Grammar",
+        "file": "data_english_u1.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
@@ -1354,6 +1361,7 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_eng_24_q20",
+      "ans": "(a) A woman is described as inborn beauty and a symbol of power and strength.<br>(b) 'Innate' means <b>inborn and natural</b>.",
       "chapterRef": {
         "qId": "eng3_2_1",
         "unitId": "",
@@ -2178,11 +2186,12 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_m_em_25_q3",
+      "ans": "Answer: <b>(c) 0 ≤ r < b</b>. By Euclid's Division Lemma, the remainder r is always non-negative and strictly less than the divisor b.",
       "chapterRef": {
         "qId": "m_em_2_1",
-        "unitId": "math_em_u1",
-        "unitName": "Unit 1: Relations and Functions",
-        "file": "data_maths_em_u1.js",
+        "unitId": "math_em_u2",
+        "unitName": "Unit 2: Numbers and Sequences",
+        "file": "data_maths_em_u2.js",
         "sameAns": false
       },
       "hasTwist": false,
@@ -2850,11 +2859,12 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_m_tm_25_q3",
+      "ans": "விடை: <b>(இ) 0 ≤ r < b</b>. யூக்ளிடின் வகுத்தல் துணைத்தேற்றத்தின்படி மீதி r எப்போதுமே பூஜ்ஜியமாகவோ அல்லது பூஜ்ஜியத்தை விடப் பெரியதாகவோ மற்றும் வகுக்கும் எண் b-ஐ விடச் சிறியதாகவும் அமையும்.",
       "chapterRef": {
         "qId": "m_tm_2_1",
-        "unitId": "math_tm_u1",
-        "unitName": "அலகு 1: உறவுகளும் சார்புகளும்",
-        "file": "data_maths_tm_u1.js",
+        "unitId": "math_tm_u2",
+        "unitName": "அலகு 2: எண்களும் தொடர்வரிசைகளும்",
+        "file": "data_maths_tm_u2.js",
         "sameAns": false
       },
       "hasTwist": false,
@@ -3723,6 +3733,7 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_sci_em_25_q25",
+      "ans": "<div style=\"line-height:1.7;\">\n            <b>1. Comparison of Alpha, Beta, and Gamma Rays:</b><br>\n            • <b>Nature:</b> Alpha rays are positively charged Helium nuclei (+2e); Beta rays are fast-moving streams of electrons (-e); Gamma rays are neutral, uncharged electromagnetic photons.<br>\n            • <b>Ionizing Power:</b> Alpha rays have the highest ionizing power (100 times greater than Beta and 10,000 times greater than Gamma). Gamma has the lowest ionizing power.<br>\n            • <b>Penetrating Power:</b> Gamma rays have extraordinary penetrating ability (passes through thick lead and steel). Alpha rays have very poor penetration (stopped by a single sheet of paper).\n          </div>",
       "chapterRef": {
         "qId": "sci_em_6_5",
         "unitId": "sci_em_u6",
@@ -3918,7 +3929,14 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_sci_em_24_q3",
-      "chapterRef": null,
+      "ans": "Answer: <b>(A) 8.31 J mol⁻¹ K⁻¹</b><br><b>Explanation:</b> The universal gas constant R = 8.31 J mol⁻¹ K⁻¹ in SI units.",
+      "chapterRef": {
+        "qId": "sci_em_3_5",
+        "unitId": "sci_em_u3",
+        "unitName": "Unit 3: Thermal Physics",
+        "file": "data_science_em_u3.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
@@ -3988,6 +4006,7 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_sci_em_24_q5",
+      "ans": "Answer: <b>(A) 7, 18</b><br>Explanation: The Modern Periodic Table has 7 horizontal rows called periods and 18 vertical columns called groups.",
       "chapterRef": {
         "qId": "sci_em_8_1",
         "unitId": "sci_em_u8",
@@ -4301,6 +4320,7 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 3,
       "isCompulsory": false,
       "sourceQId": "pub_sci_tm_25_q25",
+      "ans": "<div style=\"line-height:1.7;\">\n            <b>1. ஆல்ஃபா, பீட்டா, காமா கதிர்களின் ஒப்பீடு:</b><br>\n            • <b>தன்மைகள்:</b> ஆல்ஃபா (+2e மின்னூட்டம் கொண்ட ஹீலியம் அணுக்கரு), பீட்டா (-e மின்னூட்டம் கொண்ட எலக்ட்ரான்கள்), காமா (மின்னூட்டமற்ற மின்காந்த ஃபோட்டான்கள்).<br>\n            • <b>அயனியாக்கும் திறன்:</b> ஆல்ஃபா கதிர்கள் மிக அதிக அயனியாக்கும் திறன் கொண்டவை (பீட்டாவை விட 100 மடங்கு, காமாவை விட 10,000 மடங்கு). காமாவின் அயனியாக்கும் திறன் மிகக் குறைவு.<br>\n            • <b>ஊடுருவும் திறன்:</b> காமா கதிர்கள் மிக அதிக ஊடுருவும் திறன் கொண்டவை (தடிமனான ஈயப் பாளத்தை ஊடுருவும்). ஆல்ஃபா கதிர்களின் ஊடுருவும் திறன் மிகக் குறைவு (மெல்லிய காகிதத்தால் தடுத்து நிறுத்தப்படும்).\n          </div>",
       "chapterRef": {
         "qId": "sci_6_5",
         "unitId": "sci_u6",
@@ -5048,7 +5068,14 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_sci_tm_24_q1",
-      "chapterRef": null,
+      "ans": "விடை: <strong>(ஆ) பொருளின் நிறை</strong> (Mass of the body). ஒரு பொருளின் நிலைமம் என்பது அதன் நிறையை மட்டுமே சார்ந்தது. அதிக நிறையுடைய பொருள் அதிக நிலைமத்தைக் கொண்டிருக்கும்.",
+      "chapterRef": {
+        "qId": "sci_1_1",
+        "unitId": "sci_u1",
+        "unitName": "அலகு 1: இயக்க விதிகள்",
+        "file": "data_science_u1.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
@@ -5507,6 +5534,7 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_em_25_q35",
+      "ans": "<b>Urbanisation:</b> Urbanisation means the growth of towns and cities when people move from villages to towns and cities; industries and employment opportunities encourage urbanisation.<br><b>Problems (Any 4):</b> Urban sprawl and overcrowding, housing shortage & growth of slums, traffic congestion, drinking water scarcity & drainage problems, solid waste management issues & rise in crime rates.",
       "chapterRef": {
         "qId": "soc_em_18_extra_2m_4",
         "unitId": "soc_em_g5",
@@ -5548,7 +5576,13 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_em_26_q33",
-      "chapterRef": null,
+      "chapterRef": {
+        "qId": "soc_em_2_5",
+        "unitId": "soc_em_g1",
+        "unitName": "Geography Unit 1: India - Location, Relief and Drainage",
+        "file": "data_social_em_u2.js",
+        "sameAns": false
+      },
       "hasTwist": true,
       "twistNoteTa": "2022-இல் 2-மதிப்பெண் காரணம் கூறுக (Q.20) வினாவாகவும், 2026-இல் 5-மதிப்பெண் (Q.33 வேறுபடுத்துக + காரணம் கூறுக) வினாவாகவும் கேட்டுள்ளனர்!",
       "twistNoteEn": "Asked as a 2-mark Give Reason in 2022 ('Why are Eastern Ghats not continuous?') and in 2026 Q33 as a full 5-mark Distinguish (a)(i) + Give Reason (b)!",
@@ -5583,7 +5617,13 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": true,
       "sourceQId": "pub_soc_em_24_q28",
-      "chapterRef": null,
+      "chapterRef": {
+        "qId": "soc_em_16_extra_2m_2",
+        "unitId": "soc_em_e4",
+        "unitName": "Economics 4: Government and Taxes",
+        "file": "data_social_em_u16.js",
+        "sameAns": true
+      },
       "hasTwist": true,
       "twistNoteTa": "",
       "twistNoteEn": "Repeated as compulsory 2M in 2022 & 2024; also prepare the 5-mark comparison 'Direct vs Indirect Taxes' (asked in 2023 & 2024)!",
@@ -5864,6 +5904,7 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_em_24_q27",
+      "ans": "<div style=\"line-height:1.8;\"><b>Per Capita Income (PCI):</b> Average income per person in a country.<br>Per Capita Income is obtained by dividing the total National Income by the country's Total Population (<b>PCI = National Income ÷ Population</b>), reflecting living standards.</div>",
       "chapterRef": {
         "qId": "soc_em_4_extra_1m_5",
         "unitId": "soc_em_e1",
@@ -6227,7 +6268,14 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_em_24_q14",
-      "chapterRef": null,
+      "ans": "Answer: <b>(A) 1st July 2017</b><br>Explanation: The Goods and Services Tax (GST) entered into nationwide enforcement on 1 July 2017, subsuming a multitude of central and state indirect cesses.",
+      "chapterRef": {
+        "qId": "soc_em_16_1",
+        "unitId": "soc_em_e4",
+        "unitName": "Economics 4: Government and Taxes",
+        "file": "data_social_em_u16.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
@@ -6332,7 +6380,14 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_em_26_q3",
-      "chapterRef": null,
+      "ans": "<b>Correct Answer: (d) 1991</b><br><b>Explanation:</b> In 1955, Soviet Russia and Eastern European communist countries formed a military alliance called the Warsaw Pact to counter the US-led NATO alliance; it was dissolved in 1991.",
+      "chapterRef": {
+        "qId": "soc_em_13_9",
+        "unitId": "soc_em_h4",
+        "unitName": "History Unit 4: The World after World War II",
+        "file": "data_social_em_u13.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
@@ -6402,7 +6457,14 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_em_24_q7",
-      "chapterRef": null,
+      "ans": "Answer: <b>(A) Black Soil (Regur Soil)</b><br>Explanation: Black soil has high clay content and exceptional moisture-retaining capacity, making it perfect for cotton cultivation. Hence, it is commonly called Black Cotton Soil.",
+      "chapterRef": {
+        "qId": "soc_em_10_1",
+        "unitId": "soc_em_g3",
+        "unitName": "Geography 3: India - Agriculture",
+        "file": "data_social_em_u10.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
@@ -6759,6 +6821,7 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 3,
       "isCompulsory": false,
       "sourceQId": "pub_soc_tm_25_q35",
+      "ans": "<b>நகரமயமாதல்:</b> நகரங்கள் மற்றும் மாநகரங்கள் வளர்ச்சி அடைவது நகரமயமாதல் எனப்படும். மக்கள் கிராமங்களிலிருந்து நகரங்களுக்குக் குடிபெயர்வதால் இது ஏற்படுகிறது; தொழிற்சாலைகளும் வேலைவாய்ப்புகளும் இதனை ஊக்குவிக்கின்றன.<br><b>சிக்கல்கள் (ஏதேனும் 4):</b><br>• நகர விரிவாக்கம் & மக்கள் நெருக்கடி<br>• குடியிருப்புகள் பற்றாக்குறை & குடிசைப்பகுதிகள் தோற்றம்<br>• போக்குவரத்து நெரிசல்<br>• குடிநீர் பற்றாக்குறை & வடிகால் பிரச்சனை<br>• திடக்கழிவு மேலாண்மை சிக்கல் & குற்றங்கள் அதிகரிப்பு.",
       "chapterRef": {
         "qId": "soc_18_extra_2m_4",
         "unitId": "soc_g5",
@@ -6934,7 +6997,13 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_tm_26_q33",
-      "chapterRef": null,
+      "chapterRef": {
+        "qId": "soc_2_5",
+        "unitId": "soc_g1",
+        "unitName": "புவியியல் 1: இந்தியா - அமைவிடம், நிலத்தோற்றம் மற்றும் வடிகாலமைப்பு",
+        "file": "data_social_u2.js",
+        "sameAns": false
+      },
       "hasTwist": true,
       "twistNoteTa": "2022-இல் 2-மதிப்பெண் 'காரணம் கூறுக' (Q.20) வினாவாகவும், 2026-இல் 5-மதிப்பெண் Q.33 (வேறுபடுத்துக + காரணம் கூறுக) ஆகவும் கேட்டுள்ளனர்!",
       "twistNoteEn": "",
@@ -6969,12 +7038,13 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_tm_24_q20",
+      "ans": "<div style=\"line-height:1.7; overflow-x:auto;\">\n    <table style=\"width:100%; border-collapse:collapse; margin-top:8px; font-size:14px;\">\n      <thead>\n        <tr style=\"background:#1e3a8a; color:#f8fafc;\">\n          <th style=\"border:1px solid #94a3b8; padding:8px;\">பண்புகள்</th>\n          <th style=\"border:1px solid #94a3b8; padding:8px;\">காரீப் பயிர்கள்</th>\n          <th style=\"border:1px solid #94a3b8; padding:8px;\">ரபி பயிர்கள்</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">பருவம்</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">மழைக்காலத்தில் பயிரிடப்படுகின்றன.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">குளிர்காலத்தில் பயிரிடப்படுகின்றன.</td>\n        </tr>\n        <tr style=\"background:rgba(255,255,255,0.05);\">\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">விதைக்கும் காலம்</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">பருவமழை தொடங்கும்போது விதைக்கப்படுகின்றன.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">பருவமழைக்குப் பிறகு விதைக்கப்படுகின்றன.</td>\n        </tr>\n        <tr>\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">அறுவடை காலம்</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">இலையுதிர் காலத்தில் அறுவடை செய்யப்படுகின்றன.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">வசந்த காலத்தில் அறுவடை செய்யப்படுகின்றன.</td>\n        </tr>\n        <tr style=\"background:rgba(255,255,255,0.05);\">\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">காலநிலை</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">வெப்பமும் ஈரப்பதமும் தேவை.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">வளர்ச்சிக் காலத்தில் பொதுவாக குளிர்ச்சியான சூழல் தேவை.</td>\n        </tr>\n        <tr>\n          <td style=\"border:1px solid #94a3b8; padding:8px; font-weight:700;\">உதாரணங்கள்</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">நெல், மக்காச்சோளம், பருத்தி.</td>\n          <td style=\"border:1px solid #94a3b8; padding:8px;\">கோதுமை, கொண்டைக்கடலை, கடுகு.</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>",
       "chapterRef": {
         "qId": "soc_10_extra_5m_4",
         "unitId": "soc_g3",
         "unitName": "புவியியல் 3: இந்தியா - வேளாண்மை",
         "file": "data_social_u10.js",
-        "sameAns": false
+        "sameAns": true
       },
       "hasTwist": true,
       "twistNoteTa": "2024-இல் 2 மதிப்பெண்ணுக்கும் (Q.20), 2026-இல் 5 மதிப்பெண் Q.33(அ)(ii)-லும் கேட்டுள்ளனர்!",
@@ -7173,7 +7243,14 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_tm_24_q23",
-      "chapterRef": null,
+      "ans": "<div style=\"line-height:1.8;\">நாட்டின் மொத்த வருமானத்தை மொத்த மக்கள்தொகையால் வகுத்துக் கிடைக்கும் சராசரி வருமானம் தலா வருமானம் ஆகும்.<br><b>தனிநபர் வருமானம் = மொத்த நாட்டு வருமானம் ÷ நாட்டின் மொத்த மக்கள்தொகை</b>. இது மக்களின் சராசரி வாழ்க்கைத்தரத்தைக் குறிக்கும் குறியீடாகும்.</div>",
+      "chapterRef": {
+        "qId": "soc_4_extra_1m_5",
+        "unitId": "soc_e1",
+        "unitName": "பொருளியல் 1: மொத்த உள்நாட்டு உற்பத்தி மற்றும் அதன் வளர்ச்சி ஓர் அறிமுகம்",
+        "file": "data_social_u4.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
@@ -7539,7 +7616,14 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_tm_24_q8",
-      "chapterRef": null,
+      "ans": "விடை: <b>(அ) 1 ஜூலை 2017</b><br>விளக்கம்: மத்திய மற்றும் மாநில அரசுகளின் பல்வேறு மறைமுக வரிகளை ஒருங்கிணைத்து 2017 ஜூலை 1 முதல் இந்தியா முழுவதும் ஒரே சீரான GST வரி விதிப்பு அமல்படுத்தப்பட்டது.",
+      "chapterRef": {
+        "qId": "soc_16_1",
+        "unitId": "soc_e4",
+        "unitName": "பொருளியல் 4: அரசாங்கமும் வரிகளும்",
+        "file": "data_social_u16.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
@@ -7644,7 +7728,13 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_tm_24_q2",
-      "chapterRef": null,
+      "chapterRef": {
+        "qId": "soc_17_13",
+        "unitId": "soc_h5",
+        "unitName": "வரலாறு 5: 19-ஆம் நூற்றாண்டில் சமூக, சமய சீர்திருத்த இயக்கங்கள்",
+        "file": "data_social_u17.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",
@@ -7679,7 +7769,14 @@ window.PUBLIC_EXAM_REPEATED_RAW = {
       "repeatCount": 2,
       "isCompulsory": false,
       "sourceQId": "pub_soc_tm_26_q3",
-      "chapterRef": null,
+      "ans": "<b>விடை: (ஈ) 1991</b><br><b>விளக்கம்:</b> 1955-ல் சோவியத் ரஷ்யா மற்றும் கிழக்கு ஐரோப்பிய நாடுகள் இணைந்து நேட்டோ (NATO) இராணுவக் கூட்டணிக்கு எதிராக உருவாக்கிய வார்சா ஒப்பந்தம் 1991-ல் கலைக்கப்பட்டது.",
+      "chapterRef": {
+        "qId": "soc_13_9",
+        "unitId": "soc_h4",
+        "unitName": "வரலாறு 4: இரண்டாம் உலகப்போருக்குப் பிந்தைய உலகம்",
+        "file": "data_social_u13.js",
+        "sameAns": false
+      },
       "hasTwist": false,
       "twistNoteTa": "",
       "twistNoteEn": "",

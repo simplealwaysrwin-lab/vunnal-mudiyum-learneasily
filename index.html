@@ -122,7 +122,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261210_v207';
+    const CURRENT_BUILD = '20261213_v208';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -183,7 +183,7 @@
 <script src="data_maths_em_u8.js?v=20261126_v135"></script>
 <script src="data_maths_formulas_and_bb_upgrade.js?v=20261206_v184"></script>
 <script src="data_maths_10stage_coach.js?v=20261206_v184"></script>
-<script src="data_science_diagram_tips.js?v=20261126_v139"></script>
+<script src="data_science_diagram_tips.js?v=20261213_v208"></script>
 <script src="data_science_u1.js?v=20261031_v31"></script>
 <script src="data_science_u2.js?v=20261031_v31"></script>
 <script src="data_science_u3.js?v=20261031_v31"></script>
@@ -286,10 +286,10 @@
   <script src="data_social_em_u25.js?v=20261204_v174"></script>
   <script src="data_social_em_u26.js?v=20261204_v174"></script>
   <script src="data_social_em_u27.js?v=20261204_v174"></script>
-  <script src="data_public_exam_papers.js?v=20261210_v201"></script>
-  <script src="data_public_exam_papers_2026.js?v=20261210_v201"></script>
-  <script src="data_public_exam_papers_2025.js?v=20261210_v201"></script>
-  <script src="data_public_exam_repeated.js?v=20261210_v207"></script>
+  <script src="data_public_exam_papers.js?v=20261213_v208"></script>
+  <script src="data_public_exam_papers_2026.js?v=20261213_v208"></script>
+  <script src="data_public_exam_papers_2025.js?v=20261213_v208"></script>
+  <script src="data_public_exam_repeated.js?v=20261213_v208"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
 <style>
@@ -18738,7 +18738,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261210_v207')
+        navigator.serviceWorker.register('./sw.js?v=20261213_v208')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
 

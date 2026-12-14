@@ -4,10 +4,37 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261213_v211';
+const CACHE_NAME = 'vm-offline-v20261214_v213';
 
 // Core essential assets for instant offline app shell and subject question banks
-const PRECACHE_ASSETS = [
+const LAUNCHER_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './favicon.png',
+  './app_logo.png',
+  'index.html',
+  'manifest.json',
+  'icon-192.png',
+  'icon-512.png',
+  'favicon.png'
+];
+
+const CBSE10_ASSETS = [
+  './cbse10.html',
+  './cbse10.css',
+  './cbse10_app.js',
+  './data_cbse10_syllabus.js',
+  './data_cbse10_maths_p1.js',
+  './data_cbse10_maths_p2.js',
+  './data_cbse10_maths_p3.js'
+];
+
+const SAMACHEER_ASSETS = [
+  './samacheer.html',
+  'samacheer.html',
   './dashboard_ui.css',
   'dashboard_ui.css',
   './dashboard_ui.js',
@@ -281,20 +308,32 @@ const PRECACHE_ASSETS = [
   './data_social_em_u27.js'
 ];
 
-// Install Event: Cache essential shell in background and skip waiting immediately
+async function cacheUrlList(list) {
+  const cache = await caches.open(CACHE_NAME);
+  await Promise.allSettled(
+    list.map((url) =>
+      fetch(url, { cache: 'no-cache' })
+        .then((resp) => { if (resp && resp.ok) return cache.put(url, resp); })
+        .catch(() => {})
+    )
+  );
+}
+
+// Install Event: Only pre-cache tiny Board Launcher + shared icons (saves mobile data!)
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return Promise.allSettled(
-        PRECACHE_ASSETS.map((url) => {
-          return fetch(url, { cache: 'no-cache' }).then((resp) => {
-            if (resp && resp.ok) return cache.put(url, resp);
-          }).catch(() => {});
-        })
-      );
-    })
-  );
+  event.waitUntil(cacheUrlList(LAUNCHER_ASSETS));
+});
+
+// Message Event: Cache ONLY the board chosen by the student (samacheer OR cbse10)
+self.addEventListener('message', (event) => {
+  const data = event && event.data;
+  if (!data || data.type !== 'CACHE_BOARD') return;
+  if (data.board === 'cbse10') {
+    event.waitUntil(cacheUrlList(CBSE10_ASSETS));
+  } else if (data.board === 'samacheer') {
+    event.waitUntil(cacheUrlList(SAMACHEER_ASSETS));
+  }
 });
 
 // Activate Event: Delete ALL older caches and claim clients immediately
@@ -362,6 +401,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(async () => {
           const cached = await caches.match(req) ||
+                         await caches.match(req, { ignoreSearch: true }) ||
                          await caches.match('./index.html') ||
                          await caches.match('/index.html') ||
                          await caches.match('index.html') ||
@@ -379,7 +419,7 @@ self.addEventListener('fetch', (event) => {
 
   // 3. Subject Data Files (data_*.js)
   // Network-First so updates on Cloudflare are fetched IMMEDIATELY! Offline seamlessly served from cache.
-  if (url.origin === self.location.origin && (url.pathname.includes('data_') || url.pathname.includes('map_'))) {
+  if (url.origin === self.location.origin && (url.pathname.includes('data_') || url.pathname.includes('map_') || url.pathname.includes('cbse10_app.js') || url.pathname.includes('cbse10.css'))) {
     event.respondWith(
       fetch(req)
         .then((fresh) => {

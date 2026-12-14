@@ -123,7 +123,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261214_v213';
+    const CURRENT_BUILD = '20261214_v216';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -294,6 +294,7 @@
   <script src="data_public_exam_repeated.js?v=20261213_v208"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
+<script src="data_samacheer_case_studies.js?v=20261214_v216"></script>
 <style>
   :root {
     --primary: #2563eb;
@@ -10317,6 +10318,9 @@ function resumeLastVisitedLesson() {
           </div>
         ` : ''}
 
+        <!-- Additional Chapter-Wise Case Study Banner (Hidden Answers + Teacher Explains) -->
+        ${typeof renderSamacheerCaseStudyBanner === 'function' ? renderSamacheerCaseStudyBanner(currentLesson, isEm) : ''}
+
         <!-- Mark Filter Tabs & Public Exam Questions Folder Tab -->
         <div style="margin-top:10px;">
           <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">${isEm ? 'Filter by Marks / Importance:' : (isTm ? 'மதிப்பெண் / முக்கியத்துவம் வாரியாக:' : 'மதிப்பெண் வாரியாக (Mark Filter):')}</div>
@@ -18766,7 +18770,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261214_v213')
+        navigator.serviceWorker.register('./sw.js?v=20261214_v216')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
             const notifyBoardCache = () => {

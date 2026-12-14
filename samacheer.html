@@ -123,7 +123,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261214_v216';
+    const CURRENT_BUILD = '20261214_v218';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -294,7 +294,7 @@
   <script src="data_public_exam_repeated.js?v=20261213_v208"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
-<script src="data_samacheer_case_studies.js?v=20261214_v216"></script>
+<script src="data_samacheer_case_studies.js?v=20261214_v218"></script>
 <style>
   :root {
     --primary: #2563eb;
@@ -18770,7 +18770,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261214_v216')
+        navigator.serviceWorker.register('./sw.js?v=20261214_v218')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
             const notifyBoardCache = () => {

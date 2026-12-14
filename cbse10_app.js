@@ -1,0 +1,948 @@
+/* ============================================================================
+   Vunnal Mudiyum — CBSE Class 10 (English Medium) App Controller
+   Storage keys are strictly isolated under vm_cbse10_*
+   ============================================================================ */
+(function () {
+  'use strict';
+
+  const STORE = {
+    DONE: 'vm_cbse10_done_v1',
+    BOOKMARKS: 'vm_cbse10_bookmarks_v1',
+    QUIZ: 'vm_cbse10_quiz_v1',
+    ACTIVITY: 'vm_cbse10_activity_v1',
+    THEME: 'vm_cbse10_theme_v1',
+    TRACK: 'vm_cbse10_track_v1'
+  };
+
+  try { localStorage.setItem('vm_board', 'cbse10'); } catch (e) {}
+
+  const state = {
+    view: 'home', // home | maths | chapter | blueprint | formulas | bookmarks | preview
+    unitFilter: 'all',
+    chapterId: null,
+    chapterTab: 'concepts', // concepts | qa | quiz
+    previewSubjectId: null,
+    search: '',
+    openSolIds: {},
+    quizAnswers: {}, // { chId: { qIdx: optIdx } }
+    playingId: null,
+    track: loadRaw(STORE.TRACK, 'standard'), // standard (041) | basic (241)
+    bb: { open: false, steps: [], idx: 0, playing: false, title: '' }
+  };
+
+  function loadRaw(key, fallback) {
+    try { const v = localStorage.getItem(key); return v == null ? fallback : v; } catch (e) { return fallback; }
+  }
+  function saveRaw(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+  function loadJSON(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function saveJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function todayKey(d) {
+    const dt = d || new Date();
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function touchActivity() {
+    const dates = loadJSON(STORE.ACTIVITY, []);
+    const t = todayKey();
+    if (!dates.includes(t)) {
+      dates.push(t);
+      saveJSON(STORE.ACTIVITY, dates.slice(-180));
+    }
+  }
+
+  function getStreak() {
+    const set = new Set(loadJSON(STORE.ACTIVITY, []));
+    let streak = 0;
+    const cur = new Date();
+    if (!set.has(todayKey(cur))) cur.setDate(cur.getDate() - 1);
+    while (set.has(todayKey(cur))) {
+      streak++;
+      cur.setDate(cur.getDate() - 1);
+    }
+    return streak;
+  }
+
+  function getSyllabus() {
+    return window.CBSE10_SYLLABUS || { subjects: [] };
+  }
+
+  function getMathsChapters() {
+    const list = Array.isArray(window.CBSE10_MATHS_CHAPTERS) ? window.CBSE10_MATHS_CHAPTERS : [];
+    return list.slice().sort((a, b) => a.num - b.num);
+  }
+
+  function getChapter(chId) {
+    return getMathsChapters().find(c => c.id === chId) || null;
+  }
+
+  function findQuestion(qId) {
+    for (const ch of getMathsChapters()) {
+      const q = (ch.questions || []).find(item => item.id === qId);
+      if (q) return { chapter: ch, question: q };
+    }
+    return null;
+  }
+
+  /* --------------------------------------------------------------------------
+     TTS Speech Cleaner (English — Fixed hyphen-as-minus & rich math reading)
+     -------------------------------------------------------------------------- */
+  function formatMathForSpeech(rawHtml) {
+    if (!rawHtml) return '';
+    let text = String(rawHtml)
+      .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+      .replace(/<\/td>\s*<td[^>]*>/gi, ', ')
+      .replace(/<\/th>\s*<th[^>]*>/gi, ', ')
+      .replace(/<\/tr>/gi, '. ')
+      .replace(/<br\s*\/?>/gi, '. ')
+      .replace(/<\/(p|div|li|h1|h2|h3|h4|table)>/gi, '. ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&times;/g, '×')
+      .replace(/&divide;/g, '÷')
+      .replace(/&minus;/g, '−')
+      .replace(/&ne;/g, '≠')
+      .replace(/&le;/g, '≤')
+      .replace(/&ge;/g, '≥');
+
+    // Superscripts & subscripts
+    const subMap = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₙ': 'n', 'ᵢ': 'i', '₋': ' minus ' };
+    text = text.replace(/[₀-₉ₙᵢ₋]+/g, m => ' ' + m.split('').map(c => subMap[c] || c).join('') + ' ');
+    text = text.replace(/²/g, ' squared ').replace(/³/g, ' cubed ').replace(/ⁿ/g, ' to the power of n ');
+    text = text.replace(/⁴/g, ' to the power of 4 ').replace(/⁵/g, ' to the power of 5 ');
+    text = text.replace(/½/g, ' one half ').replace(/¼/g, ' one fourth ');
+    text = text.replace(/x̄/g, ' x bar ').replace(/Ē/g, ' E bar ');
+
+    // Math symbols
+    text = text
+      .replace(/√\(([^)]+)\)/g, ' square root of $1 ')
+      .replace(/√\[([^\]]+)\]/g, ' square root of $1 ')
+      .replace(/√(\d+|[a-zA-Z])/g, ' square root of $1 ')
+      .replace(/√/g, ' square root ')
+      .replace(/π/g, ' pi ')
+      .replace(/θ/g, ' theta ')
+      .replace(/α/g, ' alpha ')
+      .replace(/β/g, ' beta ')
+      .replace(/Σ/g, ' sigma ')
+      .replace(/Δ/g, ' triangle ')
+      .replace(/∠/g, ' angle ')
+      .replace(/⊥/g, ' is perpendicular to ')
+      .replace(/∥/g, ' is parallel to ')
+      .replace(/≅/g, ' is congruent to ')
+      .replace(/~/g, ' is similar to ')
+      .replace(/⇒/g, ' implies ')
+      .replace(/→/g, ' gives ')
+      .replace(/∴/g, ' therefore ')
+      .replace(/≠/g, ' is not equal to ')
+      .replace(/≤/g, ' is less than or equal to ')
+      .replace(/≥/g, ' is greater than or equal to ')
+      .replace(/≈/g, ' is approximately equal to ')
+      .replace(/±/g, ' plus or minus ')
+      .replace(/°/g, ' degrees ')
+      .replace(/×/g, ' multiplied by ')
+      .replace(/·/g, ' into ')
+      .replace(/÷/g, ' divided by ')
+      .replace(/=/g, ' equals ')
+      .replace(/\+/g, ' plus ');
+
+    // Fractions like 22/7, 1/2 (skip dates)
+    text = text.replace(/(\d+)\s*\/\s*(\d+)/g, ' $1 by $2 ');
+    text = text.replace(/\b([a-zA-Z])\s*\/\s*([a-zA-Z])\b/g, ' $1 by $2 ');
+
+    // Ordered pairs like (-5, 7)
+    text = text.replace(/\(\s*([-\u2212]?\d+(?:\.\d+)?)\s*,\s*([-\u2212]?\d+(?:\.\d+)?)\s*\)/g, (m, a, b) => {
+      const ca = a.replace(/^[-\u2212]/, 'minus ');
+      const cb = b.replace(/^[-\u2212]/, 'minus ');
+      return ` ordered pair ${ca} comma ${cb} `;
+    });
+
+    // Hyphenated compound words & word-digit labels (NEVER spoken as "minus"!)
+    text = text.replace(/(\d+(?:st|nd|rd|th)?)[-\u2212\u2013\u2014]([a-zA-Z]{2,})/gi, '$1 $2');
+    text = text.replace(/([a-zA-Z]{2,})[-\u2212\u2013\u2014](?=[a-zA-Z])/g, '$1 ');
+    text = text.replace(/([a-zA-Z])[-\u2212\u2013\u2014](?=[a-zA-Z]{2,})/g, '$1 ');
+    text = text.replace(/\b(Sec|Part|Unit|Type|Vol|Fig|Eq|Ref|Ch|No)[-\u2212\u2013\u2014](?=\d)/g, '$1 ');
+    text = text.replace(/(\b(?!(?:sin|cos|tan|cot|sec|csc|cosec|log|mod|ln|exp|gcd|lcm|hcf|LHS|RHS)\b)[a-zA-Z]{2,})[-\u2212\u2013\u2014](?=\d)/gi, '$1 ');
+
+    // Year & class interval ranges (e.g. 2026–27, 40–55, 10–25)
+    text = text.replace(/\b(\d{1,4})\s*[\u2013\u2014]\s*(\d{1,4})\b/g, '$1 to $2');
+
+    // Spaced title dashes (e.g. PART - II, Section - 1, Examination - 2026)
+    const mathOpWords = 'sin|cos|tan|cot|sec|csc|cosec|log|mod|GCD|LCM|HCF|LHS|RHS|squared|cubed|power|minus|plus|equals|into|divided|multiplied|root';
+    text = text.replace(new RegExp(`(\\b(?!(?:${mathOpWords})\\b)[a-zA-Z]{3,})\\s+[-\\u2212\\u2013\\u2014]+\\s+(?=(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\\b)`, 'g'), '$1 ');
+    text = text.replace(/(\b[a-zA-Z]{3,})\s+[-\u2212\u2013\u2014]+\s+(?=(?:1[5-9]\d{2}|20\d{2})\b)/g, '$1, ');
+    text = text.replace(new RegExp(`(\\b(?!(?:${mathOpWords})\\b)[a-zA-Z]{3,})\\s+-\\s+(?=(?!(?:${mathOpWords})\\b)[a-zA-Z]{3,})`, 'g'), '$1, ');
+    text = text.replace(/\s+[\u2013\u2014]+\s+/g, ', ');
+
+    // Real mathematical minus & negative numbers
+    text = text.replace(/(^|[\s\(=+,\[\{])\s*[-\u2212]\s*(\d+(?:\.\d+)?|[a-zA-Z](?![a-zA-Z]))/g, '$1 minus $2 ');
+    text = text.replace(/([a-zA-Z\d\)\]]+)\s*[-\u2212]\s*(?=[a-zA-Z\d\(\[])/g, '$1 minus ');
+
+    // Final safety strip of any bare hyphen/dash/symbol
+    text = text.replace(/[-\u2212\u2013\u2014]/g, ' ');
+    text = text.replace(/[✓✗•▪]/g, ', ');
+    text = text.replace(/(\d+)\.(\d+)/g, '$1 point $2');
+    text = text.replace(/\s*\.\s*/g, '. ').replace(/\.{2,}/g, '. ').replace(/\s*,\s*/g, ', ').replace(/\s+/g, ' ').trim();
+    return text;
+  }
+
+  function pickEnglishVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return (
+      voices.find(v => /en[-_]IN/i.test(v.lang)) ||
+      voices.find(v => /india|heera|ravi|neerja/i.test(v.name)) ||
+      voices.find(v => /en[-_]GB/i.test(v.lang)) ||
+      voices.find(v => /^en/i.test(v.lang)) ||
+      null
+    );
+  }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    state.playingId = null;
+    document.querySelectorAll('.act-btn.listen.playing').forEach(b => {
+      b.classList.remove('playing');
+      b.innerHTML = '🔊 Listen';
+    });
+  }
+
+  function speakText(text, opts) {
+    const clean = formatMathForSpeech(text);
+    if (!clean || !('speechSynthesis' in window)) {
+      if (opts && opts.onDone) opts.onDone();
+      return;
+    }
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-IN';
+    u.rate = (opts && opts.rate) || 0.88;
+    u.pitch = 1.0;
+    const v = pickEnglishVoice();
+    if (v) u.voice = v;
+    u.onend = () => { if (opts && opts.onDone) opts.onDone(); };
+    u.onerror = () => { if (opts && opts.onDone) opts.onDone(); };
+    window.speechSynthesis.speak(u);
+  }
+
+  window.cbseListenQuestion = function (qId) {
+    if (state.playingId === qId) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+    const found = findQuestion(qId);
+    if (!found) return;
+    state.playingId = qId;
+    const btn = document.querySelector(`[data-listen-id="${qId}"]`);
+    if (btn) {
+      btn.classList.add('playing');
+      btn.innerHTML = '⏹ Stop';
+    }
+    touchActivity();
+    const spoken = `Question. ${found.question.q}. Answer. ${found.question.ans}`;
+    speakText(spoken, {
+      onDone: () => {
+        if (state.playingId === qId) stopSpeech();
+      }
+    });
+  };
+
+  window.cbseListenFormula = function (text) {
+    stopSpeech();
+    speakText(text);
+  };
+
+  /* --------------------------------------------------------------------------
+     Blackboard / Teaching Mode Modal
+     -------------------------------------------------------------------------- */
+  window.openBlackboard = function (qId) {
+    stopSpeech();
+    const found = findQuestion(qId);
+    if (!found) return;
+    const q = found.question;
+    const steps = [{ badge: '📋 Question Statement', html: q.q }].concat(
+      (q.steps && q.steps.length ? q.steps : [{ badge: 'Solution', html: q.ans }]).map((st, idx) => ({
+        badge: `Step ${idx + 1}: ${st.badge}`,
+        html: st.html
+      }))
+    );
+    state.bb = { open: true, steps, idx: 0, playing: false, title: `${found.chapter.title} • ${q.type}` };
+    touchActivity();
+    renderBlackboard();
+    document.getElementById('bbModal').classList.add('open');
+  };
+
+  window.closeBlackboard = function () {
+    state.bb.open = false;
+    state.bb.playing = false;
+    stopSpeech();
+    document.getElementById('bbModal').classList.remove('open');
+  };
+
+  window.bbGo = function (idx) {
+    if (!state.bb.open) return;
+    stopSpeech();
+    state.bb.idx = Math.max(0, Math.min(state.bb.steps.length - 1, idx));
+    renderBlackboard();
+    if (state.bb.playing) bbSpeakCurrent();
+  };
+
+  window.bbStep = function (delta) {
+    if (!state.bb.open) return;
+    window.bbGo(state.bb.idx + delta);
+  };
+
+  window.bbTogglePlay = function () {
+    if (!state.bb.open) return;
+    if (state.bb.playing) {
+      state.bb.playing = false;
+      stopSpeech();
+      renderBlackboard();
+      return;
+    }
+    state.bb.playing = true;
+    renderBlackboard();
+    bbSpeakCurrent();
+  };
+
+  function bbSpeakCurrent() {
+    if (!state.bb.open || !state.bb.playing) return;
+    const step = state.bb.steps[state.bb.idx];
+    const spoken = `${step.badge}. ${step.html}`;
+    const myIdx = state.bb.idx;
+    speakText(spoken, {
+      rate: 0.85,
+      onDone: () => {
+        if (!state.bb.open || !state.bb.playing || state.bb.idx !== myIdx) return;
+        if (state.bb.idx < state.bb.steps.length - 1) {
+          state.bb.idx++;
+          renderBlackboard();
+          setTimeout(() => bbSpeakCurrent(), 450);
+        } else {
+          state.bb.playing = false;
+          renderBlackboard();
+        }
+      }
+    });
+  }
+
+  function renderBlackboard() {
+    const titleEl = document.getElementById('bbTitle');
+    const bodyEl = document.getElementById('bbBody');
+    const dotsEl = document.getElementById('bbDots');
+    const playBtn = document.getElementById('bbPlayBtn');
+    if (!bodyEl) return;
+    titleEl.textContent = state.bb.title;
+    playBtn.textContent = state.bb.playing ? '⏸ Pause' : '▶ Play';
+    const prevBtn = document.getElementById('bbPrevBtn');
+    const nextBtn = document.getElementById('bbNextBtn');
+    if (prevBtn) prevBtn.disabled = state.bb.idx <= 0;
+    if (nextBtn) nextBtn.disabled = state.bb.idx >= state.bb.steps.length - 1;
+
+    let html = '';
+    for (let i = 0; i <= state.bb.idx; i++) {
+      const st = state.bb.steps[i];
+      const activeStyle = i === state.bb.idx ? 'border-color:#fde047; box-shadow:0 0 18px rgba(253,224,71,0.2);' : 'border-color:rgba(255,255,255,0.28); opacity:0.86;';
+      html += `
+        <div class="bb-step-card" style="${activeStyle}">
+          <div class="bb-badge">${esc(st.badge)}</div>
+          <div class="bb-text">${st.html}</div>
+        </div>
+      `;
+    }
+    bodyEl.innerHTML = html;
+    bodyEl.scrollTop = bodyEl.scrollHeight;
+
+    dotsEl.innerHTML = state.bb.steps.map((_, i) => {
+      const label = i === 0 ? 'Q' : String(i);
+      return `<button type="button" class="bb-dot ${i === state.bb.idx ? 'active' : ''}" onclick="bbGo(${i})">${label}</button>`;
+    }).join('');
+  }
+
+  /* --------------------------------------------------------------------------
+     Navigation & State Actions
+     -------------------------------------------------------------------------- */
+  window.cbseGo = function (view, param) {
+    stopSpeech();
+    state.view = view;
+    if (view === 'chapter') {
+      state.chapterId = param;
+      state.chapterTab = 'concepts';
+      touchActivity();
+    } else if (view === 'preview') {
+      state.previewSubjectId = param;
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.cbseSetUnit = function (u) { state.unitFilter = u; render(); };
+  window.cbseSetTab = function (t) { stopSpeech(); state.chapterTab = t; render(); };
+  window.cbseSearch = function (val) { state.search = val; render(); };
+
+  window.cbseToggleSol = function (qId) {
+    state.openSolIds[qId] = !state.openSolIds[qId];
+    render();
+  };
+
+  window.cbseToggleBookmark = function (qId) {
+    const list = loadJSON(STORE.BOOKMARKS, []);
+    const i = list.indexOf(qId);
+    if (i >= 0) list.splice(i, 1); else list.push(qId);
+    saveJSON(STORE.BOOKMARKS, list);
+    render();
+  };
+
+  window.cbseToggleDone = function (chId) {
+    const list = loadJSON(STORE.DONE, []);
+    const i = list.indexOf(chId);
+    if (i >= 0) list.splice(i, 1); else list.push(chId);
+    saveJSON(STORE.DONE, list);
+    touchActivity();
+    render();
+  };
+
+  window.cbseToggleTrack = function () {
+    state.track = (state.track === 'standard') ? 'basic' : 'standard';
+    saveRaw(STORE.TRACK, state.track);
+    render();
+  };
+
+  window.cbseAnswerMcq = function (chId, qIdx, optIdx) {
+    if (!state.quizAnswers[chId]) state.quizAnswers[chId] = {};
+    if (state.quizAnswers[chId][qIdx] !== undefined) return;
+    state.quizAnswers[chId][qIdx] = optIdx;
+    touchActivity();
+
+    const ch = getChapter(chId);
+    if (ch && ch.mcqs) {
+      const answered = Object.keys(state.quizAnswers[chId]).length;
+      if (answered === ch.mcqs.length) {
+        let correct = 0;
+        ch.mcqs.forEach((m, i) => { if (state.quizAnswers[chId][i] === m.ans) correct++; });
+        const quizStore = loadJSON(STORE.QUIZ, {});
+        const prev = quizStore[chId] || { best: 0, total: ch.mcqs.length };
+        quizStore[chId] = { best: Math.max(prev.best, correct), total: ch.mcqs.length, last: correct };
+        saveJSON(STORE.QUIZ, quizStore);
+      }
+    }
+    render();
+  };
+
+  window.cbseResetQuiz = function (chId) {
+    delete state.quizAnswers[chId];
+    render();
+  };
+
+  window.cbseToggleDark = function () {
+    const dark = !document.body.classList.contains('dark');
+    document.body.classList.toggle('dark', dark);
+    saveRaw(STORE.THEME, dark ? 'dark' : 'light');
+  };
+
+  window.cbseSwitchBoard = function () {
+    try { localStorage.removeItem('vm_board'); } catch (e) {}
+    window.location.href = './index.html?switch=1';
+  };
+
+  window.cbseInstallApp = function () {
+    const p = window.deferredInstallPrompt;
+    if (!p) return;
+    p.prompt();
+    p.userChoice.finally(() => {
+      window.deferredInstallPrompt = null;
+      const btn = document.getElementById('cbseInstallBtn');
+      if (btn) btn.style.display = 'none';
+    });
+  };
+
+  /* --------------------------------------------------------------------------
+     Renderers
+     -------------------------------------------------------------------------- */
+  function renderBreadcrumb() {
+    const bc = document.getElementById('cbseBreadcrumb');
+    if (!bc) return;
+    const parts = [`<button type="button" onclick="cbseGo('home')">Home</button>`];
+    if (state.view === 'maths') {
+      parts.push(`<span>/</span><span class="curr">Mathematics</span>`);
+    } else if (state.view === 'chapter') {
+      const ch = getChapter(state.chapterId);
+      parts.push(`<span>/</span><button type="button" onclick="cbseGo('maths')">Mathematics</button>`);
+      if (ch) parts.push(`<span>/</span><span class="curr">Ch ${ch.num}: ${esc(ch.title)}</span>`);
+    } else if (state.view === 'blueprint') {
+      parts.push(`<span>/</span><span class="curr">Board Blueprint</span>`);
+    } else if (state.view === 'formulas') {
+      parts.push(`<span>/</span><span class="curr">All Maths Formulas</span>`);
+    } else if (state.view === 'bookmarks') {
+      parts.push(`<span>/</span><span class="curr">Saved Questions</span>`);
+    } else if (state.view === 'preview') {
+      const subj = getSyllabus().subjects.find(s => s.id === state.previewSubjectId);
+      parts.push(`<span>/</span><span class="curr">${esc(subj ? subj.name : 'Syllabus')}</span>`);
+    }
+    bc.innerHTML = parts.join('');
+    const trackBtn = document.getElementById('trackToggleBtn');
+    if (trackBtn) {
+      trackBtn.textContent = state.track === 'standard' ? '📐 Standard (041)' : '📐 Basic (241)';
+    }
+  }
+
+  function renderQuestionCard(ch, q, showChLabel) {
+    const bookmarks = loadJSON(STORE.BOOKMARKS, []);
+    const isSaved = bookmarks.includes(q.id);
+    const isOpen = !!state.openSolIds[q.id];
+    const isPlaying = state.playingId === q.id;
+    return `
+      <div class="q-card">
+        <div class="q-head">
+          <div class="q-badges">
+            ${showChLabel ? `<span class="q-tag">Ch ${ch.num}: ${esc(ch.title)}</span>` : ''}
+            <span class="q-tag marks">${esc(q.type)}</span>
+            ${q.level === 'standard' ? `<span class="q-tag std">Standard / HOTS</span>` : `<span class="q-tag">Basic &amp; Standard</span>`}
+          </div>
+          <div class="q-actions">
+            <button type="button" class="act-btn listen ${isPlaying ? 'playing' : ''}" data-listen-id="${esc(q.id)}" onclick="cbseListenQuestion('${esc(q.id)}')">
+              ${isPlaying ? '⏹ Stop' : '🔊 Listen'}
+            </button>
+            <button type="button" class="act-btn teach" onclick="openBlackboard('${esc(q.id)}')">👨‍🏫 Teach</button>
+            <button type="button" class="act-btn star ${isSaved ? 'saved' : ''}" onclick="cbseToggleBookmark('${esc(q.id)}')">${isSaved ? '★ Saved' : '☆ Save'}</button>
+          </div>
+        </div>
+        <div class="q-text">${q.q}</div>
+        <button type="button" class="sol-toggle" onclick="cbseToggleSol('${esc(q.id)}')">
+          ${isOpen ? '🙈 Hide Solution' : '👁 Show Step-by-Step Solution'}
+        </button>
+        ${isOpen ? `<div class="sol-body"><div class="sol-label">✓ NCERT Solution</div>${q.ans}</div>` : ''}
+      </div>
+    `;
+  }
+
+  function renderSearchResults() {
+    const term = state.search.trim().toLowerCase();
+    if (!term) return '';
+    const chHits = [];
+    const qHits = [];
+    for (const ch of getMathsChapters()) {
+      if (ch.title.toLowerCase().includes(term) || ch.summary.toLowerCase().includes(term) || ch.formulas.some(f => (f.title + ' ' + f.expr).toLowerCase().includes(term))) {
+        chHits.push(ch);
+      }
+      for (const q of ch.questions || []) {
+        if ((q.q + ' ' + q.ans).toLowerCase().includes(term)) qHits.push({ ch, q });
+      }
+    }
+    if (!chHits.length && !qHits.length) {
+      return `<div class="panel"><p class="sec-sub">No matching CBSE Maths chapters or questions for "<strong>${esc(state.search)}</strong>".</p></div>`;
+    }
+    let html = `<div class="sec-title"><span>Search Results</span><span class="sec-sub">${chHits.length} chapters, ${qHits.length} questions</span></div>`;
+    if (chHits.length) {
+      html += `<div class="chapter-grid" style="margin-bottom:14px;">${chHits.map(ch => renderChapterCard(ch)).join('')}</div>`;
+    }
+    if (qHits.length) {
+      html += qHits.slice(0, 12).map(h => renderQuestionCard(h.ch, h.q, true)).join('');
+    }
+    return html;
+  }
+
+  function renderChapterCard(ch) {
+    const doneList = loadJSON(STORE.DONE, []);
+    const quizStore = loadJSON(STORE.QUIZ, {});
+    const isDone = doneList.includes(ch.id);
+    const qs = quizStore[ch.id];
+    const qCount = (ch.questions || []).length;
+    const mCount = (ch.mcqs || []).length;
+    return `
+      <div class="chapter-card ${isDone ? 'done' : ''}" onclick="cbseGo('chapter','${esc(ch.id)}')">
+        <div class="ch-top">
+          <span class="ch-num">Chapter ${ch.num}</span>
+          <span class="ch-marks">${esc(ch.unit.split(':')[0])} • ${ch.unitMarks}M unit</span>
+        </div>
+        <div class="ch-title">${esc(ch.title)}</div>
+        <div class="ch-summary">${esc(ch.summary)}</div>
+        <div class="ch-meta">
+          <span class="mini-tag">📝 ${qCount} Q&amp;A</span>
+          <span class="mini-tag">🎯 ${mCount} MCQs</span>
+          ${qs ? `<span class="mini-tag ok">Best: ${qs.best}/${qs.total}</span>` : ''}
+          ${isDone ? `<span class="mini-tag ok">✓ Done</span>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHome() {
+    const syl = getSyllabus();
+    const chapters = getMathsChapters();
+    const doneList = loadJSON(STORE.DONE, []);
+    const quizStore = loadJSON(STORE.QUIZ, {});
+    const bookmarks = loadJSON(STORE.BOOKMARKS, []);
+    let bestSum = 0, totalSum = 0;
+    Object.values(quizStore).forEach(r => { if (r) { bestSum += (r.best || 0); totalSum += (r.total || 0); } });
+    const acc = totalSum ? `${Math.round((bestSum / totalSum) * 100)}%` : '—';
+
+    return `
+      <div class="hero-card">
+        <div class="hero-kicker">📘 Official CBSE ${esc(syl.session)} • NCERT Prescribed Textbooks</div>
+        <h1>Class 10 CBSE — English Medium</h1>
+        <p>Rationalised 2026–27 syllabus with step-by-step Teaching Mode, Audio Answers, Formula Sheets &amp; Chapter Quizzes. Your progress stays completely separate from Samacheer.</p>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-val">${doneList.length}/${chapters.length}</div><div class="stat-lbl">Maths Done</div></div>
+          <div class="stat-box"><div class="stat-val">${acc}</div><div class="stat-lbl">Quiz Best</div></div>
+          <div class="stat-box"><div class="stat-val">${bookmarks.length}</div><div class="stat-lbl">Saved Qs</div></div>
+          <div class="stat-box"><div class="stat-val">${getStreak()}d</div><div class="stat-lbl">Streak</div></div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input type="search" id="cbseSearchInput" class="search-input" value="${esc(state.search)}" placeholder="Search CBSE Maths chapters, formulas, theorems, questions..." oninput="cbseSearch(this.value)">
+      </div>
+
+      ${state.search.trim() ? renderSearchResults() : `
+        <div class="quick-row">
+          <button type="button" class="q-chip" onclick="cbseGo('maths')">📐 All 14 Maths Chapters</button>
+          <button type="button" class="q-chip" onclick="cbseGo('formulas')">🧮 Formula Sheet</button>
+          <button type="button" class="q-chip" onclick="cbseGo('blueprint')">📊 Exam Blueprint (80+20)</button>
+          <button type="button" class="q-chip" onclick="cbseGo('bookmarks')">⭐ Saved (${bookmarks.length})</button>
+        </div>
+
+        <div class="sec-title"><span>Subjects</span><span class="sec-sub">80 Theory + 20 Internal</span></div>
+        <div class="subject-grid">
+          ${syl.subjects.map(s => `
+            <div class="subject-card" onclick="${s.status === 'ready' ? `cbseGo('maths')` : `cbseGo('preview','${esc(s.id)}')`}">
+              <div class="subj-top">
+                <div class="subj-ico" style="background:${s.bg};">${s.icon}</div>
+                <span class="subj-status ${s.status}">${esc(s.statusLabel)}</span>
+              </div>
+              <div class="subj-name">${esc(s.name)}</div>
+              <div class="subj-code">${esc(s.codes)}</div>
+              <div class="subj-book">${esc((s.textbooks || [])[0] || '')}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="info-box">
+          <strong>Syllabus Accuracy Note:</strong> ${esc(syl.note)}
+        </div>
+      `}
+    `;
+  }
+
+  function renderMaths() {
+    const all = getMathsChapters();
+    const units = ['all', 'Unit I', 'Unit II', 'Unit III', 'Unit IV', 'Unit V', 'Unit VI', 'Unit VII'];
+    const filtered = state.unitFilter === 'all' ? all : all.filter(c => c.unit.startsWith(state.unitFilter + ':') || c.unit === state.unitFilter);
+    const totalQs = all.reduce((n, c) => n + (c.questions || []).length, 0);
+    const totalMcqs = all.reduce((n, c) => n + (c.mcqs || []).length, 0);
+    const mathsMeta = getSyllabus().subjects.find(s => s.id === 'maths');
+
+    return `
+      <div class="chapter-hero">
+        <div class="chapter-hero-top">
+          <div>
+            <span class="ch-num">NCERT Mathematics • Class X</span>
+            <h2>CBSE Class 10 Mathematics (${state.track === 'standard' ? 'Standard 041' : 'Basic 241'})</h2>
+            <p>${all.length} rationalised chapters • ${totalQs} solved board-style questions with Teaching Mode &amp; voice • ${totalMcqs} interactive MCQs.</p>
+          </div>
+          <button type="button" class="done-btn" onclick="cbseGo('blueprint')">📊 Marks Blueprint</button>
+        </div>
+      </div>
+
+      ${mathsMeta && mathsMeta.removedNote ? `<div class="alert-box"><strong>✂️ Rationalised Topics (Excluded from Board Exam):</strong> ${esc(mathsMeta.removedNote)}</div>` : ''}
+
+      <div class="filter-row">
+        ${units.map(u => `<button type="button" class="f-chip ${state.unitFilter === u ? 'active' : ''}" onclick="cbseSetUnit('${u}')">${u === 'all' ? 'All 14 Chapters' : u}</button>`).join('')}
+      </div>
+
+      <div class="chapter-grid">
+        ${filtered.map(renderChapterCard).join('')}
+      </div>
+    `;
+  }
+
+  function renderChapter() {
+    const ch = getChapter(state.chapterId);
+    if (!ch) return renderMaths();
+    const doneList = loadJSON(STORE.DONE, []);
+    const isDone = doneList.includes(ch.id);
+    const quizStore = loadJSON(STORE.QUIZ, {});
+    const bestRec = quizStore[ch.id];
+
+    let tabBody = '';
+    if (state.chapterTab === 'concepts') {
+      tabBody = `
+        ${ch.deletedNote ? `<div class="alert-box"><strong>✂️ Exam Scope Note:</strong> ${esc(ch.deletedNote)}</div>` : ''}
+        <div class="sec-title"><span>Key Formulas &amp; Concepts</span><span class="sec-sub">${ch.formulas.length} items</span></div>
+        <div class="formula-list">
+          ${ch.formulas.map(f => `
+            <div class="formula-card">
+              <div>
+                <div class="formula-title">${esc(f.title)}</div>
+                <div class="formula-expr">${esc(f.expr)}</div>
+              </div>
+              <button type="button" class="act-btn listen" onclick="cbseListenFormula('${esc((f.title + '. ' + f.expr).replace(/'/g, "\\'"))}')">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (state.chapterTab === 'qa') {
+      const qs = state.track === 'basic'
+        ? (ch.questions || []).slice().sort((a, b) => (a.level === 'both' ? -1 : 1) - (b.level === 'both' ? -1 : 1))
+        : (ch.questions || []);
+      tabBody = `
+        <div class="info-box">Showing NCERT-aligned solved questions for <strong>${state.track === 'standard' ? 'Standard (041)' : 'Basic (241)'}</strong>. Tap <strong>👨‍🏫 Teach</strong> for step-by-step Blackboard mode or <strong>🔊 Listen</strong> for audio.</div>
+        ${qs.map(q => renderQuestionCard(ch, q, false)).join('')}
+      `;
+    } else {
+      const ansMap = state.quizAnswers[ch.id] || {};
+      const answeredCount = Object.keys(ansMap).length;
+      let correctCount = 0;
+      (ch.mcqs || []).forEach((m, i) => { if (ansMap[i] === m.ans) correctCount++; });
+      tabBody = `
+        <div class="quiz-summary">
+          <div>
+            <strong>Score: ${correctCount} / ${ch.mcqs.length}</strong>
+            <span class="sec-sub"> • Answered: ${answeredCount}/${ch.mcqs.length}${bestRec ? ` • Best: ${bestRec.best}/${bestRec.total}` : ''}</span>
+          </div>
+          <button type="button" class="act-btn" onclick="cbseResetQuiz('${esc(ch.id)}')">🔄 Restart Quiz</button>
+        </div>
+        ${(ch.mcqs || []).map((m, idx) => {
+          const picked = ansMap[idx];
+          const isAnswered = picked !== undefined;
+          return `
+            <div class="mcq-card">
+              <div class="mcq-q">Q${idx + 1}. ${esc(m.q)}</div>
+              <div class="mcq-opts">
+                ${m.options.map((opt, oIdx) => {
+                  let cls = 'opt-btn';
+                  if (isAnswered) {
+                    if (oIdx === m.ans) cls += ' correct';
+                    else if (oIdx === picked) cls += ' wrong';
+                  }
+                  return `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="cbseAnswerMcq('${esc(ch.id)}',${idx},${oIdx})">${String.fromCharCode(65 + oIdx)}) ${esc(opt)}</button>`;
+                }).join('')}
+              </div>
+              ${isAnswered ? `<div class="mcq-exp"><strong>${picked === m.ans ? '✓ Correct!' : '✗ Correct Answer: ' + String.fromCharCode(65 + m.ans)}</strong> — ${esc(m.exp)}</div>` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    return `
+      <div class="chapter-hero">
+        <div class="chapter-hero-top">
+          <div>
+            <span class="ch-num">Chapter ${ch.num} • ${esc(ch.unit)} (${ch.unitMarks}M)</span>
+            <h2>${esc(ch.title)}</h2>
+            <p>${esc(ch.summary)}</p>
+          </div>
+          <button type="button" class="done-btn ${isDone ? 'is-done' : ''}" onclick="cbseToggleDone('${esc(ch.id)}')">
+            ${isDone ? '✓ Completed' : 'Mark Complete'}
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn ${state.chapterTab === 'concepts' ? 'active' : ''}" onclick="cbseSetTab('concepts')">📘 Formulas (${ch.formulas.length})</button>
+        <button type="button" class="tab-btn ${state.chapterTab === 'qa' ? 'active' : ''}" onclick="cbseSetTab('qa')">📝 Q&amp;A (${(ch.questions || []).length})</button>
+        <button type="button" class="tab-btn ${state.chapterTab === 'quiz' ? 'active' : ''}" onclick="cbseSetTab('quiz')">🎯 Quiz (${(ch.mcqs || []).length})</button>
+      </div>
+
+      ${tabBody}
+    `;
+  }
+
+  function renderBlueprint() {
+    const m = getSyllabus().subjects.find(s => s.id === 'maths');
+    if (!m) return '';
+    return `
+      <div class="panel">
+        <h3>📊 CBSE Class 10 Mathematics — Unit-Wise Weightage (80 Theory Marks)</h3>
+        <p class="sec-sub" style="margin-bottom:10px;">${esc(m.weightageNote)}</p>
+        <div class="table-scroll">
+          <table class="cbse-table">
+            <tr><th>Unit</th><th>Unit Name</th><th>Chapters</th><th>Marks</th></tr>
+            ${m.units.map(u => `<tr><td><strong>${esc(u.unit)}</strong></td><td>${esc(u.name)}</td><td>Ch ${u.chapters.join(', ')}</td><td><strong>${u.marks}</strong></td></tr>`).join('')}
+            <tr><th colspan="3">Total Theory</th><th>80</th></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>📝 Official Question Paper Pattern (38 Questions • 3 Hours)</h3>
+        <div class="table-scroll">
+          <table class="cbse-table">
+            <tr><th>Section</th><th>Questions</th><th>Type</th><th>Count × Marks</th><th>Total</th></tr>
+            ${m.paperBlueprint.map(p => `<tr><td><strong>${esc(p.sec)}</strong></td><td>${esc(p.qRange)}</td><td>${esc(p.type)}</td><td>${p.count} × ${p.markEach}</td><td><strong>${p.total}</strong></td></tr>`).join('')}
+            <tr><th colspan="4">Total</th><th>80</th></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🎯 Internal Assessment (20 Marks)</h3>
+        <div class="table-scroll">
+          <table class="cbse-table">
+            <tr><th>Component</th><th>Marks</th></tr>
+            ${m.internalBreakdown.map(i => `<tr><td>${esc(i.label)}</td><td><strong>${i.marks}</strong></td></tr>`).join('')}
+            <tr><th>Total Internal</th><th>20</th></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="alert-box"><strong>✂️ Rationalised Out of CBSE 2026–27 Board Exam:</strong> ${esc(m.removedNote)}</div>
+    `;
+  }
+
+  function renderAllFormulas() {
+    const chapters = getMathsChapters();
+    return `
+      <div class="sec-title"><span>🧮 Complete CBSE Class 10 Maths Formula Sheet</span><span class="sec-sub">All 14 Chapters</span></div>
+      ${chapters.map(ch => `
+        <div class="panel">
+          <h3>Ch ${ch.num}: ${esc(ch.title)} <span class="sec-sub">(${esc(ch.unit)})</span></h3>
+          <div class="formula-list">
+            ${ch.formulas.map(f => `
+              <div class="formula-card">
+                <div>
+                  <div class="formula-title">${esc(f.title)}</div>
+                  <div class="formula-expr">${esc(f.expr)}</div>
+                </div>
+                <button type="button" class="act-btn listen" onclick="cbseListenFormula('${esc((f.title + '. ' + f.expr).replace(/'/g, "\\'"))}')">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')}
+    `;
+  }
+
+  function renderBookmarks() {
+    const ids = loadJSON(STORE.BOOKMARKS, []);
+    const items = ids.map(id => findQuestion(id)).filter(Boolean);
+    if (!items.length) {
+      return `
+        <div class="panel" style="text-align:center; padding:28px 16px;">
+          <h3>⭐ No Saved Questions Yet</h3>
+          <p class="sec-sub" style="margin:8px 0 14px;">Tap <strong>☆ Save</strong> on any CBSE Maths question to revise it quickly here.</p>
+          <button type="button" class="done-btn" onclick="cbseGo('maths')">Explore Maths Chapters →</button>
+        </div>
+      `;
+    }
+    return `
+      <div class="sec-title"><span>⭐ Saved Questions</span><span class="sec-sub">${items.length} saved</span></div>
+      ${items.map(it => renderQuestionCard(it.chapter, it.question, true)).join('')}
+    `;
+  }
+
+  function renderPreview() {
+    const s = getSyllabus().subjects.find(x => x.id === state.previewSubjectId);
+    if (!s) return renderHome();
+    return `
+      <div class="chapter-hero">
+        <span class="subj-status soon">Coming Soon — Syllabus Mapped</span>
+        <h2>${s.icon} ${esc(s.name)} (${esc(s.codes)})</h2>
+        <p><strong>Prescribed NCERT Textbook(s):</strong> ${(s.textbooks || []).map(esc).join(' • ')}</p>
+      </div>
+      <div class="panel">
+        <h3>Official Unit-Wise Marks Distribution (80 Theory Marks)</h3>
+        <div class="table-scroll">
+          <table class="cbse-table">
+            <tr><th>Unit</th><th>Title</th><th>Marks</th></tr>
+            ${(s.units || []).map(u => `<tr><td><strong>${esc(u.unit)}</strong></td><td>${esc(u.name)}</td><td><strong>${u.marks}</strong></td></tr>`).join('')}
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Official Rationalised NCERT Chapters</h3>
+        <div class="table-scroll">
+          <table class="cbse-table">
+            <tr><th>#</th><th>Chapter Title</th><th>Book / Unit</th></tr>
+            ${(s.plannedChapters || []).map(c => `<tr><td><strong>${esc(c.num)}</strong></td><td>${esc(c.title)}</td><td>${esc(c.unit)}</td></tr>`).join('')}
+          </table>
+        </div>
+      </div>
+      <button type="button" class="done-btn" onclick="cbseGo('home')">← Back to CBSE Home</button>
+    `;
+  }
+
+  function render() {
+    renderBreadcrumb();
+    const app = document.getElementById('cbseApp');
+    if (!app) return;
+    const focusSearch = document.activeElement && document.activeElement.id === 'cbseSearchInput';
+    const selStart = focusSearch ? document.activeElement.selectionStart : null;
+
+    let html = '';
+    if (state.view === 'home') html = renderHome();
+    else if (state.view === 'maths') html = renderMaths();
+    else if (state.view === 'chapter') html = renderChapter();
+    else if (state.view === 'blueprint') html = renderBlueprint();
+    else if (state.view === 'formulas') html = renderAllFormulas();
+    else if (state.view === 'bookmarks') html = renderBookmarks();
+    else if (state.view === 'preview') html = renderPreview();
+    app.innerHTML = html;
+
+    if (focusSearch) {
+      const inp = document.getElementById('cbseSearchInput');
+      if (inp) {
+        inp.focus();
+        if (selStart !== null) inp.setSelectionRange(selStart, selStart);
+      }
+    }
+  }
+
+  // Init
+  if (loadRaw(STORE.THEME, 'light') === 'dark') document.body.classList.add('dark');
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.bb.open) closeBlackboard();
+  });
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    window.deferredInstallPrompt = e;
+    const btn = document.getElementById('cbseInstallBtn');
+    if (btn) btn.style.display = 'inline-flex';
+  });
+  window.addEventListener('online', () => {
+    const el = document.getElementById('cbseOfflinePill');
+    if (el) el.textContent = '📶 Offline Ready';
+  });
+  window.addEventListener('offline', () => {
+    const el = document.getElementById('cbseOfflinePill');
+    if (el) el.textContent = '📴 Offline Mode';
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js?v=20261214_v213')
+        .then((reg) => {
+          const target = navigator.serviceWorker.controller || reg.active;
+          if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });
+          if (navigator.serviceWorker.ready) {
+            navigator.serviceWorker.ready.then(r => {
+              if (r.active) r.active.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });
+            }).catch(() => {});
+          }
+        }).catch(() => {});
+    });
+  }
+
+  render();
+  // Export cleaner for automated testing
+  window.CBSE10_TTS_FORMAT = formatMathForSpeech;
+})();

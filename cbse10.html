@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1e3a8a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vunnal Mudiyum CBSE 10">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Vunnal Mudiyum — CBSE Class 10 (English Medium) | NCERT Guide</title>
+<meta name="description" content="Official CBSE Class 10 (2026–27) English Medium Study App based on NCERT prescribed textbooks. Mathematics (all 14 rationalised chapters), Teaching Mode, Audio Answers & Quizzes.">
+<link rel="stylesheet" href="cbse10.css?v=20261214_v213">
+<script>
+  try {
+    if (window.location.hostname && window.location.hostname.indexOf('workers.dev') !== -1) {
+      window.location.replace('https://simplealwaysrwin-lab.github.io/vunnal-mudiyum-learneasily/cbse10.html' + window.location.search + window.location.hash);
+    }
+    localStorage.setItem('vm_board', 'cbse10');
+  } catch (e) {}
+</script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="cbseGo('home')">
+        <div class="brand-logo">
+          <img src="icon-192.png" alt="Vunnal Mudiyum" onerror="this.parentNode.textContent='📘';">
+        </div>
+        <div>
+          <div class="brand-title">Vunnal Mudiyum — CBSE 10</div>
+          <div class="brand-sub">NCERT Class 10 • English Medium (2026–27)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="cbseInstallBtn" class="h-btn install" onclick="cbseInstallApp()" title="Install App">📲 <span class="lbl">Install</span></button>
+        <button type="button" class="h-btn" onclick="cbseSwitchBoard()" title="Switch between CBSE and Samacheer">⇄ <span class="lbl">Board</span></button>
+        <button type="button" class="h-btn icon" onclick="cbseToggleDark()" title="Dark / Light Mode">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sub-nav">
+    <div class="sub-nav-inner">
+      <div class="breadcrumb" id="cbseBreadcrumb">
+        <span class="curr">Home</span>
+      </div>
+      <div class="pill-row">
+        <span class="pill" id="cbseOfflinePill">📶 Offline Ready</span>
+        <span class="pill badge-cbse">✓ CBSE NCERT</span>
+        <button type="button" class="track-btn" id="trackToggleBtn" onclick="cbseToggleTrack()" title="Toggle Maths Standard (041) / Basic (241)">📐 Standard (041)</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="cbseApp"></main>
+
+  <footer class="app-footer">
+    <strong>Vunnal Mudiyum — CBSE Class 10 (English Medium)</strong> • Based on Official CBSE 2026–27 Syllabus &amp; NCERT Prescribed Textbooks<br>
+    Contact: <a href="mailto:simplealwaysrwin@gmail.com" style="color:var(--primary); text-decoration:none; font-weight:700;">simplealwaysrwin@gmail.com</a>
+    &nbsp;•&nbsp;
+    <button type="button" onclick="cbseSwitchBoard()" style="background:none; border:none; color:var(--primary); font-weight:700; cursor:pointer; text-decoration:underline;">Switch to 10th Samacheer</button>
+  </footer>
+
+  <!-- Blackboard / Teaching Mode Modal -->
+  <div id="bbModal" class="bb-modal" onclick="if(event.target===this)closeBlackboard();">
+    <div class="bb-frame">
+      <div class="bb-top">
+        <div class="bb-top-title" id="bbTitle">Teaching Mode</div>
+        <button type="button" class="bb-close" onclick="closeBlackboard()" aria-label="Close Teaching Mode">✕</button>
+      </div>
+      <div class="bb-body" id="bbBody"></div>
+      <div class="bb-controls">
+        <div class="bb-btn-row">
+          <button type="button" class="bb-ctrl" onclick="bbGo(0)">⏮ Start</button>
+          <button type="button" class="bb-ctrl" onclick="bbStep(-1)" id="bbPrevBtn">◀ Prev</button>
+          <button type="button" class="bb-ctrl play" id="bbPlayBtn" onclick="bbTogglePlay()">▶ Play</button>
+          <button type="button" class="bb-ctrl" onclick="bbStep(1)" id="bbNextBtn">Next ▶</button>
+        </div>
+        <div class="bb-dots" id="bbDots"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Board Data & App Scripts -->
+  <script src="data_cbse10_syllabus.js?v=20261214_v213"></script>
+  <script src="data_cbse10_maths_p1.js?v=20261214_v213"></script>
+  <script src="data_cbse10_maths_p2.js?v=20261214_v213"></script>
+  <script src="data_cbse10_maths_p3.js?v=20261214_v213"></script>
+  <script src="cbse10_app.js?v=20261214_v213"></script>
+</body>
+</html>

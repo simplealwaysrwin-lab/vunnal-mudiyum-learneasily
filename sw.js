@@ -4,7 +4,7 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261214_v214';
+const CACHE_NAME = 'vm-offline-v20261214_v215';
 
 // Core essential assets for instant offline app shell and subject question banks
 const LAUNCHER_ASSETS = [
@@ -29,7 +29,11 @@ const CBSE10_ASSETS = [
   './data_cbse10_syllabus.js',
   './data_cbse10_maths_p1.js',
   './data_cbse10_maths_p2.js',
-  './data_cbse10_maths_p3.js'
+  './data_cbse10_maths_p3.js',
+  './data_cbse10_maths_ch1.js',
+  './data_cbse10_maths_ch2.js',
+  './data_cbse10_maths_ch3.js',
+  './data_cbse10_maths_ch4.js'
 ];
 
 const SAMACHEER_ASSETS = [

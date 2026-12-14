@@ -1,0 +1,427 @@
+/* ============================================================================
+   CBSE Class 10 Mathematics (NCERT 2026–27) — Chapter 1: Real Numbers
+   COMPLETE BANK: 45 Solved 3-Part Questions (10×1M + 10×2M + 10×3M + 10×4M + 5×HOTS)
+   + 45 Same-Type Practice Questions + 15 MCQs + Quick Revision Sheet
+   ============================================================================ */
+window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
+  {
+    num: 1,
+    id: "m10_ch1",
+    unit: "Unit I: Number Systems",
+    unitMarks: 6,
+    title: "Real Numbers",
+    summary: "Complete 45-question mastery bank: Primes & composites, Fundamental Theorem of Arithmetic, prime factorisation, HCF & LCM applications, nᵏ ending in 0, and irrationality proofs (√2, √3, √5, √7, a + b√c).",
+    deletedNote: "Removed from NCERT (NOT in 2026–27 Board Exam): Euclid's Division Lemma & Algorithm, and Terminating/Non-Terminating Decimal Expansion proofs.",
+    formulas: [
+      { title: "Fundamental Theorem of Arithmetic (FTA)", expr: "Every composite number = unique product of prime powers (ignoring order)" },
+      { title: "HCF–LCM Product Rule (2 numbers a, b)", expr: "HCF(a, b) × LCM(a, b) = a × b" },
+      { title: "HCF from Prime Factors", expr: "Product of smallest power of each COMMON prime factor" },
+      { title: "LCM from Prime Factors", expr: "Product of greatest power of ALL prime factors involved" },
+      { title: "Prime Divisibility Lemma", expr: "If prime p divides a², then p divides a (where a is a positive integer)" },
+      { title: "Number Ending in 0", expr: "Divisible by 10 = 2 × 5 ⇒ must contain BOTH primes 2 and 5" }
+    ],
+    revisionTable: [
+      { topic: "Prime number", rule: "Natural number > 1 with exactly 2 distinct factors (1 and itself)" },
+      { topic: "1 is special", rule: "Neither prime nor composite (only 1 factor)" },
+      { topic: "HCF", rule: "Smallest powers of common prime factors" },
+      { topic: "LCM", rule: "Greatest powers of all prime factors" },
+      { topic: "2-number rule", rule: "HCF × LCM = a × b (does NOT hold for 3 numbers!)" },
+      { topic: "Irrationality proof", rule: "Assume rational (a/b, coprime), prove common factor → contradiction" }
+    ],
+    practiceTargets: [
+      { type: "PART A – 1 Mark (VSA)", count: "10 (All Included ✓)" },
+      { type: "PART B – 2 Marks", count: "10 (All Included ✓)" },
+      { type: "PART C – 3 Marks", count: "10 (All Included ✓)" },
+      { type: "PART D – 4 Marks (Proof / Case Study)", count: "10 (All Included ✓)" },
+      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" }
+    ],
+    questions: [
+      /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
+      {
+        id: "c1_q01", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q1. What is a prime number?",
+        ans: "<div class='step-line'>A <b>prime number</b> is a natural number greater than 1 which has <b>exactly two distinct factors</b>: 1 and itself.</div><div class='step-line'>Examples: 2, 3, 5, 7, 11, 13.</div><span class='ans-box'>Exactly 2 factors: 1 and itself</span>",
+        teacherNote: "Remember: <b>2</b> is the smallest prime and the <b>only even prime</b>. All other even numbers are divisible by 2 and therefore composite.",
+        practice: { q: "List all prime numbers between 10 and 20.", ans: "<b>11, 13, 17, 19</b> (4 primes)." },
+        steps: [{ badge: "Definition", html: "Natural number &gt; 1 with exactly two distinct factors: 1 and itself." }, { badge: "Examples", html: "2, 3, 5, 7, 11, 13..." }]
+      },
+      {
+        id: "c1_q02", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q2. State the Fundamental Theorem of Arithmetic.",
+        ans: "<div class='step-line'>Every <b>composite number</b> can be expressed as a product of <b>prime numbers</b>, and this factorisation is <b>unique</b>, apart from the order in which the prime factors occur.</div><span class='ans-box'>Unique prime factorisation (ignoring order)</span>",
+        teacherNote: "For example, 18 = 2 × 3 × 3 = 3 × 2 × 3. Changing the order doesn't create a new factorisation. The key word examiners check is <b>'unique'</b>.",
+        practice: { q: "Express 30 as a product of primes.", ans: "30 = <b>2 × 3 × 5</b>." },
+        steps: [{ badge: "Statement", html: "Composite number = product of primes." }, { badge: "Key Property", html: "Factorisation is <b>unique</b> apart from order." }]
+      },
+      {
+        id: "c1_q03", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q3. Is 1 a prime number? Give a reason.",
+        ans: "<div class='step-line'><b>No.</b> 1 has only <b>one factor</b> (itself), whereas a prime number must have <b>exactly two distinct factors</b>.</div><span class='ans-box'>No — 1 is neither prime nor composite</span>",
+        teacherNote: "One of the most frequent 1-mark MCQ traps! Prime numbers start at <b>2</b>, composite numbers start at <b>4</b>, and <b>1</b> is neither.",
+        practice: { q: "Is 0 a prime number? Why?", ans: "<b>No.</b> Primes are natural numbers greater than 1." },
+        steps: [{ badge: "Answer", html: "<b>No</b>." }, { badge: "Reason", html: "1 has only 1 factor, not 2 distinct factors." }]
+      },
+      {
+        id: "c1_q04", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q4. What are coprime numbers? Give one example.",
+        ans: "<div class='step-line'>Two natural numbers are <b>coprime</b> if their only common factor is 1, i.e., <b>HCF(a, b) = 1</b>.</div><div class='step-line'>Example: 8 and 15 (neither is prime, yet HCF(8, 15) = 1).</div><span class='ans-box'>HCF(a, b) = 1</span>",
+        teacherNote: "Big misconception busted: coprime numbers do <b>NOT</b> have to be prime themselves! Any two consecutive integers (like 8 and 9) are always coprime.",
+        practice: { q: "Are 18 and 35 coprime?", ans: "18 = 2 × 3², 35 = 5 × 7 ⇒ HCF = 1 ⇒ <b>Yes, coprime</b>." },
+        steps: [{ badge: "Condition", html: "HCF(a, b) = 1." }, { badge: "Example", html: "8 and 15 share no prime factor." }]
+      },
+      {
+        id: "c1_q05", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q5. Write the HCF of the smallest prime number and the smallest composite number.",
+        ans: "<div class='step-line'>Smallest prime number = <b>2</b>.<br>Smallest composite number = <b>4</b> (= 2²).</div><div class='step-line'>HCF(2, 4) = <b>2</b>.</div><span class='ans-box'>HCF = 2</span>",
+        teacherNote: "Favourite CBSE 1-marker! They also ask for the <b>LCM</b> of the same pair → LCM(2, 4) = 4.",
+        practice: { q: "Find the LCM of the smallest prime and the smallest odd composite number.", ans: "Smallest prime = 2, smallest odd composite = 9 ⇒ LCM(2, 9) = <b>18</b>." },
+        steps: [{ badge: "Identify Both", html: "Smallest prime = 2, smallest composite = 4." }, { badge: "HCF", html: "HCF(2, 4) = <b>2</b>" }]
+      },
+      {
+        id: "c1_q06", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q6. Write the exponent of 2 in the prime factorisation of 144.",
+        ans: "<div class='step-line'>144 = 2 × 72 = 2² × 36 = 2³ × 18 = 2⁴ × 9 = <b>2⁴ × 3²</b>.</div><span class='ans-box'>Exponent of 2 = 4</span>",
+        teacherNote: "Quick mental split: 144 = 12² = (2² × 3)² = 2⁴ × 3². Exponent of 2 is 4!",
+        practice: { q: "Find the sum of exponents of prime factors in the prime factorisation of 196.", ans: "196 = 2² × 7² ⇒ sum of exponents = 2 + 2 = <b>4</b>." },
+        steps: [{ badge: "Factorise", html: "144 = 2⁴ × 3²" }, { badge: "Exponent", html: "Power of 2 is <b>4</b>." }]
+      },
+      {
+        id: "c1_q07", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q7. If a = x³y² and b = xy³ (x, y are primes), find HCF(a, b).",
+        ans: "<div class='step-line'>Take the smallest power of each common prime:<br>min(3, 1) = 1 for x; min(2, 3) = 2 for y.</div><span class='ans-box'>HCF(a, b) = xy²</span>",
+        teacherNote: "HCF = pick <b>minimum</b> powers; LCM = pick <b>maximum</b> powers. Here LCM(a, b) would be x³y³.",
+        practice: { q: "If p = a²b³ and q = a³b (a, b primes), find LCM(p, q).", ans: "Take greatest powers: <b>a³b³</b>." },
+        steps: [{ badge: "Smallest Powers", html: "x¹ and y² ⇒ <b>xy²</b>" }]
+      },
+      {
+        id: "c1_q08", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q8. What is the nature (rational/irrational) of the product of a non-zero rational number and an irrational number?",
+        ans: "<div class='step-line'>It is <b>always irrational</b>.</div><div class='step-line'>Example: 2 × √3 = 2√3 (irrational).</div><span class='ans-box'>Always irrational</span>",
+        teacherNote: "Watch the word <b>'non-zero'</b>! If the rational number is 0, then 0 × √3 = 0, which IS rational!",
+        practice: { q: "Is (2 + √3) + (2 - √3) rational or irrational?", ans: "= 4 ⇒ <b>Rational</b> (√3 cancels out!)." },
+        steps: [{ badge: "Rule", html: "Non-zero rational × irrational = <b>irrational</b>." }]
+      },
+      {
+        id: "c1_q09", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q9. The ratio of LCM to HCF of 5, 15 and 20 is?",
+        ans: "<div class='step-line'>5 = 5, 15 = 3 × 5, 20 = 2² × 5.<br>HCF = 5; LCM = 2² × 3 × 5 = 60.</div><div class='step-line'>LCM : HCF = 60 : 5 = <b>12 : 1</b>.</div><span class='ans-box'>12 : 1</span>",
+        teacherNote: "Read the ratio order carefully! 'LCM to HCF' is 12 : 1, NOT 1 : 12.",
+        practice: { q: "Find the ratio HCF : LCM of 6 and 18.", ans: "HCF = 6, LCM = 18 ⇒ <b>1 : 3</b>." },
+        steps: [{ badge: "HCF & LCM", html: "HCF = 5, LCM = 60" }, { badge: "Ratio", html: "60 : 5 = <b>12 : 1</b>" }]
+      },
+      {
+        id: "c1_q10", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q10. What is the HCF of two consecutive even natural numbers?",
+        ans: "<div class='step-line'>Any two consecutive even numbers can be written as 2n and 2(n + 1). Since n and (n + 1) are coprime, their only common factor is <b>2</b>.</div><span class='ans-box'>HCF = 2</span>",
+        teacherNote: "Test quickly with examples: HCF(4, 6) = 2; HCF(10, 12) = 2; HCF(100, 102) = 2! Always 2.",
+        practice: { q: "What is the HCF of two consecutive odd numbers?", ans: "<b>1</b> (e.g., HCF(7, 9) = 1)." },
+        steps: [{ badge: "Represent", html: "2n and 2(n + 1)" }, { badge: "HCF", html: "Only common factor = <b>2</b>" }]
+      },
+
+      /* ==================== PART B – 2 MARK QUESTIONS (10) ==================== */
+      {
+        id: "c1_q11", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q11. Find the prime factorisation of 140.",
+        ans: "<div class='step-line'><b>Step 1:</b> 140 ÷ 2 = 70</div><div class='step-line'><b>Step 2:</b> 70 ÷ 2 = 35; 35 ÷ 5 = 7; 7 ÷ 7 = 1</div><div class='step-line'><b>Step 3:</b> 140 = 2 × 2 × 5 × 7</div><span class='ans-box'>140 = 2² × 5 × 7</span>",
+        teacherNote: "Always divide by the smallest prime first (2, then 3, then 5, then 7). Verify: 4 × 5 × 7 = 140 ✓.",
+        practice: { q: "Find the prime factorisation of 156.", ans: "156 = <b>2² × 3 × 13</b>." },
+        steps: [{ badge: "Divide by 2", html: "140 → 70 → 35" }, { badge: "Divide by 5 & 7", html: "35 → 7 → 1" }, { badge: "Answer", html: "<b>140 = 2² × 5 × 7</b>" }]
+      },
+      {
+        id: "c1_q12", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q12. Find the prime factorisation of 360.",
+        ans: "<div class='step-line'>360 = 2 × 180 = 2 × 2 × 90 = 2 × 2 × 2 × 45 = 2³ × 3 × 15 = 2³ × 3 × 3 × 5</div><span class='ans-box'>360 = 2³ × 3² × 5</span>",
+        teacherNote: "Quick mental check: 360 = 36 × 10 = (2² × 3²)(2 × 5) = 2³ × 3² × 5. Always group identical primes as powers!",
+        practice: { q: "Find the prime factorisation of 420.", ans: "420 = <b>2² × 3 × 5 × 7</b>." },
+        steps: [{ badge: "Factor 2s", html: "360 = 2³ × 45" }, { badge: "Factor 45", html: "45 = 3² × 5" }, { badge: "Answer", html: "<b>360 = 2³ × 3² × 5</b>" }]
+      },
+      {
+        id: "c1_q13", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q13. Find the HCF and LCM of 24 and 36 using prime factorisation, and verify HCF × LCM = 24 × 36.",
+        ans: "<div class='step-line'>24 = 2³ × 3; 36 = 2² × 3².</div><div class='step-line'>HCF = 2² × 3 = 4 × 3 = <b>12</b>.<br>LCM = 2³ × 3² = 8 × 9 = <b>72</b>.</div><div class='step-line'>Verify: 12 × 72 = 864 and 24 × 36 = 864 ✓.</div><span class='ans-box'>HCF = 12, LCM = 72</span>",
+        teacherNote: "HCF = common primes with <b>smallest</b> powers; LCM = all primes with <b>greatest</b> powers.",
+        practice: { q: "Find HCF and LCM of 26 and 91 and verify.", ans: "<b>HCF = 13, LCM = 182</b>; 13 × 182 = 2366 = 26 × 91 ✓." },
+        steps: [{ badge: "Prime Factors", html: "24 = 2³×3, 36 = 2²×3²" }, { badge: "HCF & LCM", html: "HCF = 12, LCM = 72" }, { badge: "Verify", html: "12 × 72 = 864 = 24 × 36 ✓" }]
+      },
+      {
+        id: "c1_q14", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q14. Given that HCF(306, 657) = 9, find LCM(306, 657).",
+        ans: "<div class='step-line'>HCF × LCM = 306 × 657<br>LCM = (306 × 657) ÷ 9 = 34 × 657 = <b>22,338</b>.</div><span class='ans-box'>LCM = 22,338</span>",
+        teacherNote: "Always divide 306 ÷ 9 = 34 FIRST before multiplying by 657 — zero risk of giant multiplication errors!",
+        practice: { q: "If HCF(26, 169) = 13, find LCM(26, 169).", ans: "(26 ÷ 13) × 169 = <b>338</b>." },
+        steps: [{ badge: "Divide First", html: "306 ÷ 9 = 34" }, { badge: "Multiply", html: "34 × 657 = <b>22,338</b>" }]
+      },
+      {
+        id: "c1_q15", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q15. Express 3825 as a product of its prime factors.",
+        ans: "<div class='step-line'>3825 ÷ 3 = 1275; 1275 ÷ 3 = 425;<br>425 ÷ 5 = 85; 85 ÷ 5 = 17; 17 ÷ 17 = 1.</div><span class='ans-box'>3825 = 3² × 5² × 17</span>",
+        teacherNote: "Divisibility trick for 3: digit sum 3+8+2+5 = 18 (divisible by 3!). Always spot 3 and 5 before trying bigger primes.",
+        practice: { q: "Express 5005 as a product of prime factors.", ans: "5005 = <b>5 × 7 × 11 × 13</b>." },
+        steps: [{ badge: "Divide by 3", html: "3825 → 1275 → 425" }, { badge: "Divide by 5 & 17", html: "425 → 85 → 17 → 1" }, { badge: "Answer", html: "<b>3² × 5² × 17</b>" }]
+      },
+      {
+        id: "c1_q16", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q16. Find the prime factorisation of 7429.",
+        ans: "<div class='step-line'>Test primes in order (2, 3, 5, 7, 11, 13 don't divide 7429):<br>7429 ÷ 17 = 437<br>437 ÷ 19 = 23<br>23 is prime.</div><span class='ans-box'>7429 = 17 × 19 × 23</span>",
+        teacherNote: "<b>Textbook famous question!</b> Remember the trio of consecutive primes <b>17 × 19 × 23 = 7429</b> — students often give up at 13 thinking 7429 is prime!",
+        practice: { q: "Check whether 299 is prime or composite.", ans: "299 = <b>13 × 23</b> (composite)." },
+        steps: [{ badge: "Divide by 17", html: "7429 ÷ 17 = 437" }, { badge: "Divide by 19", html: "437 ÷ 19 = 23 (prime)" }, { badge: "Answer", html: "<b>17 × 19 × 23</b>" }]
+      },
+      {
+        id: "c1_q17", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q17. If HCF(a, 18) = 2 and LCM(a, 18) = 36, find a.",
+        ans: "<div class='step-line'>a × 18 = HCF × LCM = 2 × 36 = 72.<br>a = 72 ÷ 18 = <b>4</b>.</div><span class='ans-box'>a = 4</span>",
+        teacherNote: "Cross-check your answer: HCF(4, 18) = 2 ✓ and LCM(4, 18) = 36 ✓!",
+        practice: { q: "The HCF of two numbers is 16 and their product is 3072. Find their LCM.", ans: "3072 ÷ 16 = <b>192</b>." },
+        steps: [{ badge: "Product Rule", html: "18a = 2 × 36 = 72" }, { badge: "Solve", html: "<b>a = 4</b>" }]
+      },
+      {
+        id: "c1_q18", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q18. Explain why 7 × 11 × 13 + 13 is a composite number.",
+        ans: "<div class='step-line'>Factor out 13:<br>7 × 11 × 13 + 13 = 13 × (7 × 11 + 1) = 13 × (77 + 1) = <b>13 × 78</b>.</div><div class='step-line'>Since it has factors 1, 13, 78 (and more than 2 factors), it is a <b>composite number</b>.</div><span class='ans-box'>13 × 78 → Composite number</span>",
+        teacherNote: "Never multiply 7 × 11 × 13 + 13 first! Simply <b>pull out the common factor (13)</b> — instant proof that it is divisible by 13.",
+        practice: { q: "Explain why 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 is composite.", ans: "Factor 5: 5 × (1008 + 1) = <b>5 × 1009</b> (more than 2 factors) ⇒ composite." },
+        steps: [{ badge: "Factor Out 13", html: "13(7 × 11 + 1) = 13 × 78" }, { badge: "Conclude", html: "More than 2 factors ⇒ <b>Composite</b>" }]
+      },
+      {
+        id: "c1_q19", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q19. Can two numbers have 18 as their HCF and 380 as their LCM? Give reason.",
+        ans: "<div class='step-line'><b>Rule:</b> HCF must always divide LCM completely.</div><div class='step-line'>Check: 380 ÷ 18 = 21 with remainder <b>2 ≠ 0</b>.</div><span class='ans-box'>No — 18 does not divide 380</span>",
+        teacherNote: "Remember this golden rule: <b>HCF is ALWAYS a factor of LCM</b>! If LCM ÷ HCF leaves any non-zero remainder, such a pair cannot exist.",
+        practice: { q: "Can two numbers have HCF = 15 and LCM = 175?", ans: "175 ÷ 15 gives remainder 10 ≠ 0 ⇒ <b>No</b>." },
+        steps: [{ badge: "Rule", html: "HCF must divide LCM exactly." }, { badge: "Check", html: "380 ÷ 18 leaves remainder 2 ⇒ <b>No</b>." }]
+      },
+      {
+        id: "c1_q20", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q20. Find the HCF and LCM of 17, 23, and 29.",
+        ans: "<div class='step-line'>All three numbers 17, 23, and 29 are <b>prime numbers</b>.</div><div class='step-line'><b>HCF</b> = 1<br><b>LCM</b> = 17 × 23 × 29 = <b>11,339</b></div><span class='ans-box'>HCF = 1, LCM = 11,339</span>",
+        teacherNote: "For prime numbers: HCF is always <b>1</b>, and LCM is simply their product! Multiply neatly: 17 × 23 = 391, then 391 × 29 = 11,339.",
+        practice: { q: "Find HCF and LCM of 8, 9, and 25.", ans: "No common prime factors ⇒ <b>HCF = 1, LCM = 1800</b>." },
+        steps: [{ badge: "All Prime", html: "No common factor other than 1 ⇒ HCF = 1." }, { badge: "Multiply", html: "17 × 23 × 29 = <b>11,339</b>" }]
+      },
+
+      /* ==================== PART C – 3 MARK QUESTIONS (10) ==================== */
+      {
+        id: "c1_q21", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q21. Find the HCF and LCM of 96 and 404 by prime factorisation.",
+        ans: "<div class='step-line'>96 = 2⁵ × 3<br>404 = 2² × 101</div><div class='step-line'>HCF = 2² = <b>4</b><br>LCM = 2⁵ × 3 × 101 = 96 × 101 = <b>9696</b></div><span class='ans-box'>HCF = 4, LCM = 9696</span>",
+        teacherNote: "101 is prime! Fast check: HCF × LCM = 4 × 9696 = 38,784 = 96 × 404 ✓.",
+        practice: { q: "Find HCF and LCM of 510 and 92 and verify.", ans: "510 = 2×3×5×17, 92 = 2²×23 ⇒ <b>HCF = 2, LCM = 23,460</b>." },
+        steps: [{ badge: "Factorise", html: "96 = 2⁵×3, 404 = 2²×101" }, { badge: "HCF", html: "2² = <b>4</b>" }, { badge: "LCM", html: "96 × 101 = <b>9696</b>" }]
+      },
+      {
+        id: "c1_q22", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q22. Explain why the number 6ⁿ cannot end with the digit 0, where n is a natural number.",
+        ans: "<div class='step-line'>A number ending in 0 must be divisible by 10 = 2 × 5, so its prime factorisation must contain both 2 and 5.</div><div class='step-line'>6ⁿ = (2 × 3)ⁿ = 2ⁿ × 3ⁿ. Only primes 2 and 3 appear; <b>5 is absent</b>.</div><div class='step-line'>By uniqueness of the Fundamental Theorem of Arithmetic, 6ⁿ can never end with 0.</div><span class='ans-box'>6ⁿ can never end with 0</span>",
+        teacherNote: "Always write the uniqueness sentence citing <b>FTA</b> — that earns the final justification mark!",
+        practice: { q: "Check whether 12ⁿ can end with the digit 0 for any natural number n.", ans: "12ⁿ = 2²ⁿ × 3ⁿ (no prime factor 5) ⇒ <b>No</b>." },
+        steps: [{ badge: "Need 2 & 5", html: "Ending in 0 ⇒ divisible by 10 = 2 × 5." }, { badge: "Factorise", html: "6ⁿ = 2ⁿ × 3ⁿ (no 5)." }, { badge: "FTA Uniqueness", html: "Cannot end with 0." }]
+      },
+      {
+        id: "c1_q23", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q23. Find the HCF and LCM of 12, 15, and 21 using prime factorisation.",
+        ans: "<div class='step-line'>12 = 2² × 3<br>15 = 3 × 5<br>21 = 3 × 7</div><div class='step-line'>HCF = <b>3</b> (only common prime)<br>LCM = 2² × 3 × 5 × 7 = 4 × 105 = <b>420</b></div><span class='ans-box'>HCF = 3, LCM = 420</span>",
+        teacherNote: "Warning: HCF × LCM = 3 × 420 = 1260, while 12 × 15 × 21 = 3780! The product rule does <b>NOT</b> work for 3 numbers.",
+        practice: { q: "Find HCF and LCM of 6, 72, and 120.", ans: "6=2×3, 72=2³×3², 120=2³×3×5 ⇒ <b>HCF = 6, LCM = 360</b>." },
+        steps: [{ badge: "Factorise All 3", html: "2²×3, 3×5, 3×7" }, { badge: "HCF & LCM", html: "HCF = <b>3</b>, LCM = <b>420</b>" }]
+      },
+      {
+        id: "c1_q24", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q24. Find the HCF and LCM of 336 and 54 and verify HCF × LCM = 336 × 54.",
+        ans: "<div class='step-line'>336 = 2⁴ × 3 × 7<br>54 = 2 × 3³</div><div class='step-line'>HCF = 2 × 3 = <b>6</b><br>LCM = 2⁴ × 3³ × 7 = 16 × 27 × 7 = <b>3024</b></div><div class='step-line'>Verify: 6 × 3024 = 18,144 and 336 × 54 = 18,144 ✓.</div><span class='ans-box'>HCF = 6, LCM = 3024</span>",
+        teacherNote: "Group 16 × 7 = 112, then 112 × 27 = 3024 — double-check with the product rule (18,144 = 18,144 ✓)!",
+        practice: { q: "Find HCF and LCM of 180 and 252.", ans: "180 = 2²×3²×5, 252 = 2²×3²×7 ⇒ <b>HCF = 36, LCM = 1260</b>." },
+        steps: [{ badge: "Factorise", html: "336 = 2⁴×3×7, 54 = 2×3³" }, { badge: "HCF & LCM", html: "HCF = 6, LCM = 3024" }, { badge: "Verify", html: "6 × 3024 = 18,144 = 336 × 54 ✓" }]
+      },
+      {
+        id: "c1_q25", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q25. Three alarm clocks ring at intervals of 4, 7, and 14 minutes. All three ring together at 6:00 AM. When will they ring together again?",
+        ans: "<div class='step-line'>Find LCM(4, 7, 14): 4 = 2², 7 = 7, 14 = 2 × 7.<br>LCM = 2² × 7 = <b>28 minutes</b>.</div><div class='step-line'>Next ring together: 6:00 AM + 28 min = <b>6:28 AM</b>.</div><span class='ans-box'>6:28 AM</span>",
+        teacherNote: "'Ring together again' → ALWAYS take <b>LCM</b> and add it to the starting time!",
+        practice: { q: "Three bells toll every 9, 12, and 15 minutes starting at 8:00 AM. When do they toll together next?", ans: "LCM = 180 min = 3 hours ⇒ <b>11:00 AM</b>." },
+        steps: [{ badge: "Take LCM", html: "LCM(4, 7, 14) = 28 min" }, { badge: "Add to Start Time", html: "6:00 AM + 28 min = <b>6:28 AM</b>" }]
+      },
+      {
+        id: "c1_q26", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q26. Prove that 3 + 2√5 is irrational (given √5 is irrational).",
+        ans: "<div class='step-line'>Assume 3 + 2√5 = r (rational).<br>2√5 = r - 3 ⇒ <b>√5 = (r - 3) / 2</b>.</div><div class='step-line'>Since r, 3, and 2 are rational, (r - 3)/2 is rational ⇒ √5 must be rational — a contradiction!</div><span class='ans-box'>Hence proved: 3 + 2√5 is irrational</span>",
+        teacherNote: "Do NOT square this! Simply isolate √5 on one side and use the fact that (rational - rational)/rational is rational.",
+        practice: { q: "Prove that 5 - √3 is irrational (given √3 is irrational).", ans: "√3 = 5 - r (rational) → contradiction ⇒ <b>5 - √3 is irrational</b>." },
+        steps: [{ badge: "Assume Rational", html: "3 + 2√5 = r" }, { badge: "Isolate √5", html: "√5 = (r - 3)/2" }, { badge: "Contradiction", html: "RHS rational, √5 irrational ✓" }]
+      },
+      {
+        id: "c1_q27", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q27. Prove that 1/√2 is irrational (given √2 is irrational).",
+        ans: "<div class='step-line'>Assume 1/√2 = a/b (a, b coprime integers, a ≠ 0, b ≠ 0).</div><div class='step-line'>Take reciprocals: <b>√2 = b/a</b>.</div><div class='step-line'>Since b and a are integers (a ≠ 0), b/a is rational ⇒ √2 is rational — contradiction!</div><span class='ans-box'>Hence proved: 1/√2 is irrational</span>",
+        teacherNote: "Remember to specify <b>a ≠ 0</b> before taking the reciprocal! Taking reciprocals makes it a 3-line proof.",
+        practice: { q: "Prove that 7√5 is irrational (given √5 is irrational).", ans: "Assume 7√5 = a/b ⇒ √5 = a/(7b) (rational) → contradiction ⇒ <b>7√5 is irrational</b>." },
+        steps: [{ badge: "Assume Rational", html: "1/√2 = a/b (a, b ≠ 0)" }, { badge: "Reciprocal", html: "√2 = b/a (rational) → contradiction!" }]
+      },
+      {
+        id: "c1_q28", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "standard",
+        q: "Q28. Find the greatest number that will divide 445, 572, and 699 leaving remainders 4, 5, and 6 respectively.",
+        ans: "<div class='step-line'>Subtract remainders first:<br>445 - 4 = <b>441</b> = 3² × 7²<br>572 - 5 = <b>567</b> = 3⁴ × 7<br>699 - 6 = <b>693</b> = 3² × 7 × 11</div><div class='step-line'>HCF(441, 567, 693) = 3² × 7 = 9 × 7 = <b>63</b>.</div><span class='ans-box'>63</span>",
+        teacherNote: "<b>HCF Remainder Rule:</b> subtract each remainder FIRST, then take HCF! Verify: 445 = 63×7 + 4 ✓, 572 = 63×9 + 5 ✓, 699 = 63×11 + 6 ✓.",
+        practice: { q: "Find the largest number dividing 70 and 125 leaving remainders 5 and 8 respectively.", ans: "HCF(65, 117) = <b>13</b>." },
+        steps: [{ badge: "Subtract Remainders", html: "441, 567, 693" }, { badge: "HCF", html: "3² × 7 = <b>63</b>" }]
+      },
+      {
+        id: "c1_q29", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "standard",
+        q: "Q29. Two tankers contain 850 L and 680 L of kerosene. Find the maximum capacity of a container that can measure the oil of both tankers an exact number of times.",
+        ans: "<div class='step-line'>'Maximum capacity' dividing both evenly ⇒ find <b>HCF(850, 680)</b>.</div><div class='step-line'>850 = 2 × 5² × 17<br>680 = 2³ × 5 × 17</div><div class='step-line'>HCF = 2 × 5 × 17 = <b>170 litres</b>.</div><span class='ans-box'>170 litres</span>",
+        teacherNote: "Notice 850 = 170 × 5 and 680 = 170 × 4 — and 5, 4 are coprime, confirming 170 is truly the maximum!",
+        practice: { q: "Two ropes measure 36 m and 48 m. What is the maximum length of equal pieces with no leftover?", ans: "HCF(36, 48) = <b>12 m</b>." },
+        steps: [{ badge: "Factorise", html: "850 = 2×5²×17, 680 = 2³×5×17" }, { badge: "HCF", html: "2 × 5 × 17 = <b>170 L</b>" }]
+      },
+      {
+        id: "c1_q30", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q30. Check whether 4ⁿ can end with the digit 5 for any natural number n.",
+        ans: "<div class='step-line'>Any number ending with digit 5 must be divisible by <b>5</b>.</div><div class='step-line'>4ⁿ = (2²)ⁿ = 2²ⁿ. The only prime factor of 4ⁿ is 2 (5 is absent).</div><div class='step-line'>By uniqueness of FTA, <b>4ⁿ can never end with 5</b>.</div><span class='ans-box'>No — 5 is not a prime factor of 4ⁿ</span>",
+        teacherNote: "In fact, powers of 4 alternate ending digits between 4 and 6 (4, 16, 64, 256…) — never 0 or 5!",
+        practice: { q: "Can 15ⁿ end with the digit 0 for any natural number n?", ans: "15ⁿ = 3ⁿ × 5ⁿ (no prime factor 2) ⇒ <b>No</b>." },
+        steps: [{ badge: "Need Prime 5", html: "Ending in 5 ⇒ divisible by 5." }, { badge: "Factorise 4ⁿ", html: "2²ⁿ (no 5) ⇒ <b>No</b>." }]
+      },
+
+      /* ==================== PART D – 4 MARK PROOF / CASE STUDY (10) ==================== */
+      {
+        id: "c1_q31", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "both",
+        q: "Q31. Prove that √2 is an irrational number.",
+        ans: "<div class='step-line'><b>Step 1:</b> Assume √2 = <span class='frac'><span class='num'>a</span><span class='den'>b</span></span> (a, b coprime integers, b ≠ 0).</div><div class='step-line'><b>Step 2:</b> Square both sides: 2 = a²/b² ⇒ <b>a² = 2b²</b>.</div><div class='step-line'><b>Step 3:</b> 2 divides a² ⇒ 2 divides a. Put a = 2k.</div><div class='step-line'><b>Step 4:</b> (2k)² = 2b² ⇒ 4k² = 2b² ⇒ <b>b² = 2k²</b> ⇒ 2 divides b.</div><div class='step-line'><b>Step 5:</b> Both a and b are divisible by 2, contradicting that a and b are coprime.</div><span class='ans-box'>Hence proved: √2 is irrational</span>",
+        teacherNote: "Learn this 5-step template by heart — it covers √2, √3, √5, √7, √11 in every board exam!",
+        practice: { q: "If a² = 2b² and a = 2k, write the equation obtained for b².", ans: "<b>b² = 2k²</b>." },
+        steps: [{ badge: "Assume", html: "√2 = a/b (coprime)" }, { badge: "2 | a", html: "a² = 2b² ⇒ a = 2k" }, { badge: "2 | b", html: "b² = 2k² ⇒ 2 | b" }, { badge: "Contradiction", html: "Common factor 2 ⇒ irrational ✓" }]
+      },
+      {
+        id: "c1_q32", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "both",
+        q: "Q32. Prove that √3 is an irrational number.",
+        ans: "<div class='step-line'>Assume √3 = a/b (a, b coprime integers, b ≠ 0).</div><div class='step-line'>Square: a² = 3b² ⇒ 3 divides a² ⇒ 3 divides a. Put a = 3k.</div><div class='step-line'>Substitute: 9k² = 3b² ⇒ b² = 3k² ⇒ 3 divides b² ⇒ 3 divides b.</div><div class='step-line'>Common factor 3 contradicts that a and b are coprime.</div><span class='ans-box'>Hence proved: √3 is irrational</span>",
+        teacherNote: "Same exact steps as √2, replacing 2 with 3 everywhere (and 4k² becomes 9k²!).",
+        practice: { q: "If a² = 3b² and a = 3k, why is b divisible by 3?", ans: "Because 9k² = 3b² simplifies to <b>b² = 3k²</b>, and 3 is prime." },
+        steps: [{ badge: "Assume", html: "√3 = a/b (coprime)" }, { badge: "3 | a & 3 | b", html: "a² = 3b², b² = 3k²" }, { badge: "Contradiction", html: "<b>√3 is irrational</b> ✓" }]
+      },
+      {
+        id: "c1_q33", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "both",
+        q: "Q33. Prove that √5 is an irrational number.",
+        ans: "<div class='step-line'>Assume √5 = a/b (a, b coprime integers, b ≠ 0).</div><div class='step-line'>Square: a² = 5b² ⇒ 5 divides a² ⇒ 5 divides a. Put a = 5k.</div><div class='step-line'>Substitute: 25k² = 5b² ⇒ b² = 5k² ⇒ 5 divides b² ⇒ 5 divides b.</div><div class='step-line'>Common factor 5 contradicts that a and b are coprime.</div><span class='ans-box'>Hence proved: √5 is irrational</span>",
+        teacherNote: "The #1 most asked proof in CBSE Class 10 Board Exams! Don't skip the line 'since 5 is prime'.",
+        practice: { q: "Write the contradiction line for proving √5 irrational.", ans: "'Both a and b have 5 as a common factor, contradicting our assumption that a and b are coprime.'" },
+        steps: [{ badge: "Assume", html: "√5 = a/b (coprime)" }, { badge: "5 | a & 5 | b", html: "a² = 5b², b² = 5k²" }, { badge: "Contradiction", html: "<b>√5 is irrational</b> ✓" }]
+      },
+      {
+        id: "c1_q34", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "both",
+        q: "Q34. Prove that √7 is an irrational number.",
+        ans: "<div class='step-line'>Assume √7 = a/b (a, b coprime integers, b ≠ 0).</div><div class='step-line'>Square: a² = 7b² ⇒ 7 divides a² ⇒ 7 divides a. Put a = 7k.</div><div class='step-line'>Substitute: 49k² = 7b² ⇒ b² = 7k² ⇒ 7 divides b.</div><div class='step-line'>Both a and b have factor 7 — contradiction!</div><span class='ans-box'>Hence proved: √7 is irrational</span>",
+        teacherNote: "Notice why this proof fails for √4: 4 is NOT prime, so '4 divides a² ⇒ 4 divides a' is false (4 divides 6², not 6)!",
+        practice: { q: "Does the proof work for √11?", ans: "<b>Yes</b> — 11 is prime, so substitute 11 everywhere (121k² = 11b² ⇒ b² = 11k²)." },
+        steps: [{ badge: "7 | a", html: "a² = 7b² ⇒ a = 7k" }, { badge: "7 | b", html: "b² = 7k² ⇒ 7 | b" }, { badge: "Contradiction", html: "<b>√7 is irrational</b> ✓" }]
+      },
+      {
+        id: "c1_q35", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        q: "Q35. Sonia takes 18 minutes to drive one round of a circular field, while Ravi takes 12 minutes. Both start together from the same point. After how many minutes will they meet again at the start?",
+        ans: "<div class='step-line'>They meet again at <b>LCM(18, 12)</b>.<br>18 = 2 × 3², 12 = 2² × 3.</div><div class='step-line'>LCM = 2² × 3² = 4 × 9 = <b>36 minutes</b>.</div><div class='step-line'>(In 36 min, Sonia completes 2 rounds and Ravi completes 3 rounds.)</div><span class='ans-box'>After 36 minutes</span>",
+        teacherNote: "Checking rounds confirms it visually: 18 × 2 = 36 and 12 × 3 = 36 — both land at the start line at minute 36!",
+        practice: { q: "If Sonia took 20 min and Ravi took 15 min, when would they meet again?", ans: "LCM(20, 15) = <b>60 minutes</b> (1 hour)." },
+        steps: [{ badge: "Factorise", html: "18 = 2×3², 12 = 2²×3" }, { badge: "LCM", html: "2²×3² = <b>36 min</b>" }]
+      },
+      {
+        id: "c1_q36", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        q: "Q36. A library has 78 English books, 104 Maths books, and 156 Science books. It wants equal stacks of the same subject with maximum books per stack. Find: (i) books per stack, (ii) total stacks.",
+        ans: "<div class='step-line'><b>(i)</b> 78 = 2 × 3 × 13; 104 = 2³ × 13; 156 = 2² × 3 × 13.<br>Max books/stack = HCF(78, 104, 156) = 2 × 13 = <b>26 books</b>.</div><div class='step-line'><b>(ii)</b> Total stacks = 78/26 + 104/26 + 156/26 = 3 + 4 + 6 = <b>13 stacks</b>.</div><span class='ans-box'>26 books/stack • 13 total stacks</span>",
+        teacherNote: "Two-part Case Studies often ask for BOTH the HCF (group size) AND the sum of quotients (number of groups)!",
+        practice: { q: "Find max size and total rows to arrange 420 Kaju barfis and 130 Badam barfis in equal stacks.", ans: "HCF(420, 130) = <b>10 per stack</b>; total stacks = 42 + 13 = <b>55</b>." },
+        steps: [{ badge: "HCF (Size)", html: "HCF(78, 104, 156) = <b>26</b>" }, { badge: "Total Stacks", html: "3 + 4 + 6 = <b>13 stacks</b>" }]
+      },
+      {
+        id: "c1_q37", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "standard",
+        q: "Q37. Prove that 2√3 - 5 is irrational (given √3 is irrational).",
+        ans: "<div class='step-line'>Assume 2√3 - 5 = r (rational).<br>2√3 = r + 5 ⇒ <b>√3 = (r + 5) / 2</b>.</div><div class='step-line'>RHS is rational (since r, 5, 2 are rational), contradicting that √3 is irrational.</div><span class='ans-box'>Hence proved: 2√3 - 5 is irrational</span>",
+        teacherNote: "Adding 5 first then dividing by 2 isolates √3 cleanly without introducing any negative signs.",
+        practice: { q: "Prove that 6 + √2 is irrational (given √2 is irrational).", ans: "√2 = r - 6 (rational) → contradiction ⇒ <b>6 + √2 is irrational</b>." },
+        steps: [{ badge: "Isolate √3", html: "√3 = (r + 5)/2" }, { badge: "Contradiction", html: "RHS rational ≠ √3 irrational ✓" }]
+      },
+      {
+        id: "c1_q38", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        q: "Q38. Three friends walk together with step lengths 63 cm, 70 cm, and 77 cm. What is the minimum distance each should cover so all cover it in complete steps?",
+        ans: "<div class='step-line'>Find LCM(63, 70, 77):<br>63 = 3² × 7; 70 = 2 × 5 × 7; 77 = 7 × 11.</div><div class='step-line'>LCM = 2 × 3² × 5 × 7 × 11 = 90 × 77 = <b>6930 cm</b> (= <b>69.3 m</b>).</div><span class='ans-box'>6930 cm (69.3 m)</span>",
+        teacherNote: "Grouping 2 × 5 = 10 with 3² = 9 gives 90 × 77 = 6930 instantaneously! Converting to metres (69.3 m) is great presentation.",
+        practice: { q: "Three step lengths are 40 cm, 42 cm, and 45 cm. Find the minimum common distance.", ans: "LCM = 2³ × 3² × 5 × 7 = <b>2520 cm (25.2 m)</b>." },
+        steps: [{ badge: "Factorise", html: "63=3²×7, 70=2×5×7, 77=7×11" }, { badge: "LCM", html: "<b>6930 cm = 69.3 m</b>" }]
+      },
+      {
+        id: "c1_q39", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        q: "Q39. A rectangular courtyard is 18 m 72 cm long and 13 m 20 cm broad. It is to be paved with square tiles of the same size. Find the largest possible tile size and the least number of tiles required.",
+        ans: "<div class='step-line'>Convert to cm: L = 1872 cm, B = 1320 cm.<br>1872 = 2⁴ × 3² × 13; 1320 = 2³ × 3 × 5 × 11.</div><div class='step-line'>Tile side = HCF(1872, 1320) = 2³ × 3 = <b>24 cm</b>.</div><div class='step-line'>Number of tiles = (1872 × 1320) / (24 × 24) = 78 × 55 = <b>4290 tiles</b>.</div><span class='ans-box'>Tile side = 24 cm • 4290 tiles</span>",
+        teacherNote: "To get the LEAST number of square tiles, make each tile as <b>LARGE</b> as possible (HCF)! Divide each dimension separately by 24: 78 × 55 = 4290.",
+        practice: { q: "Find the largest square tile to pave a 12 m × 8 m floor and number of tiles needed.", ans: "Tile = HCF(12, 8) = <b>4 m</b>; tiles = 3 × 2 = <b>6 tiles</b>." },
+        steps: [{ badge: "Convert & HCF", html: "HCF(1872, 1320) = <b>24 cm</b>" }, { badge: "Count Tiles", html: "78 × 55 = <b>4290 tiles</b>" }]
+      },
+      {
+        id: "c1_q40", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks", level: "both",
+        q: "Q40. Prove that √2 + √5 is an irrational number.",
+        ans: "<div class='step-line'>Assume √2 + √5 = r (rational). Square both sides:</div><div class='step-line'>2 + 5 + 2√10 = r² ⇒ 2√10 = r² - 7 ⇒ <b>√10 = (r² - 7) / 2</b>.</div><div class='step-line'>RHS is rational, so √10 must be rational. Wait — √10 is irrational (since 10 = 2 × 5 has no squared prime factor)! Contradiction.</div><span class='ans-box'>Hence proved: √2 + √5 is irrational</span>",
+        teacherNote: "For a <b>sum of two roots</b> (√a + √b), isolate one root or square once so you end up with a single root √(ab) equal to a rational expression!",
+        practice: { q: "Prove that √2 + √3 is irrational.", ans: "Square: 5 + 2√6 = r² ⇒ √6 = (r² - 5)/2 (rational) → contradicts √6 irrational ✓." },
+        steps: [{ badge: "Square Both Sides", html: "7 + 2√10 = r²" }, { badge: "Isolate √10", html: "√10 = (r² - 7)/2 (rational)" }, { badge: "Contradiction", html: "√10 is irrational ⇒ <b>√2 + √5 is irrational</b> ✓" }]
+      },
+
+      /* ==================== PART E – HOTS / COMPETENCY (5) ==================== */
+      {
+        id: "c1_q41", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 4, type: "HOTS (4M)", level: "standard",
+        q: "Q41. Prove that for any two positive primes p and q, √p + √q is irrational.",
+        ans: "<div class='step-line'>Assume √p + √q = r (rational). Then √q = r - √p.</div><div class='step-line'>Square both sides: q = r² - 2r√p + p ⇒ 2r√p = r² + p - q.</div><div class='step-line'>Note r = √p + √q &gt; 0, so r ≠ 0. Thus <b>√p = (r² + p - q) / (2r)</b>.</div><div class='step-line'>RHS is rational, contradicting that √p is irrational (since p is prime).</div><span class='ans-box'>Hence proved: √p + √q is irrational</span>",
+        teacherNote: "Moving √p first avoids even having to prove √(pq) is irrational separately! Remember to state <b>r ≠ 0</b> before dividing by 2r.",
+        practice: { q: "Why is r ≠ 0 guaranteed in this proof?", ans: "Because √p &gt; 0 and √q &gt; 0, so their sum r is strictly positive." },
+        steps: [{ badge: "Rearrange", html: "√q = r - √p" }, { badge: "Square & Isolate √p", html: "√p = (r² + p - q) / (2r)" }, { badge: "Contradiction", html: "RHS rational, √p irrational ✓" }]
+      },
+      {
+        id: "c1_q42", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
+        q: "Q42. Find the smallest number which when increased by 17 is exactly divisible by both 520 and 468.",
+        ans: "<div class='step-line'>520 = 2³ × 5 × 13; 468 = 2² × 3² × 13.<br>LCM(520, 468) = 2³ × 3² × 5 × 13 = 8 × 9 × 65 = <b>4680</b>.</div><div class='step-line'>Required number = LCM - 17 = 4680 - 17 = <b>4663</b>.</div><span class='ans-box'>4663</span>",
+        teacherNote: "Tricky wording! 'Increased by 17 gives a multiple of LCM' means <b>n + 17 = LCM ⇒ n = LCM - 17</b>. Always check: 4663 + 17 = 4680 ✓!",
+        practice: { q: "Find the smallest number which when decreased by 7 is divisible by 12, 16, and 18.", ans: "LCM(12, 16, 18) = 144 ⇒ 144 + 7 = <b>151</b>." },
+        steps: [{ badge: "Find LCM", html: "LCM(520, 468) = 4680" }, { badge: "Subtract 17", html: "4680 - 17 = <b>4663</b>" }]
+      },
+      {
+        id: "c1_q43", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
+        q: "Q43. Explain why 3 × 5 × 7 + 7 is a composite number, and find its prime factorisation.",
+        ans: "<div class='step-line'>3 × 5 × 7 + 7 = 7 × (3 × 5 + 1) = 7 × 16 = <b>2⁴ × 7</b>.</div><div class='step-line'>It has prime factors 2 and 7 (total factors = 5 × 2 = 10 &gt; 2), so it is composite.</div><span class='ans-box'>2⁴ × 7 (Composite)</span>",
+        teacherNote: "Bonus formula for MCQs: if N = pᵃ · qᵇ, total positive factors = <b>(a + 1)(b + 1)</b>! For 2⁴ × 7¹, factors = 5 × 2 = 10.",
+        practice: { q: "How many positive factors does 72 = 2³ × 3² have?", ans: "(3 + 1)(2 + 1) = 4 × 3 = <b>12 factors</b>." },
+        steps: [{ badge: "Factor 7", html: "7(15 + 1) = 7 × 16 = 2⁴ × 7" }, { badge: "Conclude", html: "Composite number ✓" }]
+      },
+      {
+        id: "c1_q44", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 4, type: "HOTS (4M)", level: "standard",
+        q: "Q44. If p is a prime number and p divides a², prove why p must divide a (for any positive integer a) using the Fundamental Theorem of Arithmetic.",
+        ans: "<div class='step-line'>Let the unique prime factorisation of a be: a = p₁ p₂ ... pₙ.</div><div class='step-line'>Then a² = (p₁ p₂ ... pₙ)² = p₁² p₂² ... pₙ².</div><div class='step-line'>Since p divides a² and p is prime, by the <b>uniqueness of FTA</b>, p must be one of the primes p₁, p₂, ..., pₙ. Therefore <b>p divides a</b>.</div><span class='ans-box'>Proved via uniqueness of FTA</span>",
+        teacherNote: "Squaring a number NEVER introduces any new prime factor — it only doubles the exponent of every prime already present!",
+        practice: { q: "If a = 2 × 3² × 5, write the prime factorisation of a² and verify no new primes appear.", ans: "a² = <b>2² × 3⁴ × 5²</b> (same primes: 2, 3, 5)." },
+        steps: [{ badge: "Factorise a & a²", html: "a = p₁p₂…pₙ ⇒ a² = p₁²p₂²…pₙ²" }, { badge: "FTA Uniqueness", html: "Prime p ∈ {p₁…pₙ} ⇒ <b>p divides a</b> ✓" }]
+      },
+      {
+        id: "c1_q45", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 4, type: "HOTS (Assertion–Reason)", level: "standard",
+        q: "Q45. <b>Assertion (A):</b> The product of two consecutive positive integers is always divisible by 2.<br><b>Reason (R):</b> Out of any two consecutive integers, exactly one is always even.",
+        ans: "<div class='step-line'>Assertion (A) is <b>TRUE</b> (e.g., 3×4 = 12, 7×8 = 56).</div><div class='step-line'>Reason (R) is <b>TRUE</b>, and it directly explains why the product always contains factor 2.</div><span class='ans-box'>Both A and R are true, and R is the correct explanation of A.</span>",
+        teacherNote: "In fact, the product of any <b>3 consecutive integers</b> is always divisible by 3! = <b>6</b> (one multiple of 3 and at least one even).",
+        practice: { q: "Check if 11 × 12 × 13 is divisible by 6.", ans: "11 × 12 × 13 = 1716; 1716 ÷ 6 = 286 (exact) ⇒ <b>Yes</b>." },
+        steps: [{ badge: "Check A & R", html: "Both statements are true." }, { badge: "Link", html: "R directly explains A." }]
+      }
+    ],
+    mcqs: [
+      { q: "If a = p³q² and b = pq³ (p, q primes), HCF(a, b) is:", options: ["pq", "pq²", "p³q³", "p²q²"], ans: 1, exp: "Smallest powers: pq²." },
+      { q: "Exponent of 2 in prime factorisation of 144:", options: ["2", "3", "4", "6"], ans: 2, exp: "144 = 2⁴ × 3²." },
+      { q: "HCF and LCM of 12, 15, 21:", options: ["3 and 420", "3 and 210", "6 and 420", "1 and 3780"], ans: 0, exp: "HCF=3, LCM=420." },
+      { q: "Non-zero rational × irrational is always:", options: ["Rational", "Irrational", "Zero", "Integer"], ans: 1, exp: "Always irrational." },
+      { q: "If HCF(26, 169) = 13, LCM(26, 169) is:", options: ["26", "169", "338", "2197"], ans: 2, exp: "(26×169)/13 = 338." },
+      { q: "Which of these is NOT prime?", options: ["2", "17", "29", "1"], ans: 3, exp: "1 is neither prime nor composite." },
+      { q: "Least number divisible by 1 to 10:", options: ["10", "100", "504", "2520"], ans: 3, exp: "2³×3²×5×7 = 2520." },
+      { q: "Total factors of a prime number:", options: ["1", "2", "3", "Infinite"], ans: 1, exp: "1 and itself." },
+      { q: "If LCM(a, 18) = 36 and HCF(a, 18) = 2, a is:", options: ["1", "2", "3", "4"], ans: 3, exp: "a = 72/18 = 4." },
+      { q: "Prime factorisation of 3825:", options: ["3²×5²×17", "3×5²×17", "3²×5×17", "3²×5²×19"], ans: 0, exp: "9×25×17 = 3825." },
+      { q: "HCF of smallest prime and smallest composite:", options: ["1", "2", "4", "8"], ans: 1, exp: "HCF(2, 4) = 2." },
+      { q: "Ratio LCM : HCF of 5, 15, 20:", options: ["1 : 12", "12 : 1", "4 : 3", "9 : 1"], ans: 1, exp: "60 : 5 = 12 : 1." },
+      { q: "6ⁿ ends with digit 0 for:", options: ["n = 1", "n = 5", "All even n", "No natural n"], ans: 3, exp: "No prime factor 5." },
+      { q: "If HCF(p, q) = 12 and p×q = 1800, LCM(p, q) is:", options: ["120", "150", "180", "300"], ans: 1, exp: "1800 / 12 = 150." },
+      { q: "Prime factorisation of 7429:", options: ["13×17×23", "17×19×23", "11×19×29", "17×23×29"], ans: 1, exp: "17×19×23 = 7429." }
+    ]
+  }
+]);

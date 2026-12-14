@@ -21,6 +21,7 @@
     unitFilter: 'all',
     chapterId: null,
     chapterTab: 'concepts', // concepts | qa | quiz
+    partFilter: 'all', // all | 1m | 2m | 3m | 4m | hots
     previewSubjectId: null,
     search: '',
     openSolIds: {},
@@ -82,7 +83,11 @@
 
   function getMathsChapters() {
     const list = Array.isArray(window.CBSE10_MATHS_CHAPTERS) ? window.CBSE10_MATHS_CHAPTERS : [];
-    return list.slice().sort((a, b) => a.num - b.num);
+    const byNum = new Map();
+    for (const ch of list) {
+      if (ch && ch.num != null) byNum.set(ch.num, ch);
+    }
+    return Array.from(byNum.values()).sort((a, b) => a.num - b.num);
   }
 
   function getChapter(chId) {
@@ -400,6 +405,7 @@
     if (view === 'chapter') {
       state.chapterId = param;
       state.chapterTab = 'concepts';
+      state.partFilter = 'all';
       touchActivity();
     } else if (view === 'preview') {
       state.previewSubjectId = param;
@@ -409,7 +415,8 @@
   };
 
   window.cbseSetUnit = function (u) { state.unitFilter = u; render(); };
-  window.cbseSetTab = function (t) { stopSpeech(); state.chapterTab = t; render(); };
+  window.cbseSetTab = function (t) { stopSpeech(); state.chapterTab = t; state.partFilter = 'all'; render(); };
+  window.cbseSetPartFilter = function (p) { stopSpeech(); state.partFilter = p; render(); };
   window.cbseSearch = function (val) { state.search = val; render(); };
 
   window.cbseToggleSol = function (qId) {
@@ -773,9 +780,21 @@
         ` : ''}
       `;
     } else if (state.chapterTab === 'qa') {
-      const qs = state.track === 'basic'
-        ? (ch.questions || []).slice().sort((a, b) => (a.level === 'both' ? -1 : 1) - (b.level === 'both' ? -1 : 1))
-        : (ch.questions || []);
+      const allQs = (ch.questions || []);
+      const bucketOf = (q) => {
+        const pt = (q.part || '').toUpperCase();
+        if (pt.includes('PART E') || pt.includes('HOTS') || pt.includes('COMPETENCY')) return 'hots';
+        if (pt.includes('PART A') || q.marks === 1) return '1m';
+        if (pt.includes('PART B') || q.marks === 2) return '2m';
+        if (pt.includes('PART C') || q.marks === 3) return '3m';
+        return '4m';
+      };
+      const counts = { all: allQs.length, '1m': 0, '2m': 0, '3m': 0, '4m': 0, hots: 0 };
+      allQs.forEach(q => { counts[bucketOf(q)]++; });
+      let qs = state.partFilter === 'all' ? allQs : allQs.filter(q => bucketOf(q) === state.partFilter);
+      if (state.track === 'basic') {
+        qs = qs.slice().sort((a, b) => (a.level === 'both' ? -1 : 1) - (b.level === 'both' ? -1 : 1));
+      }
       let lastPart = null;
       const useParts = state.track !== 'basic' && qs.some(q => !!q.part);
       const renderedQs = qs.map(q => {
@@ -786,10 +805,19 @@
         }
         return header + renderQuestionCard(ch, q, false);
       }).join('');
+      const pfBtn = (key, label) => counts[key] ? `<button type="button" class="f-chip ${state.partFilter === key ? 'active' : ''}" onclick="cbseSetPartFilter('${key}')">${label} (${counts[key]})</button>` : '';
       tabBody = `
         <div class="legend-bar">
           <span><strong>Basic &amp; Standard:</strong> Core NCERT for both Code 241 &amp; 041.</span>
           <span><strong>Standard / HOTS:</strong> Higher Order Thinking Skills (must-do for Standard 041).</span>
+        </div>
+        <div class="filter-row">
+          ${pfBtn('all', 'All')}
+          ${pfBtn('1m', '1 Mark')}
+          ${pfBtn('2m', '2 Marks')}
+          ${pfBtn('3m', '3 Marks')}
+          ${pfBtn('4m', '4M / Proof')}
+          ${pfBtn('hots', 'HOTS')}
         </div>
         <div class="info-box">Every answer includes: <strong>1. Step-by-Step Solution</strong> • <strong>2. Teacher Explanation</strong> • <strong>3. Practice Same-Type Question</strong>. Tap <strong>👨‍🏫 Teach</strong> for Blackboard mode or <strong>🔊 Listen</strong> for audio.</div>
         ${renderedQs}
@@ -1016,7 +1044,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261214_v214')
+      navigator.serviceWorker.register('./sw.js?v=20261214_v215')
         .then((reg) => {
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });

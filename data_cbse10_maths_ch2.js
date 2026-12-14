@@ -1,0 +1,427 @@
+/* ============================================================================
+   CBSE Class 10 Mathematics (NCERT 2026–27) — Chapter 2: Polynomials
+   COMPLETE BANK: 45 Solved 3-Part Questions (10×1M + 10×2M + 10×3M + 10×4M + 5×HOTS)
+   + 45 Same-Type Practice Questions + 15 MCQs + Quick Revision Sheet
+   ============================================================================ */
+window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
+  {
+    num: 2,
+    id: "m10_ch2",
+    unit: "Unit II: Algebra",
+    unitMarks: 20,
+    title: "Polynomials",
+    summary: "Complete 45-question mastery bank: Degree & types, graph x-intercepts, zeroes of quadratics, sum & product relations (α+β, αβ), forming polynomials, symmetric identities, and parabola Case Studies.",
+    deletedNote: "Removed from NCERT (NOT in 2026–27 Board Exam): Division Algorithm for Polynomials.",
+    formulas: [
+      { title: "Degree & Max Zeroes", expr: "Degree n polynomial has at most n real zeroes (= x-intercepts)" },
+      { title: "Quadratic Standard Form", expr: "p(x) = ax² + bx + c, where a ≠ 0" },
+      { title: "Sum of Zeroes (α, β)", expr: "α + β = -b / a" },
+      { title: "Product of Zeroes (α, β)", expr: "αβ = c / a" },
+      { title: "Form Quadratic from Zeroes", expr: "p(x) = k[x² - (α + β)x + αβ], where k ≠ 0" },
+      { title: "Key Identities", expr: "α²+β² = (α+β)² - 2αβ • (α-β)² = (α+β)² - 4αβ • 1/α+1/β = (α+β)/(αβ)" }
+    ],
+    revisionTable: [
+      { topic: "Number of zeroes", rule: "Count intersections/touches of y = p(x) with the x-axis" },
+      { topic: "Parabola opening", rule: "a > 0 → opens UPWARD; a < 0 → opens DOWNWARD" },
+      { topic: "Sum & Product", rule: "α + β = -b/a and αβ = c/a" },
+      { topic: "Opposite-sign equal zeroes", rule: "α + (-α) = 0 ⇒ b = 0" },
+      { topic: "Reciprocal zeroes", rule: "α · (1/α) = 1 ⇒ c = a" },
+      { topic: "Build polynomial", rule: "x² - (Sum)x + (Product)" }
+    ],
+    practiceTargets: [
+      { type: "PART A – 1 Mark (VSA)", count: "10 (All Included ✓)" },
+      { type: "PART B – 2 Marks", count: "10 (All Included ✓)" },
+      { type: "PART C – 3 Marks", count: "10 (All Included ✓)" },
+      { type: "PART D – 4 Marks (Case Study / Long)", count: "10 (All Included ✓)" },
+      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" }
+    ],
+    questions: [
+      /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
+      {
+        id: "c2_q01", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q1. What is the geometrical meaning of the zeroes of a polynomial y = p(x)?",
+        ans: "<div class='step-line'>The zeroes of p(x) are the <b>x-coordinates</b> of the points where the graph of y = p(x) intersects (or touches) the <b>x-axis</b>.</div><span class='ans-box'>x-intercepts of y = p(x)</span>",
+        teacherNote: "Do NOT count y-axis intersections! Only where y = 0 (the x-axis) gives zeroes of p(x).",
+        practice: { q: "If y = p(x) is a straight line parallel to the x-axis (y = 5), how many zeroes does it have?", ans: "<b>0 zeroes</b>." },
+        steps: [{ badge: "Definition", html: "Points where y = 0 ⇒ x-intercepts." }]
+      },
+      {
+        id: "c2_q02", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q2. What is the degree of a linear, quadratic, and cubic polynomial?",
+        ans: "<div class='step-line'><b>Linear:</b> degree 1 (max 1 zero)<br><b>Quadratic:</b> degree 2 (max 2 zeroes)<br><b>Cubic:</b> degree 3 (max 3 zeroes)</div><span class='ans-box'>Linear: 1 • Quadratic: 2 • Cubic: 3</span>",
+        teacherNote: "The degree is the <b>highest exponent of the variable</b> with a non-zero coefficient. A non-zero constant like 7 has degree 0.",
+        practice: { q: "State the degree of (x + 2)(x² - 3x + 1).", ans: "Highest term is x³ ⇒ degree = <b>3 (cubic)</b>." },
+        steps: [{ badge: "Degrees", html: "1 = linear, 2 = quadratic, 3 = cubic." }]
+      },
+      {
+        id: "c2_q03", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q3. Is x + 1/x a polynomial? Give a reason.",
+        ans: "<div class='step-line'><b>No.</b> In x + x⁻¹, the exponent of x is <b>-1</b>, which is NOT a whole number.</div><span class='ans-box'>No — negative exponent</span>",
+        teacherNote: "For a polynomial, every variable exponent MUST be a <b>whole number (0, 1, 2, 3…)</b> — never negative or fractional (like √x).",
+        practice: { q: "Is √3 x² + 5x - 1 a polynomial?", ans: "<b>Yes!</b> √3 is only a coefficient; all exponents of x (2, 1, 0) are whole numbers." },
+        steps: [{ badge: "Check Exponents", html: "1/x = x⁻¹ (exponent -1 is not a whole number)." }]
+      },
+      {
+        id: "c2_q04", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q4. Write the sum and product of zeroes of p(x) = 3x² - 7x + 4.",
+        ans: "<div class='step-line'>a = 3, b = -7, c = 4.<br>Sum = -b/a = -(-7)/3 = <b>7/3</b><br>Product = c/a = <b>4/3</b></div><span class='ans-box'>Sum = 7/3 • Product = 4/3</span>",
+        teacherNote: "Double-negative alert: -(-7) = +7! Always write b inside brackets.",
+        practice: { q: "Find sum and product of zeroes of 5x² + 10x - 3.", ans: "Sum = <b>-2</b>, Product = <b>-3/5</b>." },
+        steps: [{ badge: "Sum & Product", html: "α + β = 7/3, αβ = 4/3" }]
+      },
+      {
+        id: "c2_q05", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q5. What is the shape of the graph of a quadratic polynomial y = ax² + bx + c (a ≠ 0)?",
+        ans: "<div class='step-line'>A <b>parabola</b>. It opens <b>upwards</b> if a &gt; 0 and <b>downwards</b> if a &lt; 0.</div><span class='ans-box'>Parabola (up for a &gt; 0, down for a &lt; 0)</span>",
+        teacherNote: "Easy memory trick: <b>a &gt; 0 is positive → smile 😊 (opens up)</b>; <b>a &lt; 0 is negative → frown ☹️ (opens down)</b>!",
+        practice: { q: "Which way does y = -2x² + 5x - 1 open?", ans: "Since a = -2 &lt; 0, it opens <b>downwards</b>." },
+        steps: [{ badge: "Shape", html: "Parabola; sign of 'a' controls direction." }]
+      },
+      {
+        id: "c2_q06", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q6. Find the zero of the linear polynomial p(x) = 3x - 9.",
+        ans: "<div class='step-line'>Set 3x - 9 = 0 ⇒ 3x = 9 ⇒ <b>x = 3</b>.</div><span class='ans-box'>x = 3</span>",
+        teacherNote: "For any linear polynomial ax + b, the unique zero is always <b>-b / a</b>.",
+        practice: { q: "Find the zero of p(x) = 2x + 7.", ans: "x = <b>-7/2</b>." },
+        steps: [{ badge: "Set p(x) = 0", html: "3x = 9 ⇒ <b>x = 3</b>" }]
+      },
+      {
+        id: "c2_q07", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q7. If the zeroes of a quadratic polynomial are equal in magnitude but opposite in sign, what is the value of b?",
+        ans: "<div class='step-line'>Zeroes are α and -α ⇒ Sum = α + (-α) = 0 ⇒ -b/a = 0 ⇒ <b>b = 0</b>.</div><span class='ans-box'>b = 0</span>",
+        teacherNote: "Example: x² - 9 = 0 has zeroes +3 and -3, and indeed the x-term (b) is 0!",
+        practice: { q: "For what k are the zeroes of x² + (k - 4)x - 9 equal and opposite?", ans: "k - 4 = 0 ⇒ <b>k = 4</b>." },
+        steps: [{ badge: "Sum = 0", html: "-b/a = 0 ⇒ <b>b = 0</b>" }]
+      },
+      {
+        id: "c2_q08", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q8. Find the product of zeroes of p(x) = x² - 16.",
+        ans: "<div class='step-line'>a = 1, b = 0, c = -16 ⇒ Product = c/a = <b>-16</b>.</div><span class='ans-box'>Product = -16</span>",
+        teacherNote: "Check by factoring: (x - 4)(x + 4) ⇒ zeroes 4 and -4 ⇒ 4 × (-4) = -16 ✓.",
+        practice: { q: "Find the sum of zeroes of x² - 16.", ans: "b = 0 ⇒ Sum = <b>0</b>." },
+        steps: [{ badge: "Formula", html: "c/a = -16/1 = <b>-16</b>" }]
+      },
+      {
+        id: "c2_q09", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q9. How many quadratic polynomials can have zeroes -2 and 5?",
+        ans: "<div class='step-line'><b>Infinitely many</b>, given by k(x² - 3x - 10) for every non-zero real number k.</div><span class='ans-box'>Infinitely many</span>",
+        teacherNote: "Another favourite MCQ trap! Students answer '1', forgetting you can multiply by any k (2, 3, -5, ½…) without changing the zeroes!",
+        practice: { q: "Write two different quadratic polynomials having zeroes 1 and 2.", ans: "<b>x² - 3x + 2</b> and <b>2x² - 6x + 4</b> (any k ≠ 0 works)." },
+        steps: [{ badge: "Scale Factor k", html: "p(x) = k(x² - 3x - 10) for any k ≠ 0." }]
+      },
+      {
+        id: "c2_q10", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
+        q: "Q10. If one zero of p(x) = 2x² - 5x + k is 2, find k.",
+        ans: "<div class='step-line'>p(2) = 0 ⇒ 2(2)² - 5(2) + k = 0 ⇒ 8 - 10 + k = 0 ⇒ <b>k = 2</b>.</div><span class='ans-box'>k = 2</span>",
+        teacherNote: "Whenever a zero is given, simply <b>plug it in and set p(x) = 0</b>!",
+        practice: { q: "If -1 is a zero of x² + kx - 4, find k.", ans: "1 - k - 4 = 0 ⇒ <b>k = -3</b>." },
+        steps: [{ badge: "Plug x = 2", html: "8 - 10 + k = 0 ⇒ <b>k = 2</b>" }]
+      },
+
+      /* ==================== PART B – 2 MARK QUESTIONS (10) ==================== */
+      {
+        id: "c2_q11", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q11. Find a quadratic polynomial whose sum and product of zeroes are -3 and 2 respectively.",
+        ans: "<div class='step-line'>p(x) = k[x² - (α + β)x + αβ] = k[x² - (-3)x + 2] = k(x² + 3x + 2).</div><span class='ans-box'>x² + 3x + 2 (for k = 1)</span>",
+        teacherNote: "The minus sits in front of the <b>SUM</b>, so a negative sum becomes a positive x-term.",
+        practice: { q: "Find a quadratic polynomial with sum = 4 and product = 1.", ans: "<b>x² - 4x + 1</b>." },
+        steps: [{ badge: "Substitute", html: "x² - (-3)x + 2 = <b>x² + 3x + 2</b>" }]
+      },
+      {
+        id: "c2_q12", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q12. Find a quadratic polynomial whose sum and product of zeroes are 1/4 and -1 respectively.",
+        ans: "<div class='step-line'>p(x) = k[x² - (1/4)x - 1].<br>Taking k = 4 to clear fractions: <b>4x² - x - 4</b>.</div><span class='ans-box'>4x² - x - 4</span>",
+        teacherNote: "Multiply through by the denominator (k = 4) to get neat integer coefficients — standard NCERT answer style!",
+        practice: { q: "Find a quadratic polynomial with sum = √2 and product = 1/3.", ans: "k(x² - √2 x + 1/3) ⇒ taking k = 3: <b>3x² - 3√2 x + 1</b>." },
+        steps: [{ badge: "Form", html: "k(x² - x/4 - 1)" }, { badge: "k = 4", html: "<b>4x² - x - 4</b>" }]
+      },
+      {
+        id: "c2_q13", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q13. Find the zeroes of t² - 15 and verify the relation with coefficients.",
+        ans: "<div class='step-line'>t² - 15 = (t - √15)(t + √15) ⇒ <b>t = √15, -√15</b>.</div><div class='step-line'>Sum = 0 = -b/a (-0/1) ✓; Product = -15 = c/a (-15/1) ✓.</div><span class='ans-box'>Zeroes: √15 and -√15</span>",
+        teacherNote: "Missing t-term means b = 0. Use a² - b² immediately!",
+        practice: { q: "Find the zeroes of x² - 11.", ans: "<b>√11 and -√11</b>." },
+        steps: [{ badge: "Factor", html: "(t - √15)(t + √15)" }, { badge: "Verify", html: "Sum = 0 ✓, Product = -15 ✓" }]
+      },
+      {
+        id: "c2_q14", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q14. Find the zeroes of 4u² + 8u and verify the relation with coefficients.",
+        ans: "<div class='step-line'>4u² + 8u = 4u(u + 2) = 0 ⇒ <b>u = 0 or u = -2</b>.</div><div class='step-line'>a = 4, b = 8, c = 0.<br>Sum = 0 + (-2) = -2 = -8/4 ✓<br>Product = 0 × (-2) = 0 = 0/4 ✓</div><span class='ans-box'>Zeroes: 0 and -2</span>",
+        teacherNote: "When the constant term c is missing (c = 0), <b>0 is always one of the zeroes</b>! Just factor out 4u.",
+        practice: { q: "Find the zeroes of 6y² - 18y.", ans: "6y(y - 3) = 0 ⇒ <b>0 and 3</b>." },
+        steps: [{ badge: "Common Factor", html: "4u(u + 2) = 0 ⇒ 0, -2" }, { badge: "Verify", html: "Sum = -2 = -8/4 ✓, Product = 0 ✓" }]
+      },
+      {
+        id: "c2_q15", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q15. If one zero of 3x² + 8x + k is the reciprocal of the other, find k.",
+        ans: "<div class='step-line'>Product of zeroes = α × (1/α) = 1 = c/a = k/3 ⇒ <b>k = 3</b>.</div><span class='ans-box'>k = 3</span>",
+        teacherNote: "Reciprocal zeroes shortcut: simply put <b>c = a</b>!",
+        practice: { q: "If one zero of 5x² + 13x + m is the reciprocal of the other, find m.", ans: "m = <b>5</b>." },
+        steps: [{ badge: "Set c = a", html: "k/3 = 1 ⇒ <b>k = 3</b>" }]
+      },
+      {
+        id: "c2_q16", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q16. Find a quadratic polynomial whose zeroes are -4 and 7.",
+        ans: "<div class='step-line'>Sum = -4 + 7 = 3; Product = (-4)(7) = -28.</div><div class='step-line'>p(x) = x² - 3x - 28.</div><span class='ans-box'>x² - 3x - 28</span>",
+        teacherNote: "Careful! The question gives the <b>zeroes themselves</b> (-4 and 7), NOT their sum and product — compute Sum & Product first!",
+        practice: { q: "Find a quadratic polynomial whose zeroes are -2 and -5.", ans: "Sum = -7, Prod = 10 ⇒ <b>x² + 7x + 10</b>." },
+        steps: [{ badge: "Sum & Product", html: "S = 3, P = -28" }, { badge: "Polynomial", html: "<b>x² - 3x - 28</b>" }]
+      },
+      {
+        id: "c2_q17", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q17. If α, β are zeroes of x² - 4x + 1, find (1/α) + (1/β).",
+        ans: "<div class='step-line'>α + β = 4, αβ = 1.<br>1/α + 1/β = (α + β)/(αβ) = 4/1 = <b>4</b>.</div><span class='ans-box'>4</span>",
+        teacherNote: "Adding fractions gives (β + α)/(αβ) — never solve for messy irrational roots!",
+        practice: { q: "For p(x) = 3x² - 6x + 4, find (1/α) + (1/β).", ans: "Sum = 2, Prod = 4/3 ⇒ 2 ÷ (4/3) = <b>3/2</b>." },
+        steps: [{ badge: "Combine", html: "(α + β)/(αβ) = 4/1 = <b>4</b>" }]
+      },
+      {
+        id: "c2_q18", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q18. If the zeroes of x² + (a + 1)x + b are 2 and -3, find a and b.",
+        ans: "<div class='step-line'>Sum: 2 + (-3) = -1 = -(a + 1) ⇒ a + 1 = 1 ⇒ <b>a = 0</b>.</div><div class='step-line'>Product: 2(-3) = -6 = b ⇒ <b>b = -6</b>.</div><span class='ans-box'>a = 0, b = -6</span>",
+        teacherNote: "Check by plugging back: x² + x - 6 = (x + 3)(x - 2) ⇒ zeroes -3 and 2 ✓!",
+        practice: { q: "If zeroes of x² + px + q are 3 and -4, find p and q.", ans: "p = -(3 - 4) = <b>1</b>; q = 3(-4) = <b>-12</b>." },
+        steps: [{ badge: "Sum", html: "-(a + 1) = -1 ⇒ a = 0" }, { badge: "Product", html: "b = <b>-6</b>" }]
+      },
+      {
+        id: "c2_q19", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q19. Determine the signs of the zeroes of p(x) = x² + 99x + 127 without solving it.",
+        ans: "<div class='step-line'>Product αβ = +127 &gt; 0 ⇒ both zeroes have the <b>same sign</b>.</div><div class='step-line'>Sum α + β = -99 &lt; 0 ⇒ both zeroes must be <b>negative</b>.</div><span class='ans-box'>Both zeroes are negative</span>",
+        teacherNote: "Shortcut rule: all positive coefficients (+, +, +) ALWAYS yield <b>both negative</b> real zeroes (if real).",
+        practice: { q: "What are the signs of the zeroes of x² - 8x + 15?", ans: "Product +15 &gt; 0, Sum +8 &gt; 0 ⇒ <b>both positive</b> (3 and 5)." },
+        steps: [{ badge: "Product &gt; 0", html: "Same sign." }, { badge: "Sum &lt; 0", html: "<b>Both negative</b>." }]
+      },
+      {
+        id: "c2_q20", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q20. If α and β are zeroes of 2x² - 6x + 3, find α²β + αβ².",
+        ans: "<div class='step-line'>α + β = 6/2 = 3; αβ = 3/2.</div><div class='step-line'>Factor out αβ: α²β + αβ² = αβ(α + β) = (3/2)(3) = <b>9/2</b>.</div><span class='ans-box'>9/2</span>",
+        teacherNote: "Always look for common factors like αβ before expanding anything!",
+        practice: { q: "For x² - 7x + 10, find α²β + αβ².", ans: "αβ(α + β) = 10 × 7 = <b>70</b>." },
+        steps: [{ badge: "Factor αβ", html: "αβ(α + β)" }, { badge: "Compute", html: "(3/2) × 3 = <b>9/2</b>" }]
+      },
+
+      /* ==================== PART C – 3 MARK QUESTIONS (10) ==================== */
+      {
+        id: "c2_q21", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q21. Find the zeroes of x² + 7x + 10 and verify the relationship between zeroes and coefficients.",
+        ans: "<div class='step-line'>x² + 5x + 2x + 10 = (x + 2)(x + 5) = 0 ⇒ <b>α = -2, β = -5</b>.</div><div class='step-line'>Sum = -2 - 5 = -7 = -b/a (-7/1) ✓<br>Product = (-2)(-5) = 10 = c/a (10/1) ✓</div><span class='ans-box'>Zeroes: -2 and -5</span>",
+        teacherNote: "Flip signs when reading zeroes from factors: (x + 2) → x = -2.",
+        practice: { q: "Find zeroes of x² - 2x - 8 and verify.", ans: "<b>4 and -2</b> (Sum 2 ✓, Product -8 ✓)." },
+        steps: [{ badge: "Factor", html: "(x + 2)(x + 5) = 0" }, { badge: "Verify", html: "Sum = -7 ✓, Product = 10 ✓" }]
+      },
+      {
+        id: "c2_q22", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q22. Find the zeroes of 6x² - 3 - 7x and verify the relation with coefficients.",
+        ans: "<div class='step-line'>Rearrange first: <b>6x² - 7x - 3</b> (a=6, b=-7, c=-3).</div><div class='step-line'>6x² - 9x + 2x - 3 = (3x + 1)(2x - 3) = 0 ⇒ <b>-1/3 and 3/2</b>.</div><div class='step-line'>Sum = -1/3 + 3/2 = 7/6 = -(-7)/6 ✓; Product = -1/2 = -3/6 ✓.</div><span class='ans-box'>Zeroes: -1/3 and 3/2</span>",
+        teacherNote: "Always put terms in descending power order before picking a, b, c!",
+        practice: { q: "Find zeroes of 3x² - x - 4 and verify.", ans: "(3x - 4)(x + 1) = 0 ⇒ <b>4/3 and -1</b>." },
+        steps: [{ badge: "Standard Form", html: "6x² - 7x - 3" }, { badge: "Factor", html: "(3x + 1)(2x - 3) = 0" }, { badge: "Verify", html: "Sum 7/6 ✓, Product -1/2 ✓" }]
+      },
+      {
+        id: "c2_q23", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q23. Find the zeroes of 4s² - 4s + 1 and verify the relation with coefficients.",
+        ans: "<div class='step-line'>4s² - 4s + 1 = (2s - 1)² = 0 ⇒ <b>s = 1/2, 1/2</b> (equal zeroes).</div><div class='step-line'>Sum = 1/2 + 1/2 = 1 = -(-4)/4 ✓; Product = (1/2)(1/2) = 1/4 = 1/4 ✓.</div><span class='ans-box'>Zeroes: 1/2 and 1/2</span>",
+        teacherNote: "Even when zeroes repeat, write <b>both</b> (1/2, 1/2) so Sum = 1 and Product = 1/4 verify cleanly!",
+        practice: { q: "Find zeroes of 9x² - 6x + 1 and verify.", ans: "(3x - 1)² = 0 ⇒ <b>1/3, 1/3</b>." },
+        steps: [{ badge: "Perfect Square", html: "(2s - 1)² = 0" }, { badge: "Verify", html: "Sum = 1 ✓, Product = 1/4 ✓" }]
+      },
+      {
+        id: "c2_q24", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "standard",
+        q: "Q24. If α and β are zeroes of 2x² - 5x + 3, find α² + β².",
+        ans: "<div class='step-line'>α + β = 5/2, αβ = 3/2.</div><div class='step-line'>α² + β² = (α + β)² - 2αβ = 25/4 - 3 = <b>13/4</b>.</div><span class='ans-box'>13/4</span>",
+        teacherNote: "Write the identity first — it earns 1 mark immediately even before arithmetic!",
+        practice: { q: "For x² - 6x + 5, find α² + β².", ans: "36 - 10 = <b>26</b>." },
+        steps: [{ badge: "Identity", html: "(α + β)² - 2αβ" }, { badge: "Compute", html: "25/4 - 12/4 = <b>13/4</b>" }]
+      },
+      {
+        id: "c2_q25", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "standard",
+        q: "Q25. If α and β are zeroes of x² - 5x + 6, form a quadratic polynomial whose zeroes are 2α and 2β.",
+        ans: "<div class='step-line'>α + β = 5, αβ = 6.</div><div class='step-line'>New sum S = 2(α + β) = 10; New product P = 4αβ = 24.</div><div class='step-line'>p(x) = <b>x² - 10x + 24</b>.</div><span class='ans-box'>x² - 10x + 24</span>",
+        teacherNote: "Check: old zeroes 2, 3 → new zeroes 4, 6 → (x - 4)(x - 6) = x² - 10x + 24 ✓!",
+        practice: { q: "With same α, β of x² - 5x + 6, form polynomial with zeroes α + 2 and β + 2.", ans: "S = 9, P = 6 + 10 + 4 = 20 ⇒ <b>x² - 9x + 20</b>." },
+        steps: [{ badge: "New S & P", html: "S = 10, P = 24" }, { badge: "Polynomial", html: "<b>x² - 10x + 24</b>" }]
+      },
+      {
+        id: "c2_q26", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "standard",
+        q: "Q26. If one zero of (a² + 9)x² + 13x + 6a is the reciprocal of the other, find a.",
+        ans: "<div class='step-line'>Product = 1 ⇒ c = a: 6a = a² + 9 ⇒ a² - 6a + 9 = 0 ⇒ (a - 3)² = 0 ⇒ <b>a = 3</b>.</div><span class='ans-box'>a = 3</span>",
+        teacherNote: "Notice a² - 6a + 9 is the perfect square (a - 3)² — gives one unique value a = 3!",
+        practice: { q: "If one zero of (k² + 4)x² + 13x + 4k is reciprocal of the other, find k.", ans: "(k - 2)² = 0 ⇒ <b>k = 2</b>." },
+        steps: [{ badge: "Set c = a", html: "a² - 6a + 9 = 0" }, { badge: "Factor", html: "(a - 3)² = 0 ⇒ <b>a = 3</b>" }]
+      },
+      {
+        id: "c2_q27", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "standard",
+        q: "Q27. If α and β are zeroes of x² - p(x + 1) - c, show that (α + 1)(β + 1) = 1 - c.",
+        ans: "<div class='step-line'>Expand: x² - px - (p + c) ⇒ α + β = p, αβ = -p - c.</div><div class='step-line'>(α + 1)(β + 1) = αβ + (α + β) + 1 = (-p - c) + p + 1 = <b>1 - c</b>.</div><span class='ans-box'>Hence proved: 1 - c</span>",
+        teacherNote: "Don't miss expanding -p(x + 1) = -px - p — the constant term c of standard form is <b>-(p + c)</b>!",
+        practice: { q: "Find the value of (α + 1)(β + 1) for x² - 5x + 6.", ans: "αβ + α + β + 1 = 6 + 5 + 1 = <b>12</b>." },
+        steps: [{ badge: "Expand", html: "x² - px - (p + c)" }, { badge: "Simplify", html: "-p - c + p + 1 = <b>1 - c</b> ✓" }]
+      },
+      {
+        id: "c2_q28", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "standard",
+        q: "Q28. Find a quadratic polynomial whose zeroes are 3 + √2 and 3 - √2.",
+        ans: "<div class='step-line'>Sum = (3 + √2) + (3 - √2) = <b>6</b>.<br>Product = (3 + √2)(3 - √2) = 9 - 2 = <b>7</b>.</div><div class='step-line'>p(x) = <b>x² - 6x + 7</b>.</div><span class='ans-box'>x² - 6x + 7</span>",
+        teacherNote: "Conjugate roots always eliminate √2 cleanly using (a + b)(a - b) = a² - b²!",
+        practice: { q: "Find a quadratic polynomial with zeroes 2 + √3 and 2 - √3.", ans: "Sum = 4, Prod = 4 - 3 = 1 ⇒ <b>x² - 4x + 1</b>." },
+        steps: [{ badge: "Sum & Product", html: "S = 6, P = 7" }, { badge: "Form", html: "<b>x² - 6x + 7</b>" }]
+      },
+      {
+        id: "c2_q29", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "standard",
+        q: "Q29. If one zero of p(x) = 4x² - 8kx + 8x - 9 is the negative of the other, find k and the zeroes.",
+        ans: "<div class='step-line'>Group x-term: 4x² + (8 - 8k)x - 9.</div><div class='step-line'>Sum = 0 ⇒ 8 - 8k = 0 ⇒ <b>k = 1</b>.</div><div class='step-line'>Polynomial becomes 4x² - 9 = 0 ⇒ x² = 9/4 ⇒ <b>x = ±3/2</b>.</div><span class='ans-box'>k = 1 • Zeroes: 3/2 and -3/2</span>",
+        teacherNote: "Group all x terms together first! 'Negative of the other' means sum = 0 ⇒ coefficient of x = 0.",
+        practice: { q: "If zeroes of 9x² + (k - 2)x - 4 are equal and opposite, find k and zeroes.", ans: "k = <b>2</b>; zeroes = <b>±2/3</b>." },
+        steps: [{ badge: "b = 0", html: "8 - 8k = 0 ⇒ k = 1" }, { badge: "Zeroes", html: "4x² - 9 = 0 ⇒ <b>±3/2</b>" }]
+      },
+      {
+        id: "c2_q30", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q30. Find the zeroes of p(x) = 2x² + (5/2)x - 3 and verify the relations.",
+        ans: "<div class='step-line'>Clear fraction (multiply by 2): 4x² + 5x - 6 = 0 (same zeroes).</div><div class='step-line'>Factorise: 4x² + 8x - 3x - 6 = (x + 2)(4x - 3) = 0 ⇒ <b>-2 and 3/4</b>.</div><div class='step-line'>Sum = -2 + 3/4 = -5/4 = -(5/2)/2 ✓; Product = -3/2 = -3/2 ✓.</div><span class='ans-box'>Zeroes: -2 and 3/4</span>",
+        teacherNote: "Multiplying by 2 keeps zeroes identical, making factorisation effortless!",
+        practice: { q: "Find zeroes of x² - (7/2)x + 3.", ans: "2x² - 7x + 6 = (2x - 3)(x - 2) ⇒ <b>3/2 and 2</b>." },
+        steps: [{ badge: "Clear Fraction", html: "4x² + 5x - 6 = (x+2)(4x-3)" }, { badge: "Verify", html: "Sum -5/4 ✓, Prod -3/2 ✓" }]
+      },
+
+      /* ==================== PART D – 4 MARK CASE STUDY / LONG (10) ==================== */
+      {
+        id: "c2_q31", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        q: "Q31. A ball thrown upwards follows h(t) = -5t² + 20t (h in m, t in s). Find: (i) landing time, (ii) sum & product of zeroes, (iii) height at t = 2 s.",
+        ans: "<div class='step-line'><b>(i)</b> h(t) = 0 ⇒ -5t(t - 4) = 0 ⇒ t = 0 or <b>t = 4 s</b>.</div><div class='step-line'><b>(ii)</b> Sum = 4, Product = 0.</div><div class='step-line'><b>(iii)</b> h(2) = -5(4) + 20(2) = -20 + 40 = <b>20 m</b> (maximum height!).</div><span class='ans-box'>4 s • Sum 4, Prod 0 • Max height 20 m</span>",
+        teacherNote: "Vertex (peak) of any parabola occurs exactly <b>midway between the two zeroes</b>: (0 + 4)/2 = 2 s!",
+        practice: { q: "For h(t) = -t² + 6t, find landing time and max height.", ans: "Landing = <b>6 s</b>; max height at t = 3 is <b>9 m</b>." },
+        steps: [{ badge: "Landing", html: "-5t(t - 4) = 0 ⇒ 4 s" }, { badge: "Peak Height", html: "h(2) = <b>20 m</b>" }]
+      },
+      {
+        id: "c2_q32", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Long)", level: "standard",
+        q: "Q32. If α and β are zeroes of p(x) = x² - 5x + k such that α - β = 1, find k.",
+        ans: "<div class='step-line'>Given α + β = 5 ... (1) and α - β = 1 ... (2).</div><div class='step-line'>Add (1) &amp; (2): 2α = 6 ⇒ <b>α = 3</b>. Subtract: 2β = 4 ⇒ <b>β = 2</b>.</div><div class='step-line'>k = αβ = 3 × 2 = <b>6</b>.</div><span class='ans-box'>k = 6</span>",
+        teacherNote: "Classic 2-equation trick: pair <b>α + β = -b/a</b> with the given <b>α - β = 1</b> to get α and β in 10 seconds!",
+        practice: { q: "If α, β are zeroes of x² - 7x + k and α - β = 3, find k.", ans: "α = 5, β = 2 ⇒ <b>k = 10</b>." },
+        steps: [{ badge: "Solve α, β", html: "α = 3, β = 2" }, { badge: "Find k", html: "k = αβ = <b>6</b>" }]
+      },
+      {
+        id: "c2_q33", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Long)", level: "standard",
+        q: "Q33. If α and β are zeroes of 2x² + 5x + k such that α² + β² + αβ = 21/4, find k.",
+        ans: "<div class='step-line'>α + β = -5/2, αβ = k/2.</div><div class='step-line'>Rewrite: α² + β² + αβ = (α + β)² - αβ = 21/4.</div><div class='step-line'>(-5/2)² - k/2 = 21/4 ⇒ 25/4 - 21/4 = k/2 ⇒ 1 = k/2 ⇒ <b>k = 2</b>.</div><span class='ans-box'>k = 2</span>",
+        teacherNote: "Beauty of identities: α² + β² + αβ = (α² + 2αβ + β²) - αβ = <b>(α + β)² - αβ</b>!",
+        practice: { q: "If α, β are zeroes of x² - 4x + k with α² + β² = 10, find k.", ans: "16 - 2k = 10 ⇒ <b>k = 3</b>." },
+        steps: [{ badge: "Rewrite", html: "(α + β)² - αβ = 21/4" }, { badge: "Solve", html: "k/2 = 1 ⇒ <b>k = 2</b>" }]
+      },
+      {
+        id: "c2_q34", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Long)", level: "standard",
+        q: "Q34. If α and β are zeroes of p(x) = 3x² - 4x + 1, find a quadratic polynomial whose zeroes are α²/β and β²/α.",
+        ans: "<div class='step-line'>α + β = 4/3, αβ = 1/3.</div><div class='step-line'>Product P = (α²/β)(β²/α) = αβ = <b>1/3</b>.<br>Sum S = (α³ + β³)/(αβ) = [(α+β)³ - 3αβ(α+β)]/(αβ) = [(64/27) - (4/3)]/(1/3) = (28/27) × 3 = <b>28/9</b>.</div><div class='step-line'>Polynomial = k(x² - 28x/9 + 1/3). For k = 9: <b>9x² - 28x + 3</b>.</div><span class='ans-box'>9x² - 28x + 3</span>",
+        teacherNote: "Know the cubic identity <b>α³ + β³ = (α + β)³ - 3αβ(α + β)</b>! Check: actual zeroes are 1 and 1/3 → new zeroes 3 and 1/9 → 9(x - 3)(x - 1/9) = 9x² - 28x + 3 ✓.",
+        practice: { q: "For x² - 3x + 2, find α³ + β³.", ans: "3³ - 3(2)(3) = 27 - 18 = <b>9</b>." },
+        steps: [{ badge: "New Product", html: "P = αβ = 1/3" }, { badge: "New Sum", html: "S = 28/9" }, { badge: "Multiply by 9", html: "<b>9x² - 28x + 3</b>" }]
+      },
+      {
+        id: "c2_q35", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Long)", level: "standard",
+        q: "Q35. Find the zeroes of √3 x² + 10x + 7√3 and verify the relation with coefficients.",
+        ans: "<div class='step-line'>Product = √3 × 7√3 = 21; split 10x as 7x + 3x.<br>√3 x² + 3x + 7x + 7√3 = √3 x(x + √3) + 7(x + √3) = (x + √3)(√3 x + 7).</div><div class='step-line'>Zeroes: <b>-√3</b> and <b>-7/√3</b>.<br>Sum = -10/√3 = -b/a ✓; Product = 7 = 7√3/√3 ✓.</div><span class='ans-box'>Zeroes: -√3 and -7/√3</span>",
+        teacherNote: "Remember <b>3 = √3 × √3</b>! That lets you pull out √3 x cleanly.",
+        practice: { q: "Factorise x² + 5√2 x + 12 and find its zeroes.", ans: "(x + 2√2)(x + 3√2) ⇒ <b>-2√2 and -3√2</b>." },
+        steps: [{ badge: "Split Middle Term", html: "3x + 7x (product 21)" }, { badge: "Verify", html: "Sum -10/√3 ✓, Prod 7 ✓" }]
+      },
+      {
+        id: "c2_q36", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Long)", level: "both",
+        q: "Q36. Find the zeroes of x² - (√2 + 1)x + √2 and verify the relation with coefficients.",
+        ans: "<div class='step-line'>Expand: x² - √2 x - x + √2 = x(x - √2) - 1(x - √2) = (x - 1)(x - √2).</div><div class='step-line'>Zeroes: <b>1 and √2</b>.<br>Sum = 1 + √2 = -b/a ✓; Product = √2 = c/a ✓.</div><span class='ans-box'>Zeroes: 1 and √2</span>",
+        teacherNote: "The middle term is already pre-split inside the bracket — just open the bracket carefully with the minus sign!",
+        practice: { q: "Find zeroes of x² - (√3 + 2)x + 2√3.", ans: "(x - √3)(x - 2) ⇒ <b>√3 and 2</b>." },
+        steps: [{ badge: "Expand & Group", html: "(x - 1)(x - √2) = 0" }, { badge: "Verify", html: "Sum = 1 + √2 ✓, Prod = √2 ✓" }]
+      },
+      {
+        id: "c2_q37", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        q: "Q37. A parabolic arch of a bridge is given by p(x) = -x² + 2x + 8 (width along x-axis in m).<br>(i) Find the span (distance between x-intercepts).<br>(ii) Which direction does the arch open?",
+        ans: "<div class='step-line'><b>(i)</b> -x² + 2x + 8 = 0 ⇒ x² - 2x - 8 = 0 ⇒ (x - 4)(x + 2) = 0 ⇒ x = -2, 4.<br>Span = 4 - (-2) = <b>6 m</b>.</div><div class='step-line'><b>(ii)</b> Since a = -1 &lt; 0, the arch opens <b>downwards</b> (like a bridge arch).</div><span class='ans-box'>Span = 6 m • Opens downward</span>",
+        teacherNote: "Subtracting negative x-intercept carefully: 4 - (-2) = 4 + 2 = 6 m!",
+        practice: { q: "Find the height of the arch at its centre x = 1 m.", ans: "p(1) = -1 + 2 + 8 = <b>9 m</b>." },
+        steps: [{ badge: "Zeroes", html: "x = -2 and x = 4" }, { badge: "Span", html: "4 - (-2) = <b>6 m</b>" }]
+      },
+      {
+        id: "c2_q38", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Long)", level: "standard",
+        q: "Q38. If α and β are zeroes of f(x) = x² - 2x - 8, find α - β (assuming α &gt; β) using identities.",
+        ans: "<div class='step-line'>α + β = 2, αβ = -8.<br>(α - β)² = (α + β)² - 4αβ = 2² - 4(-8) = 4 + 32 = 36.<br>Since α &gt; β, α - β = √36 = <b>6</b>.</div><span class='ans-box'>α - β = 6</span>",
+        teacherNote: "Check directly: zeroes are 4 and -2, and 4 - (-2) = 6 ✓! Note the key identity (α - β)² = (α + β)² - 4αβ.",
+        practice: { q: "Find |α - β| for x² - 7x + 12.", ans: "√(49 - 48) = <b>1</b>." },
+        steps: [{ badge: "Identity", html: "(α - β)² = (α + β)² - 4αβ = 36" }, { badge: "Root", html: "<b>6</b>" }]
+      },
+      {
+        id: "c2_q39", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Long)", level: "standard",
+        q: "Q39. If one zero of p(x) = 3x² - 8x + 2k + 1 is seven times the other, find k and the zeroes.",
+        ans: "<div class='step-line'>Let zeroes be α and 7α.<br>Sum = 8α = 8/3 ⇒ <b>α = 1/3</b>; other zero = <b>7/3</b>.</div><div class='step-line'>Product = 7α² = (2k + 1)/3 ⇒ 7/9 = (2k + 1)/3 ⇒ 7/3 = 2k + 1 ⇒ 2k = 4/3 ⇒ <b>k = 2/3</b>.</div><span class='ans-box'>k = 2/3 • Zeroes: 1/3, 7/3</span>",
+        teacherNote: "Check: p(x) = 3x² - 8x + 7/3 → 9x² - 24x + 7 = (3x - 1)(3x - 7) ⇒ 1/3 and 7/3 ✓!",
+        practice: { q: "If one zero of x² - 6x + k is twice the other, find k.", ans: "3α = 6 ⇒ α = 2, β = 4 ⇒ <b>k = 8</b>." },
+        steps: [{ badge: "Sum", html: "8α = 8/3 ⇒ α = 1/3, 7α = 7/3" }, { badge: "Product", html: "2k + 1 = 7/3 ⇒ <b>k = 2/3</b>" }]
+      },
+      {
+        id: "c2_q40", part: "PART D – 4 MARK CASE STUDY & LONG QUESTIONS", marks: 4, type: "4 Marks (Long)", level: "both",
+        q: "Q40. If α and β are zeroes of x² + 5x + 6, find a polynomial whose zeroes are 1/α and 1/β.",
+        ans: "<div class='step-line'>α + β = -5, αβ = 6.</div><div class='step-line'>S = 1/α + 1/β = (α + β)/(αβ) = -5/6; P = 1/(αβ) = 1/6.</div><div class='step-line'>k(x² + 5x/6 + 1/6) ⇒ for k = 6: <b>6x² + 5x + 1</b>.</div><span class='ans-box'>6x² + 5x + 1</span>",
+        teacherNote: "<b>Magic shortcut:</b> for reciprocal zeroes (1/α, 1/β), simply <b>reverse the coefficients</b> of ax² + bx + c → <b>cx² + bx + a</b>! (1, 5, 6) becomes (6, 5, 1) ✓.",
+        practice: { q: "Write a polynomial whose zeroes are reciprocals of 2x² - 7x + 3.", ans: "Reverse coefficients: <b>3x² - 7x + 2</b>." },
+        steps: [{ badge: "New S & P", html: "S = -5/6, P = 1/6" }, { badge: "k = 6", html: "<b>6x² + 5x + 1</b>" }]
+      },
+
+      /* ==================== PART E – HOTS / COMPETENCY (5) ==================== */
+      {
+        id: "c2_q41", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 4, type: "HOTS (4M)", level: "standard",
+        q: "Q41. If α and β are zeroes of p(x) = x² - 1, find a quadratic polynomial whose zeroes are 2α/β and 2β/α.",
+        ans: "<div class='step-line'>Zeroes of x² - 1 are α = 1, β = -1 (so α + β = 0, αβ = -1).</div><div class='step-line'>New zeroes: 2(1)/(-1) = <b>-2</b> and 2(-1)/(1) = <b>-2</b>.</div><div class='step-line'>Sum = -4, Product = 4 ⇒ p(x) = <b>x² + 4x + 4</b>.</div><span class='ans-box'>x² + 4x + 4</span>",
+        teacherNote: "When a polynomial is super easy to factor (like x² - 1), finding α and β directly saves time!",
+        practice: { q: "For x² - 1, find a polynomial with zeroes 3α and 3β.", ans: "Zeroes 3 and -3 ⇒ <b>x² - 9</b>." },
+        steps: [{ badge: "Find α, β", html: "1, -1" }, { badge: "New Zeroes", html: "-2, -2 ⇒ <b>x² + 4x + 4</b>" }]
+      },
+      {
+        id: "c2_q42", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
+        q: "Q42. If the sum of squares of zeroes of p(x) = x² - 8x + k is 40, find k.",
+        ans: "<div class='step-line'>α + β = 8, αβ = k.<br>α² + β² = (α + β)² - 2αβ = 40 ⇒ 64 - 2k = 40 ⇒ 2k = 24 ⇒ <b>k = 12</b>.</div><span class='ans-box'>k = 12</span>",
+        teacherNote: "Check: x² - 8x + 12 = (x - 6)(x - 2) ⇒ 6² + 2² = 36 + 4 = 40 ✓!",
+        practice: { q: "If sum of squares of zeroes of x² - 6x + k is 20, find k.", ans: "36 - 2k = 20 ⇒ <b>k = 8</b>." },
+        steps: [{ badge: "Identity", html: "64 - 2k = 40" }, { badge: "Solve", html: "<b>k = 12</b>" }]
+      },
+      {
+        id: "c2_q43", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
+        q: "Q43. Can a quadratic polynomial have no real zeroes? Give an example and explain graphically.",
+        ans: "<div class='step-line'><b>Yes.</b> Example: p(x) = <b>x² + 1</b> (always ≥ 1 &gt; 0).</div><div class='step-line'>Graphically, its parabola lies completely <b>above the x-axis</b> and never intersects it.</div><span class='ans-box'>Yes — e.g., x² + 1</span>",
+        teacherNote: "In Chapter 4 terms, this happens whenever the discriminant <b>D = b² - 4ac &lt; 0</b>!",
+        practice: { q: "Does p(x) = -x² - 4 have any real zeroes?", ans: "<b>No</b> — always ≤ -4 (lies completely below x-axis)." },
+        steps: [{ badge: "Example", html: "p(x) = x² + 1 ≥ 1" }, { badge: "Graph", html: "Never touches the x-axis." }]
+      },
+      {
+        id: "c2_q44", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
+        q: "Q44. If p(x) = ax² + bx + c has a = c, prove that the zeroes of p(x) are reciprocals of each other.",
+        ans: "<div class='step-line'>Product of zeroes = αβ = c/a. Since c = a (and a ≠ 0), αβ = a/a = <b>1</b>.</div><div class='step-line'>Hence <b>β = 1/α</b>, so the zeroes are reciprocals of each other.</div><span class='ans-box'>Proved: αβ = 1 ⇒ β = 1/α</span>",
+        teacherNote: "This is the converse of Q15 — super clean 2-line deductive proof!",
+        practice: { q: "Check if the zeroes of 2x² - 5x + 2 are reciprocals.", ans: "c = a = 2 ⇒ zeroes 2 and 1/2 ⇒ <b>Yes</b>." },
+        steps: [{ badge: "Product Rule", html: "αβ = c/a = 1 ⇒ β = 1/α ✓" }]
+      },
+      {
+        id: "c2_q45", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 4, type: "HOTS (Assertion–Reason)", level: "standard",
+        q: "Q45. <b>Assertion (A):</b> x² + 7x + 12 has two negative zeroes.<br><b>Reason (R):</b> If sum of zeroes is negative and product is positive, both zeroes are negative.",
+        ans: "<div class='step-line'>Factor x² + 7x + 12 = (x + 3)(x + 4) ⇒ zeroes -3, -4 (both negative). So A is <b>TRUE</b>.</div><div class='step-line'>R is <b>TRUE</b> and directly explains A.</div><span class='ans-box'>Both A and R are true, and R is the correct explanation of A.</span>",
+        teacherNote: "Verify A independently first, then check whether R explains A!",
+        practice: { q: "Check whether x² - 7x + 12 has two positive zeroes.", ans: "(x - 3)(x - 4) ⇒ zeroes 3, 4 ⇒ <b>Yes, both positive</b>." },
+        steps: [{ badge: "Verify A & R", html: "Zeroes -3, -4; both true &amp; linked." }]
+      }
+    ],
+    mcqs: [
+      { q: "If y = p(x) cuts x-axis at 3 distinct points, number of zeroes:", options: ["1", "2", "3", "0"], ans: 2, exp: "3 x-intercepts." },
+      { q: "If one zero of 3x² + 8x + k is reciprocal of other, k is:", options: ["3", "-3", "1/3", "-1/3"], ans: 0, exp: "k = 3." },
+      { q: "Zeroes of x² - 3:", options: ["3, -3", "√3, -√3", "√3, √3", "9, -9"], ans: 1, exp: "±√3." },
+      { q: "Quadratic polynomial with zeroes -2 and 5:", options: ["x²-3x-10", "x²+3x-10", "x²-3x+10", "x²+7x+10"], ans: 0, exp: "x² - 3x - 10." },
+      { q: "For x² - 4x + 1, value of 1/α + 1/β:", options: ["1", "-4", "4", "1/4"], ans: 2, exp: "4/1 = 4." },
+      { q: "If zeroes of x² + (a+1)x + b are 2 and -3:", options: ["a=-7,b=-1", "a=5,b=-1", "a=2,b=-6", "a=0,b=-6"], ans: 3, exp: "a = 0, b = -6." },
+      { q: "Max zeroes of a quadratic polynomial:", options: ["0", "1", "2", "3"], ans: 2, exp: "Degree 2." },
+      { q: "Number of quadratic polynomials with zeroes -2 and 5:", options: ["1", "2", "3", "Infinite"], ans: 3, exp: "k(x²-3x-10) for any k≠0." },
+      { q: "Degree of (x + 1)(x² - x - 4):", options: ["1", "2", "3", "4"], ans: 2, exp: "Degree 3." },
+      { q: "Product of zeroes of 2x² + 6x - 5:", options: ["-5/2", "5/2", "-3", "3"], ans: 0, exp: "c/a = -5/2." },
+      { q: "Sum of zeroes of 4x² - 1:", options: ["0", "1/4", "-1/4", "1"], ans: 0, exp: "b = 0 ⇒ Sum = 0." },
+      { q: "Shape of y = ax² + bx + c (a ≠ 0):", options: ["Line", "Circle", "Parabola", "Hyperbola"], ans: 2, exp: "Parabola." },
+      { q: "If α, β are zeroes of x² - 5x + 6, then α² + β² is:", options: ["13", "19", "25", "37"], ans: 0, exp: "25 - 12 = 13." },
+      { q: "Zero of linear polynomial px + q (p ≠ 0):", options: ["q/p", "-q/p", "p/q", "-p/q"], ans: 1, exp: "px + q = 0 ⇒ x = -q/p." },
+      { q: "Signs of zeroes of x² + 99x + 127:", options: ["Both +", "Both -", "One +, one -", "Both 0"], ans: 1, exp: "Sum < 0, Prod > 0 ⇒ both negative." }
+    ]
+  }
+]);

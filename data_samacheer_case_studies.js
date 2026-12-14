@@ -905,16 +905,28 @@
   }
 
   function cleanForVoice(rawHtml, lang) {
+    const isEn = lang === 'en-IN';
+    const ofWord = isEn ? 'of' : 'ஆஃப்';
     let text = String(rawHtml || '')
-      .replace(/<span class="cs-frac">\s*<span>([\s\S]*?)<\/span>\s*<span>([\s\S]*?)<\/span>\s*<\/span>/gi, lang === 'en-IN' ? ' $1 by $2 ' : ' $1 கீழ் $2 ')
-      .replace(/₹/g, lang === 'en-IN' ? ' rupees ' : ' ரூபாய் ')
-      .replace(/°C/g, lang === 'en-IN' ? ' degrees Celsius ' : ' டிகிரி செல்சியஸ் ')
-      .replace(/°F/g, lang === 'en-IN' ? ' degrees Fahrenheit ' : ' டிகிரி ஃபாரன்ஹீட் ')
-      .replace(/≡/g, lang === 'en-IN' ? ' is congruent to ' : ' ஒருங்கிசைவு ');
+      .replace(/<span class="cs-frac">\s*<span>([\s\S]*?)<\/span>\s*<span>([\s\S]*?)<\/span>\s*<\/span>/gi, isEn ? ' $1 by $2 ' : ' $1 கீழ் $2 ')
+      .replace(/₹/g, isEn ? ' rupees ' : ' ரூபாய் ')
+      .replace(/°C/g, isEn ? ' degrees Celsius ' : ' டிகிரி செல்சியஸ் ')
+      .replace(/°F/g, isEn ? ' degrees Fahrenheit ' : ' டிகிரி ஃபாரன்ஹீட் ')
+      .replace(/≡/g, isEn ? ' is congruent to ' : ' ஒருங்கிசைவு ')
+      .replace(/(\d)\s*\(\s*(\d+(?:\.\d+)?)\s*\)/g, isEn ? '$1 times $2' : '$1 பெருக்கல் $2');
     if (window.teacherAudioPlayer && typeof window.teacherAudioPlayer.formatMathForSpeech === 'function') {
-      return window.teacherAudioPlayer.formatMathForSpeech(text, lang);
+      text = window.teacherAudioPlayer.formatMathForSpeech(text, lang);
+    } else {
+      text = text.replace(/<[^>]+>/g, ' ');
     }
-    return text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    text = text.replace(/(^|[^a-zA-Z0-9_])([fghqP])\s*\(([^()]{1,28})\)/g, `$1$2 ${ofWord} $3`)
+               .replace(/(^|[^a-zA-Z0-9_])p\s*\(\s*([-\u2212]?\s*[a-zA-Z0-9]+(?:\s*(?:\/|by)\s*\d+)?)\s*\)/g, `$1p ${ofWord} $2`);
+    if (isEn) {
+      text = text.replace(/\bEzhil\b/gi, 'Elil')
+                 .replace(/\bNo\.+(?!\s*\d)/gi, 'no,')
+                 .replace(/\bno,\s*\.+/gi, 'no,');
+    }
+    return text.replace(/[\.,:;\s\-]+$/, '').replace(/\s+/g, ' ').trim();
   }
 
   function speakCaseStudyText(text, lang, btn) {

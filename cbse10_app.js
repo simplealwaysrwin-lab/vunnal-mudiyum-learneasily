@@ -167,6 +167,10 @@
       .replace(/=/g, ' equals ')
       .replace(/\+/g, ' plus ');
 
+    // Function notation (before squared/minus expansion so p(x² + x) stays multiplication)
+    text = text.replace(/(^|[^a-zA-Z0-9_])([fghqP])\s*\(([^()]{1,28})\)/g, '$1$2 of $3');
+    text = text.replace(/(^|[^a-zA-Z0-9_])p\s*\(\s*([-\u2212]?\s*[a-zA-Z0-9]+(?:\s*\/\s*\d+)?)\s*\)/g, '$1p of $2');
+
     // Fractions like 22/7, 1/2 (skip dates)
     text = text.replace(/(\d+)\s*\/\s*(\d+)/g, ' $1 by $2 ');
     text = text.replace(/\b([a-zA-Z])\s*\/\s*([a-zA-Z])\b/g, ' $1 by $2 ');
@@ -203,7 +207,11 @@
     text = text.replace(/[-\u2212\u2013\u2014]/g, ' ');
     text = text.replace(/[✓✗•▪]/g, ', ');
     text = text.replace(/(\d+)\.(\d+)/g, '$1 point $2');
-    text = text.replace(/\s*\.\s*/g, '. ').replace(/\.{2,}/g, '. ').replace(/\s*,\s*/g, ', ').replace(/\s+/g, ' ').trim();
+    // Prevent Android/Google TTS from expanding "No." (word, not before digits) to "number" and smooth Ezhil
+    text = text.replace(/\bEzhil\b/gi, 'Elil')
+      .replace(/\bNo\.+(?!\s*\d)/gi, 'no,')
+      .replace(/\bno,\s*\.+/gi, 'no,');
+    text = text.replace(/\s*\.\s*/g, '. ').replace(/\.{2,}/g, '. ').replace(/\s*,\s*/g, ', ').replace(/[\.,:;\s\-]+$/, '').replace(/\s+/g, ' ').trim();
     return text;
   }
 
@@ -1044,7 +1052,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261214_v219')
+      navigator.serviceWorker.register('./sw.js?v=20261214_v220')
         .then((reg) => {
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });

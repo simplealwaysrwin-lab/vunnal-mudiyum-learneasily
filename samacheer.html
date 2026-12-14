@@ -123,7 +123,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261214_v219';
+    const CURRENT_BUILD = '20261214_v220';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -294,7 +294,7 @@
   <script src="data_public_exam_repeated.js?v=20261213_v208"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
-<script src="data_samacheer_case_studies.js?v=20261214_v219"></script>
+<script src="data_samacheer_case_studies.js?v=20261214_v220"></script>
 <style>
   :root {
     --primary: #2563eb;
@@ -12668,7 +12668,7 @@ function resumeLastVisitedLesson() {
     if (!text) return '';
     if (isEnglish) {
       // Vedas & Vedic
-      text = text.replace(/\bVedas\b/gi, 'Vay-dahs')
+      text = text.replace(/\bEzhil\b/gi, 'Elil').replace(/\bVedas\b/gi, 'Vay-dahs')
                  .replace(/\bVeda\b/gi, 'Vay-dah')
                  .replace(/\bVedic\b/gi, 'Vay-dik');
 
@@ -12957,6 +12957,8 @@ function resumeLastVisitedLesson() {
              .replace(/&sup3;/g, '\u00B3');
     // 0. Strip LaTeX delimiter dollars ($) completely
 text = text.replace(/\$/g, ' ');
+const _ofWEarly = isEnglish ? 'of' : 'ஆஃப்';
+text = text.replace(/(^|[^a-zA-Z0-9_])([fghqP])\s*\(([^()]{1,28})\)/g, `$1$2 ${_ofWEarly} $3`).replace(/(^|[^a-zA-Z0-9_])p\s*\(\s*([-\u2212]?\s*[a-zA-Z0-9]+(?:\s*(?:\/|by)\s*\d+)?)\s*\)/g, `$1p ${_ofWEarly} $2`);
 
 // 0.05 Examples (e.g. / eg / எ.கா / உ.ம்) -> ALWAYS pronounce as "for example" (English) or "எடுத்துக்காட்டு" (Tamil)
 if (isEnglish) {
@@ -13554,7 +13556,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   text = text.replace(/([a-zA-Z\u0B80-\u0BFF]+)\s*\/\s*([a-zA-Z\u0B80-\u0BFF]+)/g, isEnglish ? '$1 or $2' : '$1 அல்லது $2');
 
   // Clean extra spaces & periods
-  text = text.replace(/[:\?,]\s*\./g, '. ')
+  const _ofW = isEnglish ? 'of' : 'ஆஃப்'; text = text.replace(/(^|[^a-zA-Z0-9_])([fghqP])\s*\(([^()]{1,28})\)/g, `$1$2 ${_ofW} $3`).replace(/(^|[^a-zA-Z0-9_])p\s*\(\s*([-\u2212]?\s*[a-zA-Z0-9]+(?:\s*(?:\/|by)\s*\d+)?)\s*\)/g, `$1p ${_ofW} $2`); if (isEnglish) { text = text.replace(/\bNo\.+(?!\s*\d)/gi, 'no,').replace(/\bno,\s*\.+/gi, 'no,'); } text = text.replace(/[:\?,]\s*\./g, '. ')
              .replace(/\s+\./g, '.')
              .replace(/\.{2,}/g, '.')
              .replace(/,\s*,+/g, ',')
@@ -18770,7 +18772,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261214_v219')
+        navigator.serviceWorker.register('./sw.js?v=20261214_v220')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
             const notifyBoardCache = () => {
@@ -23576,7 +23578,7 @@ Important:
 
     // 12. Strip all stray symbols and brackets that TTS pronounces literally
     const isMathAI = (typeof currentSubject !== 'undefined' && currentSubject && (currentSubject.id.startsWith('maths') || currentSubject.id.startsWith('math')));
-    text = text.replace(/[`~^\\|<>{}\[\]\(\)]/g, ' ');
+    const _ofWAI = isEnglish ? 'of' : 'ஆஃப்'; text = text.replace(/(^|[^a-zA-Z0-9_])([fghqP])\s*\(([^()]{1,28})\)/g, `$1$2 ${_ofWAI} $3`).replace(/(^|[^a-zA-Z0-9_])p\s*\(\s*([-\u2212]?\s*[a-zA-Z0-9]+(?:\s*(?:\/|by)\s*\d+)?)\s*\)/g, `$1p ${_ofWAI} $2`); if (isEnglish) text = text.replace(/\bEzhil\b/gi, 'Elil'); text = text.replace(/[`~^\\|<>{}\[\]\(\)]/g, ' ');
     text = text.replace(/(\d+(?:st|nd|rd|th)?)[-\u2212\u2013\u2014]([a-zA-Z]{2,})/gi, '$1 $2');
     text = text.replace(/([a-zA-Z]{2,})[-\u2212\u2013\u2014](?=[a-zA-Z])/g, '$1 ');
     text = text.replace(/([a-zA-Z])[-\u2212\u2013\u2014](?=[a-zA-Z]{2,})/g, '$1 ');
@@ -23588,7 +23590,7 @@ Important:
     }
     text = text.replace(/-{2,}/g, '. ');
     text = text.replace(/[—–]/g, ', ');
-    text = text.replace(/[:\?,]\s*\./g, '. ');
+    const _ofW = isEnglish ? 'of' : 'ஆஃப்'; text = text.replace(/(^|[^a-zA-Z0-9_])([fghqP])\s*\(([^()]{1,28})\)/g, `$1$2 ${_ofW} $3`).replace(/(^|[^a-zA-Z0-9_])p\s*\(\s*([-\u2212]?\s*[a-zA-Z0-9]+(?:\s*(?:\/|by)\s*\d+)?)\s*\)/g, `$1p ${_ofW} $2`); if (isEnglish) { text = text.replace(/\bNo\.+(?!\s*\d)/gi, 'no,').replace(/\bno,\s*\.+/gi, 'no,'); } text = text.replace(/[:\?,]\s*\./g, '. ');
     text = text.replace(/\.{2,}/g, '. ');
     text = text.replace(/\s*,\s*/g, ', ');
     text = text.replace(/\s*\.\s*/g, '. ');

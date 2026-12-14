@@ -344,6 +344,362 @@
         { caseName: '4. வெப்பநிலை மாற்றம்', concept: 'சார்பு மற்றும் இயற்கணிதம்' },
         { caseName: '5. விருப்பப் பாடங்கள்', concept: 'பொருத்தம் (Mapping)' }
       ]
+    },
+
+    /* -----------------------------------------------------------------------
+       MATHS UNIT 2 — NUMBERS AND SEQUENCES (ENGLISH MEDIUM)
+       ----------------------------------------------------------------------- */
+    math_em_u2: {
+      lang: 'en-IN',
+      isEm: true,
+      title: 'Numbers and Sequences — 5 Case Studies',
+      subtitle: 'Chapter 2 • Think First! Answers stay hidden until you tap Show Answer or Teacher Explains.',
+      revTitle: 'Chapter 2 – Case Study Revision',
+      disclaimer: 'These are additional learning questions, not copied from the textbook or claimed as public examination questions. They are designed to improve understanding and application.',
+      cases: [
+        {
+          id: 'cs_m2_em_1',
+          num: 1,
+          title: 'Packing Mangoes in Crates',
+          concept: "Euclid's Division Lemma & HCF",
+          scenario: 'A farmer harvests mangoes and packs them in crates holding <b>12 mangoes per crate</b>.<br>On Monday he harvests <b>140 mangoes</b>, and on Tuesday he harvests <b>168 mangoes</b>.',
+          table: {
+            headers: ['Day', 'Mangoes Harvested'],
+            rows: [['Monday', '140'], ['Tuesday', '168']]
+          },
+          questions: [
+            {
+              q: 'Q1. Write Monday’s 140 mangoes in the form a = bq + r (with b = 12).',
+              ans: '140 = 12 × 11 + 8<br><span class="cs-ans-box">q = 11 full crates, r = 8 leftover mangoes</span>',
+              teacher: 'Divide 140 by 12. Twelve times 11 is 132, leaving a remainder of 8. Always check that remainder r is smaller than divisor 12 — here 8 is less than 12.'
+            },
+            {
+              q: 'Q2. How many more mangoes are needed on Monday to fill one more full crate?',
+              ans: '12 - 8 = <span class="cs-ans-box">4 mangoes</span>',
+              teacher: 'Monday already has 8 leftover mangoes sitting outside the 11 full crates. Subtract 8 from the crate size 12 to get 4 more mangoes needed to reach 144.'
+            },
+            {
+              q: 'Q3. Using Euclid’s Division Algorithm, find the HCF of 140 and 168 (largest equal crate size with zero leftovers on both days).',
+              ans: '168 = 140 × 1 + 28<br>140 = 28 × 5 + 0<br><span class="cs-ans-box">HCF = 28 mangoes</span>',
+              teacher: 'Divide the larger number 168 by 140 to get remainder 28. Then divide the previous divisor 140 by 28. The remainder becomes 0, so the last divisor 28 is the HCF.'
+            },
+            {
+              q: 'Q4. When 168 mangoes are packed into 12-mango crates, what is the remainder r?',
+              ans: '168 = 12 × 14 + 0<br><span class="cs-ans-box">r = 0 (14 full crates)</span>',
+              teacher: 'Since 12 multiplied by 14 equals 168 exactly, there are zero mangoes left over. Whenever remainder is 0, the divisor divides the dividend completely.'
+            }
+          ]
+        },
+        {
+          id: 'cs_m2_em_2',
+          num: 2,
+          title: 'School Bus & Digital Clock',
+          concept: 'Modular Arithmetic',
+          scenario: 'A school uses a 12-hour clock (<b>mod 12</b>) for its bus schedule and a 7-day cycle (<b>mod 7</b>) for weekly club meetings.<br>A bus starts at <b>9:00 AM</b> and takes <b>5 hours</b> for a round trip.',
+          questions: [
+            {
+              q: 'Q1. Find the bus return time using modulo 12: (9 + 5) (mod 12).',
+              ans: '9 + 5 = 14<br>14 ≡ 2 (mod 12) ⇒ <span class="cs-ans-box">2:00 PM</span>',
+              teacher: 'On a 12-hour clock, time wraps around after 12. Since 14 is 2 more than 12, the clock moves past noon and shows 2:00 PM.'
+            },
+            {
+              q: 'Q2. If a 17-hour maintenance check starts at midnight (0:00), what time does a 12-hour clock show when finished?',
+              ans: '17 = 12 × 1 + 5 ⇒ 17 ≡ 5 (mod 12)<br><span class="cs-ans-box">5:00 PM</span>',
+              teacher: 'Divide 17 by 12 and take the remainder 5. One full 12-hour cycle reaches noon, and 5 more hours takes us to 5:00 PM.'
+            },
+            {
+              q: 'Q3. If today is Wednesday, what day of the week will it be 25 days later?',
+              ans: '25 = 7 × 3 + 4 ⇒ 25 ≡ 4 (mod 7)<br>Wednesday + 4 days = <span class="cs-ans-box">Sunday</span>',
+              teacher: 'Every 7 days brings us back to Wednesday! After 3 full weeks (21 days) it is Wednesday again, so count 4 days forward: Thursday, Friday, Saturday, Sunday.'
+            },
+            {
+              q: 'Q4. Check whether 47 ≡ 11 (mod 9) is true or false.',
+              ans: '47 - 11 = 36 = 9 × 4 (divisible by 9)<br><span class="cs-ans-box">Yes, True</span>',
+              teacher: 'To test a congruence modulo 9, subtract the two numbers first. Here 47 minus 11 is 36, which divides evenly by 9 with remainder 0 — so the statement is true.'
+            }
+          ]
+        },
+        {
+          id: 'cs_m2_em_3',
+          num: 3,
+          title: 'Auditorium Seating Plan',
+          concept: 'Arithmetic Progression (AP)',
+          scenario: 'A school auditorium arranges chairs row by row in an Arithmetic Progression for <b>15 rows</b>.',
+          table: {
+            headers: ['Row Number', 'Number of Seats'],
+            rows: [['Row 1', '20'], ['Row 2', '24'], ['Row 3', '28'], ['Row 4', '32']]
+          },
+          questions: [
+            {
+              q: 'Q1. Find the first term a and the common difference d.',
+              ans: 'a = 20, d = 24 - 20 = 4<br><span class="cs-ans-box">a = 20, d = 4</span>',
+              teacher: 'The first term a is simply the number of seats in Row 1, which is 20. Subtract Row 1 from Row 2 to get the constant step size d equals 4 seats.'
+            },
+            {
+              q: 'Q2. How many seats are in the 10th row?',
+              ans: 't₁₀ = a + (10 - 1)d = 20 + 9(4) = 20 + 36 = <span class="cs-ans-box">56 seats</span>',
+              teacher: 'Use the nth term formula a plus (n minus 1) times d. For the 10th row, we add 9 jumps of 4 seats (36) to the first row (20) to get 56 seats.'
+            },
+            {
+              q: 'Q3. How many seats are in the 15th (last) row?',
+              ans: 't₁₅ = 20 + (15 - 1)(4) = 20 + 56 = <span class="cs-ans-box">76 seats</span>',
+              teacher: 'For row 15, multiply 14 by 4 equals 56, then add 20. That gives 76 seats in the very last row.'
+            },
+            {
+              q: 'Q4. Find the total number of seats in all 15 rows.',
+              ans: 'S₁₅ = (15 ÷ 2)(a + l) = (15 ÷ 2)(20 + 76) = 15 × 48 = <span class="cs-ans-box">720 seats</span>',
+              teacher: 'Since we already know the first row (20) and the last row (76), use the shortcut (n/2)(a + l). Half of 96 is 48, and 15 times 48 equals 720 seats.'
+            }
+          ]
+        },
+        {
+          id: 'cs_m2_em_4',
+          num: 4,
+          title: 'Saving Coins & Doubling Pattern',
+          concept: 'Geometric Progression (GP)',
+          scenario: 'Divya starts a weekly savings challenge where she <b>doubles</b> the amount she saves every week.',
+          table: {
+            headers: ['Week', 'Weekly Saving'],
+            rows: [['Week 1', '₹5'], ['Week 2', '₹10'], ['Week 3', '₹20'], ['Week 4', '₹40']]
+          },
+          questions: [
+            {
+              q: 'Q1. Is this sequence a GP? Find the first term a and common ratio r.',
+              ans: '10 ÷ 5 = 2, 20 ÷ 10 = 2, 40 ÷ 20 = 2 (constant!)<br><span class="cs-ans-box">Yes, GP with a = ₹5, r = 2</span>',
+              teacher: 'Unlike an AP where we subtract, in a GP we divide each term by the previous term. Because the ratio is always 2, it is definitely a Geometric Progression.'
+            },
+            {
+              q: 'Q2. How much does Divya save in Week 6?',
+              ans: 't₆ = a · r⁶⁻¹ = 5 × 2⁵ = 5 × 32 = <span class="cs-ans-box">₹160</span>',
+              teacher: 'Use the GP formula a times r to the power (n minus 1). Two to the power 5 is 32, and 5 times 32 equals 160 rupees.'
+            },
+            {
+              q: 'Q3. In which week does her weekly saving reach ₹640?',
+              ans: '5 × 2ⁿ⁻¹ = 640 ⇒ 2ⁿ⁻¹ = 128 = 2⁷<br>n - 1 = 7 ⇒ <span class="cs-ans-box">Week 8 (n = 8)</span>',
+              teacher: 'Divide 640 by 5 to get 128. Recognise 128 as 2 to the power 7. Since n minus 1 equals 7, n equals 8 — so she reaches 640 rupees in Week 8.'
+            },
+            {
+              q: 'Q4. Find her total savings after the first 6 weeks.',
+              ans: 'S₆ = <span class="cs-frac"><span>a(r⁶ - 1)</span><span>r - 1</span></span> = <span class="cs-frac"><span>5(64 - 1)</span><span>2 - 1</span></span> = 5 × 63 = <span class="cs-ans-box">₹315</span>',
+              teacher: 'Two to the power 6 is 64. Subtract 1 to get 63, divide by (2 minus 1 equals 1), and multiply by 5 to get 315 rupees total! Quick check: 5 + 10 + 20 + 40 + 80 + 160 = 315.'
+            }
+          ]
+        },
+        {
+          id: 'cs_m2_em_5',
+          num: 5,
+          title: 'Staircase Blocks & Tile Towers',
+          concept: 'Special Series (Σn, Σn², Σn³)',
+          scenario: 'A student builds three patterns using natural numbers:<br>• A staircase with rows of <b>1, 2, 3, …, 10</b> blocks.<br>• Square tile layers of <b>1², 2², 3², …, 6²</b> tiles.<br>• Cube box layers of <b>1³, 2³, 3³, …, 5³</b> unit cubes.',
+          questions: [
+            {
+              q: 'Q1. Find the total blocks in the 10-row staircase: 1 + 2 + 3 + … + 10.',
+              ans: 'Sum = <span class="cs-frac"><span>n(n + 1)</span><span>2</span></span> = <span class="cs-frac"><span>10 × 11</span><span>2</span></span> = <span class="cs-ans-box">55 blocks</span>',
+              teacher: 'Use the first natural numbers formula n times (n + 1) divided by 2. Ten times 11 is 110, and half of 110 is 55 blocks.'
+            },
+            {
+              q: 'Q2. Find the total tiles in the 6 square layers: 1² + 2² + 3² + … + 6².',
+              ans: 'Sum = <span class="cs-frac"><span>n(n + 1)(2n + 1)</span><span>6</span></span> = <span class="cs-frac"><span>6 × 7 × 13</span><span>6</span></span> = <span class="cs-ans-box">91 tiles</span>',
+              teacher: 'Here n equals 6, n + 1 equals 7, and 2n + 1 equals 13. Cancel the 6 on top with the 6 on bottom! Seven times 13 gives 91 tiles.'
+            },
+            {
+              q: 'Q3. Find the total unit cubes in the 5 cube layers: 1³ + 2³ + 3³ + 4³ + 5³.',
+              ans: 'Sum = [<span class="cs-frac"><span>n(n + 1)</span><span>2</span></span>]² = [<span class="cs-frac"><span>5 × 6</span><span>2</span></span>]² = 15² = <span class="cs-ans-box">225 unit cubes</span>',
+              teacher: 'The sum of cubes is just the square of the sum of natural numbers! First find 1 + 2 + 3 + 4 + 5 equals 15, then square 15 to get 225 unit cubes.'
+            },
+            {
+              q: 'Q4. If 1 + 2 + 3 + … + k = 21, find the value of 1³ + 2³ + 3³ + … + k³.',
+              ans: 'Since Σk³ = (Σk)², we get 21² = <span class="cs-ans-box">441</span>',
+              teacher: 'You don’t even need to solve for k! Simply square 21 to get 441. (By the way, k equals 6, and 1 + 8 + 27 + 64 + 125 + 216 really is 441!)'
+            }
+          ]
+        }
+      ],
+      revision: [
+        { caseName: '1. Mango Crates', concept: "Euclid's Division Lemma & HCF" },
+        { caseName: '2. Bus & Clock', concept: 'Modular Arithmetic (mod m)' },
+        { caseName: '3. Auditorium Seats', concept: 'Arithmetic Progression (AP)' },
+        { caseName: '4. Weekly Savings', concept: 'Geometric Progression (GP)' },
+        { caseName: '5. Blocks & Towers', concept: 'Special Series (Σn, Σn², Σn³)' }
+      ]
+    },
+
+    /* -----------------------------------------------------------------------
+       MATHS UNIT 2 — எண்களும் தொடர்வரிசைகளும் (TAMIL MEDIUM — IDENTICAL VALUES!)
+       ----------------------------------------------------------------------- */
+    math_tm_u2: {
+      lang: 'ta-IN',
+      isEm: false,
+      title: 'எண்களும் தொடர்வரிசைகளும் — 5 சூழ்நிலை வினாக்கள் (Case Studies)',
+      subtitle: 'பாடம் 2 • முதலில் நீங்களே யோசித்துப் பாருங்கள்! விடை தேவையெனில் "விடையைக் காட்டு" அல்லது "ஆசிரியர் விளக்கம்" அழுத்தவும்.',
+      revTitle: 'பாடம் 2 – சூழ்நிலை வினாக்கள் திருப்புதல்',
+      disclaimer: 'இவை புரிதலையும் பயன்பாட்டுத் திறனையும் வளர்ப்பதற்காக உருவாக்கப்பட்ட கூடுதல் கற்றல் வினாக்கள்; பாடப்புத்தகத்திலிருந்து நகலெடுக்கப்பட்டவை அல்ல, அரசுப் பொதுத்தேர்வு வினாக்களாகக் கூறப்பட்டவையும் அல்ல.',
+      cases: [
+        {
+          id: 'cs_m2_tm_1',
+          num: 1,
+          title: 'மாம்பழங்களைப் பெட்டிகளில் அடுக்குதல் (Mango Crates)',
+          concept: 'யூக்ளிடின் வகுத்தல் துணைத்தேற்றம் & மீ.பொ.வ (HCF)',
+          scenario: 'ஒரு விவசாயி மாம்பழங்களை ஒரு பெட்டிக்கு <b>12 மாம்பழங்கள்</b> வீதம் அடுக்குகிறார்.<br>திங்கள்கிழமை <b>140 மாம்பழங்கள்</b> மற்றும் செவ்வாய்க்கிழமை <b>168 மாம்பழங்கள்</b> அறுவடை செய்கிறார்.',
+          table: {
+            headers: ['நாள்', 'அறுவடை செய்த மாம்பழங்கள்'],
+            rows: [['திங்கள் (Monday)', '140'], ['செவ்வாய் (Tuesday)', '168']]
+          },
+          questions: [
+            {
+              q: 'Q1. திங்கள்கிழமை கிடைத்த 140 மாம்பழங்களை a = bq + r வடிவில் எழுதுக (b = 12).',
+              ans: '140 = 12 × 11 + 8<br><span class="cs-ans-box">q = 11 முழுப் பெட்டிகள், r = 8 மீதி மாம்பழங்கள்</span>',
+              teacher: '140-ஐ 12-ஆல் வகுக்கவும். 12 பெருக்கல் 11 என்பது 132; மீதி 8 வரும். மீதி r எப்போதும் வகுக்கும் எண் 12-ஐ விடச் சிறியதாக இருக்க வேண்டும் (8 < 12).'
+            },
+            {
+              q: 'Q2. திங்கள்கிழமை மேலும் ஒரு முழுப் பெட்டியை நிரப்ப எத்தனை மாம்பழங்கள் தேவை?',
+              ans: '12 - 8 = <span class="cs-ans-box">4 மாம்பழங்கள்</span>',
+              teacher: 'ஏற்கனவே 11 முழுப் பெட்டிகள் போக மீதி 8 மாம்பழங்கள் உள்ளன. பெட்டி அளவு 12-இலிருந்து 8-ஐக் கழித்தால் இன்னும் 4 மாம்பழங்கள் தேவைப்படும் (144 = 12 × 12).'
+            },
+            {
+              q: 'Q3. யூக்ளிடின் வகுத்தல் வழிமுறையைப் பயன்படுத்தி 140 மற்றும் 168-இன் மீ.பொ.வ (HCF) காண்க.',
+              ans: '168 = 140 × 1 + 28<br>140 = 28 × 5 + 0<br><span class="cs-ans-box">மீ.பொ.வ (HCF) = 28 மாம்பழங்கள்</span>',
+              teacher: 'பெரிய எண் 168-ஐ 140-ஆல் வகுத்தால் மீதி 28. பிறகு 140-ஐ 28-ஆல் வகுத்தால் மீதி 0 வருகிறது. எனவே கடைசி வகுக்கும் எண் 28-தான் மீ.பொ.வ.'
+            },
+            {
+              q: 'Q4. 168 மாம்பழங்களை 12 வீதம் அடுக்கினால் மீதி r என்னவாக இருக்கும்?',
+              ans: '168 = 12 × 14 + 0<br><span class="cs-ans-box">r = 0 (14 முழுப் பெட்டிகள்)</span>',
+              teacher: '12 பெருக்கல் 14 என்பது சரியாக 168 என்பதால், ஒரு மாம்பழம் கூட மீதமிருக்காது. மீதி 0 வந்தால் முழுமையாக வகுபடுகிறது என்று அர்த்தம்.'
+            }
+          ]
+        },
+        {
+          id: 'cs_m2_tm_2',
+          num: 2,
+          title: 'பள்ளிப் பேருந்து மற்றும் கடிகாரம் (Bus & Clock)',
+          concept: 'மட்டு எண்கணிதம் (Modular Arithmetic)',
+          scenario: 'ஒரு பள்ளியில் பேருந்து நேரத்திற்கு 12-மணி நேரக் கடிகாரமும் (<b>mod 12</b>), வாரந்திர மன்றக் கூட்டத்திற்கு 7-நாள் சுழற்சியும் (<b>mod 7</b>) பயன்படுத்தப்படுகின்றன.<br>ஒரு பேருந்து <b>காலை 9:00 மணிக்குப்</b> புறப்பட்டு சுற்றுப் பயணத்தை <b>5 மணி நேரத்தில்</b> முடிக்கிறது.',
+          questions: [
+            {
+              q: 'Q1. மட்டு 12-ஐப் பயன்படுத்திப் பேருந்து திரும்பும் நேரத்தைக் காண்க: (9 + 5) (mod 12).',
+              ans: '9 + 5 = 14<br>14 ≡ 2 (mod 12) ⇒ <span class="cs-ans-box">பிற்பகல் 2:00 மணி (2:00 PM)</span>',
+              teacher: '12-மணி நேரக் கடிகாரத்தில் 12-க்குப் பிறகு மீண்டும் 1-இலிருந்து தொடங்கும். 14 என்பது 12-ஐ விட 2 அதிகம் என்பதால், மதியம் 2:00 மணி எனக் காட்டும்.'
+            },
+            {
+              q: 'Q2. நள்ளிரவு 0:00 மணிக்குத் தொடங்கும் 17 மணி நேரப் பராமரிப்புப் பணி முடியும் போது 12-மணி நேரக் கடிகாரம் என்ன நேரம் காட்டும்?',
+              ans: '17 = 12 × 1 + 5 ⇒ 17 ≡ 5 (mod 12)<br><span class="cs-ans-box">மாலை 5:00 மணி (5:00 PM)</span>',
+              teacher: '17-ஐ 12-ஆல் வகுத்தால் மீதி 5. ஒரு முழு 12 மணி நேரச் சுழற்சி நண்பகலை அடையும்; கூடுதல் 5 மணி நேரம் மாலை 5:00 மணியைத் தரும்.'
+            },
+            {
+              q: 'Q3. இன்று புதன்கிழமை எனில், 25 நாட்களுக்குப் பிறகு என்ன கிழமை வரும்?',
+              ans: '25 = 7 × 3 + 4 ⇒ 25 ≡ 4 (mod 7)<br>புதன் + 4 நாட்கள் = <span class="cs-ans-box">ஞாயிற்றுக்கிழமை (Sunday)</span>',
+              teacher: 'ஒவ்வொரு 7 நாட்களுக்கும் அதே புதன்கிழமை திரும்ப வரும். 3 முழு வாரங்களுக்குப் (21 நாட்கள்) பிறகு மீண்டும் புதன்; 4 நாட்கள் எண்ணினால் வியாழன், வெள்ளி, சனி, ஞாயிறு.'
+            },
+            {
+              q: 'Q4. 47 ≡ 11 (mod 9) என்பது சரியா, தவறா எனச் சோதிக்கவும்.',
+              ans: '47 - 11 = 36 = 9 × 4 (9-ஆல் வகுபடும்)<br><span class="cs-ans-box">ஆம், சரி (True)</span>',
+              teacher: 'மட்டு 9 ஒருங்கிசைவைச் சோதிக்க இரு எண்களையும் கழிக்க வேண்டும். 47 கழித்தல் 11 என்பது 36. இது 9-ஆல் மீதியின்றி வகுபடுவதால் இக்கூற்று சரியானது.'
+            }
+          ]
+        },
+        {
+          id: 'cs_m2_tm_3',
+          num: 3,
+          title: 'கலையரங்க இருக்கை அமைப்பு (Auditorium Seats)',
+          concept: 'கூட்டுத்தொடர்வரிசை (AP)',
+          scenario: 'ஒரு பள்ளிக் கலையரங்கத்தில் மொத்தம் <b>15 வரிசைகளில்</b> நாற்காலிகள் கூட்டுத்தொடர்வரிசையில் (AP) அமைக்கப்பட்டுள்ளன.',
+          table: {
+            headers: ['வரிசை எண்', 'இருக்கைகளின் எண்ணிக்கை'],
+            rows: [['வரிசை 1', '20'], ['வரிசை 2', '24'], ['வரிசை 3', '28'], ['வரிசை 4', '32']]
+          },
+          questions: [
+            {
+              q: 'Q1. முதல் உறுப்பு a மற்றும் பொது வித்தியாசம் d ஆகியவற்றைக் காண்க.',
+              ans: 'a = 20, d = 24 - 20 = 4<br><span class="cs-ans-box">a = 20, d = 4</span>',
+              teacher: 'முதல் வரிசையில் உள்ள 20 இருக்கைகள்தான் முதல் உறுப்பு a. இரண்டாம் வரிசையிலிருந்து முதல் வரிசையைக் கழித்தால் பொது வித்தியாசம் d சமம் 4 கிடைக்கும்.'
+            },
+            {
+              q: 'Q2. 10-ஆவது வரிசையில் எத்தனை இருக்கைகள் இருக்கும்?',
+              ans: 't₁₀ = a + (10 - 1)d = 20 + 9(4) = 20 + 36 = <span class="cs-ans-box">56 இருக்கைகள்</span>',
+              teacher: 'n-ஆம் உறுப்புச் சூத்திரம் a கூட்டல் (n கழித்தல் 1) பெருக்கல் d. 10-ஆம் வரிசைக்கு 9 பெருக்கல் 4 சமம் 36-ஐ 20-உடன் கூட்டினால் 56 இருக்கைகள்.'
+            },
+            {
+              q: 'Q3. 15-ஆவது (கடைசி) வரிசையில் எத்தனை இருக்கைகள் இருக்கும்?',
+              ans: 't₁₅ = 20 + (15 - 1)(4) = 20 + 56 = <span class="cs-ans-box">76 இருக்கைகள்</span>',
+              teacher: '15-ஆவது வரிசைக்கு 14 பெருக்கல் 4 சமம் 56; அதனுடன் முதல் உறுப்பு 20-ஐக் கூட்டினால் 76 இருக்கைகள் கிடைக்கும்.'
+            },
+            {
+              q: 'Q4. அனைத்து 15 வரிசைகளிலும் சேர்த்து மொத்தம் எத்தனை இருக்கைகள் உள்ளன?',
+              ans: 'S₁₅ = (15 ÷ 2)(a + l) = (15 ÷ 2)(20 + 76) = 15 × 48 = <span class="cs-ans-box">720 இருக்கைகள்</span>',
+              teacher: 'முதல் உறுப்பு (20) மற்றும் கடைசி உறுப்பு (76) இரண்டும் தெரிவதால் (n/2)(a + l) சூத்திரம் எளிதானது. 96-இல் பாதி 48; 15 பெருக்கல் 48 சமம் 720 இருக்கைகள்.'
+            }
+          ]
+        },
+        {
+          id: 'cs_m2_tm_4',
+          num: 4,
+          title: 'சேமிப்பு நாணயங்கள் & இருமடங்கு முறை (Savings GP)',
+          concept: 'பெருக்குத்தொடர்வரிசை (GP)',
+          scenario: 'திவ்யா ஒவ்வொரு வாரமும் தனது சேமிப்புத் தொகையை <b>இருமடங்காக (Double)</b> உயர்த்திச் சேமிக்கிறார்.',
+          table: {
+            headers: ['வாரம்', 'வாரச் சேமிப்பு'],
+            rows: [['வாரம் 1', '₹5'], ['வாரம் 2', '₹10'], ['வாரம் 3', '₹20'], ['வாரம் 4', '₹40']]
+          },
+          questions: [
+            {
+              q: 'Q1. இத்தொடர்வரிசை ஒரு பெருக்குத்தொடர்வரிசையா (GP)? முதல் உறுப்பு a மற்றும் பொது விகிதம் r காண்க.',
+              ans: '10 ÷ 5 = 2, 20 ÷ 10 = 2, 40 ÷ 20 = 2 (மாறாத விகிதம்!)<br><span class="cs-ans-box">ஆம், GP (a = ₹5, r = 2)</span>',
+              teacher: 'ஒவ்வொரு உறுப்பையும் முந்தைய உறுப்பால் வகுத்தால் எப்போதும் 2 வருகிறது. பொது விகிதம் மாறாமல் உள்ளதால் இது ஒரு பெருக்குத்தொடர்வரிசை.'
+            },
+            {
+              q: 'Q2. 6-ஆவது வாரத்தில் திவ்யா எவ்வளவு சேமிப்பார்?',
+              ans: 't₆ = a · r⁶⁻¹ = 5 × 2⁵ = 5 × 32 = <span class="cs-ans-box">₹160</span>',
+              teacher: 'பெருக்குத்தொடர்வரிசைச் சூத்திரம் a பெருக்கல் r அடுக்கு (n கழித்தல் 1). 2 அடுக்கு 5 என்பது 32; 5 பெருக்கல் 32 என்பது 160 ரூபாய்.'
+            },
+            {
+              q: 'Q3. எந்த வாரத்தில் அவரது வாரச் சேமிப்பு ₹640-ஐ அடையும்?',
+              ans: '5 × 2ⁿ⁻¹ = 640 ⇒ 2ⁿ⁻¹ = 128 = 2⁷<br>n - 1 = 7 ⇒ <span class="cs-ans-box">வாரம் 8 (n = 8)</span>',
+              teacher: '640-ஐ 5-ஆல் வகுத்தால் 128 கிடைக்கும். 128 என்பது 2 அடுக்கு 7. எனவே n கழித்தல் 1 சமம் 7; அதாவது 8-ஆம் வாரத்தில் ₹640 சேமிப்பார்.'
+            },
+            {
+              q: 'Q4. முதல் 6 வாரங்களில் அவரது மொத்தச் சேமிப்பைக் காண்க.',
+              ans: 'S₆ = <span class="cs-frac"><span>a(r⁶ - 1)</span><span>r - 1</span></span> = <span class="cs-frac"><span>5(64 - 1)</span><span>2 - 1</span></span> = 5 × 63 = <span class="cs-ans-box">₹315</span>',
+              teacher: '2 அடுக்கு 6 என்பது 64. 1-ஐக் கழித்தால் 63; 5 பெருக்கல் 63 சமம் 315 ரூபாய்! சரிபார்க்க: 5 + 10 + 20 + 40 + 80 + 160 = 315.'
+            }
+          ]
+        },
+        {
+          id: 'cs_m2_tm_5',
+          num: 5,
+          title: 'படிக்கட்டுக் கட்டைகளும் கோபுரங்களும் (Special Series)',
+          concept: 'சிறப்புத் தொடர்கள் (Σn, Σn², Σn³)',
+          scenario: 'ஒரு மாணவர் இயல் எண்களைப் பயன்படுத்தி மூன்று வடிவங்களை உருவாக்குகிறார்:<br>• <b>1, 2, 3, …, 10</b> கட்டைகள் கொண்ட படிக்கட்டு.<br>• <b>1², 2², 3², …, 6²</b> சதுர ஓடுகள் கொண்ட அடுக்குகள்.<br>• <b>1³, 2³, 3³, …, 5³</b> அலகு கனசதுரங்கள் கொண்ட அடுக்குகள்.',
+          questions: [
+            {
+              q: 'Q1. 10-வரிசைப் படிக்கட்டில் உள்ள மொத்தக் கட்டைகளைக் காண்க: 1 + 2 + 3 + … + 10.',
+              ans: 'கூடுதல் = <span class="cs-frac"><span>n(n + 1)</span><span>2</span></span> = <span class="cs-frac"><span>10 × 11</span><span>2</span></span> = <span class="cs-ans-box">55 கட்டைகள்</span>',
+              teacher: 'முதல் n இயல் எண்களின் கூடுதல் சூத்திரம் n பெருக்கல் (n கூட்டல் 1) வகுத்தல் 2. 10 பெருக்கல் 11 = 110; அதில் பாதி 55 கட்டைகள்.'
+            },
+            {
+              q: 'Q2. 6 சதுர அடுக்குகளில் உள்ள மொத்த ஓடுகளைக் காண்க: 1² + 2² + 3² + … + 6².',
+              ans: 'கூடுதல் = <span class="cs-frac"><span>n(n + 1)(2n + 1)</span><span>6</span></span> = <span class="cs-frac"><span>6 × 7 × 13</span><span>6</span></span> = <span class="cs-ans-box">91 ஓடுகள்</span>',
+              teacher: 'n = 6, n + 1 = 7, 2n + 1 = 13. தொகுதியில் உள்ள 6-ஐ பகுதியிலுள்ள 6-உடன் நீக்கினால் 7 பெருக்கல் 13 = 91 ஓடுகள் கிடைக்கும்.'
+            },
+            {
+              q: 'Q3. 5 கனசதுர அடுக்குகளில் உள்ள மொத்த அலகு கனசதுரங்களைக் காண்க: 1³ + 2³ + 3³ + 4³ + 5³.',
+              ans: 'கூடுதல் = [<span class="cs-frac"><span>n(n + 1)</span><span>2</span></span>]² = [<span class="cs-frac"><span>5 × 6</span><span>2</span></span>]² = 15² = <span class="cs-ans-box">225 அலகு கனசதுரங்கள்</span>',
+              teacher: 'கனங்களின் கூடுதல் என்பது இயல் எண்கள் கூடுதலின் வர்க்கமாகும்! முதலில் 1 முதல் 5 வரை கூட்டி 15 எனப் பெற்று, 15 வர்க்கம் = 225 எனக் காண்க.'
+            },
+            {
+              q: 'Q4. 1 + 2 + 3 + … + k = 21 எனில், 1³ + 2³ + 3³ + … + k³ மதிப்பைக் காண்க.',
+              ans: 'Σk³ = (Σk)² என்பதால், 21² = <span class="cs-ans-box">441</span>',
+              teacher: 'k மதிப்பைத் தனியாகக் காண வேண்டிய அவசியமில்லை! 21-ஐ வர்க்கப்படுத்தினால் நேரடியாக 441 கிடைக்கும் (இங்கே k = 6 ஆகும்).'
+            }
+          ]
+        }
+      ],
+      revision: [
+        { caseName: '1. மாம்பழப் பெட்டிகள்', concept: 'யூக்ளிடின் வகுத்தல் & மீ.பொ.வ (HCF)' },
+        { caseName: '2. பேருந்து & கடிகாரம்', concept: 'மட்டு எண்கணிதம் (mod m)' },
+        { caseName: '3. கலையரங்க இருக்கைகள்', concept: 'கூட்டுத்தொடர்வரிசை (AP)' },
+        { caseName: '4. வாரச் சேமிப்பு', concept: 'பெருக்குத்தொடர்வரிசை (GP)' },
+        { caseName: '5. படிக்கட்டு & கோபுரங்கள்', concept: 'சிறப்புத் தொடர்கள் (Σn, Σn², Σn³)' }
+      ]
     }
   };
 
@@ -553,7 +909,8 @@
       .replace(/<span class="cs-frac">\s*<span>([\s\S]*?)<\/span>\s*<span>([\s\S]*?)<\/span>\s*<\/span>/gi, lang === 'en-IN' ? ' $1 by $2 ' : ' $1 கீழ் $2 ')
       .replace(/₹/g, lang === 'en-IN' ? ' rupees ' : ' ரூபாய் ')
       .replace(/°C/g, lang === 'en-IN' ? ' degrees Celsius ' : ' டிகிரி செல்சியஸ் ')
-      .replace(/°F/g, lang === 'en-IN' ? ' degrees Fahrenheit ' : ' டிகிரி ஃபாரன்ஹீட் ');
+      .replace(/°F/g, lang === 'en-IN' ? ' degrees Fahrenheit ' : ' டிகிரி ஃபாரன்ஹீட் ')
+      .replace(/≡/g, lang === 'en-IN' ? ' is congruent to ' : ' ஒருங்கிசைவு ');
     if (window.teacherAudioPlayer && typeof window.teacherAudioPlayer.formatMathForSpeech === 'function') {
       return window.teacherAudioPlayer.formatMathForSpeech(text, lang);
     }
@@ -694,7 +1051,7 @@
       html += `
         <div class="sam-cs-rev">
           <div style="font-size:14.5px;font-weight:800;color:#0f766e;margin-bottom:8px;">
-            ⚡ ${isEm ? 'Chapter 1 – Case Study Revision' : 'பாடம் 1 – சூழ்நிலை வினாக்கள் திருப்புதல்'}
+            ⚡ ${pack.revTitle || (isEm ? 'Chapter 1 – Case Study Revision' : 'பாடம் 1 – சூழ்நிலை வினாக்கள் திருப்புதல்')}
           </div>
           <table class="sam-cs-table" style="margin:0;">
             <tr><th>${isEm ? 'Case Study' : 'சூழ்நிலை வினா'}</th><th>${isEm ? 'Main Concept' : 'முக்கியக் கருத்து'}</th></tr>

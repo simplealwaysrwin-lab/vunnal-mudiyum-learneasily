@@ -24,6 +24,7 @@
     previewSubjectId: null,
     search: '',
     openSolIds: {},
+    openPracIds: {},
     quizAnswers: {}, // { chId: { qIdx: optIdx } }
     playingId: null,
     track: loadRaw(STORE.TRACK, 'standard'), // standard (041) | basic (241)
@@ -103,6 +104,7 @@
     if (!rawHtml) return '';
     let text = String(rawHtml)
       .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+      .replace(/<span\s+class=["']frac["']>\s*<span\s+class=["']num["']>([\s\S]*?)<\/span>\s*<span\s+class=["']den["']>([\s\S]*?)<\/span>\s*<\/span>/gi, ' $1 by $2 ')
       .replace(/<\/td>\s*<td[^>]*>/gi, ', ')
       .replace(/<\/th>\s*<th[^>]*>/gi, ', ')
       .replace(/<\/tr>/gi, '. ')
@@ -256,7 +258,8 @@
       btn.innerHTML = '⏹ Stop';
     }
     touchActivity();
-    const spoken = `Question. ${found.question.q}. Answer. ${found.question.ans}`;
+    const extraTeacher = found.question.teacherNote ? `. Teacher Explanation. ${found.question.teacherNote}` : '';
+    const spoken = `Question. ${found.question.q}. Solution. ${found.question.ans}${extraTeacher}`;
     speakText(spoken, {
       onDone: () => {
         if (state.playingId === qId) stopSpeech();
@@ -277,12 +280,23 @@
     const found = findQuestion(qId);
     if (!found) return;
     const q = found.question;
-    const steps = [{ badge: '📋 Question Statement', html: q.q }].concat(
+    const steps = [{ badge: '📋 Question Statement', html: q.q, kind: 'q' }].concat(
       (q.steps && q.steps.length ? q.steps : [{ badge: 'Solution', html: q.ans }]).map((st, idx) => ({
         badge: `Step ${idx + 1}: ${st.badge}`,
-        html: st.html
+        html: st.html,
+        kind: 'step'
       }))
     );
+    if (q.teacherNote) {
+      steps.push({ badge: '👨‍🏫 Teacher Explanation', html: q.teacherNote, kind: 'teacher' });
+    }
+    if (q.practice && q.practice.q) {
+      steps.push({
+        badge: '✏️ Practice Same-Type Question',
+        html: `${q.practice.q}<br><br><span style="color:#fde047;font-size:13px;font-weight:700;">Answer: ${q.practice.ans}</span>`,
+        kind: 'practice'
+      });
+    }
     state.bb = { open: true, steps, idx: 0, playing: false, title: `${found.chapter.title} • ${q.type}` };
     touchActivity();
     renderBlackboard();
@@ -359,9 +373,10 @@
     let html = '';
     for (let i = 0; i <= state.bb.idx; i++) {
       const st = state.bb.steps[i];
+      const extraCls = st.kind === 'teacher' ? ' bb-teacher' : (st.kind === 'practice' ? ' bb-practice' : '');
       const activeStyle = i === state.bb.idx ? 'border-color:#fde047; box-shadow:0 0 18px rgba(253,224,71,0.2);' : 'border-color:rgba(255,255,255,0.28); opacity:0.86;';
       html += `
-        <div class="bb-step-card" style="${activeStyle}">
+        <div class="bb-step-card${extraCls}" style="${activeStyle}">
           <div class="bb-badge">${esc(st.badge)}</div>
           <div class="bb-text">${st.html}</div>
         </div>
@@ -370,8 +385,8 @@
     bodyEl.innerHTML = html;
     bodyEl.scrollTop = bodyEl.scrollHeight;
 
-    dotsEl.innerHTML = state.bb.steps.map((_, i) => {
-      const label = i === 0 ? 'Q' : String(i);
+    dotsEl.innerHTML = state.bb.steps.map((st, i) => {
+      const label = i === 0 ? 'Q' : (st.kind === 'teacher' ? '💡' : (st.kind === 'practice' ? '✏️' : String(i)));
       return `<button type="button" class="bb-dot ${i === state.bb.idx ? 'active' : ''}" onclick="bbGo(${i})">${label}</button>`;
     }).join('');
   }
@@ -399,6 +414,11 @@
 
   window.cbseToggleSol = function (qId) {
     state.openSolIds[qId] = !state.openSolIds[qId];
+    render();
+  };
+
+  window.cbseTogglePrac = function (qId) {
+    state.openPracIds[qId] = !state.openPracIds[qId];
     render();
   };
 
@@ -507,14 +527,16 @@
     const bookmarks = loadJSON(STORE.BOOKMARKS, []);
     const isSaved = bookmarks.includes(q.id);
     const isOpen = !!state.openSolIds[q.id];
+    const isPracOpen = !!state.openPracIds[q.id];
     const isPlaying = state.playingId === q.id;
+    const prac = q.practice;
     return `
       <div class="q-card">
         <div class="q-head">
           <div class="q-badges">
             ${showChLabel ? `<span class="q-tag">Ch ${ch.num}: ${esc(ch.title)}</span>` : ''}
             <span class="q-tag marks">${esc(q.type)}</span>
-            ${q.level === 'standard' ? `<span class="q-tag std">Standard / HOTS</span>` : `<span class="q-tag">Basic &amp; Standard</span>`}
+            ${q.level === 'standard' ? `<span class="q-tag std" title="Higher Order Thinking Skills — key for Standard (041)">Standard / HOTS</span>` : `<span class="q-tag" title="Important for both Basic (241) and Standard (041)">Basic &amp; Standard</span>`}
           </div>
           <div class="q-actions">
             <button type="button" class="act-btn listen ${isPlaying ? 'playing' : ''}" data-listen-id="${esc(q.id)}" onclick="cbseListenQuestion('${esc(q.id)}')">
@@ -526,9 +548,32 @@
         </div>
         <div class="q-text">${q.q}</div>
         <button type="button" class="sol-toggle" onclick="cbseToggleSol('${esc(q.id)}')">
-          ${isOpen ? '🙈 Hide Solution' : '👁 Show Step-by-Step Solution'}
+          ${isOpen ? '🙈 Hide Solution, Teacher Note &amp; Practice' : '👁 Show 1. Solution • 2. Teacher Explanation • 3. Practice'}
         </button>
-        ${isOpen ? `<div class="sol-body"><div class="sol-label">✓ NCERT Solution</div>${q.ans}</div>` : ''}
+        ${isOpen ? `
+          <div class="sol-body">
+            <div class="sol-section step-sol">
+              <div class="sol-label">1. Step-by-Step Solution</div>
+              ${q.ans}
+            </div>
+            ${q.teacherNote ? `
+              <div class="sol-section teacher-exp">
+                <div class="sol-label">2. Teacher Explanation</div>
+                ${q.teacherNote}
+              </div>
+            ` : ''}
+            ${prac && prac.q ? `
+              <div class="sol-section practice-box">
+                <div class="sol-label">3. Practice Same-Type Question</div>
+                <div>${prac.q}</div>
+                <button type="button" class="prac-toggle" onclick="cbseTogglePrac('${esc(q.id)}')">
+                  ${isPracOpen ? '🙈 Hide Practice Answer' : '✓ Check Practice Answer'}
+                </button>
+                ${isPracOpen ? `<div class="prac-ans"><strong>Answer:</strong> ${prac.ans}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
       </div>
     `;
   }
@@ -664,6 +709,12 @@
 
       ${mathsMeta && mathsMeta.removedNote ? `<div class="alert-box"><strong>✂️ Rationalised Topics (Excluded from Board Exam):</strong> ${esc(mathsMeta.removedNote)}</div>` : ''}
 
+      <div class="legend-bar">
+        <span><strong>Basic (241):</strong> Direct NCERT questions (no Maths in Class 11–12).</span>
+        <span><strong>Standard (041):</strong> Analytical &amp; proof-heavy paper (for Class 11–12 Maths/Science).</span>
+        <span><strong>HOTS:</strong> Higher Order Thinking Skills (bonus challenge for Basic, must-do for Standard).</span>
+      </div>
+
       <div class="filter-row">
         ${units.map(u => `<button type="button" class="f-chip ${state.unitFilter === u ? 'active' : ''}" onclick="cbseSetUnit('${u}')">${u === 'all' ? 'All 14 Chapters' : u}</button>`).join('')}
       </div>
@@ -698,14 +749,50 @@
             </div>
           `).join('')}
         </div>
+        ${ch.revisionTable && ch.revisionTable.length ? `
+          <div class="panel" style="margin-top:14px;">
+            <h3>⚡ Chapter ${ch.num} — Quick Revision Sheet</h3>
+            <div class="table-scroll">
+              <table class="cbse-table">
+                <tr><th>Topic</th><th>What Students Must Remember</th></tr>
+                ${ch.revisionTable.map(r => `<tr><td><strong>${esc(r.topic)}</strong></td><td>${esc(r.rule)}</td></tr>`).join('')}
+              </table>
+            </div>
+          </div>
+        ` : ''}
+        ${ch.practiceTargets && ch.practiceTargets.length ? `
+          <div class="panel">
+            <h3>🎯 Chapter ${ch.num} — Exam Practice Target</h3>
+            <div class="table-scroll">
+              <table class="cbse-table">
+                <tr><th>Question Type</th><th>Recommended Practice Target</th></tr>
+                ${ch.practiceTargets.map(p => `<tr><td><strong>${esc(p.type)}</strong></td><td>${esc(p.count)} questions</td></tr>`).join('')}
+              </table>
+            </div>
+          </div>
+        ` : ''}
       `;
     } else if (state.chapterTab === 'qa') {
       const qs = state.track === 'basic'
         ? (ch.questions || []).slice().sort((a, b) => (a.level === 'both' ? -1 : 1) - (b.level === 'both' ? -1 : 1))
         : (ch.questions || []);
+      let lastPart = null;
+      const useParts = state.track !== 'basic' && qs.some(q => !!q.part);
+      const renderedQs = qs.map(q => {
+        let header = '';
+        if (useParts && q.part && q.part !== lastPart) {
+          lastPart = q.part;
+          header = `<div class="part-banner">${esc(q.part)}</div>`;
+        }
+        return header + renderQuestionCard(ch, q, false);
+      }).join('');
       tabBody = `
-        <div class="info-box">Showing NCERT-aligned solved questions for <strong>${state.track === 'standard' ? 'Standard (041)' : 'Basic (241)'}</strong>. Tap <strong>👨‍🏫 Teach</strong> for step-by-step Blackboard mode or <strong>🔊 Listen</strong> for audio.</div>
-        ${qs.map(q => renderQuestionCard(ch, q, false)).join('')}
+        <div class="legend-bar">
+          <span><strong>Basic &amp; Standard:</strong> Core NCERT for both Code 241 &amp; 041.</span>
+          <span><strong>Standard / HOTS:</strong> Higher Order Thinking Skills (must-do for Standard 041).</span>
+        </div>
+        <div class="info-box">Every answer includes: <strong>1. Step-by-Step Solution</strong> • <strong>2. Teacher Explanation</strong> • <strong>3. Practice Same-Type Question</strong>. Tap <strong>👨‍🏫 Teach</strong> for Blackboard mode or <strong>🔊 Listen</strong> for audio.</div>
+        ${renderedQs}
       `;
     } else {
       const ansMap = state.quizAnswers[ch.id] || {};
@@ -929,7 +1016,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261214_v213')
+      navigator.serviceWorker.register('./sw.js?v=20261214_v214')
         .then((reg) => {
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });

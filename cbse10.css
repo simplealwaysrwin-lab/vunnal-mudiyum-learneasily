@@ -444,14 +444,102 @@ body.dark .q-tag.std { background: rgba(236,72,153,0.16); color: #f472b6; border
 }
 .sol-body {
   margin-top: 10px;
-  background: var(--success-soft);
-  border-left: 4px solid var(--success);
-  border-radius: 10px;
-  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   font-size: 14px;
   line-height: 1.65;
 }
-.sol-label { font-size: 11px; font-weight: 800; color: var(--success); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.sol-section {
+  border-radius: 11px;
+  padding: 12px 13px;
+}
+.sol-section.step-sol {
+  background: var(--success-soft);
+  border-left: 4px solid var(--success);
+}
+.sol-section.teacher-exp {
+  background: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+}
+.sol-section.practice-box {
+  background: var(--warn-soft);
+  border-left: 4px solid var(--warn);
+}
+.sol-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+.step-sol .sol-label { color: var(--success); }
+.teacher-exp .sol-label { color: var(--primary); }
+.practice-box .sol-label { color: var(--warn); }
+.step-line { margin-bottom: 6px; }
+.step-line:last-child { margin-bottom: 0; }
+.ans-box {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 5px 12px;
+  border: 2px solid var(--success);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 14.5px;
+}
+.prac-toggle {
+  margin-top: 8px;
+  border: 1px solid var(--warn-border);
+  background: var(--surface);
+  color: var(--warn);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.prac-ans {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--warn-border);
+  font-size: 13.5px;
+  color: var(--text);
+}
+.part-banner {
+  margin: 16px 0 10px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.legend-bar strong { color: var(--text); }
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-size: 0.92em;
+  line-height: 1.1;
+}
+.frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+.frac .den { padding: 1px 3px 0; }
+.bb-teacher { border-color: #60a5fa !important; background: rgba(30, 58, 138, 0.38) !important; }
+.bb-practice { border-color: #fbbf24 !important; background: rgba(120, 53, 15, 0.32) !important; }
 
 /* Responsive tables */
 .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }

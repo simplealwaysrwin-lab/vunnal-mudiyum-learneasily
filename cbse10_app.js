@@ -11,10 +11,25 @@
     QUIZ: 'vm_cbse10_quiz_v1',
     ACTIVITY: 'vm_cbse10_activity_v1',
     THEME: 'vm_cbse10_theme_v1',
-    TRACK: 'vm_cbse10_track_v1'
+    TRACK: 'vm_cbse10_track_v1',
+    UI_STATE: 'vm_cbse10_ui_state_v1'
   };
 
+  const CBSE_APP_URL = 'https://simplealwaysrwin-lab.github.io/vunnal-mudiyum-learneasily/';
+  const CBSE_MATHS_CLOSING_TEXT = 'Students, learn your 10th Standard Public Exam portions well and score 100% marks! Download the Vunnal Mudiyum – Learn Easily app and help your classmates score good marks by sharing this app.';
+  const CBSE_MATHS_CLOSING_SPEECH = 'Closing message. Students, learn your 10th Standard Public Exam portions well and score 100 percent marks! Download the Vunnal Mudiyum, Learn Easily app and help your classmates score good marks by sharing this app.';
+
+  function isCbseMathsClosingQ(ch, q) {
+    if (!ch || !q || isScienceChapter(ch)) return false;
+    const m = Number(q.marks) || 0;
+    if (m === 4 || m === 5) return true;
+    return /\b[45]\s*Marks?\b/i.test(String(q.type || ''));
+  }
+
   try { localStorage.setItem('vm_board', 'cbse10'); } catch (e) {}
+
+  let restoringUi = false;
+  let scrollSaveTimer = null;
 
   const state = {
     view: 'home', // home | maths | science | chapter | blueprint | formulas | bookmarks | preview
@@ -31,8 +46,75 @@
     quizAnswers: {}, // { chId: { qIdx: optIdx } }
     playingId: null,
     track: loadRaw(STORE.TRACK, 'standard'), // standard (041) | basic (241)
-    bb: { open: false, steps: [], idx: 0, playing: false, title: '' }
+    bb: { open: false, qId: null, steps: [], idx: 0, playing: false, title: '' }
   };
+
+  function compactBoolMap(obj) {
+    const out = {};
+    if (!obj || typeof obj !== 'object') return out;
+    for (const k of Object.keys(obj)) {
+      if (obj[k]) out[k] = true;
+    }
+    return out;
+  }
+
+  function saveUiState(scrollOverride) {
+    if (restoringUi) return;
+    const scrollY = (typeof scrollOverride === 'number' && isFinite(scrollOverride))
+      ? Math.max(0, Math.round(scrollOverride))
+      : Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+    const snapshot = {
+      view: state.view,
+      unitFilter: state.unitFilter || 'all',
+      chapterId: state.chapterId || null,
+      chapterTab: state.chapterTab || 'concepts',
+      partFilter: state.partFilter || 'all',
+      blueprintSubject: state.blueprintSubject === 'science' ? 'science' : 'maths',
+      formulaSubject: state.formulaSubject === 'science' ? 'science' : 'maths',
+      previewSubjectId: state.previewSubjectId || null,
+      search: state.search || '',
+      openSolIds: compactBoolMap(state.openSolIds),
+      openPracIds: compactBoolMap(state.openPracIds),
+      quizAnswers: (state.quizAnswers && typeof state.quizAnswers === 'object') ? state.quizAnswers : {},
+      scrollY,
+      bbQId: (state.bb && state.bb.open && state.bb.qId) ? state.bb.qId : null,
+      bbIdx: (state.bb && state.bb.open) ? (state.bb.idx || 0) : 0
+    };
+    saveJSON(STORE.UI_STATE, snapshot);
+  }
+
+  function restoreUiState() {
+    const saved = loadJSON(STORE.UI_STATE, null);
+    if (!saved || typeof saved !== 'object') return { scrollY: 0, bbQId: null, bbIdx: 0 };
+    const validViews = new Set(['home', 'maths', 'science', 'chapter', 'blueprint', 'formulas', 'bookmarks', 'preview']);
+    let view = validViews.has(saved.view) ? saved.view : 'home';
+    const chapterId = (typeof saved.chapterId === 'string' && getChapter(saved.chapterId)) ? saved.chapterId : null;
+    if (view === 'chapter' && !chapterId) view = 'home';
+    const subjects = (getSyllabus().subjects || []);
+    const previewSubjectId = (typeof saved.previewSubjectId === 'string' && subjects.some(s => s.id === saved.previewSubjectId))
+      ? saved.previewSubjectId : null;
+    if (view === 'preview' && !previewSubjectId) view = 'home';
+
+    state.view = view;
+    state.unitFilter = (typeof saved.unitFilter === 'string' && saved.unitFilter) ? saved.unitFilter : 'all';
+    state.chapterId = chapterId;
+    state.chapterTab = ['concepts', 'qa', 'quiz'].includes(saved.chapterTab) ? saved.chapterTab : 'concepts';
+    state.partFilter = (typeof saved.partFilter === 'string' && saved.partFilter) ? saved.partFilter : 'all';
+    state.blueprintSubject = saved.blueprintSubject === 'science' ? 'science' : 'maths';
+    state.formulaSubject = saved.formulaSubject === 'science' ? 'science' : 'maths';
+    state.previewSubjectId = previewSubjectId;
+    state.search = typeof saved.search === 'string' ? saved.search : '';
+    state.openSolIds = compactBoolMap(saved.openSolIds);
+    state.openPracIds = compactBoolMap(saved.openPracIds);
+    if (saved.quizAnswers && typeof saved.quizAnswers === 'object' && !Array.isArray(saved.quizAnswers)) {
+      state.quizAnswers = saved.quizAnswers;
+    }
+
+    const scrollY = (typeof saved.scrollY === 'number' && isFinite(saved.scrollY) && saved.scrollY > 0) ? saved.scrollY : 0;
+    const bbQId = (typeof saved.bbQId === 'string' && findQuestion(saved.bbQId)) ? saved.bbQId : null;
+    const bbIdx = (typeof saved.bbIdx === 'number' && isFinite(saved.bbIdx) && saved.bbIdx >= 0) ? Math.floor(saved.bbIdx) : 0;
+    return { scrollY, bbQId, bbIdx };
+  }
 
   function loadRaw(key, fallback) {
     try { const v = localStorage.getItem(key); return v == null ? fallback : v; } catch (e) { return fallback; }
@@ -122,6 +204,173 @@
   }
 
   /* --------------------------------------------------------------------------
+     Chemical Formula Speech Expander (Case-sensitive; spells formulas cleanly
+     letter-by-letter so Android/Google en-IN TTS never reads CaCO₃ as "kako 3",
+     CuSO₄ as "kuso 4", Na₂SO₄ as "naaso 4", or NaCl as "nasil")
+     -------------------------------------------------------------------------- */
+  const SAFE_SOLO_ELEMENTS = new Set([
+    'Na', 'Mg', 'Al', 'Si', 'Cl', 'Ca', 'Cr', 'Mn', 'Fe', 'Ni', 'Cu', 'Zn', 'Br', 'Ag', 'Sn', 'Ba', 'Pt', 'Au', 'Hg', 'Pb'
+  ]);
+  const SAFE_UPPER_FORMULAS = new Set(['KOH', 'KI', 'HF', 'KCN']);
+  const ASCII_DIATOMIC = new Set(['H2', 'O2', 'N2', 'Cl2', 'Br2', 'O3']);
+  const CHEM_STATE_WORDS = { s: 'solid', l: 'liquid', g: 'gas', aq: 'aqueous' };
+  const CHEM_SUB_MAP = {
+    '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+    'ₙ': 'n', '₊': ' plus ', '₋': ' minus '
+  };
+  const CHEM_SUP_DIGITS = { '²': '2', '³': '3', '⁴': '4' };
+  const CHEM_ELEM_RE = /^(He|Li|Be|Ne|Na|Mg|Al|Si|Cl|Ar|Ca|Cr|Mn|Fe|Co|Ni|Cu|Zn|Br|Ag|Sn|Ba|Pt|Au|Hg|Pb|[HBCNOFPSKI])/;
+
+  function convertChemDigits(s) {
+    return s.replace(/[₀-₉ₙ₊₋]/g, c => CHEM_SUB_MAP[c] || c);
+  }
+
+  function parseChemCore(core) {
+    const out = [];
+    let i = 0;
+    let elemCount = 0;
+    let hasTwoLetterElem = false;
+    let hasUnicodeSub = false;
+    let hasAsciiDigitSub = false;
+    let hasCharge = false;
+    let hasParen = false;
+    let firstElem = '';
+
+    const lead = core.match(/^(\d+)/);
+    const hasLead = !!lead;
+    if (lead) {
+      out.push(lead[1]);
+      i += lead[1].length;
+      if (i >= core.length) return null;
+    }
+
+    const coreNoLead = core.slice(i);
+    const parenStack = [];
+    while (i < core.length) {
+      const ch = core[i];
+      if (ch === '(') {
+        parenStack.push(true);
+        hasParen = true;
+        if (out.length) out.push(',');
+        i++;
+        continue;
+      }
+      if (ch === ')') {
+        if (!parenStack.length) return null;
+        parenStack.pop();
+        i++;
+        const cnt = core.slice(i).match(/^([₀-₉]+|\d+)/);
+        if (cnt) {
+          if (/[₀-₉]/.test(cnt[1])) hasUnicodeSub = true;
+          else hasAsciiDigitSub = true;
+          out.push(', ' + convertChemDigits(cnt[1]));
+          i += cnt[1].length;
+        }
+        continue;
+      }
+      const em = core.slice(i).match(CHEM_ELEM_RE);
+      if (!em) return null;
+      const sym = em[1];
+      if (!firstElem) firstElem = sym;
+      if (sym.length === 2) hasTwoLetterElem = true;
+      elemCount++;
+      out.push(sym.toUpperCase().split('').join(' '));
+      i += sym.length;
+
+      const sub = core.slice(i).match(/^([₀-₉]+(?:[ₙ₊₋₀-₉]*)|ₙ[ₙ₊₋₀-₉]*|\d+)/);
+      if (sub) {
+        if (/[₀-₉ₙ₊₋]/.test(sub[1])) hasUnicodeSub = true;
+        else hasAsciiDigitSub = true;
+        out.push(convertChemDigits(sub[1]).trim());
+        i += sub[1].length;
+      }
+      const chg = core.slice(i).match(/^([²³⁴]?[⁺⁻])/);
+      if (chg) {
+        const supD = chg[1].length === 2 ? (CHEM_SUP_DIGITS[chg[1][0]] || '') : '';
+        const sign = chg[1].endsWith('⁺') ? 'plus' : 'minus';
+        out.push((supD ? supD + ' ' : '') + sign);
+        i += chg[1].length;
+        hasCharge = true;
+      }
+    }
+    if (parenStack.length !== 0 || elemCount === 0) return null;
+    return {
+      text: out.join(' ').replace(/\s+/g, ' ').trim(),
+      elemCount,
+      hasTwoLetterElem,
+      hasUnicodeSub,
+      hasAsciiDigitSub,
+      hasCharge,
+      hasParen,
+      hasLead,
+      firstElem,
+      coreNoLead
+    };
+  }
+
+  function expandChemicalFormulasForSpeech(input) {
+    let text = String(input);
+
+    // Subatomic electron / proton notation: 10e⁻, 2e⁻, e⁻, 6p⁺
+    text = text.replace(/(?<![A-Za-z0-9_])(\d*)([ep])([⁺⁻])(?![A-Za-z0-9_])/g, (_, num, part, sign) => {
+      return `${num ? num + ' ' : ''}${part} ${sign === '⁺' ? 'plus' : 'minus'}`;
+    });
+
+    // Blood-group alleles like Iᴬ, Iᴮ, Iᴼ
+    text = text.replace(/(?<![A-Za-z])I([ᴬᴮᴼ]+)/g, (_, sup) => {
+      const m = { 'ᴬ': 'A', 'ᴮ': 'B', 'ᴼ': 'O' };
+      return 'I ' + sup.split('').map(c => m[c] || c).join(' ') + ' ';
+    });
+
+    // Standalone fractional water of crystallisation (e.g. 1½H₂O, ½H₂O)
+    text = text.replace(/(?<![A-Za-z0-9_·])(\d*)½(H[₂2]O)(?![A-Za-z0-9_])/g, (_, num) => {
+      return `${num ? num + ' and a half' : 'one half'} H 2 O`;
+    });
+
+    const chemTokenRe = /(?<![A-Za-z0-9_])(\d*(?:[A-Z][a-z]?[₀-₉ₙ₊₋\d]*(?:[²³⁴]?[⁺⁻])?|\([A-Za-z₀-₉\d⁺⁻]+\)[₀-₉\d]+|\([A-Za-z₀-₉\d]+(?:[²³⁴]?[⁺⁻])\)[₀-₉\d]*)+)(?:·(\d*½|x|\d+)?(H[₂2]O))?(?:\((aq|s|l|g)\))?(?![A-Za-z0-9_])/g;
+
+    return text.replace(chemTokenRe, (full, core, hydCoeff, hydWater, stateCode) => {
+      const p = parseChemCore(core);
+      if (!p) return full;
+      const hasHydrate = !!hydWater;
+      const hasState = !!stateCode;
+      const isSimple = !p.hasUnicodeSub && !p.hasAsciiDigitSub && !p.hasParen && !p.hasCharge && !hasHydrate && !hasState;
+
+      let accept = false;
+      if (hasHydrate || hasState || p.hasCharge || p.hasParen) {
+        // Require a sensible base for state/hydrate/charge/paren tokens
+        accept = p.elemCount >= 2 || SAFE_SOLO_ELEMENTS.has(p.firstElem) || p.hasUnicodeSub || p.hasCharge || p.hasParen;
+      } else if (p.elemCount >= 2) {
+        // Bare multi-element tokens without digits must have a 2-letter symbol or be an allowlisted formula
+        // so English ALL-CAPS words (NO, SO, CO, OH, IN, SIN, CBSE, ATP, DNA, LHS, RHS) are never mangled.
+        accept = p.hasUnicodeSub || p.hasAsciiDigitSub || p.hasTwoLetterElem || SAFE_UPPER_FORMULAS.has(p.coreNoLead);
+      } else if (p.elemCount === 1) {
+        // Single-element tokens: accept safe symbols (Fe, Cu, Zn...), Unicode subscripts (O₂, H₂, Cl₂),
+        // or known ASCII diatomics (H2, O2, N2, Cl2, Br2, I2, F2, O3). Excludes F1/F2, I1/I2, 2F, 5N, 373K.
+        accept = SAFE_SOLO_ELEMENTS.has(p.firstElem) || p.hasUnicodeSub || ASCII_DIATOMIC.has(p.coreNoLead);
+      }
+      if (!accept) return full;
+
+      let spoken = p.text;
+      if (isSimple && p.hasLead && p.elemCount === 1 && !SAFE_SOLO_ELEMENTS.has(p.firstElem)) return full;
+
+      if (hydWater) {
+        let hc = '';
+        if (hydCoeff) {
+          if (hydCoeff === '½') hc = 'one half ';
+          else if (hydCoeff.endsWith('½')) hc = `${hydCoeff.slice(0, -1)} and a half `;
+          else hc = `${hydCoeff} `;
+        }
+        spoken += ` dot ${hc}H 2 O`;
+      }
+      if (stateCode && CHEM_STATE_WORDS[stateCode]) {
+        spoken += ` ${CHEM_STATE_WORDS[stateCode]}`;
+      }
+      return ` ${spoken} `;
+    });
+  }
+
+  /* --------------------------------------------------------------------------
      TTS Speech Cleaner (English — Fixed hyphen-as-minus & rich math reading)
      -------------------------------------------------------------------------- */
   function formatMathForSpeech(rawHtml) {
@@ -146,11 +395,20 @@
       .replace(/&le;/g, '≤')
       .replace(/&ge;/g, '≥');
 
+    // Expand chemical formulas BEFORE subscript/hydrate/charge replacement
+    text = expandChemicalFormulasForSpeech(text);
+
     // Superscripts & subscripts
-    const subMap = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₙ': 'n', 'ᵢ': 'i', '₋': ' minus ' };
-    text = text.replace(/[₀-₉ₙᵢ₋]+/g, m => ' ' + m.split('').map(c => subMap[c] || c).join('') + ' ');
+    const subMap = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₙ': 'n', 'ᵢ': 'i', 'ₚ': 'p', 'ₛ': 's', '₊': ' plus ', '₋': ' minus ' };
+    text = text.replace(/[₀-₉ₙᵢₚₛ₊₋]+/g, m => ' ' + m.split('').map(c => subMap[c] || c).join('') + ' ');
     text = text.replace(/²/g, ' squared ').replace(/³/g, ' cubed ').replace(/ⁿ/g, ' to the power of n ');
+    text = text.replace(/⁻¹/g, ' inverse ');
+    text = text.replace(/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, d) => {
+      const sm = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+      return ' to the power of minus ' + d.split('').map(c => sm[c] || c).join('') + ' ';
+    });
     text = text.replace(/⁴/g, ' to the power of 4 ').replace(/⁵/g, ' to the power of 5 ');
+    text = text.replace(/[⁶⁷⁸⁹]/g, c => ' to the power of ' + ({ '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' }[c] || c) + ' ');
     text = text.replace(/½/g, ' one half ').replace(/¼/g, ' one fourth ');
     text = text.replace(/x̄/g, ' x bar ').replace(/Ē/g, ' E bar ');
 
@@ -496,17 +754,28 @@
         kind: 'practice'
       });
     }
-    state.bb = { open: true, steps, idx: 0, playing: false, title: `${ch.title} • ${q.type}` };
-    touchActivity();
+    if (isCbseMathsClosingQ(ch, q)) {
+      steps.push({
+        badge: '🌟 Closing Message',
+        html: `<div class="bb-closing-msg">${esc(CBSE_MATHS_CLOSING_TEXT)}</div><div class="bb-closing-hint"><span>📲 Scan the QR code in the footer to share the app with your classmates.</span><button type="button" class="bb-closing-qr-btn" onclick="cbseJumpToQr()">View Footer QR ↓</button></div>`,
+        speech: CBSE_MATHS_CLOSING_SPEECH,
+        kind: 'closing'
+      });
+    }
+    state.bb = { open: true, qId, steps, idx: 0, playing: false, title: `${ch.title} • ${q.type}` };
+    if (!restoringUi) touchActivity();
     renderBlackboard();
     document.getElementById('bbModal').classList.add('open');
+    saveUiState();
   };
 
   window.closeBlackboard = function () {
     state.bb.open = false;
+    state.bb.qId = null;
     state.bb.playing = false;
     stopSpeech();
     document.getElementById('bbModal').classList.remove('open');
+    saveUiState();
   };
 
   window.bbGo = function (idx) {
@@ -514,6 +783,7 @@
     stopSpeech();
     state.bb.idx = Math.max(0, Math.min(state.bb.steps.length - 1, idx));
     renderBlackboard();
+    saveUiState();
     if (state.bb.playing) bbSpeakCurrent();
   };
 
@@ -547,6 +817,7 @@
         if (state.bb.idx < state.bb.steps.length - 1) {
           state.bb.idx++;
           renderBlackboard();
+          saveUiState();
           setTimeout(() => bbSpeakCurrent(), 450);
         } else {
           state.bb.playing = false;
@@ -572,7 +843,7 @@
     let html = '';
     for (let i = 0; i <= state.bb.idx; i++) {
       const st = state.bb.steps[i];
-      const extraCls = st.kind === 'teacher' ? ' bb-teacher' : (st.kind === 'practice' ? ' bb-practice' : '');
+      const extraCls = st.kind === 'teacher' ? ' bb-teacher' : (st.kind === 'practice' ? ' bb-practice' : (st.kind === 'closing' ? ' bb-closing' : ''));
       const activeStyle = i === state.bb.idx ? 'border-color:#fde047; box-shadow:0 0 18px rgba(253,224,71,0.2);' : 'border-color:rgba(255,255,255,0.28); opacity:0.86;';
       html += `
         <div class="bb-step-card${extraCls}" style="${activeStyle}">
@@ -586,7 +857,7 @@
     bodyEl.scrollTop = bodyEl.scrollHeight;
 
     dotsEl.innerHTML = state.bb.steps.map((st, i) => {
-      const label = i === 0 ? 'Q' : (st.kind === 'teacher' ? '💡' : (st.kind === 'practice' ? '✏️' : String(i)));
+      const label = i === 0 ? 'Q' : (st.kind === 'teacher' ? '💡' : (st.kind === 'practice' ? '✏️' : (st.kind === 'closing' ? '🌟' : String(i))));
       return `<button type="button" class="bb-dot ${i === state.bb.idx ? 'active' : ''}" onclick="bbGo(${i})">${label}</button>`;
     }).join('');
   }
@@ -614,24 +885,27 @@
     }
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    saveUiState(0);
   };
 
-  window.cbseSetBlueprintSubject = function (subj) { state.blueprintSubject = subj; render(); };
-  window.cbseSetFormulaSubject = function (subj) { state.formulaSubject = subj; render(); };
+  window.cbseSetBlueprintSubject = function (subj) { state.blueprintSubject = subj; render(); saveUiState(0); };
+  window.cbseSetFormulaSubject = function (subj) { state.formulaSubject = subj; render(); saveUiState(0); };
 
-  window.cbseSetUnit = function (u) { state.unitFilter = u; render(); };
-  window.cbseSetTab = function (t) { stopSpeech(); state.chapterTab = t; state.partFilter = 'all'; render(); };
-  window.cbseSetPartFilter = function (p) { stopSpeech(); state.partFilter = p; render(); };
-  window.cbseSearch = function (val) { state.search = val; render(); };
+  window.cbseSetUnit = function (u) { state.unitFilter = u; render(); saveUiState(); };
+  window.cbseSetTab = function (t) { stopSpeech(); state.chapterTab = t; state.partFilter = 'all'; render(); saveUiState(0); };
+  window.cbseSetPartFilter = function (p) { stopSpeech(); state.partFilter = p; render(); saveUiState(); };
+  window.cbseSearch = function (val) { state.search = val; render(); saveUiState(); };
 
   window.cbseToggleSol = function (qId) {
     state.openSolIds[qId] = !state.openSolIds[qId];
     render();
+    saveUiState();
   };
 
   window.cbseTogglePrac = function (qId) {
     state.openPracIds[qId] = !state.openPracIds[qId];
     render();
+    saveUiState();
   };
 
   window.cbseToggleBookmark = function (qId) {
@@ -676,11 +950,13 @@
       }
     }
     render();
+    saveUiState();
   };
 
   window.cbseResetQuiz = function (chId) {
     delete state.quizAnswers[chId];
     render();
+    saveUiState();
   };
 
   window.cbseToggleDark = function () {
@@ -815,6 +1091,16 @@
                   ${isPracOpen ? '🙈 Hide Practice Answer' : '✓ Check Practice Answer'}
                 </button>
                 ${isPracOpen ? `<div class="prac-ans"><strong>Answer:</strong> ${prac.ans}</div>` : ''}
+              </div>
+            ` : ''}
+            ${isCbseMathsClosingQ(ch, q) ? `
+              <div class="sol-section closing-box">
+                <div class="sol-label">🌟 Closing Message</div>
+                <div>${esc(CBSE_MATHS_CLOSING_TEXT)}</div>
+                <div class="closing-box-foot">
+                  <button type="button" class="closing-qr-link" onclick="cbseJumpToQr()">📲 Scan QR Code in Footer</button>
+                  <button type="button" class="closing-share-btn" onclick="cbseShareApp()">📤 Share App</button>
+                </div>
               </div>
             ` : ''}
           </div>
@@ -1344,9 +1630,262 @@
     if (el) el.textContent = '📴 Offline Mode';
   });
 
+  // Persist current view, scroll position, and open Blackboard across minimize / tab discard / reopen
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') saveUiState();
+  });
+  window.addEventListener('pagehide', () => saveUiState());
+  window.addEventListener('scroll', () => {
+    if (restoringUi) return;
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      scrollSaveTimer = null;
+      saveUiState();
+    }, 200);
+  }, { passive: true });
+
+  /* --------------------------------------------------------------------------
+     Offline ISO/IEC 18004 QR Code Matrix Encoder (Byte Mode, EC Level M, v1-v10)
+     & Footer QR / Share Actions (works 100% offline, zero external API calls)
+     -------------------------------------------------------------------------- */
+  function encodeOfflineQRMatrix(text) {
+    const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x; LOG[x] = i; x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+    function rsComputeEC(data, ecCount) {
+      let poly = [1];
+      for (let i = 0; i < ecCount; i++) {
+        const next = new Array(poly.length + 1).fill(0), factor = EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], factor);
+        }
+        poly = next;
+      }
+      const msg = data.slice();
+      for (let i = 0; i < ecCount; i++) msg.push(0);
+      for (let i = 0; i < data.length; i++) {
+        const coef = msg[i];
+        if (coef !== 0) for (let j = 0; j < poly.length; j++) msg[i + j] ^= gfMul(poly[j], coef);
+      }
+      return msg.slice(data.length);
+    }
+    const SPECS_M = {
+      1: [16, 10, 1, 16, 0, 0, []],
+      2: [28, 16, 1, 28, 0, 0, [6, 18]],
+      3: [44, 26, 1, 44, 0, 0, [6, 22]],
+      4: [64, 18, 2, 32, 0, 0, [6, 26]],
+      5: [86, 24, 2, 43, 0, 0, [6, 30]],
+      6: [108, 16, 4, 27, 0, 0, [6, 34]],
+      7: [124, 18, 4, 31, 0, 0, [6, 22, 38]],
+      8: [154, 22, 2, 38, 2, 39, [6, 24, 42]],
+      9: [182, 22, 3, 36, 2, 37, [6, 26, 46]],
+      10: [216, 26, 4, 43, 1, 44, [6, 28, 50]]
+    };
+    const bytes = [];
+    if (typeof TextEncoder !== 'undefined') {
+      const arr = new TextEncoder().encode(text);
+      for (let i = 0; i < arr.length; i++) bytes.push(arr[i]);
+    } else {
+      for (let i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i) & 0xff);
+    }
+    let ver = 1;
+    while (ver <= 10) {
+      const cap = SPECS_M[ver][0], lenBits = ver <= 9 ? 8 : 16;
+      if (Math.ceil((4 + lenBits + bytes.length * 8) / 8) <= cap) break;
+      ver++;
+    }
+    if (ver > 10) ver = 10;
+    const [totalDataCW, ecPerBlock, g1B, g1D, g2B, g2D, align] = SPECS_M[ver];
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(4, 4);
+    pushBits(bytes.length, ver <= 9 ? 8 : 16);
+    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    const totalBits = totalDataCW * 8;
+    for (let i = 0; i < 4 && bits.length < totalBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const dataCW = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataCW.push(b);
+    }
+    const pad = [0xec, 0x11]; let p = 0;
+    while (dataCW.length < totalDataCW) dataCW.push(pad[p++ % 2]);
+    const dBlocks = [], eBlocks = []; let off = 0;
+    for (let b = 0; b < g1B; b++) { const blk = dataCW.slice(off, off + g1D); off += g1D; dBlocks.push(blk); eBlocks.push(rsComputeEC(blk, ecPerBlock)); }
+    for (let b = 0; b < g2B; b++) { const blk = dataCW.slice(off, off + g2D); off += g2D; dBlocks.push(blk); eBlocks.push(rsComputeEC(blk, ecPerBlock)); }
+    const finalCW = [], maxD = Math.max(g1D, g2D);
+    for (let i = 0; i < maxD; i++) for (let b = 0; b < dBlocks.length; b++) if (i < dBlocks[b].length) finalCW.push(dBlocks[b][i]);
+    for (let i = 0; i < ecPerBlock; i++) for (let b = 0; b < eBlocks.length; b++) if (i < eBlocks[b].length) finalCW.push(eBlocks[b][i]);
+    const stream = [];
+    for (let c = 0; c < finalCW.length; c++) for (let i = 7; i >= 0; i--) stream.push((finalCW[c] >> i) & 1);
+    const size = ver * 4 + 17;
+    const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    const setMod = (r, c, val, fn = true) => { grid[r][c] = val ? 1 : 0; if (fn) isFunc[r][c] = 1; };
+    const placeFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+        const r = r0 + dr, c = c0 + dc;
+        if (r < 0 || r >= size || c < 0 || c >= size) continue;
+        const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+        const dark = inBox && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+        setMod(r, c, dark ? 1 : 0, true);
+      }
+    };
+    placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+    for (let ri = 0; ri < align.length; ri++) for (let ci = 0; ci < align.length; ci++) {
+      const r = align[ri], c = align[ci];
+      if ((r < 9 && c < 9) || (r < 9 && c > size - 9) || (r > size - 9 && c < 9)) continue;
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setMod(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0, true);
+    }
+    for (let i = 8; i < size - 8; i++) {
+      if (!isFunc[6][i]) setMod(6, i, (i % 2 === 0) ? 1 : 0, true);
+      if (!isFunc[i][6]) setMod(i, 6, (i % 2 === 0) ? 1 : 0, true);
+    }
+    setMod(4 * ver + 9, 8, 1, true);
+    for (let i = 0; i < 9; i++) { if (!isFunc[8][i]) setMod(8, i, 0, true); if (!isFunc[i][8]) setMod(i, 8, 0, true); }
+    for (let i = 0; i < 8; i++) { if (!isFunc[8][size - 1 - i]) setMod(8, size - 1 - i, 0, true); if (!isFunc[size - 1 - i][8]) setMod(size - 1 - i, 8, 0, true); }
+    if (ver >= 7) {
+      let rem = ver; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+      const vBits = (ver << 12) | rem;
+      for (let i = 0; i < 18; i++) { const bit = (vBits >> i) & 1, a = Math.floor(i / 3), b = size - 11 + (i % 3); setMod(a, b, bit, true); setMod(b, a, bit, true); }
+    }
+    let bitIdx = 0, upward = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let s = 0; s < size; s++) {
+        const r = upward ? (size - 1 - s) : s;
+        for (let k = 0; k < 2; k++) {
+          const c = right - k;
+          if (!isFunc[r][c]) grid[r][c] = bitIdx < stream.length ? stream[bitIdx++] : 0;
+        }
+      }
+      upward = !upward;
+    }
+    const applyMask = (maskId) => {
+      const m = grid.map(row => row.slice());
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+        if (isFunc[r][c]) continue;
+        let inv = false;
+        if (maskId === 0) inv = (r + c) % 2 === 0;
+        else if (maskId === 1) inv = r % 2 === 0;
+        else if (maskId === 2) inv = c % 3 === 0;
+        else if (maskId === 3) inv = (r + c) % 3 === 0;
+        else if (maskId === 4) inv = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+        else if (maskId === 5) inv = ((r * c) % 2 + (r * c) % 3) === 0;
+        else if (maskId === 6) inv = (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+        else if (maskId === 7) inv = (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+        if (inv) m[r][c] ^= 1;
+      }
+      const data5 = (0b00 << 3) | maskId;
+      let rem = data5; for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const fmt = ((data5 << 10) | rem) ^ 0x5412;
+      for (let i = 0; i <= 5; i++) m[8][i] = (fmt >> (14 - i)) & 1;
+      m[8][7] = (fmt >> 8) & 1; m[8][8] = (fmt >> 7) & 1; m[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i <= 14; i++) m[14 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) m[8][size - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i < 7; i++) m[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+      return m;
+    };
+    const penalty = (m) => {
+      let score = 0, darkCount = 0;
+      for (let r = 0; r < size; r++) {
+        let runR = 1, runC = 1;
+        for (let c = 1; c < size; c++) {
+          if (m[r][c] === m[r][c - 1]) { runR++; if (runR === 5) score += 3; else if (runR > 5) score++; } else runR = 1;
+          if (m[c][r] === m[c - 1][r]) { runC++; if (runC === 5) score += 3; else if (runC > 5) score++; } else runC = 1;
+        }
+      }
+      for (let r = 0; r < size - 1; r++) for (let c = 0; c < size - 1; c++) {
+        const v = m[r][c]; if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
+      }
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+        if (m[r][c]) darkCount++;
+        if (c <= size - 11) {
+          if ((m[r][c]===1 && !m[r][c+1] && m[r][c+2] && m[r][c+3] && m[r][c+4] && !m[r][c+5] && m[r][c+6] && !m[r][c+7] && !m[r][c+8] && !m[r][c+9] && !m[r][c+10]) ||
+              (!m[r][c] && !m[r][c+1] && !m[r][c+2] && !m[r][c+3] && m[r][c+4] && !m[r][c+5] && m[r][c+6] && m[r][c+7] && m[r][c+8] && !m[r][c+9] && m[r][c+10]===1)) score += 40;
+        }
+        if (r <= size - 11) {
+          if ((m[r][c]===1 && !m[r+1][c] && m[r+2][c] && m[r+3][c] && m[r+4][c] && !m[r+5][c] && m[r+6][c] && !m[r+7][c] && !m[r+8][c] && !m[r+9][c] && !m[r+10][c]) ||
+              (!m[r][c] && !m[r+1][c] && !m[r+2][c] && !m[r+3][c] && m[r+4][c] && !m[r+5][c] && m[r+6][c] && m[r+7][c] && m[r+8][c] && !m[r+9][c] && m[r+10][c]===1)) score += 40;
+        }
+      }
+      score += Math.floor(Math.abs((darkCount * 100) / (size * size) - 50) / 5) * 10;
+      return score;
+    };
+    let bestMat = null, bestScore = Infinity;
+    for (let id = 0; id < 8; id++) {
+      const m = applyMask(id), sc = penalty(m);
+      if (sc < bestScore) { bestScore = sc; bestMat = m; }
+    }
+    return { size, matrix: bestMat };
+  }
+
+  function renderFooterQR() {
+    const box = document.getElementById('cbseFooterQrBox');
+    const urlEl = document.getElementById('cbseFooterQrUrl');
+    if (urlEl) urlEl.textContent = CBSE_APP_URL;
+    if (!box) return;
+    try {
+      const qr = encodeOfflineQRMatrix(CBSE_APP_URL);
+      let rects = '';
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.matrix[r][c]) rects += `<rect x="${c + 4}" y="${r + 4}" width="1" height="1"/>`;
+        }
+      }
+      const vb = qr.size + 8;
+      box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="136" height="136" shape-rendering="crispEdges" role="img" aria-label="QR Code for Vunnal Mudiyum Learn Easily App"><rect width="${vb}" height="${vb}" fill="#ffffff"/><g fill="#0f172a">${rects}</g></svg>`;
+    } catch (e) {
+      box.innerHTML = '<div style="font-size:11px;color:#b91c1c;">QR unavailable</div>';
+    }
+  }
+
+  window.cbseCopyAppLink = function () {
+    const btn = document.getElementById('cbseCopyLinkBtn');
+    const done = () => {
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(CBSE_APP_URL).then(done).catch(() => {
+        try { window.prompt('Copy this app link:', CBSE_APP_URL); } catch (e) {}
+      });
+    } else {
+      try { window.prompt('Copy this app link:', CBSE_APP_URL); } catch (e) {}
+    }
+  };
+
+  window.cbseShareApp = function () {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Vunnal Mudiyum — Learn Easily',
+        text: CBSE_MATHS_CLOSING_TEXT,
+        url: CBSE_APP_URL
+      }).catch(() => {});
+    } else {
+      window.cbseCopyAppLink();
+    }
+  };
+
+  window.cbseJumpToQr = function () {
+    if (state.bb && state.bb.open) closeBlackboard();
+    const el = document.getElementById('cbseQrFooter');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261215_v225')
+      navigator.serviceWorker.register('./sw.js?v=20261215_v227')
         .then((reg) => {
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });
@@ -1359,7 +1898,22 @@
     });
   }
 
+  renderFooterQR();
+  const restoredUi = restoreUiState();
+  restoringUi = true;
   render();
+  if (restoredUi.bbQId) {
+    window.openBlackboard(restoredUi.bbQId);
+    if (restoredUi.bbIdx > 0) window.bbGo(restoredUi.bbIdx);
+  }
+  if (restoredUi.scrollY > 0) {
+    requestAnimationFrame(() => {
+      window.scrollTo(0, restoredUi.scrollY);
+      restoringUi = false;
+    });
+  } else {
+    restoringUi = false;
+  }
   // Export helpers for AI module & automated testing
   window.CBSE10_TTS_FORMAT = formatMathForSpeech;
   window.CBSE10_FIND_QUESTION = findQuestion;

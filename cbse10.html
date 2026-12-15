@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Vunnal Mudiyum — CBSE Class 10 (English Medium) | NCERT Guide</title>
 <meta name="description" content="Official CBSE Class 10 (2026–27) English Medium Study App based on NCERT prescribed textbooks. Mathematics (14 chapters) & Science (13 chapters) with Teaching Mode, Voice Narration, Ask AI, Evaluation & Quizzes.">
-<link rel="stylesheet" href="cbse10.css?v=20261215_v225">
+<link rel="stylesheet" href="cbse10.css?v=20261215_v227">
 <script>
   try {
     if (window.location.hostname && window.location.hostname.indexOf('workers.dev') !== -1) {
@@ -59,8 +59,23 @@
 
   <main class="container" id="cbseApp"></main>
 
-  <footer class="app-footer">
-    <strong>Vunnal Mudiyum — CBSE Class 10 (English Medium)</strong> • Based on Official CBSE 2026–27 Syllabus &amp; NCERT Prescribed Textbooks<br>
+  <footer class="app-footer" id="cbseQrFooter">
+    <div class="footer-qr-card">
+      <div id="cbseFooterQrBox" class="footer-qr-box" aria-label="QR Code to open Vunnal Mudiyum Learn Easily app"></div>
+      <div class="footer-qr-info">
+        <div class="footer-qr-badge">📲 SCAN &amp; SHARE FREE</div>
+        <div class="footer-qr-title">Vunnal Mudiyum — Learn Easily App</div>
+        <div class="footer-qr-desc">Scan this QR code with your phone camera to open the app and share it with your classmates to help them score good marks!</div>
+        <div class="footer-qr-url" id="cbseFooterQrUrl">https://simplealwaysrwin-lab.github.io/vunnal-mudiyum-learneasily/</div>
+        <div class="footer-qr-actions">
+          <button type="button" class="footer-share-btn" id="cbseShareAppBtn" onclick="cbseShareApp()">📤 Share App</button>
+          <button type="button" class="footer-copy-btn" id="cbseCopyLinkBtn" onclick="cbseCopyAppLink()">📋 Copy Link</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copy-line">
+      <strong>Vunnal Mudiyum — CBSE Class 10 (English Medium)</strong> • Based on Official CBSE 2026–27 Syllabus &amp; NCERT Prescribed Textbooks
+    </div>
     <div class="footer-links">
       <a href="mailto:simplealwaysrwin@gmail.com" style="color:var(--primary); text-decoration:none; font-weight:700;">simplealwaysrwin@gmail.com</a>
       <button type="button" class="footer-switch-btn" onclick="cbseSwitchBoard()" title="Switch between CBSE and Samacheer">⇄ CBSE / Samacheer</button>
@@ -226,38 +241,38 @@
   </div>
 
   <!-- Board Data & App Scripts -->
-  <script src="data_cbse10_syllabus.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_p1.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_p2.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_p3.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch1.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch2.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch3.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch4.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch5.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch6.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch7.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch8.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch9.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch10.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch11.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch12.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch13.js?v=20261215_v225"></script>
-  <script src="data_cbse10_maths_ch14.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch1.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch2.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch3.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch4.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch5.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch6.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch7.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch8.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch9.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch10.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch11.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch12.js?v=20261215_v225"></script>
-  <script src="data_cbse10_sci_ch13.js?v=20261215_v225"></script>
-  <script src="cbse10_app.js?v=20261215_v225"></script>
-  <script src="cbse10_ai.js?v=20261215_v225"></script>
+  <script src="data_cbse10_syllabus.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_p1.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_p2.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_p3.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch1.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch2.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch3.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch4.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch5.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch6.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch7.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch8.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch9.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch10.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch11.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch12.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch13.js?v=20261215_v227"></script>
+  <script src="data_cbse10_maths_ch14.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch1.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch2.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch3.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch4.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch5.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch6.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch7.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch8.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch9.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch10.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch11.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch12.js?v=20261215_v227"></script>
+  <script src="data_cbse10_sci_ch13.js?v=20261215_v227"></script>
+  <script src="cbse10_app.js?v=20261215_v227"></script>
+  <script src="cbse10_ai.js?v=20261215_v227"></script>
 </body>
 </html>

@@ -1202,6 +1202,7 @@ body.dark .act-btn.eval { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; 
   border-color: rgba(255, 255, 255, 0.22);
   color: #f8fafc;
 }
+.cs-stack-board.dark-bb .cs-stack-title { color: #93c5fd; }
 .cs-stack-title {
   font-size: 12px;
   font-weight: 800;
@@ -1267,4 +1268,38 @@ body.dark .cs-stack-lbl.sci, .cs-stack-board.dark-bb .cs-stack-lbl.sci { color: 
 .cs-stack-board.dark-bb .cs-stack-foot {
   color: #fde68a;
   border-top-color: rgba(255, 255, 255, 0.22);
+}
+.bb-understand-box {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px dashed rgba(147, 197, 253, 0.5);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.bb-step-key {
+  font-weight: 800;
+  color: #fef08a;
+  margin-bottom: 6px;
+}
+.bb-detail-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #f8fafc;
+}
+.bb-detail-line {
+  padding-left: 8px;
+  border-left: 2px solid rgba(253, 224, 71, 0.45);
+}
+.bb-final-row {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: #fef08a;
 }

@@ -17,11 +17,13 @@
   try { localStorage.setItem('vm_board', 'cbse10'); } catch (e) {}
 
   const state = {
-    view: 'home', // home | maths | chapter | blueprint | formulas | bookmarks | preview
+    view: 'home', // home | maths | science | chapter | blueprint | formulas | bookmarks | preview
     unitFilter: 'all',
     chapterId: null,
     chapterTab: 'concepts', // concepts | qa | quiz
-    partFilter: 'all', // all | 1m | 2m | 3m | 4m | hots
+    partFilter: 'all', // all | 1m | 2m | 3m | 4m | 5m | hots
+    blueprintSubject: 'maths', // maths | science
+    formulaSubject: 'maths', // maths | science
     previewSubjectId: null,
     search: '',
     openSolIds: {},
@@ -90,12 +92,29 @@
     return Array.from(byNum.values()).sort((a, b) => a.num - b.num);
   }
 
+  function getScienceChapters() {
+    const list = Array.isArray(window.CBSE10_SCIENCE_CHAPTERS) ? window.CBSE10_SCIENCE_CHAPTERS : [];
+    const byNum = new Map();
+    for (const ch of list) {
+      if (ch && ch.num != null) byNum.set(ch.num, ch);
+    }
+    return Array.from(byNum.values()).sort((a, b) => a.num - b.num);
+  }
+
+  function getAllChapters() {
+    return getMathsChapters().concat(getScienceChapters());
+  }
+
+  function isScienceChapter(ch) {
+    return !!(ch && (ch.subject === 'science' || String(ch.id || '').startsWith('s10_')));
+  }
+
   function getChapter(chId) {
-    return getMathsChapters().find(c => c.id === chId) || null;
+    return getAllChapters().find(c => c.id === chId) || null;
   }
 
   function findQuestion(qId) {
-    for (const ch of getMathsChapters()) {
+    for (const ch of getAllChapters()) {
       const q = (ch.questions || []).find(item => item.id === qId);
       if (q) return { chapter: ch, question: q };
     }
@@ -145,6 +164,17 @@
       .replace(/θ/g, ' theta ')
       .replace(/α/g, ' alpha ')
       .replace(/β/g, ' beta ')
+      .replace(/ρ/g, ' rho ')
+      .replace(/λ/g, ' lambda ')
+      .replace(/Ω/g, ' ohms ')
+      .replace(/µ/g, ' micro ')
+      .replace(/∝/g, ' is proportional to ')
+      .replace(/⇌/g, ' is in equilibrium with ')
+      .replace(/⁻¹/g, ' inverse ')
+      .replace(/⁺/g, ' plus ')
+      .replace(/⁻/g, ' minus ')
+      .replace(/↑/g, ' gas evolved ')
+      .replace(/↓/g, ' precipitate ')
       .replace(/Σ/g, ' sigma ')
       .replace(/Δ/g, ' triangle ')
       .replace(/∠/g, ' angle ')
@@ -160,6 +190,8 @@
       .replace(/≥/g, ' is greater than or equal to ')
       .replace(/≈/g, ' is approximately equal to ')
       .replace(/±/g, ' plus or minus ')
+      .replace(/°C/g, ' degrees Celsius ')
+      .replace(/°F/g, ' degrees Fahrenheit ')
       .replace(/°/g, ' degrees ')
       .replace(/×/g, ' multiplied by ')
       .replace(/·/g, ' into ')
@@ -321,33 +353,150 @@
   };
 
   /* --------------------------------------------------------------------------
-     Blackboard / Teaching Mode Modal
+     Blackboard / Teaching Mode Modal (QN 36 Rich Style for ALL Questions)
      -------------------------------------------------------------------------- */
+  function stripTagsPlain(html) {
+    return String(html || '')
+      .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+      .replace(/<br\s*\/?>/gi, ', ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&times;/g, '×')
+      .replace(/&divide;/g, '÷')
+      .replace(/&minus;/g, '−')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function extractAnsParts(ansHtml) {
+    const raw = String(ansHtml || '');
+    const ansBoxMatch = raw.match(/<span\s+class=['"]ans-box['"][^>]*>([\s\S]*?)<\/span>/i);
+    const finalAnsHtml = ansBoxMatch ? ansBoxMatch[1].trim() : '';
+    const lineMatches = [];
+    const re = /<div\s+class=['"]step-line['"][^>]*>([\s\S]*?)<\/div>/gi;
+    let m;
+    while ((m = re.exec(raw)) !== null) {
+      const part = m[1].trim();
+      if (part) lineMatches.push(part);
+    }
+    if (!lineMatches.length) {
+      const stripped = raw.replace(/<span\s+class=['"]ans-box['"][^>]*>[\s\S]*?<\/span>/gi, '').trim();
+      if (stripped) lineMatches.push(stripped);
+    }
+    return { lines: lineMatches, finalAnsHtml };
+  }
+
   window.openBlackboard = function (qId) {
     stopSpeech();
     const found = findQuestion(qId);
     if (!found) return;
+    const ch = found.chapter;
     const q = found.question;
-    const steps = [{ badge: '📋 Question Statement', html: q.q, kind: 'q' }].concat(
-      (q.steps && q.steps.length ? q.steps : [{ badge: 'Solution', html: q.ans }]).map((st, idx) => ({
-        badge: `Step ${idx + 1}: ${st.badge}`,
-        html: st.html,
-        note: st.note || '',
-        speech: st.speech || '',
+    const isSci = isScienceChapter(ch);
+    const hasRichSteps = Array.isArray(q.steps) && q.steps.some(s => s && (s.note || s.speech));
+
+    let steps = [];
+    if (hasRichSteps) {
+      steps = [{ badge: '📋 Question Statement', html: q.q, kind: 'q' }].concat(
+        q.steps.map((st, idx) => ({
+          badge: `Step ${idx + 1}: ${st.badge}`,
+          html: st.html,
+          note: st.note || '',
+          speech: st.speech || '',
+          kind: 'step'
+        }))
+      );
+    } else {
+      const rawSteps = (q.steps && q.steps.length) ? q.steps : [{ badge: 'Step-by-Step Solution', html: q.ans }];
+      const { lines, finalAnsHtml } = extractAnsParts(q.ans);
+      const plainFinal = stripTagsPlain(finalAnsHtml);
+      const plainQ = stripTagsPlain(q.q).replace(/^Q\d+\.\s*/i, '');
+      const focusConcept = rawSteps.map(s => s.badge).filter(Boolean).slice(0, 3).join(' → ');
+      const understandNote = isSci
+        ? `Students, first let us read and understand this ${q.type} Science question from ${ch.title}. We will explain clearly using: ${focusConcept || 'key NCERT concept'}.`
+        : `Students, first let us understand this ${q.type} Maths question from ${ch.title}. Notice what is given and what we need to find using: ${focusConcept || 'the formula step by step'}.`;
+
+      steps.push({
+        badge: '📋 Question Statement',
+        html: q.q,
+        speech: `Let us read the question carefully. ${stripTagsPlain(q.q)}`,
+        kind: 'q'
+      });
+
+      steps.push({
+        badge: 'Step 1: Understand the question',
+        html: `<div class="bb-understand-box"><strong>${isSci ? '🔬' : '📐'} Ch ${ch.num}: ${esc(ch.title)}</strong> • ${esc(q.type)}<br><span style="color:#fde68a;font-weight:700;">Concept / Plan:</span> ${esc(focusConcept || 'Step-by-step NCERT solution')}<br><span style="color:#cbd5e1;font-size:13.5px;">${esc(plainQ.slice(0, 220))}${plainQ.length > 220 ? '…' : ''}</span></div>`,
+        note: understandNote,
+        speech: understandNote,
         kind: 'step'
-      }))
-    );
+      });
+
+      const nSteps = rawSteps.length;
+      const nLines = lines.length;
+      rawSteps.forEach((st, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === nSteps - 1;
+        // Distribute verified written step lines across the working steps without losing any line
+        const startL = Math.floor((idx * nLines) / nSteps);
+        const endL = isLast ? nLines : Math.floor(((idx + 1) * nLines) / nSteps);
+        const assignedLines = lines.slice(startL, endL);
+        const detailHtml = assignedLines.length
+          ? `<div class="bb-detail-lines">${assignedLines.map(ln => `<div class="bb-detail-line">${ln.replace(/^<(?:b|strong)>\s*Step\s*\d+\s*:?\s*<\/(?:b|strong)>\s*/i, '')}</div>`).join('')}</div>`
+          : '';
+        const stPlain = stripTagsPlain(st.html);
+        const detailPlain = stripTagsPlain(assignedLines.map(ln => ln.replace(/^<(?:b|strong)>\s*Step\s*\d+\s*:?\s*<\/(?:b|strong)>\s*/i, '')).join('. ')).replace(/[\.\s]+$/, '');
+        const showTopSummary = stPlain && (!detailPlain || detailPlain.toLowerCase().indexOf(stPlain.toLowerCase().slice(0, 24)) === -1);
+        const boxBody = `${showTopSummary ? `<div class="bb-step-key">${st.html}</div>` : ''}${detailHtml}`;
+        const finalPillHtml = (isLast && finalAnsHtml)
+          ? `<div class="bb-final-row"><b>Final Answer:</b> <span class="bb-ans-pill">${finalAnsHtml}</span></div>`
+          : '';
+
+        const spokenBody = (detailPlain || stPlain).replace(/[\.\s]+$/, '');
+        let narr = '';
+        if (isLast) {
+          narr = `Finally, ${st.badge}. ${spokenBody}.${plainFinal ? ` So the final answer is: ${plainFinal}.` : ''}`;
+        } else if (isFirst) {
+          narr = `Students, let us begin with ${st.badge}. ${spokenBody}.`;
+        } else {
+          narr = `Now look carefully at this step — ${st.badge}. ${spokenBody}.`;
+        }
+
+        steps.push({
+          badge: `Step ${idx + 2}: ${st.badge}`,
+          html: `<div class="bb-factor-box">${boxBody}</div>${finalPillHtml}`,
+          note: narr,
+          speech: narr,
+          kind: 'step'
+        });
+      });
+
+      if (q.visualHtml) {
+        const darkVisual = String(q.visualHtml).replace(/class=['"]cs-stack-board['"]/i, "class='cs-stack-board dark-bb'");
+        steps.push({
+          badge: `Step ${rawSteps.length + 2}: Visual understanding`,
+          html: darkVisual,
+          note: `Look closely at the visual summary card on the board to remember the key relationship quickly during revision.`,
+          speech: `Look closely at the visual summary card on the board to remember the key relationship quickly during revision.`,
+          kind: 'step'
+        });
+      }
+    }
+
     if (q.teacherNote) {
       steps.push({ badge: '👨‍🏫 Teacher Explanation', html: q.teacherNote, kind: 'teacher' });
     }
     if (q.practice && q.practice.q) {
       steps.push({
         badge: '✏️ Practice Same-Type Question',
-        html: `${q.practice.q}<br><br><span style="color:#fde047;font-size:13px;font-weight:700;">Answer: ${q.practice.ans}</span>`,
+        html: `${q.practice.q}<div class="bb-final-row" style="margin-top:10px;"><b>Answer for checking:</b> <span class="bb-ans-pill">${q.practice.ans}</span></div>`,
+        speech: `Try this similar practice question. ${stripTagsPlain(q.practice.q)}. Answer for checking: ${stripTagsPlain(q.practice.ans)}.`,
         kind: 'practice'
       });
     }
-    state.bb = { open: true, steps, idx: 0, playing: false, title: `${found.chapter.title} • ${q.type}` };
+    state.bb = { open: true, steps, idx: 0, playing: false, title: `${ch.title} • ${q.type}` };
     touchActivity();
     renderBlackboard();
     document.getElementById('bbModal').classList.add('open');
@@ -447,18 +596,28 @@
      -------------------------------------------------------------------------- */
   window.cbseGo = function (view, param) {
     stopSpeech();
+    const prevView = state.view;
     state.view = view;
-    if (view === 'chapter') {
+    if (view === 'maths' || view === 'science') {
+      if (prevView !== view) state.unitFilter = 'all';
+    } else if (view === 'chapter') {
       state.chapterId = param;
       state.chapterTab = 'concepts';
       state.partFilter = 'all';
       touchActivity();
+    } else if (view === 'blueprint' && (param === 'maths' || param === 'science')) {
+      state.blueprintSubject = param;
+    } else if (view === 'formulas' && (param === 'maths' || param === 'science')) {
+      state.formulaSubject = param;
     } else if (view === 'preview') {
       state.previewSubjectId = param;
     }
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  window.cbseSetBlueprintSubject = function (subj) { state.blueprintSubject = subj; render(); };
+  window.cbseSetFormulaSubject = function (subj) { state.formulaSubject = subj; render(); };
 
   window.cbseSetUnit = function (u) { state.unitFilter = u; render(); };
   window.cbseSetTab = function (t) { stopSpeech(); state.chapterTab = t; state.partFilter = 'all'; render(); };
@@ -553,16 +712,23 @@
     const bc = document.getElementById('cbseBreadcrumb');
     if (!bc) return;
     const parts = [`<button type="button" onclick="cbseGo('home')">Home</button>`];
+    let inScience = false;
     if (state.view === 'maths') {
       parts.push(`<span>/</span><span class="curr">Mathematics</span>`);
+    } else if (state.view === 'science') {
+      inScience = true;
+      parts.push(`<span>/</span><span class="curr">Science</span>`);
     } else if (state.view === 'chapter') {
       const ch = getChapter(state.chapterId);
-      parts.push(`<span>/</span><button type="button" onclick="cbseGo('maths')">Mathematics</button>`);
+      inScience = isScienceChapter(ch);
+      parts.push(`<span>/</span><button type="button" onclick="cbseGo('${inScience ? 'science' : 'maths'}')">${inScience ? 'Science' : 'Mathematics'}</button>`);
       if (ch) parts.push(`<span>/</span><span class="curr">Ch ${ch.num}: ${esc(ch.title)}</span>`);
     } else if (state.view === 'blueprint') {
+      inScience = state.blueprintSubject === 'science';
       parts.push(`<span>/</span><span class="curr">Board Blueprint</span>`);
     } else if (state.view === 'formulas') {
-      parts.push(`<span>/</span><span class="curr">All Maths Formulas</span>`);
+      inScience = state.formulaSubject === 'science';
+      parts.push(`<span>/</span><span class="curr">${inScience ? 'Science Equations &amp; Laws' : 'All Maths Formulas'}</span>`);
     } else if (state.view === 'bookmarks') {
       parts.push(`<span>/</span><span class="curr">Saved Questions</span>`);
     } else if (state.view === 'preview') {
@@ -572,7 +738,13 @@
     bc.innerHTML = parts.join('');
     const trackBtn = document.getElementById('trackToggleBtn');
     if (trackBtn) {
-      trackBtn.textContent = state.track === 'standard' ? '📐 Standard (041)' : '📐 Basic (241)';
+      if (inScience) {
+        trackBtn.textContent = '🔬 Code 086';
+        trackBtn.style.pointerEvents = 'none';
+      } else {
+        trackBtn.textContent = state.track === 'standard' ? '📐 Standard (041)' : '📐 Basic (241)';
+        trackBtn.style.pointerEvents = '';
+      }
     }
   }
 
@@ -587,9 +759,9 @@
       <div class="q-card">
         <div class="q-head">
           <div class="q-badges">
-            ${showChLabel ? `<span class="q-tag">Ch ${ch.num}: ${esc(ch.title)}</span>` : ''}
+            ${showChLabel ? `<span class="q-tag">${isScienceChapter(ch) ? 'Sci' : 'Maths'} Ch ${ch.num}: ${esc(ch.title)}</span>` : ''}
             <span class="q-tag marks">${esc(q.type)}</span>
-            ${q.level === 'standard' ? `<span class="q-tag std" title="Higher Order Thinking Skills — key for Standard (041)">Standard / HOTS</span>` : `<span class="q-tag" title="Important for both Basic (241) and Standard (041)">Basic &amp; Standard</span>`}
+            ${isScienceChapter(ch) ? `<span class="q-tag" title="CBSE Class 10 Science (Code 086)">NCERT 086</span>` : (q.level === 'standard' ? `<span class="q-tag std" title="Higher Order Thinking Skills — key for Standard (041)">Standard / HOTS</span>` : `<span class="q-tag" title="Important for both Basic (241) and Standard (041)">Basic &amp; Standard</span>`)}
           </div>
           <div class="q-actions">
             ${q.videoUrl ? `<button type="button" class="act-btn video" onclick="openCbseVideo('${esc(q.id)}')" title="Watch Video Solution">🎬 Video</button>` : ''}
@@ -656,7 +828,7 @@
     if (!term) return '';
     const chHits = [];
     const qHits = [];
-    for (const ch of getMathsChapters()) {
+    for (const ch of getAllChapters()) {
       if (ch.title.toLowerCase().includes(term) || ch.summary.toLowerCase().includes(term) || ch.formulas.some(f => (f.title + ' ' + f.expr).toLowerCase().includes(term))) {
         chHits.push(ch);
       }
@@ -665,7 +837,7 @@
       }
     }
     if (!chHits.length && !qHits.length) {
-      return `<div class="panel"><p class="sec-sub">No matching CBSE Maths chapters or questions for "<strong>${esc(state.search)}</strong>".</p></div>`;
+      return `<div class="panel"><p class="sec-sub">No matching CBSE Maths or Science chapters or questions for "<strong>${esc(state.search)}</strong>".</p></div>`;
     }
     let html = `<div class="sec-title"><span>Search Results</span><span class="sec-sub">${chHits.length} chapters, ${qHits.length} questions</span></div>`;
     if (chHits.length) {
@@ -704,7 +876,9 @@
 
   function renderHome() {
     const syl = getSyllabus();
-    const chapters = getMathsChapters();
+    const mathsCh = getMathsChapters();
+    const sciCh = getScienceChapters();
+    const totalCh = mathsCh.length + sciCh.length;
     const doneList = loadJSON(STORE.DONE, []);
     const quizStore = loadJSON(STORE.QUIZ, {});
     const bookmarks = loadJSON(STORE.BOOKMARKS, []);
@@ -716,9 +890,9 @@
       <div class="hero-card">
         <div class="hero-kicker">📘 Official CBSE ${esc(syl.session)} • NCERT Prescribed Textbooks</div>
         <h1>Class 10 CBSE — English Medium</h1>
-        <p>Rationalised 2026–27 syllabus with step-by-step Teaching Mode, Audio Answers, Formula Sheets &amp; Chapter Quizzes. Your progress stays completely separate from Samacheer.</p>
+        <p>Rationalised 2026–27 syllabus for <strong>Maths (14 Ch)</strong> &amp; <strong>Science (13 Ch)</strong> with step-by-step Teaching Mode, Voice Narration, Equations, Ask AI &amp; Quizzes.</p>
         <div class="stats-grid">
-          <div class="stat-box"><div class="stat-val">${doneList.length}/${chapters.length}</div><div class="stat-lbl">Maths Done</div></div>
+          <div class="stat-box"><div class="stat-val">${doneList.length}/${totalCh}</div><div class="stat-lbl">Chapters Done</div></div>
           <div class="stat-box"><div class="stat-val">${acc}</div><div class="stat-lbl">Quiz Best</div></div>
           <div class="stat-box"><div class="stat-val">${bookmarks.length}</div><div class="stat-lbl">Saved Qs</div></div>
           <div class="stat-box"><div class="stat-val">${getStreak()}d</div><div class="stat-lbl">Streak</div></div>
@@ -727,14 +901,15 @@
 
       <div class="search-wrap">
         <span class="search-ico">🔍</span>
-        <input type="search" id="cbseSearchInput" class="search-input" value="${esc(state.search)}" placeholder="Search CBSE Maths chapters, formulas, theorems, questions..." oninput="cbseSearch(this.value)">
+        <input type="search" id="cbseSearchInput" class="search-input" value="${esc(state.search)}" placeholder="Search CBSE Maths & Science chapters, formulas, equations, questions..." oninput="cbseSearch(this.value)">
       </div>
 
       ${state.search.trim() ? renderSearchResults() : `
         <div class="quick-row">
-          <button type="button" class="q-chip" onclick="cbseGo('maths')">📐 All 14 Maths Chapters</button>
-          <button type="button" class="q-chip" onclick="cbseGo('formulas')">🧮 Formula Sheet</button>
-          <button type="button" class="q-chip" onclick="cbseGo('blueprint')">📊 Exam Blueprint (80+20)</button>
+          <button type="button" class="q-chip" onclick="cbseGo('maths')">📐 Maths (${mathsCh.length} Ch)</button>
+          <button type="button" class="q-chip" onclick="cbseGo('science')">🔬 Science (${sciCh.length} Ch)</button>
+          <button type="button" class="q-chip" onclick="cbseGo('formulas')">🧮 Formulas &amp; Equations</button>
+          <button type="button" class="q-chip" onclick="cbseGo('blueprint')">📊 Blueprint (80+20)</button>
           <button type="button" class="q-chip ai-chip-home" onclick="cbseOpenAiTutor()">🤖 Ask AI Tutor</button>
           <button type="button" class="q-chip" onclick="cbseGo('bookmarks')">⭐ Saved (${bookmarks.length})</button>
         </div>
@@ -742,7 +917,7 @@
         <div class="sec-title"><span>Subjects</span><span class="sec-sub">80 Theory + 20 Internal</span></div>
         <div class="subject-grid">
           ${syl.subjects.map(s => `
-            <div class="subject-card" onclick="${s.status === 'ready' ? `cbseGo('maths')` : `cbseGo('preview','${esc(s.id)}')`}">
+            <div class="subject-card" onclick="${s.status === 'ready' ? `cbseGo('${esc(s.id)}')` : `cbseGo('preview','${esc(s.id)}')`}">
               <div class="subj-top">
                 <div class="subj-ico" style="background:${s.bg};">${s.icon}</div>
                 <span class="subj-status ${s.status}">${esc(s.statusLabel)}</span>
@@ -799,9 +974,42 @@
     `;
   }
 
+  function renderScience() {
+    const all = getScienceChapters();
+    const units = ['all', 'Unit I', 'Unit II', 'Unit III', 'Unit IV', 'Unit V'];
+    const filtered = state.unitFilter === 'all' ? all : all.filter(c => c.unit.startsWith(state.unitFilter + ':') || c.unit === state.unitFilter);
+    const totalQs = all.reduce((n, c) => n + (c.questions || []).length, 0);
+    const totalMcqs = all.reduce((n, c) => n + (c.mcqs || []).length, 0);
+    const sciMeta = getSyllabus().subjects.find(s => s.id === 'science');
+
+    return `
+      <div class="chapter-hero">
+        <div class="chapter-hero-top">
+          <div>
+            <span class="ch-num">NCERT Science • Code 086</span>
+            <h2>CBSE Class 10 Science (2026–27)</h2>
+            <p>${all.length} rationalised chapters • ${totalQs} solved board-style questions with Teaching Mode, voice narration &amp; AI evaluation • ${totalMcqs} interactive MCQs.</p>
+          </div>
+          <button type="button" class="done-btn" onclick="cbseGo('blueprint','science')">📊 Marks Blueprint</button>
+        </div>
+      </div>
+
+      ${sciMeta && sciMeta.removedNote ? `<div class="alert-box"><strong>✂️ Rationalised Topics (Excluded from Board Exam):</strong> ${esc(sciMeta.removedNote)}</div>` : ''}
+
+      <div class="filter-row">
+        ${units.map(u => `<button type="button" class="f-chip ${state.unitFilter === u ? 'active' : ''}" onclick="cbseSetUnit('${u}')">${u === 'all' ? 'All 13 Chapters' : u}</button>`).join('')}
+      </div>
+
+      <div class="chapter-grid">
+        ${filtered.map(renderChapterCard).join('')}
+      </div>
+    `;
+  }
+
   function renderChapter() {
     const ch = getChapter(state.chapterId);
     if (!ch) return renderMaths();
+    const isSci = isScienceChapter(ch);
     const doneList = loadJSON(STORE.DONE, []);
     const isDone = doneList.includes(ch.id);
     const quizStore = loadJSON(STORE.QUIZ, {});
@@ -811,7 +1019,7 @@
     if (state.chapterTab === 'concepts') {
       tabBody = `
         ${ch.deletedNote ? `<div class="alert-box"><strong>✂️ Exam Scope Note:</strong> ${esc(ch.deletedNote)}</div>` : ''}
-        <div class="sec-title"><span>Key Formulas &amp; Concepts</span><span class="sec-sub">${ch.formulas.length} items</span></div>
+        <div class="sec-title"><span>${isSci ? 'Key Equations, Laws &amp; Concepts' : 'Key Formulas &amp; Concepts'}</span><span class="sec-sub">${ch.formulas.length} items</span></div>
         <div class="formula-list">
           ${ch.formulas.map(f => `
             <div class="formula-card">
@@ -850,20 +1058,27 @@
       const allQs = (ch.questions || []);
       const bucketOf = (q) => {
         const pt = (q.part || '').toUpperCase();
+        if (isSci) {
+          if (pt.includes('PART E') || q.marks === 5) return '5m';
+          if (pt.includes('PART D') || q.marks === 4) return '4m';
+          if (pt.includes('PART C') || q.marks === 3) return '3m';
+          if (pt.includes('PART B') || q.marks === 2) return '2m';
+          return '1m';
+        }
         if (pt.includes('PART E') || pt.includes('HOTS') || pt.includes('COMPETENCY')) return 'hots';
         if (pt.includes('PART A') || q.marks === 1) return '1m';
         if (pt.includes('PART B') || q.marks === 2) return '2m';
         if (pt.includes('PART C') || q.marks === 3) return '3m';
         return '4m';
       };
-      const counts = { all: allQs.length, '1m': 0, '2m': 0, '3m': 0, '4m': 0, hots: 0 };
+      const counts = { all: allQs.length, '1m': 0, '2m': 0, '3m': 0, '4m': 0, '5m': 0, hots: 0 };
       allQs.forEach(q => { counts[bucketOf(q)]++; });
       let qs = state.partFilter === 'all' ? allQs : allQs.filter(q => bucketOf(q) === state.partFilter);
-      if (state.track === 'basic') {
+      if (!isSci && state.track === 'basic') {
         qs = qs.slice().sort((a, b) => (a.level === 'both' ? -1 : 1) - (b.level === 'both' ? -1 : 1));
       }
       let lastPart = null;
-      const useParts = state.track !== 'basic' && qs.some(q => !!q.part);
+      const useParts = (isSci || state.track !== 'basic') && qs.some(q => !!q.part);
       const renderedQs = qs.map(q => {
         let header = '';
         if (useParts && q.part && q.part !== lastPart) {
@@ -874,16 +1089,18 @@
       }).join('');
       const pfBtn = (key, label) => counts[key] ? `<button type="button" class="f-chip ${state.partFilter === key ? 'active' : ''}" onclick="cbseSetPartFilter('${key}')">${label} (${counts[key]})</button>` : '';
       tabBody = `
+        ${isSci ? '' : `
         <div class="legend-bar">
           <span><strong>Basic &amp; Standard:</strong> Core NCERT for both Code 241 &amp; 041.</span>
           <span><strong>Standard / HOTS:</strong> Higher Order Thinking Skills (must-do for Standard 041).</span>
-        </div>
+        </div>`}
         <div class="filter-row">
           ${pfBtn('all', 'All')}
           ${pfBtn('1m', '1 Mark')}
           ${pfBtn('2m', '2 Marks')}
           ${pfBtn('3m', '3 Marks')}
-          ${pfBtn('4m', '4M / Proof')}
+          ${pfBtn('4m', isSci ? '4M / Case Study' : '4M / Proof')}
+          ${pfBtn('5m', '5 Marks')}
           ${pfBtn('hots', 'HOTS')}
         </div>
         <div class="info-box">Every answer includes: <strong>1. Step-by-Step Solution</strong> • <strong>2. Teacher Explanation</strong> • <strong>3. Practice Same-Type Question</strong>. Tap <strong>👨‍🏫 Teach</strong> for Blackboard mode, <strong>🔊 Listen</strong> for audio, <strong>🤖 Ask AI</strong> for doubts, or <strong>📝 Evaluate</strong> to check your written/photo answer.</div>
@@ -940,7 +1157,7 @@
       </div>
 
       <div class="tabs">
-        <button type="button" class="tab-btn ${state.chapterTab === 'concepts' ? 'active' : ''}" onclick="cbseSetTab('concepts')">📘 Formulas (${ch.formulas.length})</button>
+        <button type="button" class="tab-btn ${state.chapterTab === 'concepts' ? 'active' : ''}" onclick="cbseSetTab('concepts')">${isSci ? '⚗️ Equations' : '📘 Formulas'} (${ch.formulas.length})</button>
         <button type="button" class="tab-btn ${state.chapterTab === 'qa' ? 'active' : ''}" onclick="cbseSetTab('qa')">📝 Q&amp;A (${(ch.questions || []).length})</button>
         <button type="button" class="tab-btn ${state.chapterTab === 'quiz' ? 'active' : ''}" onclick="cbseSetTab('quiz')">🎯 Quiz (${(ch.mcqs || []).length})</button>
       </div>
@@ -950,11 +1167,17 @@
   }
 
   function renderBlueprint() {
-    const m = getSyllabus().subjects.find(s => s.id === 'maths');
+    const subj = state.blueprintSubject === 'science' ? 'science' : 'maths';
+    const isSci = subj === 'science';
+    const m = getSyllabus().subjects.find(s => s.id === subj);
     if (!m) return '';
     return `
+      <div class="tabs">
+        <button type="button" class="tab-btn ${!isSci ? 'active' : ''}" onclick="cbseSetBlueprintSubject('maths')">📐 Mathematics (041/241)</button>
+        <button type="button" class="tab-btn ${isSci ? 'active' : ''}" onclick="cbseSetBlueprintSubject('science')">🔬 Science (086)</button>
+      </div>
       <div class="panel">
-        <h3>📊 CBSE Class 10 Mathematics — Unit-Wise Weightage (80 Theory Marks)</h3>
+        <h3>📊 CBSE Class 10 ${isSci ? 'Science (086)' : 'Mathematics'} — Unit-Wise Weightage (80 Theory Marks)</h3>
         <p class="sec-sub" style="margin-bottom:10px;">${esc(m.weightageNote)}</p>
         <div class="table-scroll">
           <table class="cbse-table">
@@ -966,7 +1189,7 @@
       </div>
 
       <div class="panel">
-        <h3>📝 Official Question Paper Pattern (38 Questions • 3 Hours)</h3>
+        <h3>📝 Official Question Paper Pattern (${isSci ? '39 Questions' : '38 Questions'} • 3 Hours)</h3>
         <div class="table-scroll">
           <table class="cbse-table">
             <tr><th>Section</th><th>Questions</th><th>Type</th><th>Count × Marks</th><th>Total</th></tr>
@@ -992,9 +1215,14 @@
   }
 
   function renderAllFormulas() {
-    const chapters = getMathsChapters();
+    const isSci = state.formulaSubject === 'science';
+    const chapters = isSci ? getScienceChapters() : getMathsChapters();
     return `
-      <div class="sec-title"><span>🧮 Complete CBSE Class 10 Maths Formula Sheet</span><span class="sec-sub">All 14 Chapters</span></div>
+      <div class="tabs">
+        <button type="button" class="tab-btn ${!isSci ? 'active' : ''}" onclick="cbseSetFormulaSubject('maths')">📐 Maths Formulas (14 Ch)</button>
+        <button type="button" class="tab-btn ${isSci ? 'active' : ''}" onclick="cbseSetFormulaSubject('science')">🔬 Science Equations &amp; Laws (13 Ch)</button>
+      </div>
+      <div class="sec-title"><span>${isSci ? '⚗️ Complete CBSE Class 10 Science Equations &amp; Laws' : '🧮 Complete CBSE Class 10 Maths Formula Sheet'}</span><span class="sec-sub">All ${chapters.length} Chapters</span></div>
       ${chapters.map(ch => `
         <div class="panel">
           <h3>Ch ${ch.num}: ${esc(ch.title)} <span class="sec-sub">(${esc(ch.unit)})</span></h3>
@@ -1021,8 +1249,11 @@
       return `
         <div class="panel" style="text-align:center; padding:28px 16px;">
           <h3>⭐ No Saved Questions Yet</h3>
-          <p class="sec-sub" style="margin:8px 0 14px;">Tap <strong>☆ Save</strong> on any CBSE Maths question to revise it quickly here.</p>
-          <button type="button" class="done-btn" onclick="cbseGo('maths')">Explore Maths Chapters →</button>
+          <p class="sec-sub" style="margin:8px 0 14px;">Tap <strong>☆ Save</strong> on any CBSE Maths or Science question to revise it quickly here.</p>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="done-btn" onclick="cbseGo('maths')">Explore Maths →</button>
+            <button type="button" class="done-btn" onclick="cbseGo('science')">Explore Science →</button>
+          </div>
         </div>
       `;
     }
@@ -1073,6 +1304,7 @@
     let html = '';
     if (state.view === 'home') html = renderHome();
     else if (state.view === 'maths') html = renderMaths();
+    else if (state.view === 'science') html = renderScience();
     else if (state.view === 'chapter') html = renderChapter();
     else if (state.view === 'blueprint') html = renderBlueprint();
     else if (state.view === 'formulas') html = renderAllFormulas();
@@ -1114,7 +1346,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261215_v223')
+      navigator.serviceWorker.register('./sw.js?v=20261215_v224')
         .then((reg) => {
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });

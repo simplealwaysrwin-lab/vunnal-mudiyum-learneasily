@@ -54,9 +54,16 @@ window.CBSE10_SYLLABUS = {
       icon: "🔬",
       color: "#059669",
       bg: "#ecfdf5",
-      status: "soon",
-      statusLabel: "Coming Soon",
+      status: "ready",
+      statusLabel: "13 Chapters Ready",
       textbooks: ["NCERT Science — Class X (Rationalised Edition)"],
+      weightageNote: "All 13 rationalised NCERT chapters are included (Chemistry: 25M, Biology: 25M, Physics — Light & Eye: 12M, Electricity & Magnetism: 13M, Our Environment: 5M).",
+      internalBreakdown: [
+        { label: "Periodic Assessment (Best 2 of 3)", marks: 5 },
+        { label: "Multiple Assessment", marks: 5 },
+        { label: "Subject Enrichment (Practical Work)", marks: 5 },
+        { label: "Portfolio", marks: 5 }
+      ],
       units: [
         { unit: "I", name: "Chemical Substances — Nature and Behaviour", chapters: [1, 2, 3, 4], marks: 25 },
         { unit: "II", name: "World of Living", chapters: [5, 6, 7, 8], marks: 25 },
@@ -64,6 +71,14 @@ window.CBSE10_SYLLABUS = {
         { unit: "IV", name: "Effects of Current", chapters: [11, 12], marks: 13 },
         { unit: "V", name: "Natural Resources", chapters: [13], marks: 5 }
       ],
+      paperBlueprint: [
+        { sec: "Section A", qRange: "Q1 – Q20", type: "MCQs & Assertion-Reason", count: 20, markEach: 1, total: 20 },
+        { sec: "Section B", qRange: "Q21 – Q26", type: "Very Short Answer (VSA)", count: 6, markEach: 2, total: 12 },
+        { sec: "Section C", qRange: "Q27 – Q33", type: "Short Answer (SA)", count: 7, markEach: 3, total: 21 },
+        { sec: "Section D", qRange: "Q34 – Q36", type: "Long Answer (LA)", count: 3, markEach: 5, total: 15 },
+        { sec: "Section E", qRange: "Q37 – Q39", type: "Case-Based / Source-Based", count: 3, markEach: 4, total: 12 }
+      ],
+      removedNote: "Rationalised out (NOT in Board Exam): Periodic Classification of Elements (old Ch 5), Evolution portion in Heredity (old Ch 9), Electric Motor / Electromagnetic Induction / Fleming's Right-Hand Rule / Electric Generator (Ch 12), Sources of Energy (old Ch 14), and Management of Natural Resources (old Ch 16 — internal assessment only).",
       plannedChapters: [
         { num: 1, title: "Chemical Reactions and Equations", unit: "Unit I (Chemistry)" },
         { num: 2, title: "Acids, Bases and Salts", unit: "Unit I (Chemistry)" },
@@ -169,3 +184,4 @@ window.CBSE10_SYLLABUS = {
 };
 
 window.CBSE10_MATHS_CHAPTERS = [];
+window.CBSE10_SCIENCE_CHAPTERS = [];

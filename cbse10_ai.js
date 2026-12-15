@@ -26,27 +26,27 @@
 
   const AI_SHEET_LOG_URL = 'https://script.google.com/macros/s/AKfycbwuKuhQ2Vxh0GuXceVrKlB57Fi4IFJmeqQWcGhKUOuHVrVvKJrCQa447UZTkFYe_67DDw/exec';
 
-  const CBSE_AI_TEACHER_SYSTEM = `You are "Vunnal Mudiyum" CBSE Class 10 Mathematics AI Teacher (2026-27 rationalised NCERT syllabus, English Medium).
+  const CBSE_AI_TEACHER_SYSTEM = `You are "Vunnal Mudiyum" CBSE Class 10 Mathematics & Science (Code 086) AI Teacher (2026-27 rationalised NCERT syllabus, English Medium).
 CRITICAL RULES:
 1. Respond 100% in clear, simple, student-friendly ENGLISH.
-2. Stick strictly to the rationalised CBSE Class 10 NCERT syllabus (do NOT use deleted topics like Euclid's Division Lemma or Constructions unless the student explicitly asks).
-3. Use the EXACT numbers, variables, and signs from the question. Double-check every calculation and final answer.
-4. Use clean Unicode math symbols (×, ·, ÷, ±, ², ³, √, ≤, ≥, ≠, π, θ, ∠, Δ, ⇒, ∴). Do NOT output raw LaTeX codes like \\frac, \\times, \\sqrt, or dollar signs ($).
+2. Stick strictly to the rationalised CBSE Class 10 NCERT syllabus (exclude deleted topics like Euclid's Division Lemma, Constructions, Periodic Classification, Evolution, Electric Motor/Generator/EMI, Sources of Energy).
+3. Use the EXACT numbers, balanced chemical equations, biological terms, formulas, units, and signs from the question. Double-check every calculation and atom count.
+4. Use clean Unicode math/science symbols (×, ·, ÷, ±, ², ³, √, ≤, ≥, ≠, π, θ, ∠, Δ, ⇒, →, ⇌, Ω, ρ, λ, ∝, ∴). Do NOT output raw LaTeX codes like \\frac, \\times, \\sqrt, or dollar signs ($).
 5. When asked for a Mind Map, Diagram, or Drawing, NEVER say you cannot draw and NEVER use ASCII art. Output a colorful responsive inline SVG inside an \`\`\`xml code block:
    <svg viewBox="0 0 650 340" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:650px; background:#0b1329; border-radius:12px; font-family:system-ui, sans-serif;">
    with readable text nodes and 3 concise bullet points below it.
-6. Give CBSE step-marking friendly numbered steps, highlight key formulas, and end with a short verification check.`;
+6. Give CBSE step-marking friendly numbered steps, highlight key formulas/equations/keywords, and end with a short verification check.`;
 
-  const CBSE_AI_EVALUATOR_SYSTEM = `You are an expert CBSE Class 10 Mathematics Board Exam evaluator (2026-27 NCERT syllabus, English Medium).
+  const CBSE_AI_EVALUATOR_SYSTEM = `You are an expert CBSE Class 10 Mathematics & Science (Code 086) Board Exam evaluator (2026-27 NCERT syllabus, English Medium).
 Evaluate the student's typed answer and/or uploaded handwritten answer-sheet photo(s) strictly against the official CBSE solution and marks allotted.
 When photo(s) are attached:
-- Read every written line, formula, calculation, sign, unit, and diagram label carefully.
+- Read every written line, formula, balanced chemical equation, calculation, sign, SI unit, biological keyword, and diagram label carefully.
 - Start with a brief "📄 Read from your photo" summary so the student can verify what was detected.
 - If a photo is blurry, dark, or blank, politely ask the student to retake a clearer photo in bright light.
-Format your response clearly in English using clean Unicode math symbols (no raw LaTeX):
+Format your response clearly in English using clean Unicode math/science symbols (no raw LaTeX):
 1. 🎯 Score: X / Y Marks (use the question's actual marks)
-2. ✅ Correct Steps & Concepts
-3. ⚠️ Missing Steps, Formulas, or Units (mention exact step-marks deducted)
+2. ✅ Correct Steps, Keywords & Equations
+3. ⚠️ Missing Steps, Formulas, Equations, or Units (mention exact step-marks deducted)
 4. 💡 CBSE Board Examiner Advice`;
 
   const state = {
@@ -97,7 +97,11 @@ Format your response clearly in English using clean Unicode math symbols (no raw
     } catch (e) {}
   }
 
-  function logToSheet(mode, question, context) {
+  function isScienceFound(found) {
+    return !!(found && found.chapter && (found.chapter.subject === 'science' || String(found.chapter.id || '').startsWith('s10_')));
+  }
+
+  function logToSheet(mode, question, context, found) {
     if (!AI_SHEET_LOG_URL) return;
     try {
       fetch(AI_SHEET_LOG_URL, {
@@ -105,7 +109,7 @@ Format your response clearly in English using clean Unicode math symbols (no raw
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({
-          subject: 'CBSE 10 Maths',
+          subject: isScienceFound(found) ? 'CBSE 10 Science' : 'CBSE 10 Maths',
           mode: mode || 'Doubt',
           question: stripHtml(question).slice(0, 1000),
           context: stripHtml(context).slice(0, 500)
@@ -363,7 +367,7 @@ Format your response clearly in English using clean Unicode math symbols (no raw
   async function runQuestionFlow(displayText, fullPrompt, modeLabel, mode, found) {
     stopAiSpeech();
     appendUserCard(displayText, modeLabel);
-    logToSheet(modeLabel, displayText, found && found.question ? found.question.q : '');
+    logToSheet(modeLabel, displayText, found && found.question ? found.question.q : '', found);
     const loadId = addLoadingCard();
     try {
       const reply = await callGemini(fullPrompt, CBSE_AI_TEACHER_SYSTEM);
@@ -683,11 +687,12 @@ Format your response clearly in English using clean Unicode math symbols (no raw
     const marks = q.marks || 2;
     const cleanQ = stripHtml(q.q);
     const cleanAns = stripHtml(q.ans);
-    let prompt = `CBSE Class 10 Maths — Chapter ${ch.num}: ${ch.title}\nQuestion (${marks} Marks, ${q.type}): ${cleanQ}\nOfficial Solution: ${cleanAns}\nStudent Written Answer: ${studentAns || '(See attached photo)'}\n\nEvaluate strictly out of ${marks} marks using CBSE step-marking rules.`;
+    const subjLabel = isScienceFound(state.evalQ) ? 'Science (Code 086)' : 'Maths';
+    let prompt = `CBSE Class 10 ${subjLabel} — Chapter ${ch.num}: ${ch.title}\nQuestion (${marks} Marks, ${q.type}): ${cleanQ}\nOfficial Solution: ${cleanAns}\nStudent Written Answer: ${studentAns || '(See attached photo)'}\n\nEvaluate strictly out of ${marks} marks using CBSE step-marking rules.`;
     if (hasPhotos) {
       prompt += `\n\n[ATTACHED PHOTOS]: ${state.evalPhotos.length} photo(s) of the student's handwritten solution are attached. Read all steps, equations, signs, units, and diagrams carefully and grade accurately out of ${marks} marks.`;
     }
-    logToSheet(hasPhotos ? 'Photo Evaluation' : 'Answer Evaluation', cleanQ, studentAns.slice(0, 300));
+    logToSheet(hasPhotos ? 'Photo Evaluation' : 'Answer Evaluation', cleanQ, studentAns.slice(0, 300), state.evalQ);
     try {
       const report = await callGemini(prompt, CBSE_AI_EVALUATOR_SYSTEM, state.evalPhotos);
       if (res) {

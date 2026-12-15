@@ -1346,7 +1346,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261215_v224')
+      navigator.serviceWorker.register('./sw.js?v=20261215_v225')
         .then((reg) => {
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });

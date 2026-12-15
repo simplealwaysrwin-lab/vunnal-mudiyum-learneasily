@@ -293,6 +293,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c1_q32", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "both",
+        videoUrl: "https://youtu.be/xIPID4-k1Ag?si=yK84PKs6DkTdHBz4",
         q: "Q32. Prove that √3 is an irrational number.",
         ans: "<div class='step-line'>Assume √3 = a/b (a, b coprime integers, b ≠ 0).</div><div class='step-line'>Square: a² = 3b² ⇒ 3 divides a² ⇒ 3 divides a. Put a = 3k.</div><div class='step-line'>Substitute: 9k² = 3b² ⇒ b² = 3k² ⇒ 3 divides b² ⇒ 3 divides b.</div><div class='step-line'>Common factor 3 contradicts that a and b are coprime.</div><span class='ans-box'>Hence proved: √3 is irrational</span>",
         teacherNote: "Same exact steps as √2, replacing 2 with 3 everywhere (and 4k² becomes 9k²!).",
@@ -309,6 +310,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c1_q34", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "both",
+        videoUrl: "https://youtu.be/ryRF7j4U2i8?si=Hvs_CDdsNjVA6QYk",
         q: "Q34. Prove that √7 is an irrational number.",
         ans: "<div class='step-line'>Assume √7 = a/b (a, b coprime integers, b ≠ 0).</div><div class='step-line'>Square: a² = 7b² ⇒ 7 divides a² ⇒ 7 divides a. Put a = 7k.</div><div class='step-line'>Substitute: 49k² = 7b² ⇒ b² = 7k² ⇒ 7 divides b.</div><div class='step-line'>Both a and b have factor 7 — contradiction!</div><span class='ans-box'>Hence proved: √7 is irrational</span>",
         teacherNote: "Notice why this proof fails for √4: 4 is NOT prime, so '4 divides a² ⇒ 4 divides a' is false (4 divides 6², not 6)!",
@@ -317,6 +319,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c1_q35", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        videoUrl: "https://youtu.be/I7V84TTdB7Y?si=aSrU4nZq1vcPhWjP",
         q: "Q35. Sonia takes 18 minutes to drive one round of a circular field, while Ravi takes 12 minutes. Both start together from the same point. After how many minutes will they meet again at the start?",
         ans: "<div class='step-line'>They meet again at <b>LCM(18, 12)</b>.<br>18 = 2 × 3², 12 = 2² × 3.</div><div class='step-line'>LCM = 2² × 3² = 4 × 9 = <b>36 minutes</b>.</div><div class='step-line'>(In 36 min, Sonia completes 2 rounds and Ravi completes 3 rounds.)</div><span class='ans-box'>After 36 minutes</span>",
         teacherNote: "Checking rounds confirms it visually: 18 × 2 = 36 and 12 × 3 = 36 — both land at the start line at minute 36!",
@@ -326,10 +329,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       {
         id: "c1_q36", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
         q: "Q36. A library has 78 English books, 104 Maths books, and 156 Science books. It wants equal stacks of the same subject with maximum books per stack. Find: (i) books per stack, (ii) total stacks.",
-        ans: "<div class='step-line'><b>(i)</b> 78 = 2 × 3 × 13; 104 = 2³ × 13; 156 = 2² × 3 × 13.<br>Max books/stack = HCF(78, 104, 156) = 2 × 13 = <b>26 books</b>.</div><div class='step-line'><b>(ii)</b> Total stacks = 78/26 + 104/26 + 156/26 = 3 + 4 + 6 = <b>13 stacks</b>.</div><span class='ans-box'>26 books/stack • 13 total stacks</span>",
-        teacherNote: "Two-part Case Studies often ask for BOTH the HCF (group size) AND the sum of quotients (number of groups)!",
-        practice: { q: "Find max size and total rows to arrange 420 Kaju barfis and 130 Badam barfis in equal stacks.", ans: "HCF(420, 130) = <b>10 per stack</b>; total stacks = 42 + 13 = <b>55</b>." },
-        steps: [{ badge: "HCF (Size)", html: "HCF(78, 104, 156) = <b>26</b>" }, { badge: "Total Stacks", html: "3 + 4 + 6 = <b>13 stacks</b>" }]
+        ans: "<div class='step-line'><b>Given:</b> English = 78 books, Maths = 104 books, Science = 156 books.</div><div class='step-line'><b>Step 1 (Concept):</b> Equal stacks with the <i>maximum</i> books per stack → find <b>HCF(78, 104, 156)</b>.</div><div class='step-line'><b>Step 2 (Prime Factorisation):</b><br>78 = 2 × 3 × 13<br>104 = 2³ × 13<br>156 = 2² × 3 × 13<br>Common prime factors (smallest powers): 2 and 13.<br><b>HCF = 2 × 13 = 26</b> → Maximum <b>26 books per stack</b>.</div><div class='step-line'><b>Step 3 (Stacks per Subject):</b><br>English = 78 ÷ 26 = <b>3 stacks</b><br>Maths = 104 ÷ 26 = <b>4 stacks</b><br>Science = 156 ÷ 26 = <b>6 stacks</b></div><div class='step-line'><b>Step 4 (Total Stacks):</b> 3 + 4 + 6 = <b>13 stacks</b>.<br><i>Check:</i> 13 × 26 = 338 = 78 + 104 + 156 ✓.</div><span class='ans-box'>(i) 26 books per stack • (ii) 13 total stacks</span>",
+        visualHtml: "<div class='cs-stack-board'><div class='cs-stack-title'>Real-Life Case-Study Illustration (26 books in every stack)</div><div class='cs-stack-row'><div class='cs-stack-lbl eng'>English<small>78 books • 3 stacks</small></div><div class='cs-stack-items'><span class='cs-book eng'><b>26</b><small>Stack 1</small></span><span class='cs-book eng'><b>26</b><small>Stack 2</small></span><span class='cs-book eng'><b>26</b><small>Stack 3</small></span></div></div><div class='cs-stack-row'><div class='cs-stack-lbl mat'>Maths<small>104 books • 4 stacks</small></div><div class='cs-stack-items'><span class='cs-book mat'><b>26</b><small>Stack 1</small></span><span class='cs-book mat'><b>26</b><small>Stack 2</small></span><span class='cs-book mat'><b>26</b><small>Stack 3</small></span><span class='cs-book mat'><b>26</b><small>Stack 4</small></span></div></div><div class='cs-stack-row'><div class='cs-stack-lbl sci'>Science<small>156 books • 6 stacks</small></div><div class='cs-stack-items'><span class='cs-book sci'><b>26</b><small>S1</small></span><span class='cs-book sci'><b>26</b><small>S2</small></span><span class='cs-book sci'><b>26</b><small>S3</small></span><span class='cs-book sci'><b>26</b><small>S4</small></span><span class='cs-book sci'><b>26</b><small>S5</small></span><span class='cs-book sci'><b>26</b><small>S6</small></span></div></div><div class='cs-stack-foot'>Total: 3 + 4 + 6 = <b>13 equal stacks</b> × 26 books = <b>338 books</b> ✓</div></div>",
+        teacherNote: "Two-part Case Studies often ask for BOTH the HCF (maximum size per group) AND the sum of quotients (total number of groups). Always verify: total groups × HCF = sum of given quantities (13 × 26 = 338 = 78 + 104 + 156)!",
+        practice: {
+          q: "A shop has 48 apples, 72 oranges, and 96 mangoes. The shopkeeper wants to pack them into equal-sized boxes, keeping each fruit separately.<br>Find: (1) Maximum fruits in each box. (2) Total number of boxes.",
+          ans: "48 = 2⁴ × 3, 72 = 2³ × 3², 96 = 2⁵ × 3 ⇒ HCF = 2³ × 3 = <b>24 fruits per box</b>.<br>Boxes = 48/24 + 72/24 + 96/24 = 2 + 3 + 4 = <b>9 boxes</b>. (Check: 9 × 24 = 216 = 48 + 72 + 96 ✓)"
+        },
+        steps: [
+          {
+            badge: "Understand the question",
+            html: "<div>• English books = <b>78</b><br>• Maths books = <b>104</b><br>• Science books = <b>156</b><br>Arrange each subject separately in equal stacks with the <b>maximum</b> books per stack ⇒ use <b>HCF (Highest Common Factor)</b>.</div>",
+            note: "Students, first let us understand the question. The library has three different types of books: English, Maths and Science. We need to arrange each subject separately into equal-sized stacks. Every stack must contain the same maximum number of books. So, which mathematical concept should we use? Yes! We should use HCF, which means Highest Common Factor.",
+            speech: "Students, first let us understand the question. The library has three different types of books: English, Maths and Science. We need to arrange each subject separately into equal-sized stacks. Every stack must contain the same maximum number of books. So, which mathematical concept should we use? Yes! We should use H C F, which means Highest Common Factor."
+          },
+          {
+            badge: "Find the HCF",
+            html: "<div class='bb-factor-box'>78 = <b>2</b> × 3 × <b>13</b><br>104 = <b>2³</b> × <b>13</b><br>156 = <b>2²</b> × 3 × <b>13</b></div><div style='margin-top:8px;'>Common prime factors (smallest powers): <b>2</b> and <b>13</b><br>HCF = 2 × 13 = <span class='bb-ans-pill'>HCF = 26</span></div>",
+            note: "Now students, look carefully at the prime factors. We need to identify the factors common to all three numbers. The common factors are 2 and 13. For HCF, we take the smallest power of each common prime factor. Therefore, HCF = 2 × 13 = 26. So, the maximum number of books in each stack is 26.",
+            speech: "Now students, look carefully at the prime factors of 78, 104, and 156. 78 equals 2 multiplied by 3 multiplied by 13. 104 equals 2 cubed multiplied by 13. 156 equals 2 squared multiplied by 3 multiplied by 13. We need to identify the factors common to all three numbers. The common factors are 2 and 13. For H C F, we take the smallest power of each common prime factor. Therefore, H C F equals 2 multiplied by 13, equals 26. So, the maximum number of books in each stack is 26."
+          },
+          {
+            badge: "Find the number of stacks",
+            html: "<div>• English: 78 ÷ 26 = <b>3 stacks</b><br>• Maths: 104 ÷ 26 = <b>4 stacks</b><br>• Science: 156 ÷ 26 = <b>6 stacks</b></div>",
+            note: "Students, we have found that each stack contains 26 books. Now divide the number of books in each subject by 26. English gives 3 stacks. Maths gives 4 stacks. Science gives 6 stacks.",
+            speech: "Students, we have found that each stack contains 26 books. Now divide the number of books in each subject by 26. English: 78 divided by 26 gives 3 stacks. Maths: 104 divided by 26 gives 4 stacks. Science: 156 divided by 26 gives 6 stacks."
+          },
+          {
+            badge: "Total number of stacks & Final Answer",
+            html: "<div>Total stacks = 3 + 4 + 6 = <span class='bb-ans-pill'>13 stacks</span></div><div style='margin-top:8px;'><b>Final Answer:</b><br>(i) Books per stack = <b>26</b><br>(ii) Total number of stacks = <b>13</b></div>",
+            note: "Add all the stacks together: 3 + 4 + 6 = 13 stacks. Final answer: 26 books per stack and 13 total stacks. Quick check: 13 × 26 = 338, which equals 78 + 104 + 156.",
+            speech: "Now add all the stacks together: 3 plus 4 plus 6 equals 13 stacks. Final answer: part 1, books per stack equals 26. Part 2, total number of stacks equals 13. Quick check: 13 multiplied by 26 equals 338, which matches 78 plus 104 plus 156."
+          },
+          {
+            badge: "Visual understanding (Book Stacks)",
+            html: "<div class='cs-stack-board dark-bb'><div class='cs-stack-row'><div class='cs-stack-lbl eng'>English<small>78 books</small></div><div class='cs-stack-items'><span class='cs-book eng'><b>26</b><small>Stack 1</small></span><span class='cs-book eng'><b>26</b><small>Stack 2</small></span><span class='cs-book eng'><b>26</b><small>Stack 3</small></span></div></div><div class='cs-stack-row'><div class='cs-stack-lbl mat'>Maths<small>104 books</small></div><div class='cs-stack-items'><span class='cs-book mat'><b>26</b><small>Stack 1</small></span><span class='cs-book mat'><b>26</b><small>Stack 2</small></span><span class='cs-book mat'><b>26</b><small>Stack 3</small></span><span class='cs-book mat'><b>26</b><small>Stack 4</small></span></div></div><div class='cs-stack-row'><div class='cs-stack-lbl sci'>Science<small>156 books</small></div><div class='cs-stack-items'><span class='cs-book sci'><b>26</b><small>S1</small></span><span class='cs-book sci'><b>26</b><small>S2</small></span><span class='cs-book sci'><b>26</b><small>S3</small></span><span class='cs-book sci'><b>26</b><small>S4</small></span><span class='cs-book sci'><b>26</b><small>S5</small></span><span class='cs-book sci'><b>26</b><small>S6</small></span></div></div><div class='cs-stack-foot'>Every stack contains exactly <b>26 books</b> • Total = <b>13 stacks</b></div></div>",
+            speech: "Look at the visual stacks on the board. English has 3 stacks of 26 books each. Maths has 4 stacks of 26 books each. Science has 6 stacks of 26 books each. Every single stack contains exactly 26 books, giving 13 stacks in total."
+          }
+        ]
       },
       {
         id: "c1_q37", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "standard",

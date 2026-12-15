@@ -206,6 +206,9 @@
     // Final safety strip of any bare hyphen/dash/symbol
     text = text.replace(/[-\u2212\u2013\u2014]/g, ' ');
     text = text.replace(/[✓✗•▪]/g, ', ');
+    // Strip Unicode emojis, ZWJ & variation selectors so TTS never reads emoji names
+    // (e.g. "clipboard" for 📋, "man teacher" for 👨‍🏫, "pencil" for ✏️)
+    text = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u200D\u20E3\uFE00-\uFE0F]/gu, ' ');
     text = text.replace(/(\d+)\.(\d+)/g, '$1 point $2');
     // Prevent Android/Google TTS from expanding "No." (word, not before digits) to "number" and smooth Ezhil
     text = text.replace(/\bEzhil\b/gi, 'Elil')
@@ -286,6 +289,38 @@
   };
 
   /* --------------------------------------------------------------------------
+     In-App YouTube Video Solution Modal
+     -------------------------------------------------------------------------- */
+  window.openCbseVideo = function (qId) {
+    stopSpeech();
+    const found = findQuestion(qId);
+    if (!found || !found.question.videoUrl) return;
+    const url = found.question.videoUrl;
+    const modal = document.getElementById('cbseVideoModal');
+    const wrap = document.getElementById('cbseVideoFrameWrap');
+    const titleEl = document.getElementById('cbseVideoTitle');
+    const extEl = document.getElementById('cbseVideoExtLink');
+    if (!modal || !wrap) return;
+    const plainQ = String(found.question.q || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (titleEl) titleEl.textContent = `Video Solution — ${plainQ.slice(0, 72)}`;
+    if (extEl) extEl.href = url;
+    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
+    if (m && m[1]) {
+      wrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&controls=1&playsinline=1" title="Video Solution" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
+    } else {
+      wrap.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e2e8f0;font-size:14px;padding:16px;text-align:center;">Tap <strong>Open on YouTube</strong> below to watch this video solution.</div>`;
+    }
+    modal.classList.add('open');
+  };
+
+  window.closeCbseVideo = function () {
+    const modal = document.getElementById('cbseVideoModal');
+    const wrap = document.getElementById('cbseVideoFrameWrap');
+    if (wrap) wrap.innerHTML = '';
+    if (modal) modal.classList.remove('open');
+  };
+
+  /* --------------------------------------------------------------------------
      Blackboard / Teaching Mode Modal
      -------------------------------------------------------------------------- */
   window.openBlackboard = function (qId) {
@@ -297,6 +332,8 @@
       (q.steps && q.steps.length ? q.steps : [{ badge: 'Solution', html: q.ans }]).map((st, idx) => ({
         badge: `Step ${idx + 1}: ${st.badge}`,
         html: st.html,
+        note: st.note || '',
+        speech: st.speech || '',
         kind: 'step'
       }))
     );
@@ -352,7 +389,7 @@
   function bbSpeakCurrent() {
     if (!state.bb.open || !state.bb.playing) return;
     const step = state.bb.steps[state.bb.idx];
-    const spoken = `${step.badge}. ${step.html}`;
+    const spoken = step.speech ? `${step.badge}. ${step.speech}` : `${step.badge}. ${step.html}`;
     const myIdx = state.bb.idx;
     speakText(spoken, {
       rate: 0.85,
@@ -392,6 +429,7 @@
         <div class="bb-step-card${extraCls}" style="${activeStyle}">
           <div class="bb-badge">${esc(st.badge)}</div>
           <div class="bb-text">${st.html}</div>
+          ${st.note ? `<div class="bb-narration"><span class="bb-narration-lbl">Teacher Voice Narration</span>${esc(st.note)}</div>` : ''}
         </div>
       `;
     }
@@ -554,10 +592,29 @@
             ${q.level === 'standard' ? `<span class="q-tag std" title="Higher Order Thinking Skills — key for Standard (041)">Standard / HOTS</span>` : `<span class="q-tag" title="Important for both Basic (241) and Standard (041)">Basic &amp; Standard</span>`}
           </div>
           <div class="q-actions">
+            ${q.videoUrl ? `<button type="button" class="act-btn video" onclick="openCbseVideo('${esc(q.id)}')" title="Watch Video Solution">🎬 Video</button>` : ''}
             <button type="button" class="act-btn listen ${isPlaying ? 'playing' : ''}" data-listen-id="${esc(q.id)}" onclick="cbseListenQuestion('${esc(q.id)}')">
               ${isPlaying ? '⏹ Stop' : '🔊 Listen'}
             </button>
             <button type="button" class="act-btn teach" onclick="openBlackboard('${esc(q.id)}')">👨‍🏫 Teach</button>
+            <div class="cbse-ai-drop-wrap" id="cbseAiDrop_${esc(q.id)}">
+              <button type="button" class="act-btn ask-ai" onclick="cbseToggleAiMenu('${esc(q.id)}', event)" title="Ask AI Teacher for help">🤖 Ask AI ▾</button>
+              <div class="cbse-ai-drop-menu">
+                <button type="button" class="cbse-ai-drop-item" onclick="cbseOpenAiMode('${esc(q.id)}', 'simple', event)">
+                  <span>💡</span><span><strong>I don't understand</strong><small>Simple analogy &amp; concept</small></span>
+                </button>
+                <button type="button" class="cbse-ai-drop-item" onclick="cbseOpenAiMode('${esc(q.id)}', 'steps', event)">
+                  <span>📝</span><span><strong>Step-by-step solution</strong><small>Formulas &amp; full working</small></span>
+                </button>
+                <button type="button" class="cbse-ai-drop-item" onclick="cbseOpenAiMode('${esc(q.id)}', 'mindmap', event)">
+                  <span>🎨</span><span><strong>Mind Map &amp; Diagram</strong><small>Visual SVG explanation</small></span>
+                </button>
+                <button type="button" class="cbse-ai-drop-item" onclick="cbseOpenAiMode('${esc(q.id)}', 'tips', event)">
+                  <span>⭐</span><span><strong>Exam Scoring Tips</strong><small>Step-marks &amp; common traps</small></span>
+                </button>
+              </div>
+            </div>
+            <button type="button" class="act-btn eval" onclick="cbseOpenEvaluator('${esc(q.id)}')" title="Type or upload photo of your answer for AI evaluation">📝 Evaluate</button>
             <button type="button" class="act-btn star ${isSaved ? 'saved' : ''}" onclick="cbseToggleBookmark('${esc(q.id)}')">${isSaved ? '★ Saved' : '☆ Save'}</button>
           </div>
         </div>
@@ -570,6 +627,7 @@
             <div class="sol-section step-sol">
               <div class="sol-label">1. Step-by-Step Solution</div>
               ${q.ans}
+              ${q.visualHtml || ''}
             </div>
             ${q.teacherNote ? `
               <div class="sol-section teacher-exp">
@@ -677,6 +735,7 @@
           <button type="button" class="q-chip" onclick="cbseGo('maths')">📐 All 14 Maths Chapters</button>
           <button type="button" class="q-chip" onclick="cbseGo('formulas')">🧮 Formula Sheet</button>
           <button type="button" class="q-chip" onclick="cbseGo('blueprint')">📊 Exam Blueprint (80+20)</button>
+          <button type="button" class="q-chip ai-chip-home" onclick="cbseOpenAiTutor()">🤖 Ask AI Tutor</button>
           <button type="button" class="q-chip" onclick="cbseGo('bookmarks')">⭐ Saved (${bookmarks.length})</button>
         </div>
 
@@ -827,7 +886,7 @@
           ${pfBtn('4m', '4M / Proof')}
           ${pfBtn('hots', 'HOTS')}
         </div>
-        <div class="info-box">Every answer includes: <strong>1. Step-by-Step Solution</strong> • <strong>2. Teacher Explanation</strong> • <strong>3. Practice Same-Type Question</strong>. Tap <strong>👨‍🏫 Teach</strong> for Blackboard mode or <strong>🔊 Listen</strong> for audio.</div>
+        <div class="info-box">Every answer includes: <strong>1. Step-by-Step Solution</strong> • <strong>2. Teacher Explanation</strong> • <strong>3. Practice Same-Type Question</strong>. Tap <strong>👨‍🏫 Teach</strong> for Blackboard mode, <strong>🔊 Listen</strong> for audio, <strong>🤖 Ask AI</strong> for doubts, or <strong>📝 Evaluate</strong> to check your written/photo answer.</div>
         ${renderedQs}
       `;
     } else {
@@ -1033,7 +1092,10 @@
   // Init
   if (loadRaw(STORE.THEME, 'light') === 'dark') document.body.classList.add('dark');
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.bb.open) closeBlackboard();
+    if (e.key === 'Escape') {
+      if (state.bb.open) closeBlackboard();
+      closeCbseVideo();
+    }
   });
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -1052,7 +1114,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261214_v220')
+      navigator.serviceWorker.register('./sw.js?v=20261215_v223')
         .then((reg) => {
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });
@@ -1066,6 +1128,9 @@
   }
 
   render();
-  // Export cleaner for automated testing
+  // Export helpers for AI module & automated testing
   window.CBSE10_TTS_FORMAT = formatMathForSpeech;
+  window.CBSE10_FIND_QUESTION = findQuestion;
+  window.CBSE10_SPEAK_TEXT = speakText;
+  window.CBSE10_STOP_SPEECH = stopSpeech;
 })();

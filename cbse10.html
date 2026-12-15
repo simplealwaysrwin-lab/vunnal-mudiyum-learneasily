@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Vunnal Mudiyum — CBSE Class 10 (English Medium) | NCERT Guide</title>
 <meta name="description" content="Official CBSE Class 10 (2026–27) English Medium Study App based on NCERT prescribed textbooks. Mathematics (all 14 rationalised chapters), Teaching Mode, Audio Answers & Quizzes.">
-<link rel="stylesheet" href="cbse10.css?v=20261214_v220">
+<link rel="stylesheet" href="cbse10.css?v=20261215_v223">
 <script>
   try {
     if (window.location.hostname && window.location.hostname.indexOf('workers.dev') !== -1) {
@@ -38,7 +38,7 @@
       </div>
       <div class="header-actions">
         <button type="button" id="cbseInstallBtn" class="h-btn install" onclick="cbseInstallApp()" title="Install App">📲 <span class="lbl">Install</span></button>
-        <button type="button" class="h-btn" onclick="cbseSwitchBoard()" title="Switch between CBSE and Samacheer">⇄ <span class="lbl">Board</span></button>
+        <button type="button" class="h-btn board-switch-btn" onclick="cbseSwitchBoard()" title="Switch between CBSE and Samacheer">⇄ CBSE / Samacheer</button>
         <button type="button" class="h-btn icon" onclick="cbseToggleDark()" title="Dark / Light Mode">🌓</button>
       </div>
     </div>
@@ -61,9 +61,10 @@
 
   <footer class="app-footer">
     <strong>Vunnal Mudiyum — CBSE Class 10 (English Medium)</strong> • Based on Official CBSE 2026–27 Syllabus &amp; NCERT Prescribed Textbooks<br>
-    Contact: <a href="mailto:simplealwaysrwin@gmail.com" style="color:var(--primary); text-decoration:none; font-weight:700;">simplealwaysrwin@gmail.com</a>
-    &nbsp;•&nbsp;
-    <button type="button" onclick="cbseSwitchBoard()" style="background:none; border:none; color:var(--primary); font-weight:700; cursor:pointer; text-decoration:underline;">Switch to 10th Samacheer</button>
+    <div class="footer-links">
+      <a href="mailto:simplealwaysrwin@gmail.com" style="color:var(--primary); text-decoration:none; font-weight:700;">simplealwaysrwin@gmail.com</a>
+      <button type="button" class="footer-switch-btn" onclick="cbseSwitchBoard()" title="Switch between CBSE and Samacheer">⇄ CBSE / Samacheer</button>
+    </div>
   </footer>
 
   <!-- Blackboard / Teaching Mode Modal -->
@@ -86,25 +87,164 @@
     </div>
   </div>
 
+  <!-- In-App YouTube Video Solution Modal -->
+  <div id="cbseVideoModal" class="cbse-modal" onclick="if(event.target===this)closeCbseVideo();">
+    <div class="cbse-modal-box cbse-video-box">
+      <div class="cbse-modal-head">
+        <div class="cbse-modal-title" id="cbseVideoTitle">Video Solution</div>
+        <button type="button" class="cbse-modal-close" onclick="closeCbseVideo()" aria-label="Close Video">✕</button>
+      </div>
+      <div class="cbse-video-wrap" id="cbseVideoFrameWrap"></div>
+      <div class="cbse-video-foot">
+        <span>🎬 Ad-Free Video Player</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="cbseVideoExtLink" href="#" target="_blank" rel="noopener noreferrer" class="cbse-video-ext">Open on YouTube ↗</a>
+          <button type="button" class="cbse-video-close-btn" onclick="closeCbseVideo()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Ask AI Button -->
+  <button type="button" id="cbseFloatingAiBtn" class="cbse-float-ai" onclick="cbseOpenAiTutor()" title="Ask AI Maths Teacher">
+    <span>🤖</span><span>Ask AI</span>
+  </button>
+
+  <!-- CBSE Ask AI Tutor Modal -->
+  <div id="cbseAiModal" class="cbse-modal" onclick="if(event.target===this)cbseCloseAiTutor();">
+    <div class="cbse-modal-box cbse-ai-box">
+      <div class="cbse-modal-head">
+        <div>
+          <div class="cbse-modal-title">🤖 Ask AI — CBSE Maths Teacher</div>
+          <div class="cbse-modal-sub">2026–27 NCERT Syllabus • English Medium • Step-by-Step</div>
+        </div>
+        <div class="cbse-head-btns">
+          <button type="button" id="cbseAiStopBtn" class="cbse-head-btn danger" onclick="cbseStopAiSpeech()" style="display:none;">⏹ Stop</button>
+          <button type="button" class="cbse-head-btn" onclick="cbseClearAiChat()" title="Clear chat">🗑 Clear</button>
+          <button type="button" class="cbse-head-btn" onclick="cbseOpenAiSettings()" title="API Key settings">⚙ Key</button>
+          <button type="button" class="cbse-modal-close" onclick="cbseCloseAiTutor()" aria-label="Close AI Tutor">✕</button>
+        </div>
+      </div>
+      <div id="cbseAiContextBanner" class="cbse-ai-ctx" style="display:none;">
+        <span><strong>📌 Question:</strong> <span id="cbseAiContextText"></span></span>
+        <button type="button" onclick="cbseClearAiContext()" title="Clear question context">✕</button>
+      </div>
+      <div id="cbseAiChatBody" class="cbse-ai-body">
+        <div class="cbse-ai-card bot">
+          <div class="cbse-ai-card-head">
+            <span>🤖 CBSE Class 10 AI Maths Teacher</span>
+            <span class="cbse-ai-pill">24/7 Ready</span>
+          </div>
+          <div class="cbse-ai-msg-content">
+            <strong>Welcome!</strong> Ask any Class 10 CBSE Maths doubt in English — formulas, proofs, step-by-step solutions, or diagrams.<br><br>
+            Tip: On any question card, tap <strong>🤖 Ask AI ▾</strong> for instant help or <strong>📝 Evaluate</strong> to check your handwritten solution!
+          </div>
+        </div>
+      </div>
+      <div class="cbse-ai-chips">
+        <button type="button" onclick="cbseOpenAiMode(null, 'simple')">💡 Simple</button>
+        <button type="button" onclick="cbseOpenAiMode(null, 'steps')">📝 Steps</button>
+        <button type="button" onclick="cbseOpenAiMode(null, 'mindmap')">🎨 Diagram</button>
+        <button type="button" onclick="cbseOpenAiMode(null, 'tips')">⭐ Tips</button>
+      </div>
+      <div class="cbse-ai-input-bar">
+        <input type="text" id="cbseAiInput" placeholder="Type your CBSE Maths doubt or use mic..." onkeydown="if(event.key==='Enter')cbseSendAiMessage()">
+        <button type="button" id="cbseAiMicBtn" class="cbse-ai-mic" onclick="cbseToggleAiMic()" title="Voice input">🎙️</button>
+        <button type="button" class="cbse-ai-send" onclick="cbseSendAiMessage()" title="Send">➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CBSE Answer Sheet Evaluation Modal (Text + Voice + Camera/Photo) -->
+  <div id="cbseEvalModal" class="cbse-modal" onclick="if(event.target===this)cbseCloseEvaluator();">
+    <div class="cbse-modal-box cbse-ai-box">
+      <div class="cbse-modal-head">
+        <div>
+          <div class="cbse-modal-title">📝 AI Answer Evaluation</div>
+          <div class="cbse-modal-sub">CBSE Step-Marking • Typed or Photo Answer Sheet</div>
+        </div>
+        <div class="cbse-head-btns">
+          <button type="button" id="cbseEvalStopBtn" class="cbse-head-btn danger" onclick="cbseStopAiSpeech()" style="display:none;">⏹ Stop</button>
+          <button type="button" class="cbse-modal-close" onclick="cbseCloseEvaluator()" aria-label="Close Evaluator">✕</button>
+        </div>
+      </div>
+      <div class="cbse-eval-body">
+        <div class="cbse-eval-qbox">
+          <div class="cbse-eval-qlbl">Question</div>
+          <div id="cbseEvalQText"></div>
+        </div>
+        <div class="cbse-eval-photo-box">
+          <div class="cbse-eval-photo-row">
+            <div>
+              <div class="cbse-eval-photo-title">📷 Answer Sheet Photo (Camera / Upload)</div>
+              <div class="cbse-eval-photo-hint">Upload handwritten steps or diagrams (up to 3 photos, or paste image)</div>
+            </div>
+            <div class="cbse-eval-photo-btns">
+              <input type="file" id="cbseEvalCamInput" accept="image/*" capture="environment" style="display:none;" onchange="cbseHandleEvalPhotos(this.files); this.value='';">
+              <input type="file" id="cbseEvalGalInput" accept="image/*" multiple style="display:none;" onchange="cbseHandleEvalPhotos(this.files); this.value='';">
+              <button type="button" class="cbse-eval-cam-btn" onclick="document.getElementById('cbseEvalCamInput').click()">📷 Camera</button>
+              <button type="button" class="cbse-eval-gal-btn" onclick="document.getElementById('cbseEvalGalInput').click()">🖼️ Upload</button>
+            </div>
+          </div>
+          <div id="cbseEvalPreviewWrap" style="display:none; margin-top:10px;">
+            <div id="cbseEvalPreviewGrid" class="cbse-eval-grid"></div>
+          </div>
+        </div>
+        <div class="cbse-eval-ta-wrap">
+          <div class="cbse-eval-ta-head">
+            <label for="cbseEvalAnswer">Your Answer (optional if photo attached):</label>
+            <button type="button" id="cbseEvalMicBtn" class="cbse-eval-mic-btn" onclick="cbseToggleEvalMic()">🎙️ Voice Input</button>
+          </div>
+          <textarea id="cbseEvalAnswer" rows="4" placeholder="Type or speak your step-by-step solution here..."></textarea>
+        </div>
+        <button type="button" id="cbseEvalSubmitBtn" class="cbse-eval-submit" onclick="cbseSubmitEvaluation()">🔍 Evaluate Answer</button>
+        <div id="cbseEvalResult" style="display:none; margin-top:14px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CBSE AI API Key Settings Modal -->
+  <div id="cbseAiSettingsModal" class="cbse-modal" onclick="if(event.target===this)cbseCloseAiSettings();">
+    <div class="cbse-modal-box" style="max-width:460px;">
+      <div class="cbse-modal-head">
+        <div class="cbse-modal-title">⚙ Gemini API Key Settings</div>
+        <button type="button" class="cbse-modal-close" onclick="cbseCloseAiSettings()" aria-label="Close Settings">✕</button>
+      </div>
+      <div class="cbse-eval-body">
+        <p style="font-size:13px; color:#cbd5e1; line-height:1.55;">The app already includes a built-in Gemini key. Optionally enter your own Google AI Studio key below (leave empty to reset to default).</p>
+        <div style="display:flex; gap:6px; margin-top:10px;">
+          <input type="password" id="cbseAiKeyInput" class="cbse-key-input" placeholder="AIzaSy... or AQ....">
+          <button type="button" class="cbse-head-btn" onclick="cbseToggleAiKeyVis()" title="Show/Hide">👁</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="button" class="cbse-eval-submit" style="flex:1;" onclick="cbseSaveAiKey()">💾 Save Key</button>
+          <button type="button" class="cbse-eval-gal-btn" onclick="cbseTestAiKey()">🧪 Test</button>
+        </div>
+        <div id="cbseAiKeyStatus" style="margin-top:10px; font-size:12.5px; font-weight:700; text-align:center; color:#94a3b8;"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Board Data & App Scripts -->
-  <script src="data_cbse10_syllabus.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_p1.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_p2.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_p3.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch1.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch2.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch3.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch4.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch5.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch6.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch7.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch8.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch9.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch10.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch11.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch12.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch13.js?v=20261214_v220"></script>
-  <script src="data_cbse10_maths_ch14.js?v=20261214_v220"></script>
-  <script src="cbse10_app.js?v=20261214_v220"></script>
+  <script src="data_cbse10_syllabus.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_p1.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_p2.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_p3.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch1.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch2.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch3.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch4.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch5.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch6.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch7.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch8.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch9.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch10.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch11.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch12.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch13.js?v=20261215_v223"></script>
+  <script src="data_cbse10_maths_ch14.js?v=20261215_v223"></script>
+  <script src="cbse10_app.js?v=20261215_v223"></script>
+  <script src="cbse10_ai.js?v=20261215_v223"></script>
 </body>
 </html>

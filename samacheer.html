@@ -123,7 +123,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261214_v220';
+    const CURRENT_BUILD = '20261215_v223';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -294,7 +294,7 @@
   <script src="data_public_exam_repeated.js?v=20261213_v208"></script>
 <script src="map_data_and_engine.js?v=20261115_v79"></script>
 <script src="map_practice_evaluator.js?v=20261115_v79"></script>
-<script src="data_samacheer_case_studies.js?v=20261214_v220"></script>
+<script src="data_samacheer_case_studies.js?v=20261215_v223"></script>
 <style>
   :root {
     --primary: #2563eb;
@@ -4512,7 +4512,7 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
         ✓ சமச்சீர் கல்வி
       </div>
       <a href="./index.html?switch=1" onclick="try{localStorage.removeItem('vm_board');}catch(e){}" title="Switch between 10th Samacheer and 10th CBSE" style="font-size: 11px; font-weight: 800; color: #1d4ed8; background: #eff6ff; border: 1px solid #93c5fd; padding: 4px 10px; border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-        ⇄ Board / CBSE
+        ⇄ CBSE / Samacheer
       </a>
     </div>
   </div>
@@ -4531,6 +4531,9 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
       <button type="button" onclick="openPWAInstallModal(true)" style="background:#ecfdf5; border:1px solid #10b981; color:#065f46; border-radius:999px; padding:4px 12px; font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px;" title="QR குறியீடு மூலம் செயலியை நிறுவ / துண்டுப்பிரசுரத்திற்கு பதிவிறக்க">
         📷 <span>QR மூலம் நிறுவுக / Pamphlet QR</span>
       </button>
+      <a href="./index.html?switch=1" onclick="try{localStorage.removeItem('vm_board');}catch(e){}" title="Switch between CBSE and Samacheer" style="background:#eff6ff; border:1px solid #93c5fd; color:#1d4ed8; border-radius:999px; padding:5px 14px; font-size:12px; font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;">
+        ⇄ <span>CBSE / Samacheer</span>
+      </a>
     </div>
   </footer>
 
@@ -13537,10 +13540,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       return pre + (taLetterMap[ch.toLowerCase()] || ch);
     });
   } else {
-    text = text.replace(/\b(Let|Set|Matrix|set|matrix|union|intersection|cross|from|to|equals|plus|minus|times|divided by|and|or)\s+A\b/g, '$1 capital A');
-    text = text.replace(/(?<!capital\s)\bA(?=\s+(?:equals|union|intersection|cross|transpose|belongs|does not belong|subset|squared|cubed|plus|minus|multiplied|divided|and\s+[BC]|or\s+[BC]|to\s+[BC]))/g, 'capital A');
-    text = text.replace(/([,\(\[\{]\s*)A(\s*[,\)\]\}])/g, '$1capital A$2');
-    text = text.replace(/\ba(?=\s+(?:equals|squared|cubed|plus|minus|multiplied|divided))/g, 'small a');
+    // Speak math variable 'a' as letter 'A' (so TTS says "A", not "uh"), without saying "small a" or "capital A"
+    text = text.replace(/\ba(?=\s+(?:equals|squared|cubed|plus|minus|multiplied|divided))/g, 'A');
   }
 
   // Strip true bullet markers at start of lines ONLY
@@ -18772,7 +18773,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261214_v220')
+        navigator.serviceWorker.register('./sw.js?v=20261215_v223')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
             const notifyBoardCache = () => {

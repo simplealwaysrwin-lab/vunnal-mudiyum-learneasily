@@ -543,6 +543,9 @@
     text = text.replace(/(^|[^a-zA-Z0-9_])([fghqP])\s*\(([^()]{1,28})\)/g, '$1$2 of $3');
     text = text.replace(/(^|[^a-zA-Z0-9_])p\s*\(\s*([-\u2212]?\s*[a-zA-Z0-9]+(?:\s*\/\s*\d+)?)\s*\)/g, '$1p of $2');
 
+    // Expand v/s before letter/letter fraction rule turns it into "v by s"
+    text = text.replace(/\bv\s*\/\s*s\b/gi, ' versus ');
+
     // Fractions like 22/7, 1/2 (skip dates)
     text = text.replace(/(\d+)\s*\/\s*(\d+)/g, ' $1 by $2 ');
     text = text.replace(/\b([a-zA-Z])\s*\/\s*([a-zA-Z])\b/g, ' $1 by $2 ');
@@ -593,14 +596,20 @@
       .replace(/\bDecomp\.?\b/gi, 'decomposition')
       .replace(/\bDisp\.?\b/gi, 'displacement')
       .replace(/\bComb(?=\s+and\b)/gi, 'combination')
-      .replace(/\bCatHode\b/g, 'cathode');
+      .replace(/\bCatHode\b/g, 'cathode')
+      .replace(/(?<![A-Za-z])e\.\s*g\.?\s*,?/gi, 'for example, ')
+      .replace(/(?<![A-Za-z])eg\.\s*,?/gi, 'for example, ')
+      .replace(/(?<![A-Za-z])eg(?=\s|,|:|\)|\]|$)/gi, 'for example, ')
+      .replace(/(?<![A-Za-z])i\.\s*e\.?\s*,?/gi, 'that is, ')
+      .replace(/\bvs\.?(?=\s|,|;|:|\)|\]|$)/gi, 'versus')
+      .replace(/\betc\.?(?=\s|,|;|:|\)|\]|$)/gi, 'et cetera');
     text = expandRomanNumeralsForSpeech(text);
 
     // Prevent Android/Google TTS from expanding "No." (word, not before digits) to "number" and smooth Ezhil
     text = text.replace(/\bEzhil\b/gi, 'Elil')
       .replace(/\bNo\.+(?!\s*\d)/gi, 'no,')
       .replace(/\bno,\s*\.+/gi, 'no,');
-    text = text.replace(/\s*\.\s*/g, '. ').replace(/\.{2,}/g, '. ').replace(/\s*,\s*/g, ', ').replace(/[\.,:;\s\-]+$/, '').replace(/\s+/g, ' ').trim();
+    text = text.replace(/,\s*,+/g, ', ').replace(/,\s*\./g, '.').replace(/\s*\.\s*/g, '. ').replace(/\.{2,}/g, '. ').replace(/\s*,\s*/g, ', ').replace(/[\.,:;\s\-]+$/, '').replace(/\s+/g, ' ').trim();
     return text;
   }
 
@@ -860,6 +869,15 @@
         kind: 'practice'
       });
     }
+    if (Array.isArray(q.selfTest) && q.selfTest.length > 0) {
+      steps.push({
+        badge: `🧪 Digi Guide — Student Self-Test (${q.selfTest.length} MCQs)`,
+        html: '',
+        selfTest: q.selfTest,
+        speech: `Quick practice! Tap the correct answers for these ${q.selfTest.length} multiple-choice self-test questions on the board to check your understanding.`,
+        kind: 'selftest'
+      });
+    }
     if (isCbseMathsClosingQ(ch, q)) {
       steps.push({
         badge: '🌟 Closing Message',
@@ -868,7 +886,7 @@
         kind: 'closing'
       });
     }
-    state.bb = { open: true, qId, steps, idx: 0, playing: false, title: `${ch.title} • ${q.type}` };
+    state.bb = { open: true, qId, steps, idx: 0, playing: false, selfTestAns: {}, title: `${ch.title} • ${q.type}` };
     if (!restoringUi) touchActivity();
     renderBlackboard();
     document.getElementById('bbModal').classList.add('open');
@@ -933,6 +951,61 @@
     });
   }
 
+  function renderBbSelfTestHtml(items) {
+    const ansMap = state.bb.selfTestAns || {};
+    let answered = 0;
+    let correct = 0;
+    items.forEach((it, qi) => {
+      if (ansMap[qi] !== undefined) {
+        answered++;
+        if (ansMap[qi] === it.ans) correct++;
+      }
+    });
+    const rows = items.map((it, qi) => {
+      const picked = ansMap[qi];
+      const done = picked !== undefined;
+      return `
+        <div class="bb-st-item">
+          <div class="bb-st-q">${esc(it.q)}</div>
+          <div class="bb-st-opts">
+            ${(it.options || []).map((opt, oi) => {
+              let cls = 'bb-st-opt';
+              if (done) {
+                if (oi === it.ans) cls += ' right';
+                else if (oi === picked) cls += ' wrong';
+              }
+              return `<button type="button" class="${cls}" onclick="bbAnswerSelfTest(${qi}, ${oi})">${esc(opt)}${done && oi === it.ans ? ' ✓' : (done && oi === picked ? ' ✗' : '')}</button>`;
+            }).join('')}
+          </div>
+          ${done ? `<div class="bb-st-exp ${picked === it.ans ? 'ok' : 'bad'}">${picked === it.ans ? '✓ Correct! ' : '✗ Incorrect. '}${esc(it.exp || '')}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+    return `
+      <div class="bb-selftest">
+        <div class="bb-st-sub">Tap the right option for each question for instant feedback:</div>
+        ${rows}
+        <div class="bb-st-foot">
+          <span class="bb-st-score">${answered === items.length ? `🏆 Score: ${correct} / ${items.length}` : `Progress: ${answered} / ${items.length} answered`}</span>
+          ${answered > 0 ? `<button type="button" class="bb-closing-qr-btn" onclick="bbResetSelfTest()">↻ Reset Test</button>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  window.bbAnswerSelfTest = function (qIdx, optIdx) {
+    if (!state.bb.open) return;
+    if (!state.bb.selfTestAns) state.bb.selfTestAns = {};
+    state.bb.selfTestAns[qIdx] = optIdx;
+    renderBlackboard();
+  };
+
+  window.bbResetSelfTest = function () {
+    if (!state.bb.open) return;
+    state.bb.selfTestAns = {};
+    renderBlackboard();
+  };
+
   function renderBlackboard() {
     const titleEl = document.getElementById('bbTitle');
     const bodyEl = document.getElementById('bbBody');
@@ -949,12 +1022,13 @@
     let html = '';
     for (let i = 0; i <= state.bb.idx; i++) {
       const st = state.bb.steps[i];
-      const extraCls = st.kind === 'teacher' ? ' bb-teacher' : (st.kind === 'practice' ? ' bb-practice' : (st.kind === 'closing' ? ' bb-closing' : ''));
+      const extraCls = st.kind === 'teacher' ? ' bb-teacher' : (st.kind === 'practice' ? ' bb-practice' : (st.kind === 'closing' ? ' bb-closing' : (st.kind === 'selftest' ? ' bb-selftest-card' : '')));
       const activeStyle = i === state.bb.idx ? 'border-color:#fde047; box-shadow:0 0 18px rgba(253,224,71,0.2);' : 'border-color:rgba(255,255,255,0.28); opacity:0.86;';
+      const innerHtml = (st.kind === 'selftest' && Array.isArray(st.selfTest)) ? renderBbSelfTestHtml(st.selfTest) : st.html;
       html += `
         <div class="bb-step-card${extraCls}" style="${activeStyle}">
           <div class="bb-badge">${esc(st.badge)}</div>
-          <div class="bb-text">${st.html}</div>
+          <div class="bb-text">${innerHtml}</div>
           ${st.note ? `<div class="bb-narration"><span class="bb-narration-lbl">Teacher Voice Narration</span>${esc(st.note)}</div>` : ''}
         </div>
       `;
@@ -963,7 +1037,7 @@
     bodyEl.scrollTop = bodyEl.scrollHeight;
 
     dotsEl.innerHTML = state.bb.steps.map((st, i) => {
-      const label = i === 0 ? 'Q' : (st.kind === 'teacher' ? '💡' : (st.kind === 'practice' ? '✏️' : (st.kind === 'closing' ? '🌟' : String(i))));
+      const label = i === 0 ? 'Q' : (st.kind === 'teacher' ? '💡' : (st.kind === 'practice' ? '✏️' : (st.kind === 'selftest' ? '🧪' : (st.kind === 'closing' ? '🌟' : String(i)))));
       return `<button type="button" class="bb-dot ${i === state.bb.idx ? 'active' : ''}" onclick="bbGo(${i})">${label}</button>`;
     }).join('');
   }

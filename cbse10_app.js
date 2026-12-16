@@ -32,13 +32,17 @@
   let scrollSaveTimer = null;
 
   const state = {
-    view: 'home', // home | maths | science | chapter | blueprint | formulas | bookmarks | preview
+    view: 'home', // home | maths | science | chapter | blueprint | formulas | bookmarks | papers | preview
     unitFilter: 'all',
     chapterId: null,
     chapterTab: 'concepts', // concepts | qa | quiz
-    partFilter: 'all', // all | 1m | 2m | 3m | 4m | 5m | hots
+    partFilter: 'all', // all | 1m | 2m | 3m | 4m | 5m | hots | ar
     blueprintSubject: 'maths', // maths | science
     formulaSubject: 'maths', // maths | science
+    paperSubject: 'maths_std', // maths_std | maths_basic | science
+    activePaperId: null,
+    paperSecFilter: 'all', // all | A | B | C | D | E
+    paperTimer: { running: false, secLeft: 10800, intervalId: null, paperId: null },
     previewSubjectId: null,
     search: '',
     openSolIds: {},
@@ -71,6 +75,9 @@
       partFilter: state.partFilter || 'all',
       blueprintSubject: state.blueprintSubject === 'science' ? 'science' : 'maths',
       formulaSubject: state.formulaSubject === 'science' ? 'science' : 'maths',
+      paperSubject: ['maths_std', 'maths_basic', 'science'].includes(state.paperSubject) ? state.paperSubject : 'maths_std',
+      activePaperId: state.activePaperId || null,
+      paperSecFilter: state.paperSecFilter || 'all',
       previewSubjectId: state.previewSubjectId || null,
       search: state.search || '',
       openSolIds: compactBoolMap(state.openSolIds),
@@ -86,7 +93,7 @@
   function restoreUiState() {
     const saved = loadJSON(STORE.UI_STATE, null);
     if (!saved || typeof saved !== 'object') return { scrollY: 0, bbQId: null, bbIdx: 0 };
-    const validViews = new Set(['home', 'maths', 'science', 'chapter', 'blueprint', 'formulas', 'bookmarks', 'preview']);
+    const validViews = new Set(['home', 'maths', 'science', 'chapter', 'blueprint', 'formulas', 'bookmarks', 'papers', 'preview']);
     let view = validViews.has(saved.view) ? saved.view : 'home';
     const chapterId = (typeof saved.chapterId === 'string' && getChapter(saved.chapterId)) ? saved.chapterId : null;
     if (view === 'chapter' && !chapterId) view = 'home';
@@ -102,6 +109,9 @@
     state.partFilter = (typeof saved.partFilter === 'string' && saved.partFilter) ? saved.partFilter : 'all';
     state.blueprintSubject = saved.blueprintSubject === 'science' ? 'science' : 'maths';
     state.formulaSubject = saved.formulaSubject === 'science' ? 'science' : 'maths';
+    state.paperSubject = ['maths_std', 'maths_basic', 'science'].includes(saved.paperSubject) ? saved.paperSubject : 'maths_std';
+    state.activePaperId = (typeof saved.activePaperId === 'string' && saved.activePaperId) ? saved.activePaperId : null;
+    state.paperSecFilter = (typeof saved.paperSecFilter === 'string' && saved.paperSecFilter) ? saved.paperSecFilter : 'all';
     state.previewSubjectId = previewSubjectId;
     state.search = typeof saved.search === 'string' ? saved.search : '';
     state.openSolIds = compactBoolMap(saved.openSolIds);
@@ -329,7 +339,7 @@
 
     const chemTokenRe = /(?<![A-Za-z0-9_])(\d*(?:[A-Z][a-z]?[₀-₉ₙ₊₋\d]*(?:[²³⁴]?[⁺⁻])?|\([A-Za-z₀-₉\d⁺⁻]+\)[₀-₉\d]+|\([A-Za-z₀-₉\d]+(?:[²³⁴]?[⁺⁻])\)[₀-₉\d]*)+)(?:·(\d*½|x|\d+)?(H[₂2]O))?(?:\((aq|s|l|g)\))?(?![A-Za-z0-9_])/g;
 
-    return text.replace(chemTokenRe, (full, core, hydCoeff, hydWater, stateCode) => {
+    return text.replace(chemTokenRe, (full, core, hydCoeff, hydWater, stateCode, offset, src) => {
       const p = parseChemCore(core);
       if (!p) return full;
       const hasHydrate = !!hydWater;
@@ -366,8 +376,76 @@
       if (stateCode && CHEM_STATE_WORDS[stateCode]) {
         spoken += ` ${CHEM_STATE_WORDS[stateCode]}`;
       }
-      return ` ${spoken} `;
+      const prevCh = offset > 0 ? src[offset - 1] : '';
+      const nextCh = offset + full.length < src.length ? src[offset + full.length] : '';
+      const leadSp = (!prevCh || /[\s(\[{]/.test(prevCh)) ? '' : ' ';
+      const trailSp = (!nextCh || /[\s,.:;?!)\]}]/.test(nextCh)) ? '' : ' ';
+      return `${leadSp}${spoken}${trailSp}`;
     });
+  }
+
+  const ROMAN_SPEECH_MAP = {
+    i: 'one', ii: 'two', iii: 'three', iv: 'four', v: 'five',
+    vi: 'six', vii: 'seven', viii: 'eight', ix: 'nine', x: 'ten',
+    xi: 'eleven', xii: 'twelve'
+  };
+  const ROMAN_DIRECT_PREV_RE = /\b(?:step|part|sub[\s-]*part|subpart|answer|ans|case|question|q\.?\s*\d*|equation|eqn|eq|reaction|point|item|option|statement|condition|law|rule|identity|formula|method|way|no\.?|number|sec(?:tion)?|figure|fig|row|column|in|from|by|using|for|of|with|to|into|see|check|verify|prove|proved|compare|comparing|combine|combining|add|adding|subtract|subtracting|multiply|multiplying|divide|dividing|substitute|substituting|put|putting)\s*$/i;
+  const ROMAN_FOLLOW_CONN_RE = /^\s*(?:[,.:;?!)\]]|$|(?:and|or|gives|implies|equals|plus|minus|to)\b|&)/i;
+
+  function expandRomanNumeralsForSpeech(input) {
+    let text = String(input);
+    // Chemical oxidation states: Copper(II), iron(III), Lead(II), Tin(IV), etc. (does not affect current (I) or voltage (V))
+    text = text.replace(/\b(Copper|Iron|Lead|Tin|Mercury|Manganese|Cobalt|Nickel|Gold|Silver|Chromium|Vanadium|Sulphur|Sulfur|Nitrogen|Carbon|Chlorine|Phosphorus|Platinum|Zinc|Titanium)\s*\(\s*(VII|VI|IV|III|II|V|I)\s*\)/gi, (full, elem, rom) => {
+      if (rom !== rom.toUpperCase()) return full;
+      const w = ROMAN_SPEECH_MAP[rom.toLowerCase()];
+      return w ? `${elem} ${w}` : full;
+    });
+    // Structural labels followed by uppercase Roman numerals: Class I, Class XII, Unit I, PART II, Quadrant IV, etc.
+    // Case-sensitive on the Roman numeral so algebraic labels like "Group x" are never touched.
+    text = text.replace(/\b(Class|Part|PART|Unit|UNIT|Type|Group|Quadrant|Case|Stage|Tier|Section|SECTION|Sec|Period|Chapter|Ch|Fig|Activity|Table|Paper|Term|Generation|Step)\s+(XII|XI|IX|VIII|VII|VI|IV|III|II|X|V|I)\b/g, (full, lbl, rom) => {
+      const w = ROMAN_SPEECH_MAP[rom.toLowerCase()];
+      return w ? `${lbl} ${w}` : full;
+    });
+    // Contextual (v) / (x) sub-question markers (e.g. Q4(v), part (v)), leaving p(x) and speed (v) intact
+    text = text.replace(/\b(Q\.?\s*\d+)\s*\(\s*(v|x)\s*\)/gi, (_, qLbl, rom) => `${qLbl} part ${ROMAN_SPEECH_MAP[rom.toLowerCase()]}`);
+    text = text.replace(/\b(step|part|sub[\s-]*part|subpart|answer|ans|case|equation|eqn|eq|reaction|point|item|option|statement|condition|law|rule)\s*\(\s*(v|x)\s*\)/gi, (_, lbl, rom) => `${lbl} ${ROMAN_SPEECH_MAP[rom.toLowerCase()]}`);
+    // Parenthesized lowercase Roman sub-question markers: (i), (ii), (iii), (iv), (vi), (vii), (viii), (ix)
+    // Intentionally excludes standalone (v) (velocity), (x) (variable), (I) (current), and (V) (voltage).
+    text = text.replace(/\(\s*(ix|viii|vii|vi|iv|iii|ii|i)\s*\)/g, (full, rom, offset, src) => {
+      const word = ROMAN_SPEECH_MAP[rom];
+      if (!word) return full;
+      const before = src.slice(Math.max(0, offset - 28), offset);
+      const after = src.slice(offset + full.length, offset + full.length + 20);
+      const prevChar = offset > 0 ? src[offset - 1] : '';
+      const lead = (!prevChar || /[\s,;:.(\[{]/.test(prevChar)) ? '' : ' ';
+      const skipComma = ROMAN_DIRECT_PREV_RE.test(before) || ROMAN_FOLLOW_CONN_RE.test(after);
+      const trail = skipComma ? '' : ',';
+      return `${lead}${word}${trail}`;
+    });
+    return text;
+  }
+
+  function expandRatiosForSpeech(input) {
+    let text = String(input);
+    // Unspaced subscripted variable ratios like a₁:b₁ (before subscript conversion)
+    text = text.replace(/([a-zA-Z][₀-₉]):([a-zA-Z][₀-₉])/g, '$1 is to $2');
+    // Unspaced chained numeric ratios (skipping clock times followed by AM/PM)
+    let prev;
+    do {
+      prev = text;
+      text = text.replace(/(?<![A-Za-z0-9_])(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)(?![A-Za-z0-9_])(?!\s*(?:AM|PM|a\.m\.|p\.m\.)\b)/g, '$1 is to $2');
+    } while (text !== prev);
+    // Unspaced short genotype/symbol ratios like GG:Gg, GG:Gg:gg
+    do {
+      prev = text;
+      text = text.replace(/(?<![A-Za-z0-9_])([A-Za-z]{1,2}):([A-Za-z]{1,2})(?![A-Za-z0-9_:/])/g, '$1 is to $2');
+    } while (text !== prev);
+    // Spaced ratios: "2 : 1", "H₂ : O₂", "9 : 3 : 3 : 1", "AP : PB", "LCM : HCF", "1 TT : 2 Tt : 1 tt"
+    do {
+      prev = text;
+      text = text.replace(/(\S)[ \t]+:[ \t]+(\S)/g, '$1 is to $2');
+    } while (text !== prev);
+    return text;
   }
 
   /* --------------------------------------------------------------------------
@@ -383,6 +461,7 @@
       .replace(/<\/tr>/gi, '. ')
       .replace(/<br\s*\/?>/gi, '. ')
       .replace(/<\/(p|div|li|h1|h2|h3|h4|table)>/gi, '. ')
+      .replace(/<\/?(?:b|strong|i|em|u|sub|sup|small)>/gi, '')
       .replace(/<[^>]+>/g, ' ')
       .replace(/&nbsp;/g, ' ')
       .replace(/&amp;/g, '&')
@@ -394,6 +473,9 @@
       .replace(/&ne;/g, '≠')
       .replace(/&le;/g, '≤')
       .replace(/&ge;/g, '≥');
+
+    // Expand ratio colons (2 : 1, 2:1, H₂ : O₂, 9:3:3:1, a₁:b₁, GG:Gg) BEFORE chemical/subscript expansion
+    text = expandRatiosForSpeech(text);
 
     // Expand chemical formulas BEFORE subscript/hydrate/charge replacement
     text = expandChemicalFormulasForSpeech(text);
@@ -500,6 +582,20 @@
     // (e.g. "clipboard" for 📋, "man teacher" for 👨‍🏫, "pencil" for ✏️)
     text = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u200D\u20E3\uFE00-\uFE0F]/gu, ' ');
     text = text.replace(/(\d+)\.(\d+)/g, '$1 point $2');
+    // Expand ampersands, spoken abbreviations, and Roman numerals for clear voice narration
+    text = text.replace(/(\s)&(\s)/g, '$1and$2');
+    text = text
+      .replace(/\bEqns\.?\b/gi, 'equations')
+      .replace(/\bEqn\.?\b/gi, 'equation')
+      .replace(/\bEq\.?(?=\s*[\(\d])/gi, 'equation ')
+      .replace(/\b(\d+)\s*vol\.?\b/gi, (_, n) => `${n} ${n === '1' ? 'volume' : 'volumes'}`)
+      .replace(/\bVol\.?\b/gi, 'volume')
+      .replace(/\bDecomp\.?\b/gi, 'decomposition')
+      .replace(/\bDisp\.?\b/gi, 'displacement')
+      .replace(/\bComb(?=\s+and\b)/gi, 'combination')
+      .replace(/\bCatHode\b/g, 'cathode');
+    text = expandRomanNumeralsForSpeech(text);
+
     // Prevent Android/Google TTS from expanding "No." (word, not before digits) to "number" and smooth Ezhil
     text = text.replace(/\bEzhil\b/gi, 'Elil')
       .replace(/\bNo\.+(?!\s*\d)/gi, 'no,')
@@ -667,6 +763,16 @@
           kind: 'step'
         }))
       );
+      if (q.visualHtml && !q.steps.some(s => /<svg|cs-stack-board|diagram-box/i.test(String(s.html || '')))) {
+        const darkVisual = String(q.visualHtml).replace(/class=['"]cs-stack-board['"]/i, "class='cs-stack-board dark-bb'");
+        steps.push({
+          badge: `Step ${q.steps.length + 1}: Visual diagram`,
+          html: darkVisual,
+          note: 'Study this labeled diagram closely to remember key parts and relationships during revision.',
+          speech: 'Study the labeled diagram on the board carefully to remember key parts and relationships for the board exam.',
+          kind: 'step'
+        });
+      }
     } else {
       const rawSteps = (q.steps && q.steps.length) ? q.steps : [{ badge: 'Step-by-Step Solution', html: q.ans }];
       const { lines, finalAnsHtml } = extractAnsParts(q.ans);
@@ -865,8 +971,93 @@
   /* --------------------------------------------------------------------------
      Navigation & State Actions
      -------------------------------------------------------------------------- */
+  function isAssertionQ(q) {
+    if (!q) return false;
+    return /assertion\s*\(a\)|assertion\s*[–—-]\s*reason/i.test(`${q.type || ''} ${q.q || ''}`);
+  }
+
+  function getSamplePapers() {
+    return Array.isArray(window.CBSE10_SAMPLE_PAPERS) ? window.CBSE10_SAMPLE_PAPERS : [];
+  }
+
+  function formatTimer(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const hh = Math.floor(s / 3600);
+    const mm = Math.floor((s % 3600) / 60);
+    const ss = s % 60;
+    return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  }
+
+  function pausePaperTimer() {
+    if (state.paperTimer.intervalId) {
+      clearInterval(state.paperTimer.intervalId);
+      state.paperTimer.intervalId = null;
+    }
+    state.paperTimer.running = false;
+  }
+
+  window.cbseTogglePaperTimer = function () {
+    if (state.paperTimer.running) {
+      pausePaperTimer();
+      render();
+      return;
+    }
+    if (state.paperTimer.secLeft <= 0) state.paperTimer.secLeft = 10800;
+    state.paperTimer.running = true;
+    state.paperTimer.intervalId = setInterval(() => {
+      if (state.view !== 'papers' || !state.activePaperId) {
+        pausePaperTimer();
+        return;
+      }
+      state.paperTimer.secLeft = Math.max(0, state.paperTimer.secLeft - 1);
+      const el = document.getElementById('paperTimerReadout');
+      if (el) el.textContent = formatTimer(state.paperTimer.secLeft);
+      if (state.paperTimer.secLeft === 0) {
+        pausePaperTimer();
+        render();
+      }
+    }, 1000);
+    render();
+  };
+
+  window.cbseResetPaperTimer = function () {
+    pausePaperTimer();
+    state.paperTimer.secLeft = 10800;
+    render();
+  };
+
+  window.cbseSetPaperSubject = function (subj) {
+    pausePaperTimer();
+    state.paperSubject = ['maths_std', 'maths_basic', 'science'].includes(subj) ? subj : 'maths_std';
+    state.activePaperId = null;
+    state.paperSecFilter = 'all';
+    render();
+    saveUiState(0);
+  };
+
+  window.cbseOpenPaper = function (paperId) {
+    pausePaperTimer();
+    state.activePaperId = paperId || null;
+    state.paperSecFilter = 'all';
+    if (state.paperTimer.paperId !== paperId) {
+      state.paperTimer.secLeft = 10800;
+      state.paperTimer.paperId = paperId || null;
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    saveUiState(0);
+  };
+
+  window.cbseSetPaperSec = function (sec) {
+    stopSpeech();
+    state.paperSecFilter = sec || 'all';
+    render();
+    saveUiState(0);
+  };
+
   window.cbseGo = function (view, param) {
     stopSpeech();
+    if (view !== 'papers') pausePaperTimer();
     const prevView = state.view;
     state.view = view;
     if (view === 'maths' || view === 'science') {
@@ -880,6 +1071,14 @@
       state.blueprintSubject = param;
     } else if (view === 'formulas' && (param === 'maths' || param === 'science')) {
       state.formulaSubject = param;
+    } else if (view === 'papers') {
+      if (param && ['maths_std', 'maths_basic', 'science'].includes(param)) {
+        state.paperSubject = param;
+        state.activePaperId = null;
+        state.paperSecFilter = 'all';
+      } else if (!param) {
+        state.activePaperId = null;
+      }
     } else if (view === 'preview') {
       state.previewSubjectId = param;
     }
@@ -1007,6 +1206,15 @@
       parts.push(`<span>/</span><span class="curr">${inScience ? 'Science Equations &amp; Laws' : 'All Maths Formulas'}</span>`);
     } else if (state.view === 'bookmarks') {
       parts.push(`<span>/</span><span class="curr">Saved Questions</span>`);
+    } else if (state.view === 'papers') {
+      inScience = state.paperSubject === 'science';
+      if (state.activePaperId) {
+        parts.push(`<span>/</span><button type="button" onclick="cbseOpenPaper(null)">Sample Papers</button>`);
+        const p = getSamplePapers().find(x => x.id === state.activePaperId);
+        parts.push(`<span>/</span><span class="curr">${esc(p ? p.shortTitle : 'Paper')}</span>`);
+      } else {
+        parts.push(`<span>/</span><span class="curr">Sample Papers (80M)</span>`);
+      }
     } else if (state.view === 'preview') {
       const subj = getSyllabus().subjects.find(s => s.id === state.previewSubjectId);
       parts.push(`<span>/</span><span class="curr">${esc(subj ? subj.name : 'Syllabus')}</span>`);
@@ -1194,6 +1402,7 @@
         <div class="quick-row">
           <button type="button" class="q-chip" onclick="cbseGo('maths')">📐 Maths (${mathsCh.length} Ch)</button>
           <button type="button" class="q-chip" onclick="cbseGo('science')">🔬 Science (${sciCh.length} Ch)</button>
+          <button type="button" class="q-chip" onclick="cbseGo('papers')">📄 Sample Papers (80M)</button>
           <button type="button" class="q-chip" onclick="cbseGo('formulas')">🧮 Formulas &amp; Equations</button>
           <button type="button" class="q-chip" onclick="cbseGo('blueprint')">📊 Blueprint (80+20)</button>
           <button type="button" class="q-chip ai-chip-home" onclick="cbseOpenAiTutor()">🤖 Ask AI Tutor</button>
@@ -1238,7 +1447,10 @@
             <h2>CBSE Class 10 Mathematics (${state.track === 'standard' ? 'Standard 041' : 'Basic 241'})</h2>
             <p>${all.length} rationalised chapters • ${totalQs} solved board-style questions with Teaching Mode &amp; voice • ${totalMcqs} interactive MCQs.</p>
           </div>
-          <button type="button" class="done-btn" onclick="cbseGo('blueprint')">📊 Marks Blueprint</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="done-btn" onclick="cbseGo('papers', '${state.track === 'basic' ? 'maths_basic' : 'maths_std'}')">📄 Sample Papers</button>
+            <button type="button" class="done-btn" onclick="cbseGo('blueprint')">📊 Marks Blueprint</button>
+          </div>
         </div>
       </div>
 
@@ -1276,7 +1488,10 @@
             <h2>CBSE Class 10 Science (2026–27)</h2>
             <p>${all.length} rationalised chapters • ${totalQs} solved board-style questions with Teaching Mode, voice narration &amp; AI evaluation • ${totalMcqs} interactive MCQs.</p>
           </div>
-          <button type="button" class="done-btn" onclick="cbseGo('blueprint','science')">📊 Marks Blueprint</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="done-btn" onclick="cbseGo('papers','science')">📄 Sample Papers</button>
+            <button type="button" class="done-btn" onclick="cbseGo('blueprint','science')">📊 Marks Blueprint</button>
+          </div>
         </div>
       </div>
 
@@ -1344,8 +1559,9 @@
       const allQs = (ch.questions || []);
       const bucketOf = (q) => {
         const pt = (q.part || '').toUpperCase();
+        if (q.marks === 5 || pt.includes('5 MARK') || pt.includes('PART F')) return '5m';
         if (isSci) {
-          if (pt.includes('PART E') || q.marks === 5) return '5m';
+          if (pt.includes('PART E')) return '5m';
           if (pt.includes('PART D') || q.marks === 4) return '4m';
           if (pt.includes('PART C') || q.marks === 3) return '3m';
           if (pt.includes('PART B') || q.marks === 2) return '2m';
@@ -1357,14 +1573,19 @@
         if (pt.includes('PART C') || q.marks === 3) return '3m';
         return '4m';
       };
-      const counts = { all: allQs.length, '1m': 0, '2m': 0, '3m': 0, '4m': 0, '5m': 0, hots: 0 };
-      allQs.forEach(q => { counts[bucketOf(q)]++; });
-      let qs = state.partFilter === 'all' ? allQs : allQs.filter(q => bucketOf(q) === state.partFilter);
+      const counts = { all: allQs.length, '1m': 0, '2m': 0, '3m': 0, '4m': 0, '5m': 0, hots: 0, ar: 0 };
+      allQs.forEach(q => {
+        counts[bucketOf(q)]++;
+        if (isAssertionQ(q)) counts.ar++;
+      });
+      let qs = state.partFilter === 'all'
+        ? allQs
+        : (state.partFilter === 'ar' ? allQs.filter(isAssertionQ) : allQs.filter(q => bucketOf(q) === state.partFilter));
       if (!isSci && state.track === 'basic') {
         qs = qs.slice().sort((a, b) => (a.level === 'both' ? -1 : 1) - (b.level === 'both' ? -1 : 1));
       }
       let lastPart = null;
-      const useParts = (isSci || state.track !== 'basic') && qs.some(q => !!q.part);
+      const useParts = (isSci || state.track !== 'basic') && state.partFilter !== 'ar' && qs.some(q => !!q.part);
       const renderedQs = qs.map(q => {
         let header = '';
         if (useParts && q.part && q.part !== lastPart) {
@@ -1388,6 +1609,7 @@
           ${pfBtn('4m', isSci ? '4M / Case Study' : '4M / Proof')}
           ${pfBtn('5m', '5 Marks')}
           ${pfBtn('hots', 'HOTS')}
+          ${pfBtn('ar', 'Assertion–Reason')}
         </div>
         <div class="info-box">Every answer includes: <strong>1. Step-by-Step Solution</strong> • <strong>2. Teacher Explanation</strong> • <strong>3. Practice Same-Type Question</strong>. Tap <strong>👨‍🏫 Teach</strong> for Blackboard mode, <strong>🔊 Listen</strong> for audio, <strong>🤖 Ask AI</strong> for doubts, or <strong>📝 Evaluate</strong> to check your written/photo answer.</div>
         ${renderedQs}
@@ -1408,8 +1630,10 @@
         ${(ch.mcqs || []).map((m, idx) => {
           const picked = ansMap[idx];
           const isAnswered = picked !== undefined;
+          const isArMcq = /assertion\s*\(a\)/i.test(m.q || '');
           return `
             <div class="mcq-card">
+              ${isArMcq ? `<div style="margin-bottom:6px;"><span class="q-tag std">Assertion–Reason</span></div>` : ''}
               <div class="mcq-q">Q${idx + 1}. ${esc(m.q)}</div>
               <div class="mcq-opts">
                 ${m.options.map((opt, oIdx) => {
@@ -1528,6 +1752,116 @@
     `;
   }
 
+  function renderSamplePapers() {
+    const allPapers = getSamplePapers();
+    if (state.activePaperId) {
+      const paper = allPapers.find(p => p.id === state.activePaperId);
+      if (paper) {
+        let seq = 0;
+        const sections = (paper.sections || []).map(sec => {
+          const items = (sec.qIds || []).map(qId => {
+            seq++;
+            const found = findQuestion(qId);
+            return found ? { seq, chapter: found.chapter, question: found.question } : null;
+          }).filter(Boolean);
+          return { ...sec, items };
+        });
+        const totalMarks = sections.reduce((sum, s) => sum + s.items.reduce((a, it) => a + (Number(it.question.marks) || 0), 0), 0);
+        const totalCount = sections.reduce((sum, s) => sum + s.items.length, 0);
+        const unitMap = new Map();
+        sections.forEach(s => s.items.forEach(it => {
+          const u = (it.chapter.unit || 'Other').split(':')[0];
+          unitMap.set(u, (unitMap.get(u) || 0) + (Number(it.question.marks) || 0));
+        }));
+        const unitPills = Array.from(unitMap.entries()).map(([u, mk]) => `<span class="mini-tag">${esc(u)}: ${mk}M</span>`).join('');
+        const activeSecs = state.paperSecFilter === 'all' ? sections : sections.filter(s => s.code === state.paperSecFilter);
+        const t = state.paperTimer;
+
+        return `
+          <div class="chapter-hero">
+            <div class="chapter-hero-top">
+              <div>
+                <span class="ch-num">${esc(paper.boardLabel)} • ${totalMarks} Marks • 3 Hours</span>
+                <h2>${esc(paper.title)}</h2>
+                <p>${totalCount} Board-pattern questions • Exact 2026–27 section structure with full step-by-step solutions, voice narration, Blackboard Mode &amp; AI Evaluation.</p>
+              </div>
+              <button type="button" class="done-btn" onclick="cbseOpenPaper(null)">← All Papers</button>
+            </div>
+          </div>
+
+          <div class="timer-bar">
+            <div class="timer-left">
+              <span class="timer-lbl">⏱ Exam Timer</span>
+              <span class="timer-readout" id="paperTimerReadout">${formatTimer(t.secLeft)}</span>
+            </div>
+            <div class="timer-actions">
+              <button type="button" class="timer-btn ${t.running ? 'active' : ''}" onclick="cbseTogglePaperTimer()">${t.running ? '⏸ Pause' : '▶ Start'}</button>
+              <button type="button" class="timer-btn" onclick="cbseResetPaperTimer()">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="panel" style="padding:12px 14px;">
+            <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;">UNIT-WISE MARKS IN THIS PAPER</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">${unitPills}</div>
+          </div>
+
+          <div class="filter-row">
+            <button type="button" class="f-chip ${state.paperSecFilter === 'all' ? 'active' : ''}" onclick="cbseSetPaperSec('all')">All Sections (${totalCount})</button>
+            ${sections.map(s => `<button type="button" class="f-chip ${state.paperSecFilter === s.code ? 'active' : ''}" onclick="cbseSetPaperSec('${esc(s.code)}')">Sec ${esc(s.code)} (${s.items.length})</button>`).join('')}
+          </div>
+
+          ${activeSecs.map(sec => `
+            <div class="part-banner">${esc(sec.title)} — ${esc(sec.desc)}</div>
+            ${sec.items.map(it => {
+              const cleanBody = String(it.question.q || '').replace(/^\s*Q\d+\.\s*/i, '');
+              const numberedQ = Object.assign({}, it.question, { q: `Q${it.seq}. ${cleanBody}` });
+              return renderQuestionCard(it.chapter, numberedQ, true);
+            }).join('')}
+          `).join('')}
+        `;
+      }
+    }
+
+    const subj = ['maths_std', 'maths_basic', 'science'].includes(state.paperSubject) ? state.paperSubject : 'maths_std';
+    const list = allPapers.filter(p => p.subjectKey === subj);
+    return `
+      <div class="chapter-hero">
+        <span class="ch-num">CBSE 2026–27 Board Exam Pattern • 80 Marks • 3 Hours</span>
+        <h2>📄 Full-Length Sample Question Papers</h2>
+        <p>Practice real board-pattern papers mapped to the exact 2026–27 unit weightage, Assertion–Reason questions, Case Studies, and 5-Mark Long Answers — all 100% offline with Teaching Mode &amp; Voice.</p>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn ${subj === 'maths_std' ? 'active' : ''}" onclick="cbseSetPaperSubject('maths_std')">📐 Maths Std (041)</button>
+        <button type="button" class="tab-btn ${subj === 'maths_basic' ? 'active' : ''}" onclick="cbseSetPaperSubject('maths_basic')">📐 Maths Basic (241)</button>
+        <button type="button" class="tab-btn ${subj === 'science' ? 'active' : ''}" onclick="cbseSetPaperSubject('science')">🔬 Science (086)</button>
+      </div>
+
+      ${list.length ? `
+        <div class="paper-grid">
+          ${list.map(p => {
+            const qCount = (p.sections || []).reduce((n, s) => n + (s.qIds || []).length, 0);
+            return `
+              <div class="paper-card" onclick="cbseOpenPaper('${esc(p.id)}')">
+                <div class="ch-top">
+                  <span class="ch-num">${esc(p.shortTitle)}</span>
+                  <span class="ch-marks">80 Marks • 3 Hrs</span>
+                </div>
+                <div class="ch-title">${esc(p.title)}</div>
+                <div class="ch-summary">${esc(p.summary)}</div>
+                <div class="ch-meta">
+                  <span class="mini-tag">📝 ${qCount} Questions</span>
+                  <span class="mini-tag">⏱ Built-in Timer</span>
+                  <span class="mini-tag ok">✓ Full Solutions + Voice</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : `<div class="panel"><p class="sec-sub">Sample papers are loading — please refresh after deployment.</p></div>`}
+    `;
+  }
+
   function renderBookmarks() {
     const ids = loadJSON(STORE.BOOKMARKS, []);
     const items = ids.map(id => findQuestion(id)).filter(Boolean);
@@ -1595,6 +1929,7 @@
     else if (state.view === 'blueprint') html = renderBlueprint();
     else if (state.view === 'formulas') html = renderAllFormulas();
     else if (state.view === 'bookmarks') html = renderBookmarks();
+    else if (state.view === 'papers') html = renderSamplePapers();
     else if (state.view === 'preview') html = renderPreview();
     app.innerHTML = html;
 
@@ -1885,7 +2220,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261215_v227')
+      navigator.serviceWorker.register('./sw.js?v=20261216_v229')
         .then((reg) => {
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });

@@ -613,6 +613,7 @@
         primary: [
           { id: 'dashboard', icon: '⊞', label: 'Dashboard' },
           { id: 'learn', icon: '📖', label: 'Learn & Saved', badge: bmCount > 0 ? `${bmCount}★` : '' },
+          { id: 'grammar', icon: '📝', label: 'English Grammar', badge: 'NEW' },
           { id: 'tools', icon: '🗺️', label: 'Special Tools' },
           { id: 'ai', icon: '🤖', label: 'AI Teacher' },
           { id: 'exams', icon: '📄', label: 'Public Exams', badge: '2026' },
@@ -785,6 +786,7 @@
       const titles = {
         dashboard: 'Dashboard',
         learn: 'Learn & Saved',
+        grammar: 'English Grammar',
         tools: 'Special Tools',
         ai: 'AI Teacher',
         exams: 'Public Exams',
@@ -843,6 +845,15 @@
 
     navigate(sectionId, opts) {
       this.toggleSidebar(false);
+      if (window.EnglishGrammarUI && typeof window.EnglishGrammarUI.stopVoice === 'function' && sectionId !== 'grammar') {
+        window.EnglishGrammarUI.stopVoice();
+      }
+      if (sectionId === 'grammar') {
+        if (window.EnglishGrammarUI && typeof window.EnglishGrammarUI.open === 'function') {
+          window.EnglishGrammarUI.open((opts && opts.topicId) || null, { skipHash: Boolean(opts && opts.skipHash) });
+        }
+        return;
+      }
       if (sectionId === 'dashboard') {
         this.activeNav = 'dashboard';
         if (typeof window.__vmSetSearchQueryRaw === 'function') window.__vmSetSearchQueryRaw('');
@@ -892,6 +903,9 @@
     },
 
     renderHome(preserveInput) {
+      if (window.EnglishGrammarUI && typeof window.EnglishGrammarUI.stopVoice === 'function') {
+        window.EnglishGrammarUI.stopVoice();
+      }
       this.activeNav = 'dashboard';
       this.renderSidebar();
       this.renderMobileNav();
@@ -1173,6 +1187,9 @@
 
             <!-- Real Signature Tools Strip -->
             <div class="vm-quick-tools-strip">
+              <button type="button" class="vm-tool-chip" onclick="window.EnglishGrammarUI && window.EnglishGrammarUI.open()">
+                <span>📝</span><span>English Grammar</span>
+              </button>
               <button type="button" class="vm-tool-chip" onclick="openSocialMapTutor('all')">
                 <span>🗺️</span><span>Social Map Tutor</span>
               </button>
@@ -1572,6 +1589,13 @@
           </div>
         </div>
         <div class="vm-cards-auto">
+          <div class="vm-panel-card" style="cursor:pointer;" onclick="window.EnglishGrammarUI && window.EnglishGrammarUI.open()">
+            <div style="font-size:30px;">📝</div>
+            <h3 style="margin:6px 0 4px 0; font-size:16px; font-weight:800;">English Grammar (10th Std)</h3>
+            <p style="font-size:12.5px; color:var(--vm-ink-muted);">Separate grammar hub: Parts of Speech, Tenses, 10 Practice Q&amp;As, interactive MCQs &amp; Teacher Voice Narration.</p>
+            <div style="margin-top:12px;"><span class="vm-btn-orange" style="padding:7px 14px; font-size:12px;">Open English Grammar ➔</span></div>
+          </div>
+
           <div class="vm-panel-card" style="cursor:pointer;" onclick="openSocialMapTutor('all')">
             <div style="font-size:30px;">🗺️</div>
             <h3 style="margin:6px 0 4px 0; font-size:16px; font-weight:800;">Social Science Map Tutor</h3>
@@ -1914,6 +1938,11 @@
         window.handleHashNavigation = function () {
           const h = window.location.hash.replace(/^[#/]+/, '').trim();
           const secTabs = ['learn', 'tools', 'practice', 'ai', 'exams', 'progress', 'account', 'settings', 'help'];
+          if (h === 'english_grammar' || h === 'eng_grammar' || h === 'grammar' || h.startsWith('english_grammar/') || h.startsWith('eng_grammar/') || h.startsWith('grammar/')) {
+            const gParts = h.split('/');
+            self.navigate('grammar', { skipHash: true, topicId: gParts[1] || null });
+            return;
+          }
           if (secTabs.includes(h)) {
             self.navigate(h, { skipHash: true });
             return;
@@ -1945,6 +1974,11 @@
       this.hookExistingEngines();
 
       const secTabs = ['learn', 'tools', 'practice', 'ai', 'exams', 'progress', 'account', 'settings', 'help'];
+      if (initHash === 'english_grammar' || initHash === 'eng_grammar' || initHash === 'grammar' || initHash.startsWith('english_grammar/') || initHash.startsWith('eng_grammar/') || initHash.startsWith('grammar/')) {
+        const gParts = initHash.split('/');
+        this.navigate('grammar', { skipHash: true, topicId: gParts[1] || null });
+        return;
+      }
       if (secTabs.includes(initHash)) {
         this.navigate(initHash, { skipHash: true });
         return;

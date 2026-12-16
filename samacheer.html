@@ -167,6 +167,7 @@
 <script src="data_english_u6.js?v=20261124_v125"></script>
 <script src="data_english_u7.js?v=20261124_v125"></script>
 <script src="data_english_writing.js?v=20261116_v84"></script>
+<script src="data_english_grammar.js?v=20261216_v231"></script>
   <script src="data_maths_tm_u1.js?v=20261201_v154"></script>
 <script src="data_maths_tm_u2.js?v=20261201_v163"></script>
 <script src="data_maths_tm_u3.js?v=20261202_v167"></script>
@@ -8449,6 +8450,21 @@ function resumeLastVisitedLesson() {
 
       
 
+      ${(currentSubject && currentSubject.id === 'english') ? `
+        <div style="background:linear-gradient(135deg, #1e3a8a, #2563eb 60%, #059669); border:1.5px solid #60a5fa; border-radius:14px; padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; box-shadow:0 8px 24px rgba(37,99,235,0.25);">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="font-size:38px;">📝</span>
+            <div>
+              <div style="font-size:17px; font-weight:800; color:#ffffff;">10th Std English Grammar Section (Separate Hub)</div>
+              <div style="font-size:12.5px; color:#dbeafe; margin-top:3px;">Topic 1: Parts of Speech • Topic 2: Tenses • 10 Practice Q&amp;As • Interactive Tests • Teacher Voice Narration</div>
+            </div>
+          </div>
+          <button type="button" class="tab-btn" onclick="window.EnglishGrammarUI && window.EnglishGrammarUI.open()" style="background:linear-gradient(135deg, #f59e0b, #ea580c); color:#fff; font-weight:800; font-size:14px; padding:10px 20px; border-radius:10px; border:none; box-shadow:0 4px 14px rgba(234,88,12,0.4); cursor:pointer;">
+            🚀 Open English Grammar ➔
+          </button>
+        </div>
+      ` : ''}
+
       ${(currentSubject && currentSubject.id.startsWith('science')) ? `
         <div style="background:linear-gradient(135deg, #064e3b, #0f172a); border:1.5px solid #10b981; border-radius:14px; padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; box-shadow:0 8px 24px rgba(16,185,129,0.25);">
           <div style="display:flex; align-items:center; gap:14px;">
@@ -16487,6 +16503,14 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
     if (window.blackboardPlayer) blackboardPlayer.stop();
     const rawHash = window.location.hash.replace(/^[#/]+/, '').trim();
+    if (window.EnglishGrammarUI && typeof window.EnglishGrammarUI.stopVoice === 'function') window.EnglishGrammarUI.stopVoice();
+    if (rawHash === 'english_grammar' || rawHash === 'eng_grammar' || rawHash === 'grammar' || rawHash.startsWith('english_grammar/') || rawHash.startsWith('eng_grammar/') || rawHash.startsWith('grammar/')) {
+      const gParts = rawHash.split('/');
+      if (window.EnglishGrammarUI && typeof window.EnglishGrammarUI.open === 'function') {
+        window.EnglishGrammarUI.open(gParts[1] || null, { skipHash: true });
+      }
+      return;
+    }
     if (!rawHash || rawHash === 'home') {
       currentSubject = null;
       currentLesson = null;
@@ -18773,7 +18797,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
 
     window.addEventListener('load', () => {
       setTimeout(() => {
-        navigator.serviceWorker.register('./sw.js?v=20261215_v227')
+        navigator.serviceWorker.register('./sw.js?v=20261216_v232')
           .then((reg) => {
             console.log('[PWA] Service Worker registered smoothly:', reg.scope);
             const notifyBoardCache = () => {
@@ -24569,6 +24593,7 @@ Important:
   </div>
 </div>
 
-<script src="dashboard_ui.js?v=20261213_v211"></script>
+<script src="english_grammar_ui.js?v=20261216_v231"></script>
+<script src="dashboard_ui.js?v=20261216_v231"></script>
 </body>
 </html>

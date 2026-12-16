@@ -4,7 +4,7 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261216_v230';
+const CACHE_NAME = 'vm-offline-v20261216_v232';
 
 // Core essential assets for instant offline app shell and subject question banks
 const LAUNCHER_ASSETS = [
@@ -215,6 +215,10 @@ const SAMACHEER_ASSETS = [
   './data_english_u6.js',
   './data_english_u7.js',
   './data_english_writing.js',
+  './data_english_grammar.js',
+  'data_english_grammar.js',
+  './english_grammar_ui.js',
+  'english_grammar_ui.js',
   './data_tamil_writing.js',
   './data_tamil_writing.js?v=20261117_v87',
   'data_tamil_writing.js',
@@ -450,7 +454,7 @@ self.addEventListener('fetch', (event) => {
 
   // 3. Subject Data Files (data_*.js)
   // Network-First so updates on Cloudflare are fetched IMMEDIATELY! Offline seamlessly served from cache.
-  if (url.origin === self.location.origin && (url.pathname.includes('data_') || url.pathname.includes('map_') || url.pathname.includes('cbse10_app.js') || url.pathname.includes('cbse10.css'))) {
+  if (url.origin === self.location.origin && (url.pathname.includes('data_') || url.pathname.includes('map_') || url.pathname.includes('english_grammar_ui.js') || url.pathname.includes('dashboard_ui.js') || url.pathname.includes('cbse10_app.js') || url.pathname.includes('cbse10.css'))) {
     event.respondWith(
       fetch(req)
         .then((fresh) => {

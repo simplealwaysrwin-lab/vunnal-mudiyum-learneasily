@@ -1,7 +1,7 @@
 /* ============================================================================
    CBSE Class 10 Mathematics (NCERT 2026–27) — Chapter 9: Some Applications of Trigonometry
-   COMPLETE BANK: 45 Solved 3-Part Questions (10×1M + 10×2M + 10×3M + 10×4M + 5×HOTS)
-   + 45 Same-Type Practice Questions + 15 MCQs + Quick Revision Sheet
+   COMPLETE BANK: 48 Solved 3-Part Questions (10×1M + 10×2M + 10×3M + 10×4M + 5×HOTS + 3×5M LA)
+   + 48 Same-Type Practice Questions + 17 MCQs + Quick Revision Sheet
    ============================================================================ */
 window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
   {
@@ -10,7 +10,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
     unit: "Unit V: Trigonometry",
     unitMarks: 12,
     title: "Some Applications of Trigonometry",
-    summary: "Complete 45-question mastery bank: Line of sight, angles of elevation & depression (30°, 45°, 60°), broken tree, kite, pedestal + statue, boy walking, shadow change, two ships/buildings, clouds/aeroplanes/balloons, highway car approaching tower, and HOTS proofs.",
+    summary: "Complete 48-question mastery bank: Line of sight, angles of elevation & depression (30°, 45°, 60°), broken tree, kite, pedestal + statue, boy walking, shadow change, two ships/buildings, clouds/aeroplanes/balloons, highway car approaching tower, and HOTS proofs.",
     deletedNote: "Full chapter retained (always draw a neat labelled right triangle first — worth marks!).",
     formulas: [
       { title: "Angle of Elevation", expr: "Measured UP from the horizontal line of sight to an object above" },
@@ -33,7 +33,8 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { type: "PART B – 2 Marks", count: "10 (All Included ✓)" },
       { type: "PART C – 3 Marks", count: "10 (All Included ✓)" },
       { type: "PART D – 4 Marks (Two-Triangle / Case Study)", count: "10 (All Included ✓)" },
-      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" }
+      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" },
+      { type: "PART F – 5 Marks (Long Answer)", count: "3 (All Included ✓)" }
     ],
     questions: [
       /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
@@ -404,6 +405,118 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         teacherNote: "Always compare concrete values (h√3 vs h/√3) to stay 100% sure on Assertion–Reason!",
         practice: { q: "What is the exact fraction d(60°) / d(30°)?", ans: "(h/√3) / (h√3) = <b>1/3</b>." },
         steps: [{ badge: "Check Formula", html: "d = h/tan θ ↓ ⇒ Both true &amp; linked." }]
+      },
+
+      /* ==================== PART F – 5 MARK LONG ANSWER QUESTIONS (3) ==================== */
+      {
+        id: "c9_q46", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q46. From the top of a <b>12 m high</b> school building, the angle of elevation of the top of a mobile transmission tower is <b>60°</b> and the angle of depression of its foot is <b>30°</b>.<br><b>(i)</b> State the angle of elevation of the top of the building from the foot of the tower, with geometric reason.<br><b>(ii)</b> Find the horizontal distance <b>d</b> between the building and the tower (exact and decimal, √3 = 1.732).<br><b>(iii)</b> Find the total height <b>H</b> of the transmission tower.<br><b>(iv)</b> Find the straight-line distance <b>L</b> from the observer to the top of the tower.",
+        ans: "<div class='step-line'><b>(i)</b> Horizontal line of sight BM ∥ flat ground AC. By <b>alternate interior angles</b>, angle of elevation from tower foot C to building top B = <b>∠BCA = 30°</b>.</div><div class='step-line'><b>(ii) Lower Right △BAC (∠A = 90°, ∠BCA = 30°):</b><br>tan 30° = AB / AC = 12 / d ⇒ 1/√3 = 12 / d ⇒ <b>d = 12√3 m</b> ≈ 12 × 1.732 = <b>20.78 m</b>.</div><div class='step-line'><b>(iii) Upper Right △BMD (∠M = 90°, ∠DBM = 60°):</b><br>Here BM = d = 12√3 m and CM = AB = 12 m.<br>tan 60° = MD / BM ⇒ √3 = h₁ / (12√3) ⇒ h₁ = 12 × 3 = <b>36 m</b>.<br>Total tower height H = CM + MD = 12 + 36 = <b>48 m</b>!</div><div class='step-line'><b>(iv) Straight-Line Distance L = BD:</b><br>cos 60° = BM / BD ⇒ 1/2 = (12√3) / L ⇒ <b>L = 24√3 m</b> ≈ 24 × 1.732 = <b>41.57 m</b>.<br><i>Check (Pythagoras):</i> (12√3)² + 36² = 432 + 1296 = 1728 = (24√3)² ✓.</div><span class='ans-box'>∠BCA = 30° • d = 12√3 m (20.78 m) • H = 48 m • L = 24√3 m (41.57 m)</span>",
+        visualHtml: "<div class='diagram-box'><svg viewBox='0 0 460 286' role='img' aria-label='Angle of elevation 60 degrees and angle of depression 30 degrees from 12 m building to 48 m tower' style='width:100%;max-width:460px;height:auto;display:block;margin:0 auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;'><line x1='40' y1='248' x2='375' y2='248' stroke='#0f172a' stroke-width='2.4'/><line x1='115' y1='248' x2='115' y2='200' stroke='#0f172a' stroke-width='3.2'/><line x1='198.1' y1='248' x2='198.1' y2='56' stroke='#0f172a' stroke-width='3.2'/><line x1='115' y1='200' x2='198.1' y2='200' stroke='#475569' stroke-width='1.8' stroke-dasharray='6,4'/><line x1='115' y1='200' x2='198.1' y2='56' stroke='#b91c1c' stroke-width='2.4'/><line x1='115' y1='200' x2='198.1' y2='248' stroke='#0284c7' stroke-width='2.2'/><polyline points='115,240 123,240 123,248' fill='none' stroke='#0f172a' stroke-width='1.4'/><polyline points='190.1,200 190.1,192 198.1,192' fill='none' stroke='#475569' stroke-width='1.4'/><polyline points='190.1,248 190.1,240 198.1,240' fill='none' stroke='#0f172a' stroke-width='1.4'/><path d='M 149,200 A 34,34 0 0,0 132,170.6' fill='none' stroke='#b91c1c' stroke-width='2'/><path d='M 149,200 A 34,34 0 0,1 144.4,217' fill='none' stroke='#0284c7' stroke-width='2'/><path d='M 164.1,248 A 34,34 0 0,1 168.7,231' fill='none' stroke='#0284c7' stroke-width='2'/><circle cx='115' cy='200' r='3.5' fill='#0f172a'/><circle cx='198.1' cy='56' r='3.5' fill='#b91c1c'/><circle cx='198.1' cy='248' r='3.5' fill='#0f172a'/><text x='103' y='203' text-anchor='end' font-family='sans-serif' font-size='13' font-weight='700' fill='#0f172a'>B</text><text x='103' y='254' text-anchor='end' font-family='sans-serif' font-size='13' font-weight='700' fill='#0f172a'>A</text><text x='204' y='52' text-anchor='start' font-family='sans-serif' font-size='13' font-weight='700' fill='#b91c1c'>D (Tower Top)</text><text x='207' y='204' text-anchor='start' font-family='sans-serif' font-size='12' font-weight='700' fill='#475569'>M</text><text x='207' y='254' text-anchor='start' font-family='sans-serif' font-size='13' font-weight='700' fill='#0f172a'>C</text><text x='105' y='228' text-anchor='end' font-family='sans-serif' font-size='12' font-weight='700' fill='#0f172a'>12 m</text><text x='149' y='173' text-anchor='start' font-family='sans-serif' font-size='12' font-weight='700' fill='#b91c1c'>60°</text><text x='152' y='215' text-anchor='start' font-family='sans-serif' font-size='11.5' font-weight='700' fill='#0284c7'>30°</text><text x='161' y='237' text-anchor='end' font-family='sans-serif' font-size='11' font-weight='700' fill='#0284c7'>alt. 30°</text><text x='156' y='268' text-anchor='middle' font-family='sans-serif' font-size='12' font-weight='700' fill='#0f172a'>d = 12√3 m</text><text x='207' y='132' text-anchor='start' font-family='sans-serif' font-size='12' font-weight='700' fill='#0f172a'>h₁ = 36 m</text><text x='207' y='228' text-anchor='start' font-family='sans-serif' font-size='12' font-weight='600' fill='#334155'>12 m</text><line x1='286' y1='56' x2='286' y2='248' stroke='#334155' stroke-width='1.5'/><line x1='280' y1='56' x2='292' y2='56' stroke='#334155' stroke-width='1.5'/><line x1='280' y1='248' x2='292' y2='248' stroke='#334155' stroke-width='1.5'/><text x='296' y='156' text-anchor='start' font-family='sans-serif' font-size='12' font-weight='800' fill='#0f172a'>H = 48 m</text><text x='145' y='124' text-anchor='end' font-family='sans-serif' font-size='11.5' font-weight='700' fill='#b91c1c'>L = 24√3 m</text><rect x='298' y='64' width='152' height='58' rx='7' fill='#eff6ff' stroke='#93c5fd' stroke-width='1.4'/><text x='374' y='82' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#1e3a8a'>Horizontal Line BM</text><text x='374' y='98' text-anchor='middle' font-family='sans-serif' font-size='10.5' font-weight='600' fill='#b91c1c'>↑ Elevation = 60° (above)</text><text x='374' y='113' text-anchor='middle' font-family='sans-serif' font-size='10.5' font-weight='600' fill='#0284c7'>↓ Depression = 30° (below)</text></svg><div class='diagram-cap'>Fig 9.1: True-scale 30°/60° diagram showing observer at B, horizontal line of sight BM, angle of elevation (60°), angle of depression (30°), and alternate interior angle ∠BCA = 30°.</div></div>",
+        teacherNote: "<b>Two-Angle Shortcut Check!</b> Whenever depression to the foot is 30° and elevation to the top is 60°, the upper height h₁ is always <b>3×</b> the building height (12 × 3 = 36 m), making total tower height <b>4×</b> the building height (12 × 4 = 48 m)!",
+        practice: {
+          q: "From the top of a 10 m building, the angle of elevation of the top of a tower is 60° and the angle of depression of its foot is 30°. Find the distance between them and total tower height.",
+          ans: "d = 10√3 ≈ <b>17.32 m</b>; h₁ = 10√3 × √3 = 30 m ⇒ Total height = 10 + 30 = <b>40 m</b>."
+        },
+        steps: [
+          {
+            badge: "Part (i): Transfer Depression Angle",
+            html: "<div class='bb-factor-box'>Horizontal line of sight <b>BM ∥ ground AC</b><br>∠MBC = 30° (angle of depression)<br>⇒ <span class='bb-ans-pill'>∠BCA = 30° (alternate interior angles)</span></div>",
+            note: "Both elevation and depression are measured from the horizontal — never from the vertical wall! The Z-shape between BM and AC transfers 30° cleanly to ∠BCA.",
+            speech: "First, look at the horizontal line of sight B M through the observer's eye. It is parallel to the flat ground A C. So the 30 degree angle of depression drops down as an equal 30 degree alternate interior angle at the foot of the tower."
+          },
+          {
+            badge: "Part (ii): Lower △BAC ⇒ Distance d",
+            html: "<div class='bb-factor-box'>tan 30° = AB / AC = 12 / d<br>1 / √3 = 12 / d ⇒ d = <b>12√3 m</b><br>d ≈ 12 × 1.732 = <span class='bb-ans-pill'>20.78 m</span></div>",
+            note: "Find the shared horizontal distance d from the lower triangle FIRST — it bridges directly to the upper triangle!",
+            speech: "Now work in the lower right triangle B A C. Tan 30 degrees equals 12 over d. Since tan 30 is 1 over root 3, d equals 12 root 3 metres, approximately 20.78 metres."
+          },
+          {
+            badge: "Part (iii): Upper △BMD ⇒ Tower Height H",
+            html: "<div class='bb-factor-box'>BM = d = 12√3 m &nbsp;|&nbsp; tan 60° = h₁ / BM<br>√3 = h₁ / (12√3) ⇒ h₁ = 12 × 3 = <b>36 m</b><br>Total H = 12 + 36 = <span class='bb-ans-pill'>48 m</span></div>",
+            note: "Watch how cleanly √3 × √3 = 3 gives an exact integer 36 m! Remember to ADD the 12 m building height below M.",
+            speech: "Move to the upper right triangle B M D. Tan 60 degrees is root 3, so h one equals 12 root 3 times root 3, which is 36 metres. Don't forget to add the 12 metre building height below M, giving total tower height 48 metres."
+          },
+          {
+            badge: "Part (iv): Line-of-Sight Distance L",
+            html: "<div class='bb-factor-box'>cos 60° = BM / L ⇒ 1/2 = (12√3) / L<br>L = 2 × 12√3 = <b>24√3 m</b> ≈ <span class='bb-ans-pill'>41.57 m</span></div>",
+            note: "Quick check using Pythagoras: (12√3)² + 36² = 432 + 1296 = 1728 = (24√3)² ✓!",
+            speech: "Finally, to find the straight-line distance L to the top of the tower, use cosine 60 degrees equal to base over hypotenuse. One-half equals 12 root 3 over L, giving L equals 24 root 3 metres, approximately 41.57 metres."
+          }
+        ]
+      },
+      {
+        id: "c9_q47", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q47. A straight park avenue leads directly to the foot O of a <b>45 m tall</b> heritage monument OT. From point A on the avenue, the angle of elevation of top T is <b>30°</b>. A cyclist rides uniformly towards the monument and reaches point B after <b>10 seconds</b>, where the elevation becomes <b>60°</b>.<br><b>(i)</b> Find the horizontal distances OA and OB from the foot of the monument (√3 = 1.732).<br><b>(ii)</b> Find the distance AB covered by the cyclist in 10 seconds.<br><b>(iii)</b> Find the cyclist's speed in <b>m/s</b> and <b>km/h</b>.<br><b>(iv)</b> Find the additional time needed to reach the foot O from point B.",
+        ans: "<div class='step-line'><b>(i) Distances OB and OA:</b><br>In right △BOT (60°): tan 60° = 45 / OB ⇒ √3 = 45 / OB ⇒ OB = 45/√3 = <b>15√3 m</b> ≈ <b>25.98 m</b>.<br>In right △AOT (30°): tan 30° = 45 / OA ⇒ 1/√3 = 45 / OA ⇒ OA = <b>45√3 m</b> ≈ <b>77.94 m</b>.</div><div class='step-line'><b>(ii) Distance Travelled AB:</b><br>AB = OA - OB = 45√3 - 15√3 = <b>30√3 m</b> ≈ <b>51.96 m</b>. (Check: 77.94 - 25.98 = 51.96 m ✓.)</div><div class='step-line'><b>(iii) Speed of Cyclist:</b><br>Speed (m/s) = AB / 10 = (30√3) / 10 = <b>3√3 m/s</b> ≈ <b>5.20 m/s</b>.<br>Speed (km/h) = (3√3) × (18/5) = (54√3)/5 = 10.8√3 ≈ <b>18.71 km/h</b>.</div><div class='step-line'><b>(iv) Further Time from B to O:</b><br>Remaining distance OB = 15√3 m.<br>Time = OB / speed = (15√3) / (3√3) = <b>5 seconds</b>! (Exact half of 10 s!)</div><span class='ans-box'>OB=15√3, OA=45√3 m • AB=30√3 m • 3√3 m/s (18.71 km/h) • 5 s</span>",
+        visualHtml: "<div class='diagram-box'><svg viewBox='0 0 460 228' role='img' aria-label='Two-angle observation diagram of cyclist riding from A (30 deg) to B (60 deg) toward 45 m monument OT' style='width:100%;max-width:460px;height:auto;display:block;margin:0 auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;'><line x1='35' y1='178' x2='420' y2='178' stroke='#0f172a' stroke-width='2.4'/><line x1='382' y1='178' x2='382' y2='36' stroke='#0f172a' stroke-width='3.6'/><line x1='70' y1='178' x2='382' y2='36' stroke='#0284c7' stroke-width='2.2'/><line x1='278' y1='178' x2='382' y2='36' stroke='#b91c1c' stroke-width='2.2'/><polyline points='372,178 372,168 382,168' fill='none' stroke='#0f172a' stroke-width='1.5'/><path d='M 112,178 A 42,42 0 0,0 108.2,160.6' fill='none' stroke='#0284c7' stroke-width='2'/><path d='M 310,178 A 32,32 0 0,0 297,152.1' fill='none' stroke='#b91c1c' stroke-width='2'/><circle cx='70' cy='178' r='4' fill='#0284c7'/><circle cx='278' cy='178' r='4' fill='#b91c1c'/><circle cx='382' cy='178' r='3.5' fill='#0f172a'/><circle cx='382' cy='36' r='3.5' fill='#0f172a'/><text x='70' y='196' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='#0284c7'>A</text><text x='278' y='196' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='#b91c1c'>B</text><text x='382' y='196' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='#0f172a'>O</text><text x='382' y='26' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='#0f172a'>T</text><text x='119' y='170' font-family='sans-serif' font-size='12' font-weight='700' fill='#0284c7'>30°</text><text x='314' y='168' font-family='sans-serif' font-size='12' font-weight='700' fill='#b91c1c'>60°</text><text x='392' y='112' text-anchor='start' font-family='sans-serif' font-size='12' font-weight='700' fill='#0f172a'>45 m</text><text x='174' y='197' text-anchor='middle' font-family='sans-serif' font-size='11.5' font-weight='700' fill='#0284c7'>AB = 30√3 m (10 s)</text><text x='330' y='197' text-anchor='middle' font-family='sans-serif' font-size='11.5' font-weight='700' fill='#b91c1c'>15√3 m (5 s)</text><line x1='70' y1='212' x2='382' y2='212' stroke='#334155' stroke-width='1.3'/><text x='226' y='224' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#334155'>Total OA = 45√3 m (≈ 77.94 m)</text><polyline points='165,178 173,174 173,182' fill='#0284c7' transform='rotate(180 169 178)'/></svg><div class='diagram-cap'>Fig 9.2: Two-angle monument diagram showing 2 : 1 horizontal split (AB = 30√3 m in 10 s, OB = 15√3 m in 5 s).</div></div>",
+        teacherNote: "<b>Verify the 2 : 1 Ratio Every Time!</b> Between 30° and 60° on the same side of any tower, AB is ALWAYS <b>double</b> OB — so if AB takes 10 s, OB always takes <b>5 s</b>! Multiply m/s by <b>18/5</b> to convert cleanly to km/h.",
+        practice: {
+          q: "If a 60 m tower sees a jogger move from elevation 30° to 60° in 16 seconds, find the distance run, speed in m/s (exact surd), and further time to reach the tower.",
+          ans: "OB = 20√3 m, OA = 60√3 m ⇒ AB = <b>40√3 m</b>; speed = (40√3)/16 = <b>(5√3)/2 ≈ 4.33 m/s</b>; further time = 16/2 = <b>8 seconds</b>."
+        },
+        steps: [
+          {
+            badge: "Part (i): Find OB & OA",
+            html: "<div class='bb-factor-box'>OB = 45 / tan 60° = 45/√3 = <b>15√3 m</b> (≈ 25.98 m)<br>OA = 45 / tan 30° = <b>45√3 m</b> (≈ 77.94 m)</div>",
+            note: "Rationalise 45/√3 = (45√3)/3 = 15√3 immediately so combining with 45√3 is effortless!",
+            speech: "First compute both distances from the monument. At 60 degrees, O B equals 45 divided by root 3, which rationalises to 15 root 3 metres. At 30 degrees, O A equals 45 root 3 metres."
+          },
+          {
+            badge: "Part (ii): Distance AB",
+            html: "<div class='bb-factor-box'>AB = OA − OB = 45√3 − 15√3 = <span class='bb-ans-pill'>30√3 m (≈ 51.96 m)</span></div>",
+            note: "Keep exact surds until the very end to avoid rounding drift!",
+            speech: "Subtract O B from O A: 45 root 3 minus 15 root 3 equals 30 root 3 metres, approximately 51.96 metres."
+          },
+          {
+            badge: "Part (iii): Speed (m/s & km/h)",
+            html: "<div class='bb-factor-box'>v = (30√3) / 10 = <b>3√3 m/s</b> (≈ 5.20 m/s)<br>In km/h: 3√3 × (18/5) = 10.8√3 ≈ <span class='bb-ans-pill'>18.71 km/h</span></div>",
+            note: "18.7 km/h is a super realistic cycling speed — great real-world sanity check!",
+            speech: "Divide distance by 10 seconds to get speed equal to 3 root 3 metres per second, about 5.20 metres per second. Multiply by 18 over 5 to convert to kilometres per hour, giving approximately 18.71 kilometres per hour."
+          },
+          {
+            badge: "Part (iv): Further Time to Reach O",
+            html: "<div class='bb-factor-box'>Time = OB / v = (15√3) / (3√3) = <span class='bb-ans-pill'>5 seconds ✓</span></div>",
+            note: "Because remaining distance 15√3 is exactly half of 30√3, remaining time is exactly half of 10 s = 5 s!",
+            speech: "Finally, divide the remaining distance 15 root 3 by speed 3 root 3. Root 3 cancels completely, giving exactly 5 seconds more to reach the monument."
+          }
+        ]
+      },
+      {
+        id: "c9_q48", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "standard",
+        q: "Q48. A weather helicopter flies horizontally at a constant altitude <b>H</b> above a straight coastal road, crossing directly over a tracking station O.<br><b>(a)</b> If the helicopter moves from position P (angle of elevation <b>β</b> from O) to position Q (angle of elevation <b>α</b> from O) on <b>opposite sides</b> of O in <b>t</b> seconds, prove that its uniform speed is <b>v = H(cot α + cot β) / t</b> (equivalently <b>H(tan α + tan β) / (t tan α tan β)</b>).<br><b>(b)</b> If H = 1500 m, β = 60°, α = 45°, and t = 20 s, find (i) total distance PQ flown, and (ii) the helicopter's speed in m/s and km/h (√3 = 1.732).",
+        ans: "<div class='step-line'><b>(a) Symbolic Proof:</b><br>Drop perpendiculars PM ⊥ road and QN ⊥ road. Then PM = QN = H, and O lies strictly between M and N (opposite sides).<br>In right △OMP (∠M = 90°): tan β = H / OM ⇒ <b>OM = H / tan β = H cot β</b>.<br>In right △ONQ (∠N = 90°): tan α = H / ON ⇒ <b>ON = H / tan α = H cot α</b>.<br>Total horizontal distance flown: <b>PQ = MN = OM + ON = H(cot α + cot β)</b><br>= H(1/tan α + 1/tan β) = H(tan α + tan β) / (tan α tan β).<br>Therefore uniform speed <b>v = PQ / t = H(cot α + cot β) / t = H(tan α + tan β) / (t tan α tan β)</b>. <i>Hence proved.</i></div><div class='step-line'><b>(b) Numerical Evaluation (H = 1500 m, β = 60°, α = 45°, t = 20 s):</b><br><b>(i)</b> cot 60° = 1/√3; cot 45° = 1.<br>OM = 1500/√3 = <b>500√3 m</b> (≈ 866 m); ON = 1500 × 1 = <b>1500 m</b>.<br>PQ = 1500 + 500√3 = <b>500(3 + √3) m</b> ≈ 1500 + 866 = <b>2366 m</b>.<br><b>(ii)</b> Speed (m/s) = 500(3 + √3) / 20 = <b>25(3 + √3) m/s</b> ≈ 25 × 4.732 = <b>118.3 m/s</b>.<br>Speed (km/h) = 25(3 + √3) × (18/5) = <b>90(3 + √3)</b> ≈ 90 × 4.732 = <b>425.88 km/h</b>.</div><span class='ans-box'>Proved • PQ = 500(3+√3) m (2366 m) • 118.3 m/s (425.88 km/h)</span>",
+        teacherNote: "<b>Read 'Same Side' vs 'Opposite Sides'!</b> Opposite sides ⇒ <b>ADD</b> (cot α + cot β); same side ⇒ <b>SUBTRACT</b> (|cot α - cot β|). Also check: 118.3 × 3.6 = 425.88 km/h ✓!",
+        practice: {
+          q: "Using v = H(cot α + cot β)/t, if an aircraft at altitude 2000 m crosses directly over O from β = 45° to α = 45° in 16 seconds, find PQ and speed in m/s and km/h.",
+          ans: "PQ = 2000(1 + 1) = <b>4000 m</b>; v = 4000/16 = <b>250 m/s</b> = 250 × 18/5 = <b>900 km/h</b>."
+        },
+        steps: [
+          {
+            badge: "Part (a): Two Right Triangles",
+            html: "<div class='bb-factor-box'>△OMP (∠M = 90°): OM = H / tan β = <b>H cot β</b><br>△ONQ (∠N = 90°): ON = H / tan α = <b>H cot α</b></div>",
+            note: "Because the helicopter flies horizontally, both vertical drops PM and QN equal the exact same altitude H.",
+            speech: "Drop perpendiculars from P and Q to the road. Both vertical legs equal altitude H. From right triangle O M P, O M equals H cot beta. From triangle O N Q, O N equals H cot alpha."
+          },
+          {
+            badge: "Part (a): Add Opposite Sides & Divide by t",
+            html: "<div class='bb-factor-box'>PQ = OM + ON = H(cot α + cot β)<br>= H(tan α + tan β) / (tan α tan β)<br>⇒ <span class='bb-ans-pill'>v = H(cot α + cot β) / t ✓</span></div>",
+            note: "Station O lies between M and N, so ADD the two ground segments. Converting cot = 1/tan yields the equivalent tan form immediately!",
+            speech: "Because P and Q are on opposite sides of station O, add O M and O N to get total distance P Q equals H times cot alpha plus cot beta. Divide by time t to prove the speed formula."
+          },
+          {
+            badge: "Part (b)(i): Substitute Values for PQ",
+            html: "<div class='bb-factor-box'>OM = 1500/√3 = <b>500√3 m</b> (≈ 866 m)<br>ON = 1500 × 1 = <b>1500 m</b><br>PQ = 1500 + 500√3 = <span class='bb-sub-ans'>500(3 + √3) m ≈ 2366 m</span></div>",
+            note: "Factoring out 500 makes both the m/s and km/h divisions razor-clean!",
+            speech: "Now plug in H equals 1500, beta equals 60, and alpha equals 45. O M is 500 root 3 metres and O N is 1500 metres. Factor out 500 to get total distance 500 times 3 plus root 3, approximately 2366 metres."
+          },
+          {
+            badge: "Part (b)(ii): Speed in m/s & km/h",
+            html: "<div class='bb-factor-box'>v = 500(3 + √3) / 20 = <b>25(3 + √3) m/s</b> ≈ <b>118.3 m/s</b><br>km/h: 25(3 + √3) × (18/5) = <b>90(3 + √3)</b> ≈ <span class='bb-ans-pill'>425.88 km/h</span></div>",
+            note: "Double-check: 3 + 1.732 = 4.732, and 90 × 4.732 = 425.88 km/h!",
+            speech: "Divide by 20 seconds to get 25 times 3 plus root 3 metres per second, about 118.3 metres per second. Multiply by 18 over 5 to get 90 times 3 plus root 3, approximately 425.88 kilometres per hour."
+          }
+        ]
       }
     ],
     mcqs: [
@@ -421,7 +534,9 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { q: "From 50 m tower foot to building 30°, reverse 60°. Building height:", options: ["50/3 m", "25 m", "50√3 m", "150 m"], ans: 0, exp: "50/3 m." },
       { q: "3 m bridge sees banks on opposite sides at 30°, 45°. River width:", options: ["3(√3-1) m", "3(√3+1) m", "6 m", "3√3 m"], ans: 1, exp: "Add: 3√3 + 3." },
       { q: "75 m lighthouse sees ships on same side at 30°, 45°. Gap:", options: ["75(√3-1) m", "75(√3+1) m", "75 m", "150 m"], ans: 0, exp: "75√3 - 75." },
-      { q: "Two towers subtend 60° and 30° at midpoint between their feet. Ratio of heights:", options: ["√3:1", "2:1", "3:1", "4:1"], ans: 2, exp: "tan 60° / tan 30° = 3:1." }
+      { q: "Two towers subtend 60° and 30° at midpoint between their feet. Ratio of heights:", options: ["√3:1", "2:1", "3:1", "4:1"], ans: 2, exp: "tan 60° / tan 30° = 3:1." },
+      { q: "Assertion (A): If a vertical tower of height 10 m casts a shadow of length 10√3 m, then the sun's angle of elevation is 30°. Reason (R): tan θ = height / shadow, and tan 30° = 1/√3.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 0, exp: "tan θ = 10/(10√3) = 1/√3 = tan 30° ⇒ θ = 30°. Both true and R explains A." },
+      { q: "Assertion (A): From the top of a lighthouse, if the angle of depression of a ship is 60°, then the angle of elevation of the top of the lighthouse from the ship is 30°. Reason (R): The angle of depression and the corresponding angle of elevation are alternate interior angles formed by two parallel horizontal lines.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 3, exp: "Alternate interior angles are EQUAL, so the angle of elevation is 60° (not 30°). Thus A is false and R is true." }
     ]
   }
 ]);

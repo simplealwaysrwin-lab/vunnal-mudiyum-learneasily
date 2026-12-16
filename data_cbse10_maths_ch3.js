@@ -32,7 +32,8 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { type: "PART B – 2 Marks", count: "10 (All Included ✓)" },
       { type: "PART C – 3 Marks", count: "10 (All Included ✓)" },
       { type: "PART D – 4 Marks (Word Problems / Case Study)", count: "10 (All Included ✓)" },
-      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" }
+      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" },
+      { type: "PART F – 5 Marks (Long Answer)", count: "3 (All Included ✓)" }
     ],
     questions: [
       /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
@@ -403,6 +404,108 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         teacherNote: "Always compute all three ratios carefully before answering Assertion–Reason!",
         practice: { q: "If 20 is changed to 24, what happens to the solution?", ans: "12/24 = 1/2 ⇒ coincident lines ⇒ <b>infinitely many solutions</b>." },
         steps: [{ badge: "Ratios", html: "1/2 = 1/2 ≠ 3/5 ⇒ Both true &amp; linked." }]
+      },
+
+      /* ==================== PART F – 5 MARK LONG ANSWER QUESTIONS (3) ==================== */
+      {
+        id: "c3_q46", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q46. Consider the pair of linear equations: 2x + y = 6 and 2x - y = 2.<br>(i) Compare the ratios a₁/a₂, b₁/b₂, and c₁/c₂ to classify consistency and the geometric nature of the lines.<br>(ii) Solve the pair using the elimination method and verify using substitution.<br>(iii) Find the points where each line cuts the x-axis, and compute the area of the triangle formed by the two lines and the x-axis.",
+        ans: "<div class='step-line'><b>(i) Consistency &amp; Geometric Type:</b><br>Write in standard form: 2x + y - 6 = 0 and 2x - y - 2 = 0.<br>a₁/a₂ = 2/2 = <b>1</b>; b₁/b₂ = 1/(-1) = <b>-1</b>; c₁/c₂ = (-6)/(-2) = <b>3</b>.<br>Since <b>a₁/a₂ ≠ b₁/b₂</b> (1 ≠ -1), the lines are <b>intersecting</b> and the pair is <b>consistent</b> with a <b>unique solution</b>.</div><div class='step-line'><b>(ii) Solve by Elimination &amp; Verify by Substitution:</b><br>Eq(1): 2x + y = 6<br>Eq(2): 2x - y = 2<br>Add (1) and (2): 4x = 8 ⇒ <b>x = 2</b>.<br>Put x = 2 in Eq(1): 2(2) + y = 6 ⇒ y = 6 - 4 ⇒ <b>y = 2</b>.<br><i>Verify by substitution:</i> From Eq(2), y = 2x - 2 = 2(2) - 2 = 2; Eq(1): 2(2) + 2 = 6 ✓.</div><div class='step-line'><b>(iii) Vertices &amp; Area with x-axis (set y = 0):</b><br>Line 1 (2x + y = 6): 2x = 6 ⇒ <b>A(3, 0)</b>.<br>Line 2 (2x - y = 2): 2x = 2 ⇒ <b>B(1, 0)</b>.<br>Intersection vertex: <b>C(2, 2)</b>.<br>Base AB = 3 - 1 = <b>2 units</b>; Height (y-coord of C) = <b>2 units</b>.<br>Area(ΔABC) = ½ × Base × Height = ½ × 2 × 2 = <b>2 sq. units</b>.</div><span class='ans-box'>(i) Consistent / Intersecting • (ii) (2, 2) • (iii) A(3,0), B(1,0), C(2,2) • Area = 2 sq. units</span>",
+        visualHtml: "<div class='diagram-box'><svg viewBox='0 0 540 205' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='2' width='536' height='201' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.5'/><text x='270' y='18' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='#0f172a' text-anchor='middle'>3-in-1 Graphical Interpretation of Linear Equation Pairs</text><rect x='10' y='27' width='166' height='167' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='93' y='43' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#15803d' text-anchor='middle'>Intersecting Lines</text><line x1='24' y1='120' x2='162' y2='120' stroke='#0f172a' stroke-width='1.2'/><line x1='93' y1='50' x2='93' y2='138' stroke='#0f172a' stroke-width='1.1' stroke-dasharray='3 2'/><line x1='36' y1='134' x2='150' y2='52' stroke='#2563eb' stroke-width='2.4'/><line x1='36' y1='62' x2='150' y2='130' stroke='#dc2626' stroke-width='2.4'/><circle cx='90.7' cy='94.6' r='4.2' fill='#0f172a' stroke='#ffffff' stroke-width='1.2'/><text x='93' y='156' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#0f172a' text-anchor='middle'>a₁/a₂ ≠ b₁/b₂</text><text x='93' y='171' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#15803d' text-anchor='middle'>Unique solution</text><text x='93' y='185' font-family='system-ui,sans-serif' font-size='9.5' fill='#475569' text-anchor='middle'>(Consistent)</text><rect x='187' y='27' width='166' height='167' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='270' y='43' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#b91c1c' text-anchor='middle'>Parallel Lines</text><line x1='201' y1='120' x2='339' y2='120' stroke='#0f172a' stroke-width='1.2'/><line x1='270' y1='50' x2='270' y2='138' stroke='#0f172a' stroke-width='1.1' stroke-dasharray='3 2'/><line x1='212' y1='116' x2='324' y2='52' stroke='#2563eb' stroke-width='2.4'/><line x1='216' y1='136' x2='328' y2='72' stroke='#dc2626' stroke-width='2.4'/><text x='270' y='156' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#0f172a' text-anchor='middle'>a₁/a₂ = b₁/b₂ ≠ c₁/c₂</text><text x='270' y='171' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#b91c1c' text-anchor='middle'>No solution</text><text x='270' y='185' font-family='system-ui,sans-serif' font-size='9.5' fill='#475569' text-anchor='middle'>(Inconsistent)</text><rect x='364' y='27' width='166' height='167' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='447' y='43' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#0369a1' text-anchor='middle'>Coincident Lines</text><line x1='378' y1='120' x2='516' y2='120' stroke='#0f172a' stroke-width='1.2'/><line x1='447' y1='50' x2='447' y2='138' stroke='#0f172a' stroke-width='1.1' stroke-dasharray='3 2'/><line x1='390' y1='132' x2='504' y2='54' stroke='#2563eb' stroke-width='4.4' stroke-linecap='round'/><line x1='390' y1='132' x2='504' y2='54' stroke='#dc2626' stroke-width='2' stroke-dasharray='6 5' stroke-linecap='round'/><text x='447' y='156' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#0f172a' text-anchor='middle'>a₁/a₂ = b₁/b₂ = c₁/c₂</text><text x='447' y='171' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0369a1' text-anchor='middle'>Infinite solutions</text><text x='447' y='185' font-family='system-ui,sans-serif' font-size='9.5' fill='#475569' text-anchor='middle'>(Dependent Consistent)</text></svg><div class='diagram-cap'>Always put constants c₁, c₂ on the same side before comparing the three ratios a₁/a₂, b₁/b₂, and c₁/c₂.</div></div>",
+        teacherNote: "Core NCERT 5M blueprint: ratio check → solve cleanly by elimination or substitution → intercepts → triangle area using ½ × base × height. Because y = 0 lies on the x-axis, base = |x₂ - x₁| and height = |y_vertex|!",
+        practice: { q: "For x + y = 5 and x - y = 1, classify consistency, solve for (x, y), and find the area of the triangle formed with the x-axis.", ans: "1/1 ≠ 1/(-1) ⇒ <b>Consistent (intersecting)</b>; solution <b>(3, 2)</b>; x-intercepts (5, 0) &amp; (1, 0) ⇒ base = 4, height = 2 ⇒ <b>Area = 4 sq. units</b>." },
+        steps: [
+          {
+            badge: "Step 1: Compare Ratios",
+            html: "<div class='bb-factor-box'>2x + y - 6 = 0 &nbsp;and&nbsp; 2x - y - 2 = 0<br>a₁/a₂ = 2/2 = <b>1</b> • b₁/b₂ = 1/(-1) = <b>-1</b><br><b>a₁/a₂ ≠ b₁/b₂</b></div><div class='bb-sub-ans'>Consistent • Intersecting lines • Unique solution</div>",
+            note: "Because the first two ratios already differ (1 ≠ -1), a unique solution is guaranteed immediately.",
+            speech: "First students, rewrite both equations with all terms on the left side. The ratio a 1 by a 2 is 2 by 2, which is 1. The ratio b 1 by b 2 is 1 by minus 1, which is minus 1. Since they are unequal, the pair is consistent and the lines intersect at exactly one point."
+          },
+          {
+            badge: "Step 2: Solve by Elimination",
+            html: "<div class='bb-factor-box'>&nbsp;&nbsp;2x + y = 6<br>+ 2x - y = 2<br>───────────<br>&nbsp;&nbsp;4x &nbsp;&nbsp;&nbsp;= 8 ⇒ <b>x = 2</b><br>Substitute in Eq(1): 4 + y = 6 ⇒ <b>y = 2</b></div><div class='bb-final-row'><span class='bb-ans-pill'>Solution: (2, 2)</span></div>",
+            note: "Adding eliminates +y and -y instantly! Check in Eq(2): 2(2) - 2 = 2 ✓.",
+            speech: "Now add both equations to eliminate y. Plus y and minus y cancel out, leaving 4 x equals 8, so x equals 2. Put x equal to 2 into the first equation: 4 plus y equals 6, giving y equals 2. So the unique solution is 2 comma 2."
+          },
+          {
+            badge: "Step 3: Find x-axis Intercepts",
+            html: "<div class='bb-factor-box'>On the x-axis, <b>y = 0</b>:<br>• Line 1: 2x + 0 = 6 ⇒ x = 3 ⇒ <b>A(3, 0)</b><br>• Line 2: 2x - 0 = 2 ⇒ x = 1 ⇒ <b>B(1, 0)</b><br>• Intersection point: <b>C(2, 2)</b></div>",
+            note: "Always set y = 0 for x-axis intercepts and x = 0 for y-axis intercepts.",
+            speech: "To find where each line meets the x-axis, put y equal to zero. Line 1 gives 2 x equals 6, so point A is 3 comma 0. Line 2 gives 2 x equals 2, so point B is 1 comma 0. Together with the intersection vertex C at 2 comma 2, we get triangle A B C."
+          },
+          {
+            badge: "Step 4: Area of ΔABC & Final Answer",
+            html: "<div class='bb-factor-box'>Base AB = 3 - 1 = <b>2 units</b><br>Height (y-coordinate of C) = <b>2 units</b><br>Area = ½ × 2 × 2 = <span class='bb-ans-pill'>2 sq. units</span></div><div class='bb-sub-ans'>Final: Consistent/Intersecting • (2, 2) • Area = 2 sq. units</div>",
+            note: "Never forget to write 'sq. units' for triangle area in coordinate/linear-graph problems!",
+            speech: "The base A B along the x-axis has length 3 minus 1, equals 2 units. The perpendicular height is the y-coordinate of vertex C, which is also 2 units. Area equals half times 2 times 2, equals 2 square units."
+          }
+        ]
+      },
+      {
+        id: "c3_q47", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q47. A city library charges a fixed fee for the first 3 days and an additional charge for each extra day thereafter. Aarav paid ₹36 for keeping a book for 8 days, while Diya paid ₹24 for keeping a book for 5 days.<br>(i) Taking fixed charge as ₹x and extra daily charge as ₹y, frame the pair of linear equations.<br>(ii) Solve using elimination to find the fixed charge and charge per extra day.<br>(iii) How much will Kabir pay for keeping a book for 12 days?<br>(iv) If Maya paid ₹60, for how many total days did she keep the book?",
+        ans: "<div class='step-line'><b>(i) Frame the Equations:</b><br>First 3 days cost ₹x (fixed).<br>Aarav (8 days = 3 + <b>5 extra days</b>): <b>x + 5y = 36</b> ... (1)<br>Diya (5 days = 3 + <b>2 extra days</b>): <b>x + 2y = 24</b> ... (2)</div><div class='step-line'><b>(ii) Solve by Elimination:</b><br>Subtract (2) from (1): (x + 5y) - (x + 2y) = 36 - 24 ⇒ 3y = 12 ⇒ <b>y = ₹4 per extra day</b>.<br>Substitute y = 4 in (2): x + 2(4) = 24 ⇒ x + 8 = 24 ⇒ <b>x = ₹16 fixed charge</b>.<br><i>Check in (1):</i> 16 + 5(4) = 16 + 20 = ₹36 ✓.</div><div class='step-line'><b>(iii) Cost for Kabir (12 days):</b><br>Extra days = 12 - 3 = 9 days.<br>Total cost = 16 + 9(4) = 16 + 36 = <b>₹52</b>.</div><div class='step-line'><b>(iv) Days for Maya (paid ₹60):</b><br>Let total days = d ⇒ extra days = (d - 3).<br>16 + 4(d - 3) = 60 ⇒ 4(d - 3) = 44 ⇒ d - 3 = 11 ⇒ <b>d = 14 days</b>.<br><i>Check:</i> 16 + 11(4) = ₹60 ✓.</div><span class='ans-box'>(ii) Fixed ₹16, Extra ₹4/day • (iii) ₹52 • (iv) 14 days</span>",
+        teacherNote: "Classic board trap: students write x + 8y = 36 instead of <b>x + 5y = 36</b>! Because the first 3 days are ALREADY covered by ₹x, always subtract 3 first (8 - 3 = 5, 5 - 3 = 2, 12 - 3 = 9, and add 3 back in part iv!).",
+        practice: { q: "A parking lot charges a fixed fee for the first 2 hours plus an hourly rate thereafter. Ravi paid ₹50 for 5 hours and Neha paid ₹80 for 8 hours. Find the fixed fee, hourly rate, and charge for 10 hours.", ans: "x + 3y = 50 and x + 6y = 80 ⇒ 3y = 30 ⇒ <b>y = ₹10/hr, x = ₹20 fixed</b>.<br>For 10 hours (8 extra): 20 + 8(10) = <b>₹100</b>." },
+        steps: [
+          {
+            badge: "Step 1: Count Extra Days & Frame Equations",
+            html: "<div class='bb-factor-box'>Fixed fee covers the <b>first 3 days</b> = ₹x<br>• Aarav (8 days): 8 - 3 = <b>5 extra days</b> ⇒ <b>x + 5y = 36</b><br>• Diya (5 days): 5 - 3 = <b>2 extra days</b> ⇒ <b>x + 2y = 24</b></div>",
+            note: "Always subtract the included 3 days from total days before multiplying by y!",
+            speech: "Read carefully students! The fixed fee x covers the first 3 days. So Aarav keeping the book for 8 days pays for 5 extra days: x plus 5 y equals 36. Diya keeping it for 5 days pays for 2 extra days: x plus 2 y equals 24."
+          },
+          {
+            badge: "Step 2: Eliminate x to Find x & y",
+            html: "<div class='bb-factor-box'>(x + 5y) - (x + 2y) = 36 - 24<br>3y = 12 ⇒ <span class='bb-ans-pill'>y = ₹4/day</span><br>x + 2(4) = 24 ⇒ x = 24 - 8 = <span class='bb-ans-pill'>x = ₹16</span></div><div class='bb-sub-ans'>Check Aarav: 16 + 5(4) = ₹36 ✓</div>",
+            note: "Both equations already have coefficient 1 on x, so simply subtracting removes x immediately.",
+            speech: "Subtract equation 2 from equation 1. The x terms cancel, giving 3 y equals 12, so y equals 4 rupees per extra day. Substitute y equal to 4 into equation 2: x plus 8 equals 24, giving fixed charge x equals 16 rupees."
+          },
+          {
+            badge: "Step 3: Kabir's Cost for 12 Days",
+            html: "<div class='bb-factor-box'>Extra days = 12 - 3 = <b>9 days</b><br>Total = 16 + 9 × 4 = 16 + 36 = <span class='bb-ans-pill'>₹52</span></div>",
+            note: "Don't multiply 12 × 4 — remember the first 3 days only cost the fixed ₹16!",
+            speech: "For Kabir's 12 days, subtract the 3 fixed days to get 9 extra days. Total cost equals 16 plus 9 times 4, which is 16 plus 36, equals 52 rupees."
+          },
+          {
+            badge: "Step 4: Maya's Total Days & Final Answer",
+            html: "<div class='bb-factor-box'>16 + 4(d - 3) = 60<br>4(d - 3) = 44 ⇒ d - 3 = 11<br>d = 11 + 3 = <span class='bb-ans-pill'>14 days</span></div><div class='bb-sub-ans'>Final: Fixed ₹16 • ₹4/extra day • Kabir ₹52 • Maya 14 days</div>",
+            note: "Most students stop at 11 extra days! Adding back the 3 fixed days gives the true total: 14 days.",
+            speech: "For Maya, set 16 plus 4 times d minus 3 equal to 60. Subtract 16 to get 44, divide by 4 to get 11 extra days, and add back the first 3 days to get 14 total days."
+          }
+        ]
+      },
+      {
+        id: "c3_q48", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "standard",
+        q: "Q48. The sum of the digits of a two-digit number is 11. If the digits are reversed, the new number is 27 more than the original number.<br>(i) Taking tens digit = x and units digit = y, frame the pair of linear equations.<br>(ii) Solve to find the original number.<br>(iii) Verify both given conditions numerically.<br>(iv) Prove algebraically that for ANY two-digit number, the difference between it and its reversal is divisible by 9, and their sum is divisible by 11.",
+        ans: "<div class='step-line'><b>(i) Frame the Equations:</b><br>Original number = <b>10x + y</b>; Reversed number = <b>10y + x</b>.<br>Sum of digits: <b>x + y = 11</b> ... (1)<br>Reversed = Original + 27: (10y + x) - (10x + y) = 27<br>⇒ 9y - 9x = 27 ⇒ divide by 9: <b>-x + y = 3</b> ... (2)</div><div class='step-line'><b>(ii) Solve by Elimination:</b><br>Add (1) and (2): (x + y) + (-x + y) = 11 + 3 ⇒ 2y = 14 ⇒ <b>y = 7</b>.<br>Substitute y = 7 in (1): x + 7 = 11 ⇒ <b>x = 4</b>.<br>Original number = 10(4) + 7 = <b>47</b>.</div><div class='step-line'><b>(iii) Verification:</b><br>• Sum of digits: 4 + 7 = <b>11</b> ✓<br>• Reversed number = 74; Difference: 74 - 47 = <b>27</b> ✓</div><div class='step-line'><b>(iv) General Algebraic Proof:</b><br>• Difference: |(10x + y) - (10y + x)| = |9x - 9y| = <b>9|x - y|</b> (always a multiple of <b>9</b>!).<br>• Sum: (10x + y) + (10y + x) = 11x + 11y = <b>11(x + y)</b> (always a multiple of <b>11</b>!).</div><span class='ans-box'>(ii) Original number = 47 • (iii) Verified • (iv) 9|x - y| &amp; 11(x + y)</span>",
+        teacherNote: "Standard 041 exam gem! Dividing 9y - 9x = 27 by 9 immediately gives y - x = 3. Never write a two-digit number as 'xy' (which means x × y) — always write <b>10x + y</b>!",
+        practice: { q: "The sum of digits of a two-digit number is 13. When the digits are reversed, the number decreases by 45. Find the original number and verify.", ans: "x + y = 13 and (10x + y) - (10y + x) = 45 ⇒ x - y = 5.<br>Add: 2x = 18 ⇒ x = 9, y = 4 ⇒ <b>94</b>. (Check: 9 + 4 = 13, 94 - 49 = 45 ✓)" },
+        steps: [
+          {
+            badge: "Step 1: Represent Number & Frame Equations",
+            html: "<div class='bb-factor-box'>Original = <b>10x + y</b> • Reversed = <b>10y + x</b><br>(1) Digit sum: <b>x + y = 11</b><br>(2) (10y + x) - (10x + y) = 27 ⇒ 9y - 9x = 27<br>Divide by 9: <b>-x + y = 3</b></div>",
+            note: "Because the reversed number is 27 MORE than the original, write Reversed - Original = 27 (so y > x).",
+            speech: "Let the tens digit be x and units digit be y, so the original number is 10 x plus y and the reversed number is 10 y plus x. First equation: x plus y equals 11. Second equation: 10 y plus x minus 10 x plus y equals 27, which simplifies to 9 y minus 9 x equals 27. Divide by 9 to get minus x plus y equals 3."
+          },
+          {
+            badge: "Step 2: Solve by Elimination",
+            html: "<div class='bb-factor-box'>&nbsp;&nbsp;x + y = 11<br>+ (-x + y = 3)<br>──────────────<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2y = 14 ⇒ <b>y = 7</b><br>x + 7 = 11 ⇒ <b>x = 4</b><br>Original number = 10(4) + 7 = <span class='bb-ans-pill'>47</span></div>",
+            note: "Don't forget to assemble x = 4, y = 7 back into 47 (not 74!).",
+            speech: "Add the two equations together. Plus x and minus x cancel, leaving 2 y equals 14, so y equals 7. Put y equal to 7 into equation 1 to get x equals 4. Therefore the original two-digit number is 47."
+          },
+          {
+            badge: "Step 3: Verify Both Conditions",
+            html: "<div class='bb-factor-box'>• Digit sum: 4 + 7 = <b>11</b> ✓<br>• Reversed number = <b>74</b><br>• Difference: 74 - 47 = <b>27</b> ✓</div>",
+            note: "Verification takes 5 seconds and guarantees you didn't accidentally flip the digits!",
+            speech: "Check both conditions: 4 plus 7 equals 11, and reversing 47 gives 74. Subtracting 74 minus 47 gives exactly 27. Both conditions are satisfied!"
+          },
+          {
+            badge: "Step 4: General Divisibility Proof",
+            html: "<div class='bb-factor-box'><b>Difference:</b> |(10x + y) - (10y + x)| = <b>9|x - y|</b> (divisible by <b>9</b>)<br><b>Sum:</b> (10x + y) + (10y + x) = <b>11(x + y)</b> (divisible by <b>11</b>)</div><div class='bb-sub-ans'>Final: 47 • Verified • Divisible by 9 &amp; 11 proved ✓</div>",
+            note: "Notice with our example 47 and 74: 74 - 47 = 27 = 9 × 3 ✓, and 47 + 74 = 121 = 11 × 11 ✓!",
+            speech: "Finally, prove the general rule for any two-digit number. The difference simplifies to 9 times the absolute difference of digits, so it is always divisible by 9. The sum simplifies to 11 times the sum of digits, so it is always divisible by 11."
+          }
+        ]
       }
     ],
     mcqs: [
@@ -420,7 +523,9 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { q: "Where does 2x + 3y = 12 cut the y-axis?", options: ["(6, 0)", "(0, 6)", "(0, 4)", "(4, 0)"], ans: 2, exp: "x = 0 ⇒ y = 4." },
       { q: "Sum of two digits of a number is 9; x = tens, y = units. Number is:", options: ["xy", "x + y", "10x + y", "10y + x"], ans: 2, exp: "10x + y." },
       { q: "If x = 2, y = -1 solves kx + 3y = 1, k is:", options: ["1", "2", "3", "-1"], ans: 1, exp: "2k - 3 = 1 ⇒ k = 2." },
-      { q: "Supplementary angles differ by 18°. Larger angle is:", options: ["81°", "90°", "99°", "108°"], ans: 2, exp: "(180+18)/2 = 99°." }
+      { q: "Supplementary angles differ by 18°. Larger angle is:", options: ["81°", "90°", "99°", "108°"], ans: 2, exp: "(180+18)/2 = 99°." },
+      { q: "Assertion (A): The pair 4x + 6y = 10 and 2x + 3y = 5 has infinitely many solutions. Reason (R): A pair of linear equations has infinitely many solutions when a₁/a₂ = b₁/b₂ = c₁/c₂.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 0, exp: "4/2 = 6/3 = 10/5 = 2, so both A and R are true and R directly explains A." },
+      { q: "Assertion (A): The pair of equations x + 2y = 4 and 3x - y = 5 is consistent. Reason (R): Two parallel lines have infinitely many common solutions.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 2, exp: "1/3 ≠ 2/(-1) ⇒ unique solution (consistent), so A is true. Parallel lines have NO solution, so R is false." }
     ]
   }
 ]);

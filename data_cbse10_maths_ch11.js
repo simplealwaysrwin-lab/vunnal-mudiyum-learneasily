@@ -34,7 +34,8 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { type: "PART B – 2 Marks", count: "10 (All Included ✓)" },
       { type: "PART C – 3 Marks", count: "10 (All Included ✓)" },
       { type: "PART D – 4 Marks (Segments / Case Study)", count: "10 (All Included ✓)" },
-      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" }
+      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" },
+      { type: "PART F – 5 Marks (Long Answer)", count: "3 (All Included ✓)" }
     ],
     questions: [
       /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
@@ -405,6 +406,96 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         teacherNote: "Contrast this with doubling radius <b>r</b>: arc length doubles (×2), while area quadruples (×4)!",
         practice: { q: "If you double radius r while keeping θ fixed, how do l and A change?", ans: "l becomes <b>2×</b>; A becomes <b>4×</b>." },
         steps: [{ badge: "Check Proportionality", html: "l, A ∝ θ ⇒ Both true &amp; linked." }]
+      },
+
+      /* ==================== PART F – 5 MARK LONG ANSWER QUESTIONS (3) ==================== */
+      {
+        id: "c11_q46", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q46. A chord PQ of a circle of radius 21 cm subtends an angle of 120° at the centre O. Using π = 22/7 and √3 = 1.73, find:<br>(i) the length of the minor arc PQ,<br>(ii) the area of the minor sector OPRQ,<br>(iii) the area of △OPQ,<br>(iv) the area of the minor segment PRQ,<br>(v) the area of the corresponding major segment.",
+        ans: "<div class='step-line'><b>(i) Length of minor arc PQ:</b><br>l = (θ/360°) × 2πr = (120°/360°) × 2 × (22/7) × 21 = (1/3) × 132 = <b>44 cm</b>.</div><div class='step-line'><b>(ii) Area of minor sector OPRQ:</b><br>A_sector = (120°/360°) × (22/7) × 21 × 21 = (1/3) × 1386 = <b>462 cm²</b>.<br><i>Quick check:</i> ½ × l × r = ½ × 44 × 21 = 462 cm² ✓.</div><div class='step-line'><b>(iii) Area of △OPQ:</b><br>Draw OM ⊥ PQ (bisects ∠POQ = 120° into two 60° angles):<br>OM = 21 cos 60° = <b>21/2 cm</b> • PQ = 2(21 sin 60°) = <b>21√3 cm</b>.<br>ar(△OPQ) = ½ × 21√3 × (21/2) = (441√3)/4 = 110.25 × 1.73 = <b>190.7325 ≈ 190.73 cm²</b>.</div><div class='step-line'><b>(iv) Area of minor segment PRQ:</b><br>Minor segment = Sector - ar(△OPQ) = 462 - 190.7325 = <b>271.2675 ≈ 271.27 cm²</b>.</div><div class='step-line'><b>(v) Area of major segment:</b><br>Full circle = (22/7) × 21 × 21 = <b>1386 cm²</b>.<br>Major segment = 1386 - 271.2675 = <b>1114.7325 ≈ 1114.73 cm²</b>.</div><span class='ans-box'>(i) 44 cm • (ii) 462 cm² • (iii) 190.73 cm² • (iv) 271.27 cm² • (v) 1114.73 cm²</span>",
+        visualHtml: "<div class='diagram-box'><svg viewBox='0 0 480 280' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Circle showing minor sector, chord PQ, minor segment, centre O, radius r, angle theta, and arc length l'><rect x='2' y='2' width='476' height='276' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.5'/><text x='240' y='23' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#0f172a' text-anchor='middle'>Circle Sector &amp; Minor Segment (r = 21 cm, θ = 120°)</text><circle cx='145' cy='132' r='96' fill='#ffffff' stroke='#0f172a' stroke-width='2.2'/><path d='M 145 132 L 61.86 180 A 96 96 0 0 0 228.14 180 Z' fill='#dbeafe' stroke='#0f172a' stroke-width='2'/><path d='M 61.86 180 A 96 96 0 0 0 228.14 180 Z' fill='#fed7aa' stroke='#c2410c' stroke-width='1.8'/><line x1='61.86' y1='180' x2='228.14' y2='180' stroke='#0f172a' stroke-width='2.2'/><line x1='145' y1='132' x2='145' y2='180' stroke='#475569' stroke-width='1.4' stroke-dasharray='4 3'/><rect x='145' y='172' width='8' height='8' fill='none' stroke='#475569' stroke-width='1.2'/><path d='M 124.2 144 A 24 24 0 0 0 165.8 144' fill='none' stroke='#0369a1' stroke-width='2'/><circle cx='145' cy='132' r='3.5' fill='#0f172a'/><circle cx='61.86' cy='180' r='3' fill='#0f172a'/><circle cx='228.14' cy='180' r='3' fill='#0f172a'/><circle cx='145' cy='228' r='3' fill='#c2410c'/><text x='145' y='121' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='#0f172a' text-anchor='middle'>O</text><text x='145' y='162' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#0369a1' text-anchor='middle'>θ = 120°</text><text x='89' y='150' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a' text-anchor='middle'>r = 21</text><text x='202' y='150' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a' text-anchor='middle'>r = 21</text><text x='48' y='188' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='#0f172a' text-anchor='middle'>P</text><text x='241' y='188' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='#0f172a' text-anchor='middle'>Q</text><text x='136' y='175' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#334155' text-anchor='end'>M</text><text x='145' y='204' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#9a3412' text-anchor='middle'>Minor Segment</text><text x='145' y='246' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#b45309' text-anchor='middle'>R • Arc l = 44 cm</text><text x='145' y='74' font-family='system-ui,sans-serif' font-size='11' font-weight='700' fill='#475569' text-anchor='middle'>Major Segment</text><rect x='272' y='46' width='192' height='196' rx='9' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.4'/><text x='368' y='67' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='#0f172a' text-anchor='middle'>Key Labels &amp; Formulas</text><rect x='284' y='80' width='14' height='14' rx='3' fill='#dbeafe' stroke='#0f172a' stroke-width='1.2'/><text x='305' y='91' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a'>Minor Sector OPRQ (△ + seg)</text><rect x='284' y='102' width='14' height='14' rx='3' fill='#fed7aa' stroke='#c2410c' stroke-width='1.2'/><text x='305' y='113' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#9a3412'>Minor Segment PRQ</text><line x1='284' y1='128' x2='452' y2='128' stroke='#e2e8f0' stroke-width='1.2'/><text x='284' y='147' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a'>Arc l = (θ/360°) × 2πr</text><text x='284' y='167' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a'>Sector = (θ/360°) × πr² = ½lr</text><text x='284' y='187' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a'>△OPQ (120°) = (√3/4)r²</text><text x='284' y='207' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a'>Segment = Sector - ar(△OPQ)</text><text x='284' y='227' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0369a1'>Major = πr² - Minor</text></svg><div class='diagram-cap'>Minor sector OPRQ (blue + amber), chord PQ, perpendicular OM, and minor segment PRQ (amber).</div></div>",
+        teacherNote: "<b>Top 5-Mark Board Classic!</b> Remember the 120° trick: splitting △OPQ along OM gives two 30°-60°-90° triangles whose combined area equals <b>(√3/4)r²</b> — the exact same formula as 60°! Always verify Sector with ½lr.",
+        practice: { q: "Repeat parts (i)–(v) for a circle of radius 14 cm and central angle 120° (π = 22/7, √3 = 1.73).", ans: "l = 88/3 ≈ <b>29.33 cm</b> • Sector = 616/3 ≈ <b>205.33 cm²</b> • △ = 49×1.73 = <b>84.77 cm²</b> • Minor seg ≈ <b>120.56 cm²</b> • Major seg ≈ <b>495.44 cm²</b>." },
+        steps: [
+          {
+            badge: "Step 1: Arc Length & Sector Area",
+            html: "<div class='bb-factor-box'>θ/360° = 120°/360° = <b>1/3</b><br>l = (1/3) × 2 × (22/7) × 21 = <span class='bb-ans-pill'>44 cm</span><br>Sector = (1/3) × (22/7) × 21 × 21 = <span class='bb-ans-pill'>462 cm²</span></div><div class='bb-sub-ans'>Check: ½ × l × r = ½ × 44 × 21 = 462 cm² ✓</div>",
+            note: "Because 120° is exactly one-third of 360°, the fraction simplifies immediately to 1/3. Cross-check the sector area with ½lr.",
+            speech: "Students, first simplify 120 degrees divided by 360 degrees to one-third. The minor arc length equals one-third times 2 times 22 by 7 times 21, which gives 44 centimetres. The minor sector area equals one-third times 22 by 7 times 21 squared, which is 462 square centimetres. Quick check: half times 44 times 21 is also 462."
+          },
+          {
+            badge: "Step 2: Area of Central Triangle △OPQ",
+            html: "<div class='bb-factor-box'>Drop OM ⊥ PQ ⇒ ∠POM = ∠QOM = <b>60°</b><br>OM = 21 cos 60° = 21/2 cm<br>PQ = 2 × 21 sin 60° = 21√3 cm<br>ar(△OPQ) = ½ × 21√3 × (21/2) = (441√3)/4<br>= 110.25 × 1.73 = <span class='bb-ans-pill'>190.73 cm²</span></div>",
+            note: "Drawing OM perpendicular to PQ bisects both the 120° angle and chord PQ. Notice (441√3)/4 matches the 60° equilateral triangle formula (√3/4)r²!",
+            speech: "Next, drop perpendicular O M from the centre to chord P Q. It splits the 120 degree angle into two 60 degree angles. So O M equals 21 by 2, and chord P Q equals 21 root 3. Triangle area is half times base times height, giving 441 root 3 by 4. Using root 3 as 1.73 gives 190.73 square centimetres."
+          },
+          {
+            badge: "Step 3: Minor & Major Segment Areas",
+            html: "<div class='bb-factor-box'><b>Minor segment</b> = 462 - 190.7325 = <span class='bb-ans-pill'>271.27 cm²</span><br><b>Full circle</b> = (22/7) × 441 = <b>1386 cm²</b><br><b>Major segment</b> = 1386 - 271.2675 = <span class='bb-ans-pill'>1114.73 cm²</span></div><div class='bb-sub-ans'>Final: 44 cm • 462 cm² • 190.73 cm² • 271.27 cm² • 1114.73 cm²</div>",
+            note: "Always subtract the minor segment from the full circle (1386 cm²) to get the major segment — keep full decimals until rounding at the end!",
+            speech: "Finally, subtract the triangle from the sector to get the minor segment: 462 minus 190.7325 equals 271.27 square centimetres. The full circle area is 1386 square centimetres. Subtract the minor segment from 1386 to get the major segment: 1114.73 square centimetres."
+          }
+        ]
+      },
+      {
+        id: "c11_q47", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q47. A rectangular grassy courtyard ABCD measures 48 m × 30 m. At corners A and B, two cows are tied with 7 m long ropes each. At corner C, a horse is tied with a 14 m long rope. At corner D, a rotating sprinkler sprays water up to 21 m covering a 60° sector inside the courtyard. (Use π = 22/7; verify no two regions overlap.)<br>(i) Find the total area grazed by the two cows.<br>(ii) Find the area grazed by the horse.<br>(iii) Find the area watered by the sprinkler and its outer curved arc length.<br>(iv) Find the remaining uncovered area of the courtyard.<br>(v) Find the cost of tiling the remaining area at ₹50 per m².",
+        ans: "<div class='step-line'><b>Overlap check:</b> AB: 7+7=14 &lt; 48 • BC: 7+14=21 &lt; 30 • CD: 14+21=35 &lt; 48 • DA: 21+7=28 &lt; 30 ⇒ <b>zero overlap ✓</b>.</div><div class='step-line'><b>(i) Two cows (A &amp; B, quadrants of r = 7 m):</b><br>2 quadrants = 1 semicircle ⇒ ½ × (22/7) × 7² = ½ × 154 = <b>77 m²</b>.</div><div class='step-line'><b>(ii) Horse (C, quadrant of r = 14 m):</b><br>¼ × (22/7) × 14² = ¼ × 616 = <b>154 m²</b>.</div><div class='step-line'><b>(iii) Sprinkler (D, θ = 60°, r = 21 m):</b><br>Area = (60°/360°) × (22/7) × 21² = (1/6) × 1386 = <b>231 m²</b>.<br>Arc length = (1/6) × 2 × (22/7) × 21 = <b>22 m</b>.</div><div class='step-line'><b>(iv) Remaining uncovered area:</b><br>Courtyard area = 48 × 30 = <b>1440 m²</b>.<br>Total covered = 77 + 154 + 231 = <b>462 m²</b>.<br>Remaining = 1440 - 462 = <b>978 m²</b>.</div><div class='step-line'><b>(v) Tiling cost:</b><br>Cost = 978 × ₹50 = <b>₹48,900</b>.</div><span class='ans-box'>(i) 77 m² • (ii) 154 m² • (iii) 231 m², 22 m • (iv) 978 m² • (v) ₹48,900</span>",
+        teacherNote: "Every corner of a rectangle is <b>90°</b> (a quadrant). Combining the two equal 7 m cow quadrants into one semicircle halves your work! And notice the quick multiple check: 77, 154, and 231 are literally 1×77, 2×77, 3×77 ⇒ sum = 6×77 = <b>462 m²</b>!",
+        practice: { q: "A square park measures 40 m × 40 m with four horses tied at the four corners by 7 m ropes each (π = 22/7). Find the total grazed area and the remaining area.", ans: "4 quadrants = 1 full circle = (22/7)×49 = <b>154 m²</b>. Remaining = 1600 - 154 = <b>1446 m²</b>." },
+        steps: [
+          {
+            badge: "Step 1: Verify Non-Overlap & Cows (A, B)",
+            html: "<div class='bb-factor-box'>Edges: 7+7 &lt; 48, 7+14 &lt; 30, 14+21 &lt; 48, 21+7 &lt; 30 ✓<br>2 cows = 2 × (90°/360°)π(7²) = ½ × (22/7) × 49<br>= <span class='bb-ans-pill'>77 m²</span></div>",
+            note: "Checking non-overlap first earns full conceptual credit! Two 90° quadrants of the same radius combine cleanly into one semicircle.",
+            speech: "First confirm none of the sectors overlap along any edge of the 48 by 30 metre courtyard. At corners A and B, two 7 metre quadrants combine into one semicircle. Half times 22 by 7 times 49 gives 77 square metres grazed by the two cows."
+          },
+          {
+            badge: "Step 2: Horse (C) & Sprinkler (D)",
+            html: "<div class='bb-factor-box'><b>Horse (90°, r = 14 m):</b> ¼ × (22/7) × 196 = <span class='bb-ans-pill'>154 m²</span><br><b>Sprinkler (60°, r = 21 m):</b><br>Area = (1/6) × (22/7) × 441 = <span class='bb-ans-pill'>231 m²</span><br>Arc = (1/6) × 2 × (22/7) × 21 = <span class='bb-ans-pill'>22 m</span></div>",
+            note: "Spot the neat pattern: 77, 154, and 231 are 1×, 2×, and 3× of 77 — making the total easy to check mentally!",
+            speech: "At corner C, the horse grazes a quarter circle of radius 14 metres, giving 154 square metres. At corner D, the 60 degree sprinkler of radius 21 metres waters one-sixth of a circle, which is 231 square metres, with an outer curved arc of 22 metres."
+          },
+          {
+            badge: "Step 3: Remaining Area & Tiling Cost",
+            html: "<div class='bb-factor-box'>Courtyard = 48 × 30 = <b>1440 m²</b><br>Covered = 77 + 154 + 231 = <b>462 m²</b><br>Remaining = 1440 - 462 = <span class='bb-ans-pill'>978 m²</span><br>Cost = 978 × ₹50 = <span class='bb-ans-pill'>₹48,900</span></div><div class='bb-sub-ans'>Final: 77 m² • 154 m² • 231 m² (arc 22 m) • 978 m² • ₹48,900</div>",
+            note: "Multiply 978 × 50 quickly as 978 × 100 ÷ 2 = 97,800 ÷ 2 = ₹48,900!",
+            speech: "Now find the courtyard area: 48 times 30 equals 1440 square metres. Total covered area is 77 plus 154 plus 231, equal to 462 square metres. Subtracting leaves 978 square metres. Multiplying by 50 rupees per square metre gives a tiling cost of 48,900 rupees."
+          }
+        ]
+      },
+      {
+        id: "c11_q48", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "standard",
+        q: "Q48. A sector OAB of a circle has perimeter 100 cm and area 616 cm². (Use π = 22/7 and √2 = 1.414.)<br>(i) Form a quadratic equation in radius r and find both possible values of r (and corresponding arc lengths l).<br>(ii) Taking the larger radius r = 28 cm, find the central angle θ.<br>(iii) Find the areas of the minor segment and the corresponding major segment.<br>(iv) Find the ratio of minor segment area to major segment area.<br>(v) Find the perimeter of the minor segment.",
+        ans: "<div class='step-line'><b>(i) Quadratic in r:</b><br>Perimeter = 2r + l = 100 ⇒ <b>l = 100 - 2r</b>.<br>Area = ½lr = 616 ⇒ lr = 1232 ⇒ r(100 - 2r) = 1232.<br>2r² - 100r + 1232 = 0 ⇒ divide by 2: <b>r² - 50r + 616 = 0</b>.<br>Split middle term (-28 - 22 = -50; 28 × 22 = 616):<br>(r - 28)(r - 22) = 0 ⇒ <b>r = 28 cm (l = 44 cm)</b> OR <b>r = 22 cm (l = 56 cm)</b>.</div><div class='step-line'><b>(ii) Central angle θ (for r = 28 cm, l = 44 cm):</b><br>44 = (θ/360°) × 2 × (22/7) × 28 = (θ/360°) × 176.<br>θ = (44 × 360°) / 176 = 360° / 4 = <b>90°</b>.</div><div class='step-line'><b>(iii) Minor &amp; Major segments (r = 28 cm, θ = 90°):</b><br>ar(△OAB) = ½ × 28 × 28 = <b>392 cm²</b>.<br>Minor segment = 616 - 392 = <b>224 cm²</b>.<br>Full circle = (22/7) × 28² = <b>2464 cm²</b>.<br>Major segment = 2464 - 224 = <b>2240 cm²</b>.</div><div class='step-line'><b>(iv) Ratio of areas:</b><br>Minor : Major = 224 : 2240 = <b>1 : 10</b>!</div><div class='step-line'><b>(v) Perimeter of minor segment:</b><br>Chord AB = r√2 = 28 × 1.414 = <b>39.592 ≈ 39.59 cm</b>.<br>Perimeter = l + AB = 44 + 39.592 = <b>83.592 ≈ 83.59 cm</b>.</div><span class='ans-box'>r = 28 or 22 cm • θ = 90° • 224 &amp; 2240 cm² • Ratio 1:10 • P = 83.59 cm</span>",
+        teacherNote: "<b>Standard 041 Synthesis Gem!</b> Links Quadratics (Ch 4) directly to Sectors &amp; Segments (Ch 11). Note that for r = 22 cm, l = 56 cm gives θ ≈ 145.8° &lt; 360°, so both radii are mathematically valid sectors! Also verify minor segment at 90°: (2/7)r² = (2/7)(784) = <b>224 cm² ✓</b>!",
+        practice: { q: "A sector has perimeter 50 cm and area 154 cm². Form the quadratic in r, find both radii, and for the larger radius find θ and the minor segment area (π = 22/7).", ans: "r² - 25r + 154 = 0 ⇒ (r - 14)(r - 11) = 0 ⇒ <b>r = 14 cm (l = 22)</b> or <b>11 cm (l = 28)</b>. For r = 14 cm: <b>θ = 90°</b>, minor segment = 154 - 98 = <b>56 cm²</b>." },
+        steps: [
+          {
+            badge: "Step 1: Form & Solve Quadratic in r",
+            html: "<div class='bb-factor-box'>2r + l = 100 ⇒ <b>l = 100 - 2r</b><br>½lr = 616 ⇒ r(100 - 2r) = 1232<br><b>r² - 50r + 616 = 0</b><br>(r - 28)(r - 22) = 0</div><div class='bb-sub-ans'>r = 28 cm (l = 44 cm) &nbsp;or&nbsp; r = 22 cm (l = 56 cm)</div>",
+            note: "Using A = ½lr turns the perimeter-and-area clue directly into a clean quadratic! Always check: 28 + 22 = 50 and 28 × 22 = 616.",
+            speech: "First use the sector perimeter 2 r plus l equals 100 to write l equals 100 minus 2 r. Substitute into area equals half l r equals 616. Simplifying gives the quadratic r squared minus 50 r plus 616 equals 0. Factorising yields r equals 28 centimetres with arc 44, or r equals 22 centimetres with arc 56."
+          },
+          {
+            badge: "Step 2: Central Angle θ (for r = 28 cm)",
+            html: "<div class='bb-factor-box'>l = (θ/360°) × 2πr<br>44 = (θ/360°) × 2 × (22/7) × 28 = (θ/360°) × 176<br>θ = (44 × 360°)/176 = <span class='bb-ans-pill'>θ = 90°</span></div>",
+            note: "Notice 44 is exactly one-fourth of 176, so the central angle is a clean 90° quadrant!",
+            speech: "Taking r equal to 28 and l equal to 44, substitute into the arc length formula. The full circumference is 176 centimetres, and 44 is one-fourth of 176. So the central angle theta is 90 degrees."
+          },
+          {
+            badge: "Step 3: Segments & Ratio",
+            html: "<div class='bb-factor-box'>ar(△OAB) = ½ × 28 × 28 = <b>392 cm²</b><br>Minor segment = 616 - 392 = <span class='bb-ans-pill'>224 cm²</span><br>Full circle = (22/7) × 784 = <b>2464 cm²</b><br>Major segment = 2464 - 224 = <span class='bb-ans-pill'>2240 cm²</span><br>Ratio = 224 : 2240 = <span class='bb-ans-pill'>1 : 10</span></div>",
+            note: "Shortcut check for 90° with π = 22/7: (2/7)r² = (2/7)×784 = 224 cm², and 224 × 10 = 2240 cm²!",
+            speech: "For a 90 degree sector, the right triangle area is half times 28 times 28, which is 392 square centimetres. Minor segment equals 616 minus 392, equal to 224 square centimetres. Subtracting from the full circle area 2464 gives the major segment 2240 square centimetres. Their ratio is exactly 1 is to 10."
+          },
+          {
+            badge: "Step 4: Perimeter of Minor Segment",
+            html: "<div class='bb-factor-box'>Chord AB = r√2 = 28 × 1.414 = <b>39.592 cm</b><br>Perimeter = l + AB = 44 + 39.592 = <span class='bb-ans-pill'>83.59 cm</span></div><div class='bb-sub-ans'>Final: r = 28 or 22 cm • θ = 90° • 224 &amp; 2240 cm² • 1:10 • 83.59 cm</div>",
+            note: "Remember: sector perimeter uses 2 radii (l + 2r = 100 cm), while segment perimeter uses the straight chord AB (l + AB ≈ 83.59 cm)!",
+            speech: "Finally, in the right triangle O A B, the chord length equals 28 root 2, which is about 39.59 centimetres. Adding the arc length 44 gives the minor segment perimeter of 83.59 centimetres."
+          }
+        ]
       }
     ],
     mcqs: [
@@ -422,7 +513,9 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { q: "Radius of circle whose area = sum of areas of r=3, r=4:", options: ["5 cm", "6 cm", "7 cm", "12 cm"], ans: 0, exp: "3-4-5 triple." },
       { q: "Area of minor segment r=7 cm, θ=90° (π=22/7):", options: ["7 cm²", "14 cm²", "24.5 cm²", "38.5 cm²"], ans: 1, exp: "38.5 - 24.5 = 14." },
       { q: "3 horses at △ corners with 7 m non-overlapping ropes graze:", options: ["77 m²", "154 m²", "38.5 m²", "308 m²"], ans: 0, exp: "180° = semicircle = 77." },
-      { q: "120° sector cut from circle; % remaining:", options: ["33.3%", "50%", "66.67%", "75%"], ans: 2, exp: "240/360 = 66⅔%." }
+      { q: "120° sector cut from circle; % remaining:", options: ["33.3%", "50%", "66.67%", "75%"], ans: 2, exp: "240/360 = 66⅔%." },
+      { q: "Assertion (A): If the circumference and area of a circle are numerically equal, its diameter is 4 units. Reason (R): Equating 2πr = πr² gives r = 2 units, and diameter d = 2r.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 0, exp: "2πr = πr² ⇒ r = 2 ⇒ d = 2(2) = 4 units; R directly explains A." },
+      { q: "Assertion (A): In a circle of radius 14 cm, the area of the minor segment for a 90° chord is 56 cm² (π = 22/7). Reason (R): Area of a minor segment equals minor sector area minus major segment area.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 2, exp: "Sector = 154 cm² and △OAB = 98 cm², so minor segment = 56 cm² (A true). Minor segment = sector − ar(△OAB), NOT major segment (R false)." }
     ]
   }
 ]);

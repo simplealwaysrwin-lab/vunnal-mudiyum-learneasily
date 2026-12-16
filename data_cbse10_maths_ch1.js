@@ -33,7 +33,8 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { type: "PART B – 2 Marks", count: "10 (All Included ✓)" },
       { type: "PART C – 3 Marks", count: "10 (All Included ✓)" },
       { type: "PART D – 4 Marks (Proof / Case Study)", count: "10 (All Included ✓)" },
-      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" }
+      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" },
+      { type: "PART F – 5 Marks (Long Answer)", count: "3 (All Included ✓)" }
     ],
     questions: [
       /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
@@ -441,6 +442,108 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         teacherNote: "In fact, the product of any <b>3 consecutive integers</b> is always divisible by 3! = <b>6</b> (one multiple of 3 and at least one even).",
         practice: { q: "Check if 11 × 12 × 13 is divisible by 6.", ans: "11 × 12 × 13 = 1716; 1716 ÷ 6 = 286 (exact) ⇒ <b>Yes</b>." },
         steps: [{ badge: "Check A & R", html: "Both statements are true." }, { badge: "Link", html: "R directly explains A." }]
+      },
+
+      /* ==================== PART F – 5 MARK LONG ANSWER QUESTIONS (3) ==================== */
+      {
+        id: "c1_q46", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q46. Using the Fundamental Theorem of Arithmetic (prime factorisation), find the HCF and LCM of 144, 180, and 360. Also verify that HCF(144, 360) × LCM(144, 360) = 144 × 360, and show whether the same product rule holds for all three numbers together.",
+        ans: "<div class='step-line'><b>Step 1 (Prime Factorisation):</b><br>144 = 2⁴ × 3² (since 16 × 9 = 144)<br>180 = 2² × 3² × 5 (since 4 × 9 × 5 = 180)<br>360 = 2³ × 3² × 5 (since 8 × 9 × 5 = 360)</div><div class='step-line'><b>Step 2 (HCF of 144, 180, 360):</b> Take smallest power of each <i>common</i> prime (2 and 3):<br>HCF = 2² × 3² = 4 × 9 = <b>36</b>.</div><div class='step-line'><b>Step 3 (LCM of 144, 180, 360):</b> Take greatest power of <i>all</i> primes (2, 3, and 5):<br>LCM = 2⁴ × 3² × 5 = 16 × 9 × 5 = <b>720</b>.</div><div class='step-line'><b>Step 4 (Verify 2-Number Rule for 144 &amp; 360):</b><br>HCF(144, 360) = 2³ × 3² = 72; LCM(144, 360) = 2⁴ × 3² × 5 = 720.<br>LHS = 72 × 720 = <b>51,840</b>.<br>RHS = 144 × 360 = <b>51,840</b> ⇒ LHS = RHS ✓.</div><div class='step-line'><b>Step 5 (Check 3-Number Product Rule):</b><br>HCF × LCM = 36 × 720 = <b>25,920</b>.<br>144 × 180 × 360 = <b>9,331,200</b> ≠ 25,920.<br>Hence HCF × LCM ≠ a × b × c for three numbers.</div><span class='ans-box'>HCF = 36, LCM = 720 • 2-number rule verified (51,840) • 3-number rule fails</span>",
+        visualHtml: "<div class='diagram-box'><svg viewBox='0 0 460 285' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='2' width='456' height='281' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.5'/><text x='230' y='23' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#0f172a' text-anchor='middle'>Factor Tree of 360 (Prime Factorisation)</text><line x1='230' y1='48' x2='135' y2='105' stroke='#0f172a' stroke-width='2'/><line x1='230' y1='48' x2='345' y2='105' stroke='#0f172a' stroke-width='2'/><line x1='135' y1='105' x2='80' y2='165' stroke='#0f172a' stroke-width='2'/><line x1='135' y1='105' x2='195' y2='165' stroke='#0f172a' stroke-width='2'/><line x1='345' y1='105' x2='305' y2='165' stroke='#0f172a' stroke-width='2'/><line x1='345' y1='105' x2='385' y2='165' stroke='#0f172a' stroke-width='2'/><line x1='80' y1='165' x2='48' y2='222' stroke='#0f172a' stroke-width='2'/><line x1='80' y1='165' x2='112' y2='222' stroke='#0f172a' stroke-width='2'/><line x1='195' y1='165' x2='163' y2='222' stroke='#0f172a' stroke-width='2'/><line x1='195' y1='165' x2='227' y2='222' stroke='#0f172a' stroke-width='2'/><circle cx='230' cy='48' r='21' fill='#dbeafe' stroke='#0f172a' stroke-width='2'/><text x='230' y='53' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#0f172a' text-anchor='middle'>360</text><circle cx='135' cy='105' r='19' fill='#e0f2fe' stroke='#0f172a' stroke-width='2'/><text x='135' y='110' font-family='system-ui,sans-serif' font-size='12.5' font-weight='800' fill='#0f172a' text-anchor='middle'>36</text><circle cx='345' cy='105' r='19' fill='#e0f2fe' stroke='#0f172a' stroke-width='2'/><text x='345' y='110' font-family='system-ui,sans-serif' font-size='12.5' font-weight='800' fill='#0f172a' text-anchor='middle'>10</text><circle cx='80' cy='165' r='17' fill='#e0f2fe' stroke='#0f172a' stroke-width='2'/><text x='80' y='170' font-family='system-ui,sans-serif' font-size='12.5' font-weight='800' fill='#0f172a' text-anchor='middle'>4</text><circle cx='195' cy='165' r='17' fill='#e0f2fe' stroke='#0f172a' stroke-width='2'/><text x='195' y='170' font-family='system-ui,sans-serif' font-size='12.5' font-weight='800' fill='#0f172a' text-anchor='middle'>9</text><circle cx='305' cy='165' r='17' fill='#dcfce7' stroke='#15803d' stroke-width='2.4'/><text x='305' y='170' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#14532d' text-anchor='middle'>2</text><circle cx='385' cy='165' r='17' fill='#dcfce7' stroke='#15803d' stroke-width='2.4'/><text x='385' y='170' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#14532d' text-anchor='middle'>5</text><circle cx='48' cy='222' r='17' fill='#dcfce7' stroke='#15803d' stroke-width='2.4'/><text x='48' y='227' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#14532d' text-anchor='middle'>2</text><circle cx='112' cy='222' r='17' fill='#dcfce7' stroke='#15803d' stroke-width='2.4'/><text x='112' y='227' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#14532d' text-anchor='middle'>2</text><circle cx='163' cy='222' r='17' fill='#dcfce7' stroke='#15803d' stroke-width='2.4'/><text x='163' y='227' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#14532d' text-anchor='middle'>3</text><circle cx='227' cy='222' r='17' fill='#dcfce7' stroke='#15803d' stroke-width='2.4'/><text x='227' y='227' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#14532d' text-anchor='middle'>3</text><circle cx='295' cy='222' r='7' fill='#dcfce7' stroke='#15803d' stroke-width='1.8'/><text x='308' y='226' font-family='system-ui,sans-serif' font-size='11' font-weight='700' fill='#14532d'>Prime factor (stop splitting)</text><rect x='65' y='250' width='330' height='24' rx='12' fill='#0f172a'/><text x='230' y='266' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='#fef08a' text-anchor='middle'>360 = 2 × 2 × 2 × 3 × 3 × 5 = 2³ × 3² × 5</text></svg><div class='diagram-cap'>Green circles mark prime factors where branching stops — unique by the Fundamental Theorem of Arithmetic.</div></div>",
+        teacherNote: "CBSE loves checking whether students remember the <b>2-number limit</b> of HCF × LCM = Product! Also notice the quick factorisation trick: 360 = 36 × 10 = (4 × 9) × (2 × 5) = 2³ × 3² × 5.",
+        practice: { q: "Find the HCF and LCM of 72, 108, and 180 by prime factorisation, and verify HCF(72, 108) × LCM(72, 108) = 72 × 108.", ans: "72 = 2³×3², 108 = 2²×3³, 180 = 2²×3²×5 ⇒ <b>HCF = 36, LCM = 1080</b>.<br>For 72 &amp; 108: HCF = 36, LCM = 216 ⇒ 36 × 216 = <b>7776</b> = 72 × 108 ✓." },
+        steps: [
+          {
+            badge: "Step 1: Prime Factorisation",
+            html: "<div class='bb-factor-box'>144 = 16 × 9 = <b>2⁴ × 3²</b><br>180 = 4 × 9 × 5 = <b>2² × 3² × 5</b><br>360 = 8 × 9 × 5 = <b>2³ × 3² × 5</b></div>",
+            note: "Break each number cleanly into prime powers. Notice 144 has no factor of 5, while 180 and 360 share all three primes 2, 3, and 5.",
+            speech: "Students, first write the prime factorisation of all three numbers. 144 equals 2 to the power 4 times 3 squared. 180 equals 2 squared times 3 squared times 5. And 360 equals 2 cubed times 3 squared times 5."
+          },
+          {
+            badge: "Step 2: Find HCF and LCM",
+            html: "<div class='bb-factor-box'><b>Common primes</b> (smallest powers): 2² and 3²<br>HCF = 4 × 9 = <span class='bb-ans-pill'>HCF = 36</span><br><br><b>All primes</b> (greatest powers): 2⁴, 3², and 5¹<br>LCM = 16 × 9 × 5 = <span class='bb-ans-pill'>LCM = 720</span></div>",
+            note: "For HCF pick minimum exponents of common primes only (5 is excluded). For LCM pick maximum exponents of every prime appearing in any number.",
+            speech: "For H C F, take the smallest powers of only the common primes, 2 and 3. So H C F equals 2 squared times 3 squared, which is 4 times 9, equals 36. For L C M, take the greatest powers of all primes involved: 2 to the power 4 times 3 squared times 5, which is 16 times 9 times 5, equals 720."
+          },
+          {
+            badge: "Step 3: Verify 2-Number Rule (144 & 360)",
+            html: "<div class='bb-factor-box'>HCF(144, 360) = 2³ × 3² = <b>72</b><br>LCM(144, 360) = 2⁴ × 3² × 5 = <b>720</b><br>LHS: 72 × 720 = <b>51,840</b><br>RHS: 144 × 360 = <b>51,840</b></div><div class='bb-sub-ans'>LHS = RHS = 51,840 ✓ (Rule holds for 2 numbers!)</div>",
+            note: "Check carefully: HCF of just 144 and 360 is 72 (not 36!). Multiplying 72 × 720 gives 51,840, matching 144 × 360 exactly.",
+            speech: "Now check the product rule for the two numbers 144 and 360. Their H C F is 2 cubed times 3 squared, equals 72, and their L C M is 720. Left-hand side: 72 times 720 equals 51,840. Right-hand side: 144 times 360 also equals 51,840. Both sides match!"
+          },
+          {
+            badge: "Step 4: Check 3-Number Rule & Final Answer",
+            html: "<div class='bb-factor-box'>HCF × LCM = 36 × 720 = <b>25,920</b><br>144 × 180 × 360 = <b>9,331,200</b><br>25,920 ≠ 9,331,200</div><div class='bb-sub-ans'>Final: HCF = 36 • LCM = 720 • 3-number product rule does NOT hold.</div>",
+            note: "Always warn yourself in exams: HCF × LCM = Product holds ONLY for two positive integers, never directly for three numbers.",
+            speech: "Finally, test all three numbers together. H C F times L C M is 36 times 720, equals 25,920. Whereas 144 times 180 times 360 equals 9,331,200. Clearly they are not equal, confirming that the product rule does not hold for three numbers."
+          }
+        ]
+      },
+      {
+        id: "c1_q47", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q47. A sports academy has 312 footballs, 260 basketballs, and 156 volleyballs. The coach wants to pack them into identical boxes so that each box holds only one kind of ball and has the maximum possible number of balls.<br>(i) Find the maximum number of balls in each box.<br>(ii) Find the number of boxes required for each sport and the total number of boxes.<br>(iii) During practice, three whistles blow every 12, 15, and 20 minutes respectively. If all three blow together at 7:00 AM, when will they blow together next?",
+        ans: "<div class='step-line'><b>(i) Maximum balls per box → HCF(312, 260, 156):</b><br>312 = 2³ × 3 × 13<br>260 = 2² × 5 × 13<br>156 = 2² × 3 × 13<br>Common primes (smallest powers): 2² × 13 = 4 × 13 = <b>52 balls per box</b>.</div><div class='step-line'><b>(ii) Boxes per sport &amp; Total boxes:</b><br>Footballs = 312 ÷ 52 = <b>6 boxes</b><br>Basketballs = 260 ÷ 52 = <b>5 boxes</b><br>Volleyballs = 156 ÷ 52 = <b>3 boxes</b><br>Total boxes = 6 + 5 + 3 = <b>14 boxes</b>. (Check: 14 × 52 = 728 = 312 + 260 + 156 ✓)</div><div class='step-line'><b>(iii) Next simultaneous whistle → LCM(12, 15, 20):</b><br>12 = 2² × 3, 15 = 3 × 5, 20 = 2² × 5.<br>LCM = 2² × 3 × 5 = <b>60 minutes = 1 hour</b>.<br>7:00 AM + 1 hour = <b>8:00 AM</b>.</div><span class='ans-box'>(i) 52 balls/box • (ii) 6, 5, 3 (14 total) • (iii) 8:00 AM</span>",
+        teacherNote: "Super smart 5-mark synthesis question: <b>'maximum equal packing' → HCF</b>, while <b>'next time together' → LCM</b>. Always cross-check packing totals: Total boxes × HCF = Total items (14 × 52 = 728 ✓)!",
+        practice: { q: "A florist has 120 roses, 168 lilies, and 216 marigolds to pack into identical single-flower bouquets of maximum size. Find max flowers per bouquet and total bouquets.", ans: "120 = 2³×3×5, 168 = 2³×3×7, 216 = 2³×3³ ⇒ HCF = <b>24 flowers/bouquet</b>.<br>Bouquets = 5 + 7 + 9 = <b>21 bouquets</b> (21 × 24 = 504 = 120 + 168 + 216 ✓)." },
+        steps: [
+          {
+            badge: "Step 1: Choose HCF vs LCM",
+            html: "<div class='bb-factor-box'>• Parts (i) &amp; (ii): Equal boxes, <b>maximum</b> balls per box ⇒ use <b>HCF</b><br>• Part (iii): Blowing <b>together again</b> ⇒ use <b>LCM</b></div>",
+            note: "Before calculating anything, identify the right tool for each part: maximum equal division always means HCF, and repeating intervals meeting together always means LCM.",
+            speech: "First students, decide which concept fits each part. For equal boxes with the maximum number of balls, we use H C F. For three whistles blowing together again, we use L C M."
+          },
+          {
+            badge: "Step 2: Find HCF(312, 260, 156)",
+            html: "<div class='bb-factor-box'>312 = <b>2³</b> × 3 × <b>13</b><br>260 = <b>2²</b> × 5 × <b>13</b><br>156 = <b>2²</b> × 3 × <b>13</b><br>HCF = 2² × 13 = 4 × 13 = <span class='bb-ans-pill'>52 balls/box</span></div>",
+            note: "Notice 13 divides all three quantities cleanly! Smallest power of 2 is 2², smallest power of 13 is 13¹, so HCF = 52.",
+            speech: "Factorise each count: 312 equals 2 cubed times 3 times 13. 260 equals 2 squared times 5 times 13. 156 equals 2 squared times 3 times 13. Taking smallest powers of the common primes 2 and 13 gives H C F equal to 4 times 13, which is 52 balls per box."
+          },
+          {
+            badge: "Step 3: Count Boxes & Check Sum",
+            html: "<div class='bb-factor-box'>• Footballs: 312 ÷ 52 = <b>6 boxes</b><br>• Basketballs: 260 ÷ 52 = <b>5 boxes</b><br>• Volleyballs: 156 ÷ 52 = <b>3 boxes</b><br>Total = 6 + 5 + 3 = <span class='bb-ans-pill'>14 boxes</span></div><div class='bb-sub-ans'>Check: 14 × 52 = 728 = 312 + 260 + 156 ✓</div>",
+            note: "Always verify that total boxes multiplied by balls per box equals the sum of all balls.",
+            speech: "Now divide each count by 52. Footballs need 6 boxes, basketballs need 5 boxes, and volleyballs need 3 boxes. Adding them gives 14 boxes in total. Quick check: 14 times 52 equals 728, matching 312 plus 260 plus 156."
+          },
+          {
+            badge: "Step 4: Find Next Whistle Time (LCM)",
+            html: "<div class='bb-factor-box'>12 = 2² × 3 • 15 = 3 × 5 • 20 = 2² × 5<br>LCM = 2² × 3 × 5 = <b>60 min = 1 hour</b><br>7:00 AM + 1 hour = <span class='bb-ans-pill'>8:00 AM</span></div><div class='bb-sub-ans'>Final: (i) 52 balls • (ii) 6, 5, 3 (14 boxes) • (iii) 8:00 AM</div>",
+            note: "Adding the 60-minute LCM to 7:00 AM gives 8:00 AM — remember to write AM clearly in board exams!",
+            speech: "For part 3, find the L C M of 12, 15, and 20. Taking greatest powers gives 2 squared times 3 times 5, which is 60 minutes, or 1 hour. Adding 1 hour to 7 A M, all three whistles will blow together again at 8 A M."
+          }
+        ]
+      },
+      {
+        id: "c1_q48", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "standard",
+        q: "Q48. (i) Prove that √11 is an irrational number.<br>(ii) Using part (i), prove that 4 - 3√11 is an irrational number.<br>(iii) Check whether (√11 + 2)(√11 - 2) is rational or irrational, giving proper justification.",
+        ans: "<div class='step-line'><b>(i) Proof that √11 is irrational:</b><br>Suppose √11 is rational. Then √11 = a/b, where a and b are <b>coprime integers</b> and b ≠ 0.<br>Squaring both sides: 11 = a²/b² ⇒ <b>a² = 11b²</b> ... (1).<br>Thus 11 divides a². Since 11 is prime (by uniqueness of FTA), <b>11 divides a</b>.<br>Let a = 11k for some integer k. Substituting in (1):<br>(11k)² = 11b² ⇒ 121k² = 11b² ⇒ <b>b² = 11k²</b>.<br>Thus 11 divides b² ⇒ <b>11 divides b</b> (since 11 is prime).<br>Hence 11 is a common factor of both a and b, contradicting our assumption that a and b are coprime.<br>Therefore, <b>√11 is irrational</b>.</div><div class='step-line'><b>(ii) Proof that 4 - 3√11 is irrational:</b><br>Assume 4 - 3√11 = r, where r is rational.<br>Rearranging: 3√11 = 4 - r ⇒ <b>√11 = (4 - r) / 3</b>.<br>Since 4, r, and 3 are rational (and 3 ≠ 0), (4 - r)/3 is rational ⇒ √11 is rational, contradicting part (i).<br>Therefore, <b>4 - 3√11 is irrational</b>.</div><div class='step-line'><b>(iii) Nature of (√11 + 2)(√11 - 2):</b><br>Using (x + y)(x - y) = x² - y²:<br>(√11 + 2)(√11 - 2) = (√11)² - 2² = 11 - 4 = <b>7 = 7/1</b>.<br>Since 7 can be written as p/q with integers p = 7, q = 1 ≠ 0, it is a <b>rational number</b>.</div><span class='ans-box'>(i) √11 irrational • (ii) 4 - 3√11 irrational • (iii) Rational (value = 7)</span>",
+        teacherNote: "Standard 041 5-mark Board favourite! Notice the crucial contrast in part (iii): multiplying two irrational conjugates can eliminate the square root and produce a <b>rational</b> integer!",
+        practice: { q: "Prove that √13 is irrational, deduce that 5 + 2√13 is irrational, and check whether (√13 + 3)(√13 - 3) is rational.", ans: "Follow the exact contradiction proof with 13 (169k² = 13b² ⇒ b² = 13k²). Then √13 = (r - 5)/2 gives contradiction. Finally (√13 + 3)(√13 - 3) = 13 - 9 = <b>4 (Rational)</b>." },
+        steps: [
+          {
+            badge: "Step 1: Assume √11 Rational & Show 11 | a",
+            html: "<div class='bb-factor-box'>Assume √11 = a/b (a, b <b>coprime</b>, b ≠ 0)<br>Square: 11 = a²/b² ⇒ <b>a² = 11b²</b><br>11 divides a² ⇒ (11 is prime) ⇒ <b>11 divides a</b></div>",
+            note: "Always explicitly state that a and b are coprime integers with b ≠ 0 — CBSE awards a full mark for the opening setup and prime-divisibility reason.",
+            speech: "Assume to the contrary that root 11 is rational, so root 11 equals a by b where a and b are coprime integers and b is not zero. Squaring gives a squared equals 11 b squared. Since 11 divides a squared and 11 is prime, 11 must divide a."
+          },
+          {
+            badge: "Step 2: Show 11 | b & Contradiction",
+            html: "<div class='bb-factor-box'>Put a = 11k ⇒ (11k)² = 11b²<br>121k² = 11b² ⇒ <b>b² = 11k²</b><br>11 divides b² ⇒ <b>11 divides b</b></div><div class='bb-sub-ans'>Common factor 11 contradicts coprimality ⇒ √11 is irrational ✓</div>",
+            note: "Don't forget 11² = 121! Dividing 121k² = 11b² by 11 cleanly yields b² = 11k², completing the contradiction.",
+            speech: "Put a equal to 11 k. Substituting gives 121 k squared equals 11 b squared, so b squared equals 11 k squared. Hence 11 divides b squared, which means 11 also divides b. So a and b share a common factor 11, contradicting that they are coprime. Therefore root 11 is irrational."
+          },
+          {
+            badge: "Step 3: Deduce 4 - 3√11 is Irrational",
+            html: "<div class='bb-factor-box'>Assume 4 - 3√11 = r (rational)<br>3√11 = 4 - r ⇒ <b>√11 = (4 - r) / 3</b><br>RHS is rational, LHS (√11) is irrational!</div><div class='bb-sub-ans'>Contradiction ⇒ 4 - 3√11 is irrational ✓</div>",
+            note: "Never square in part (ii)! Simply isolate √11 on one side and use closure of rational numbers.",
+            speech: "For part 2, assume 4 minus 3 root 11 equals a rational number r. Rearranging gives root 11 equals 4 minus r, divided by 3. Since the right-hand side is rational while root 11 is irrational, we hit a contradiction. So 4 minus 3 root 11 is irrational."
+          },
+          {
+            badge: "Step 4: Evaluate (√11 + 2)(√11 - 2)",
+            html: "<div class='bb-factor-box'>(√11 + 2)(√11 - 2) = (√11)² - 2²<br>= 11 - 4 = <span class='bb-ans-pill'>7 (Rational)</span></div><div class='bb-sub-ans'>Final: (i) √11 irrational • (ii) 4 - 3√11 irrational • (iii) Rational (7 = 7/1)</div>",
+            note: "Recall (x + y)(x - y) = x² - y²: irrational conjugates always multiply to give a rational result!",
+            speech: "For part 3, apply the identity x plus y times x minus y equals x squared minus y squared. Root 11 squared minus 2 squared equals 11 minus 4, which is 7. Since 7 equals 7 by 1, it is a rational number."
+          }
+        ]
       }
     ],
     mcqs: [
@@ -458,7 +561,9 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { q: "Ratio LCM : HCF of 5, 15, 20:", options: ["1 : 12", "12 : 1", "4 : 3", "9 : 1"], ans: 1, exp: "60 : 5 = 12 : 1." },
       { q: "6ⁿ ends with digit 0 for:", options: ["n = 1", "n = 5", "All even n", "No natural n"], ans: 3, exp: "No prime factor 5." },
       { q: "If HCF(p, q) = 12 and p×q = 1800, LCM(p, q) is:", options: ["120", "150", "180", "300"], ans: 1, exp: "1800 / 12 = 150." },
-      { q: "Prime factorisation of 7429:", options: ["13×17×23", "17×19×23", "11×19×29", "17×23×29"], ans: 1, exp: "17×19×23 = 7429." }
+      { q: "Prime factorisation of 7429:", options: ["13×17×23", "17×19×23", "11×19×29", "17×23×29"], ans: 1, exp: "17×19×23 = 7429." },
+      { q: "Assertion (A): The LCM of two distinct prime numbers p and q is always pq. Reason (R): The HCF of two distinct prime numbers is 1.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 0, exp: "HCF(p, q) = 1 ⇒ LCM(p, q) = (p × q) / 1 = pq." },
+      { q: "Assertion (A): The number 12ⁿ can end with the digit 0 for n = 5. Reason (R): A number ends with the digit 0 only if its prime factorisation contains both 2 and 5.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 3, exp: "12ⁿ = 2²ⁿ × 3ⁿ lacks prime factor 5, so A is false while R is true." }
     ]
   }
 ]);

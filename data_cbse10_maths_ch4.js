@@ -32,7 +32,8 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { type: "PART B – 2 Marks", count: "10 (All Included ✓)" },
       { type: "PART C – 3 Marks", count: "10 (All Included ✓)" },
       { type: "PART D – 4 Marks (Word Problems / Case Study)", count: "10 (All Included ✓)" },
-      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" }
+      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" },
+      { type: "PART F – 5 Marks (Long Answer)", count: "3 (All Included ✓)" }
     ],
     questions: [
       /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
@@ -64,6 +65,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         id: "c4_q04", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
         q: "Q4. State the nature of roots when D &gt; 0, D = 0, and D &lt; 0.",
         ans: "<div class='step-line'><b>D &gt; 0:</b> Two distinct real roots.<br><b>D = 0:</b> Two equal real roots.<br><b>D &lt; 0:</b> No real roots.</div><span class='ans-box'>D&gt;0: 2 distinct • D=0: 2 equal • D&lt;0: None</span>",
+        visualHtml: "<div class='diagram-box'><svg viewBox='0 0 540 198' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='2' width='536' height='194' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.5'/><text x='270' y='19' font-family='system-ui,sans-serif' font-size='12.5' font-weight='800' fill='#0f172a' text-anchor='middle'>Discriminant D = b² - 4ac &amp; Nature of Roots (shown for a &gt; 0)</text><rect x='10' y='28' width='166' height='158' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='93' y='44' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='#15803d' text-anchor='middle'>D &gt; 0</text><line x1='24' y1='110' x2='162' y2='110' stroke='#0f172a' stroke-width='1.4'/><line x1='93' y1='52' x2='93' y2='140' stroke='#0f172a' stroke-width='1.1' stroke-dasharray='3 2'/><text x='161' y='106' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a' text-anchor='end'>x</text><path d='M 40 48 Q 93 206 146 48' fill='none' stroke='#16a34a' stroke-width='2.6' stroke-linecap='round'/><circle cx='68.4' cy='110' r='4.3' fill='#dc2626' stroke='#ffffff' stroke-width='1.2'/><circle cx='117.6' cy='110' r='4.3' fill='#dc2626' stroke='#ffffff' stroke-width='1.2'/><text x='93' y='156' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#0f172a' text-anchor='middle'>Two x-intercepts</text><text x='93' y='172' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#15803d' text-anchor='middle'>2 distinct real roots</text><rect x='187' y='28' width='166' height='158' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='270' y='44' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='#0369a1' text-anchor='middle'>D = 0</text><line x1='201' y1='116' x2='339' y2='116' stroke='#0f172a' stroke-width='1.4'/><line x1='270' y1='52' x2='270' y2='140' stroke='#0f172a' stroke-width='1.1' stroke-dasharray='3 2'/><text x='338' y='112' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a' text-anchor='end'>x</text><path d='M 220 48 Q 270 184 320 48' fill='none' stroke='#0284c7' stroke-width='2.6' stroke-linecap='round'/><circle cx='270' cy='116' r='4.5' fill='#dc2626' stroke='#ffffff' stroke-width='1.2'/><text x='270' y='135' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a' text-anchor='middle'>x = -b/(2a)</text><text x='270' y='156' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#0f172a' text-anchor='middle'>Touches x-axis at 1 pt</text><text x='270' y='172' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#0369a1' text-anchor='middle'>2 equal real roots</text><rect x='364' y='28' width='166' height='158' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='447' y='44' font-family='system-ui,sans-serif' font-size='12' font-weight='800' fill='#b91c1c' text-anchor='middle'>D &lt; 0</text><line x1='378' y1='124' x2='516' y2='124' stroke='#0f172a' stroke-width='1.4'/><line x1='447' y1='52' x2='447' y2='140' stroke='#0f172a' stroke-width='1.1' stroke-dasharray='3 2'/><text x='515' y='120' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a' text-anchor='end'>x</text><path d='M 398 48 Q 447 136 496 48' fill='none' stroke='#dc2626' stroke-width='2.6' stroke-linecap='round'/><text x='447' y='156' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#0f172a' text-anchor='middle'>Never cuts x-axis</text><text x='447' y='172' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#b91c1c' text-anchor='middle'>No real roots</text></svg><div class='diagram-cap'>Red dots mark real roots where y = 0. Combined condition for any real roots (distinct or equal): D ≥ 0.</div></div>",
         teacherNote: "When asked for 'real roots' (not specifying distinct/equal), remember the combined condition is <b>D ≥ 0</b>!",
         practice: { q: "What is the value of each root when D = 0?", ans: "<b>-b / (2a)</b>." },
         steps: [{ badge: "Three Cases", html: "D&gt;0 distinct, D=0 equal, D&lt;0 none." }]
@@ -403,6 +405,107 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         teacherNote: "Always compute D explicitly in Assertion–Reason questions!",
         practice: { q: "What is D for x² + 3x - 5 = 0?", ans: "9 - (-20) = <b>29 &gt; 0</b> (two distinct real roots!)." },
         steps: [{ badge: "Compute D", html: "9 - 20 = -11 &lt; 0 ⇒ Both true &amp; linked." }]
+      },
+
+      /* ==================== PART F – 5 MARK LONG ANSWER QUESTIONS (3) ==================== */
+      {
+        id: "c4_q46", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q46. Consider the quadratic equation 3x² - 10x + 3 = 0.<br>(i) Compute the discriminant D = b² - 4ac and state the nature of its roots.<br>(ii) Solve the equation using the quadratic formula.<br>(iii) Verify the roots by factorisation (splitting the middle term) and confirm that Sum = -b/a and Product = c/a.",
+        ans: "<div class='step-line'><b>(i) Discriminant &amp; Nature of Roots:</b><br>Compare with ax² + bx + c = 0: <b>a = 3, b = -10, c = 3</b>.<br>D = b² - 4ac = (-10)² - 4(3)(3) = 100 - 36 = <b>64</b>.<br>Since <b>D = 64 &gt; 0</b> (and 64 = 8² is a perfect square), the equation has <b>two distinct real (and rational) roots</b>.</div><div class='step-line'><b>(ii) Solve by Quadratic Formula:</b><br>x = (-b ± √D) / (2a) = [-(-10) ± √64] / (2 × 3) = (10 ± 8) / 6.<br>• With '+': x = (10 + 8) / 6 = 18 / 6 = <b>3</b>.<br>• With '-': x = (10 - 8) / 6 = 2 / 6 = <b>1/3</b>.</div><div class='step-line'><b>(iii) Verify by Factorisation &amp; Sum/Product:</b><br>Product a × c = 9; split -10x as -9x - x:<br>3x² - 9x - x + 3 = 3x(x - 3) - 1(x - 3) = (3x - 1)(x - 3) = 0 ⇒ <b>x = 1/3 or x = 3</b> ✓.<br>Sum = 3 + 1/3 = <b>10/3</b> = -(-10)/3 = -b/a ✓.<br>Product = 3 × (1/3) = <b>1</b> = 3/3 = c/a ✓.</div><span class='ans-box'>D = 64 (2 distinct real roots) • x = 3 and x = 1/3 (verified ✓)</span>",
+        teacherNote: "Watch the fraction bar in the quadratic formula: <b>both 10 and ±8</b> are divided by 2a = 6! And remember: whenever D is a perfect square (like 64 = 8²), factorisation will ALWAYS give clean rational roots.",
+        practice: { q: "Find D, state the nature of roots, and solve 2x² - 5x + 2 = 0 by the quadratic formula (verify by factorisation).", ans: "D = 25 - 16 = <b>9 &gt; 0</b> (two distinct real roots).<br>x = (5 ± 3)/4 ⇒ <b>x = 2 or x = 1/2</b>. Factor check: (2x - 1)(x - 2) = 0 ✓." },
+        steps: [
+          {
+            badge: "Step 1: Compute Discriminant D",
+            html: "<div class='bb-factor-box'>a = 3, b = -10, c = 3<br>D = b² - 4ac = (-10)² - 4(3)(3)<br>= 100 - 36 = <span class='bb-ans-pill'>D = 64</span></div><div class='bb-sub-ans'>D &gt; 0 ⇒ Two distinct real roots</div>",
+            note: "Square negative b carefully inside brackets: (-10)² = +100, never -100!",
+            speech: "First identify a equals 3, b equals minus 10, and c equals 3. Discriminant D equals b squared minus 4 a c, which is minus 10 squared minus 4 times 3 times 3, giving 100 minus 36, equals 64. Since D is greater than zero, the equation has two distinct real roots."
+          },
+          {
+            badge: "Step 2: Apply Quadratic Formula",
+            html: "<div class='bb-factor-box'>x = (-b ± √D) / (2a)<br>x = (10 ± √64) / 6 = <b>(10 ± 8) / 6</b><br>• x₁ = 18 / 6 = <span class='bb-ans-pill'>3</span><br>• x₂ = 2 / 6 = <span class='bb-ans-pill'>1/3</span></div>",
+            note: "Remember -(-10) = +10, √64 = 8, and 2a = 6! Simplify 2/6 down to lowest terms 1/3.",
+            speech: "Now apply the quadratic formula: x equals minus b plus or minus root D, all divided by 2 a. That gives 10 plus or minus 8, divided by 6. Taking the plus sign gives 18 by 6, equals 3. Taking the minus sign gives 2 by 6, which simplifies to 1 by 3."
+          },
+          {
+            badge: "Step 3: Verify by Factorisation",
+            html: "<div class='bb-factor-box'>3x² - 9x - x + 3 = 0<br>3x(x - 3) - 1(x - 3) = 0<br><b>(3x - 1)(x - 3) = 0</b> ⇒ x = 1/3, 3 ✓</div>",
+            note: "Splitting the middle term confirms both roots match the quadratic formula identically!",
+            speech: "Verify by splitting the middle term minus 10 x into minus 9 x and minus x. Grouping yields 3 x minus 1 times x minus 3 equals 0, giving the exact same roots: 1 by 3 and 3."
+          },
+          {
+            badge: "Step 4: Confirm Sum & Product & Final Answer",
+            html: "<div class='bb-factor-box'>Sum = 3 + 1/3 = <b>10/3</b> = -b/a ✓<br>Product = 3 × (1/3) = <b>1</b> = c/a ✓</div><div class='bb-sub-ans'>Final: D = 64 • 2 distinct real roots: x = 3 and x = 1/3</div>",
+            note: "Cross-checking Sum and Product takes 5 seconds and catches any sign slip every time!",
+            speech: "Quick check: sum is 3 plus 1 by 3, equals 10 by 3, matching minus b by a. Product is 3 times 1 by 3, equals 1, matching c by a. Final answer: D equals 64, and the roots are 3 and 1 by 3."
+          }
+        ]
+      },
+      {
+        id: "c4_q47", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q47. A plane left 30 minutes later than its scheduled time, and in order to reach its destination 1500 km away on time, it had to increase its speed by 250 km/h from its usual speed.<br>(i) Frame the quadratic equation for the usual speed x km/h.<br>(ii) Solve it to find the usual speed of the plane.<br>(iii) Calculate both the scheduled flight time and the actual flight time, and verify the 30-minute difference.",
+        ans: "<div class='step-line'><b>(i) Frame the Equation:</b><br>Let usual speed = x km/h (x &gt; 0). Increased speed = (x + 250) km/h.<br>Scheduled time = 1500/x hr • Actual time = 1500/(x + 250) hr.<br>Convert 30 min = <b>1/2 hour</b>.<br>1500/x - 1500/(x + 250) = 1/2<br>⇒ 1500[(x + 250) - x] / [x(x + 250)] = 1/2<br>⇒ 375,000 / (x² + 250x) = 1/2<br>⇒ <b>x² + 250x - 750,000 = 0</b>.</div><div class='step-line'><b>(ii) Solve by Factorisation:</b><br>Find factors of -750,000 with sum +250: <b>+1000 and -750</b>.<br>x² + 1000x - 750x - 750,000 = 0<br>⇒ x(x + 1000) - 750(x + 1000) = 0 ⇒ (x + 1000)(x - 750) = 0.<br>⇒ x = -1000 or x = 750. Reject x = -1000 (speed cannot be negative).<br>Usual speed = <b>750 km/h</b>.</div><div class='step-line'><b>(iii) Scheduled vs Actual Flight Time:</b><br>Scheduled time = 1500 ÷ 750 = <b>2 hours</b>.<br>Actual speed = 750 + 250 = 1000 km/h ⇒ Actual time = 1500 ÷ 1000 = <b>1.5 hours (1 hr 30 min)</b>.<br>Difference = 2 - 1.5 = <b>0.5 hr = 30 minutes</b> ✓.</div><span class='ans-box'>Usual speed = 750 km/h • Scheduled: 2 hr • Actual: 1.5 hr</span>",
+        teacherNote: "Classic NCERT 5-mark board problem! Always convert minutes to hours first (<b>30 min = 1/2 hr</b>), and always put the <b>slower speed fraction FIRST</b> (1500/x takes MORE time than 1500/(x + 250)).",
+        practice: { q: "A car travels 600 km at a uniform speed. Increasing the speed by 20 km/h saves 1 hour. Find its usual speed, scheduled time, and faster time.", ans: "600/x - 600/(x + 20) = 1 ⇒ x² + 20x - 12,000 = 0 ⇒ (x + 120)(x - 100) = 0.<br>Usual speed = <b>100 km/h</b> • Times: <b>6 hr</b> (usual) and <b>5 hr</b> (faster)." },
+        steps: [
+          {
+            badge: "Step 1: Set Up Time-Difference Equation",
+            html: "<div class='bb-factor-box'>30 min = <b>1/2 hour</b><br>Scheduled time = 1500 / x<br>Actual time = 1500 / (x + 250)<br><b>1500/x - 1500/(x + 250) = 1/2</b></div>",
+            note: "Slower speed takes MORE time, so 1500/x comes first! Never mix minutes (30) with km/h.",
+            speech: "First students, convert 30 minutes into half an hour. Scheduled time is 1500 divided by x, and actual faster time is 1500 divided by x plus 250. Since the slower trip takes half an hour longer, write 1500 by x minus 1500 by x plus 250 equals 1 by 2."
+          },
+          {
+            badge: "Step 2: Simplify to Quadratic Form",
+            html: "<div class='bb-factor-box'>1500(x + 250 - x) / [x(x + 250)] = 1/2<br>(1500 × 250) / (x² + 250x) = 1/2<br>375,000 × 2 = x² + 250x<br><b>x² + 250x - 750,000 = 0</b></div>",
+            note: "Watch x cancel cleanly in the numerator: (x + 250) - x = 250. Then cross-multiply by 2 to get 750,000!",
+            speech: "Combine the left fractions. In the numerator, x cancels out leaving 250, and 1500 times 250 equals 375,000. Cross-multiplying by 2 gives 750,000 equals x squared plus 250 x, so x squared plus 250 x minus 750,000 equals 0."
+          },
+          {
+            badge: "Step 3: Factor & Reject Negative Speed",
+            html: "<div class='bb-factor-box'>1000 × (-750) = -750,000 &nbsp;•&nbsp; 1000 - 750 = +250<br>(x + 1000)(x - 750) = 0<br>Reject x = -1000 (negative speed!)<br><span class='bb-ans-pill'>Usual speed = 750 km/h</span></div>",
+            note: "Spot the easy pair quickly: think of 75 = 10 × 7.5 → 1000 and 750 differ by exactly 250!",
+            speech: "Split 250 x as plus 1000 x minus 750 x, since 1000 times minus 750 is minus 750,000. Factoring gives x plus 1000 times x minus 750 equals 0. Speed cannot be negative, so reject minus 1000. The usual speed is 750 kilometres per hour."
+          },
+          {
+            badge: "Step 4: Verify Both Flight Times",
+            html: "<div class='bb-factor-box'>• Scheduled: 1500 ÷ 750 = <b>2 hours</b><br>• Actual (at 1000 km/h): 1500 ÷ 1000 = <b>1.5 hours</b><br>• Difference: 2 - 1.5 = <b>0.5 hr = 30 min ✓</b></div><div class='bb-sub-ans'>Final: 750 km/h • Scheduled 2 hr • Actual 1.5 hr</div>",
+            note: "Checking both times confirms our quadratic equation and factorisation are 100% error-free!",
+            speech: "Verify both flight times: at 750 kilometres per hour, 1500 kilometres takes 2 hours. At 1000 kilometres per hour, it takes 1.5 hours. The difference is 0.5 hours, which is exactly 30 minutes!"
+          }
+        ]
+      },
+      {
+        id: "c4_q48", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "standard",
+        q: "Q48. Find all valid values of k for which the quadratic equation (k + 4)x² + (k + 1)x + 1 = 0 has two equal real roots. For each valid value of k, substitute it back into the equation and find the exact equal roots.",
+        ans: "<div class='step-line'><b>Step 1 (Identify coefficients &amp; restriction):</b><br>a = k + 4, b = k + 1, c = 1.<br>For the equation to remain quadratic, <b>k + 4 ≠ 0 ⇒ k ≠ -4</b>.</div><div class='step-line'><b>Step 2 (Apply Equal Roots Condition D = 0):</b><br>b² - 4ac = 0 ⇒ (k + 1)² - 4(k + 4)(1) = 0<br>⇒ (k² + 2k + 1) - 4k - 16 = 0<br>⇒ <b>k² - 2k - 15 = 0</b>.</div><div class='step-line'><b>Step 3 (Solve for k):</b><br>k² - 5k + 3k - 15 = 0 ⇒ (k - 5)(k + 3) = 0<br>⇒ <b>k = 5 or k = -3</b>.<br>Neither equals -4, so <b>both values are valid</b>!</div><div class='step-line'><b>Step 4 (Find Exact Equal Roots for Each Case):</b><br>• <b>Case 1 (k = 5):</b> 9x² + 6x + 1 = 0 ⇒ (3x + 1)² = 0 ⇒ <b>x = -1/3, -1/3</b>.<br>• <b>Case 2 (k = -3):</b> x² - 2x + 1 = 0 ⇒ (x - 1)² = 0 ⇒ <b>x = 1, 1</b>.</div><span class='ans-box'>k = 5 (roots: -1/3, -1/3) • k = -3 (roots: 1, 1)</span>",
+        teacherNote: "Standard 041 Board Classic! Always write <b>k ≠ -4</b> at the start, check both answers against that restriction, and write each repeated root <b>twice</b> (e.g., 1, 1 and -1/3, -1/3).",
+        practice: { q: "Find k so that x² - 2(k + 1)x + k² = 0 has equal real roots, and find those equal roots.", ans: "D = 4(k + 1)² - 4k² = 4(2k + 1) = 0 ⇒ <b>k = -1/2</b>.<br>Equation becomes x² - x + 1/4 = 0 ⇒ (x - 1/2)² = 0 ⇒ <b>x = 1/2, 1/2</b>." },
+        steps: [
+          {
+            badge: "Step 1: Coefficients & Set D = 0",
+            html: "<div class='bb-factor-box'>a = k + 4 (require <b>k ≠ -4</b>), b = k + 1, c = 1<br>Equal real roots ⇒ <b>D = b² - 4ac = 0</b><br>(k + 1)² - 4(k + 4)(1) = 0</div>",
+            note: "Always write the restriction a ≠ 0 (here k ≠ -4) right at the start of any parameter-k quadratic problem.",
+            speech: "Identify a equals k plus 4, b equals k plus 1, and c equals 1. Note k cannot equal minus 4, otherwise the x squared term disappears. For two equal real roots, set discriminant D equal to zero: k plus 1 whole squared minus 4 times k plus 4 equals 0."
+          },
+          {
+            badge: "Step 2: Expand & Solve for k",
+            html: "<div class='bb-factor-box'>k² + 2k + 1 - 4k - 16 = 0<br><b>k² - 2k - 15 = 0</b><br>(k - 5)(k + 3) = 0<br><span class='bb-ans-pill'>k = 5</span> &nbsp;or&nbsp; <span class='bb-ans-pill'>k = -3</span></div>",
+            note: "Watch the sign when distributing -4 into (k + 4): -4k - 16. Neither 5 nor -3 equals -4, so both are valid!",
+            speech: "Expand carefully: k squared plus 2 k plus 1 minus 4 k minus 16 equals 0. Combining like terms gives k squared minus 2 k minus 15 equals 0. Factoring gives k minus 5 times k plus 3 equals 0, so k equals 5 or k equals minus 3. Both satisfy k not equal to minus 4."
+          },
+          {
+            badge: "Step 3: Roots when k = 5",
+            html: "<div class='bb-factor-box'>(5 + 4)x² + (5 + 1)x + 1 = 0<br>9x² + 6x + 1 = 0 ⇒ <b>(3x + 1)² = 0</b><br>Equal roots: <span class='bb-ans-pill'>x = -1/3, -1/3</span></div>",
+            note: "Sanity check using -b/(2a): -6 / (2 × 9) = -6/18 = -1/3 ✓!",
+            speech: "First substitute k equal to 5 into the original equation: 9 x squared plus 6 x plus 1 equals 0. Notice this is the perfect square 3 x plus 1 whole squared equals 0, giving the equal roots minus 1 by 3 and minus 1 by 3."
+          },
+          {
+            badge: "Step 4: Roots when k = -3 & Final Answer",
+            html: "<div class='bb-factor-box'>(-3 + 4)x² + (-3 + 1)x + 1 = 0<br>x² - 2x + 1 = 0 ⇒ <b>(x - 1)² = 0</b><br>Equal roots: <span class='bb-ans-pill'>x = 1, 1</span></div><div class='bb-sub-ans'>Final: k = 5 (-1/3, -1/3) • k = -3 (1, 1)</div>",
+            note: "Sanity check using -b/(2a): -(-2) / (2 × 1) = 2/2 = 1 ✓!",
+            speech: "Now substitute k equal to minus 3: x squared minus 2 x plus 1 equals 0, which is x minus 1 whole squared equals 0. That gives the equal roots 1 and 1. Both cases are exact perfect squares, confirming our values of k!"
+          }
+        ]
       }
     ],
     mcqs: [
@@ -420,7 +523,9 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { q: "If D = 0, both roots equal:", options: ["b/2a", "-b/2a", "-b/a", "c/a"], ans: 1, exp: "-b/(2a)." },
       { q: "For equal roots in kx(x-2)+6=0, valid k is:", options: ["0", "6", "0 and 6", "-6"], ans: 1, exp: "Reject k=0." },
       { q: "Sum of two consecutive squares = 365 gives:", options: ["12, 13", "13, 14", "14, 15", "11, 12"], ans: 1, exp: "169+196=365." },
-      { q: "If coefficients sum to 0 in ax²+bx+c=0, one root is always:", options: ["0", "1", "-1", "c"], ans: 1, exp: "Plug x=1: a+b+c=0." }
+      { q: "If coefficients sum to 0 in ax²+bx+c=0, one root is always:", options: ["0", "1", "-1", "c"], ans: 1, exp: "Plug x=1: a+b+c=0." },
+      { q: "Assertion (A): The quadratic equation 4x² - 12x + 9 = 0 has two equal real roots. Reason (R): A quadratic equation ax² + bx + c = 0 (a ≠ 0) has two equal real roots when D = b² - 4ac = 0.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 0, exp: "D = (-12)² - 4(4)(9) = 144 - 144 = 0, so both A and R are true and R explains A." },
+      { q: "Assertion (A): The equation x² + 5x + 6 = 0 has two distinct real roots. Reason (R): Every quadratic equation has real roots.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 2, exp: "D = 25 - 24 = 1 > 0, so A is true. When D < 0 there are no real roots, so R is false." }
     ]
   }
 ]);

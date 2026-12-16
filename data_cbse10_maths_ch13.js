@@ -35,7 +35,8 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { type: "PART B – 2 Marks", count: "10 (All Included ✓)" },
       { type: "PART C – 3 Marks", count: "10 (All Included ✓)" },
       { type: "PART D – 4 Marks (Grouped Tables / Missing f)", count: "10 (All Included ✓)" },
-      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" }
+      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" },
+      { type: "PART F – 5 Marks (Long Answer)", count: "3 (All Included ✓)" }
     ],
     questions: [
       /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
@@ -406,6 +407,108 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         teacherNote: "Mean doesn't need ±0.5 conversion, while Median AND Mode ALWAYS do!",
         practice: { q: "Does Mean change when 118–126 is converted to 117.5–126.5?", ans: "<b>No</b> — both have midpoint xᵢ = 122!" },
         steps: [{ badge: "Verify", html: "l and h both shift ⇒ Both true &amp; linked." }]
+      },
+
+      /* ==================== PART F – 5 MARK LONG ANSWER QUESTIONS (3) ==================== */
+      {
+        id: "c13_q46", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q46. The marks scored by 80 students in a Mathematics test are given below:<br><b>0–10:</b> 6 &nbsp;•&nbsp; <b>10–20:</b> 10 &nbsp;•&nbsp; <b>20–30:</b> 16 &nbsp;•&nbsp; <b>30–40:</b> 24 &nbsp;•&nbsp; <b>40–50:</b> 14 &nbsp;•&nbsp; <b>50–60:</b> 10.<br>Find: (i) the <b>Mean</b> (using Step-Deviation Method), (ii) the <b>Mode</b>, (iii) the <b>Median</b>, and (iv) verify how closely the empirical relationship <b>3 Median ≈ Mode + 2 Mean</b> holds.",
+        ans: "<div class='step-line'><b>(i) Mean (Step-Deviation, a = 35, h = 10):</b><br>xᵢ = 5, 15, 25, 35, 45, 55 • uᵢ = (xᵢ - 35)/10 = -3, -2, -1, 0, +1, +2.<br>fᵢuᵢ = -18, -20, -16, 0, +14, +20 ⇒ <b>Σfᵢuᵢ = -20</b>; Σfᵢ = <b>80</b>.<br>x̄ = 35 + 10 × (-20/80) = 35 - 2.5 = <b>32.5 marks</b>.</div><div class='step-line'><b>(ii) Mode (Modal class = 30–40):</b><br>l = 30, h = 10, f₀ = 16, f₁ = 24, f₂ = 14.<br>Mode = 30 + [(24 - 16) / (48 - 16 - 14)] × 10 = 30 + (8/18) × 10 = 30 + 40/9 ≈ <b>34.44 marks</b>.</div><div class='step-line'><b>(iii) Median (n/2 = 40):</b><br>cf = 6, 16, 32, 56, 70, 80 ⇒ first cf ≥ 40 is 56 ⇒ median class = <b>30–40</b>.<br>l = 30, h = 10, preceding cf = 32, f = 24.<br>Median = 30 + [(40 - 32) / 24] × 10 = 30 + (8/24) × 10 = 30 + 10/3 ≈ <b>33.33 marks</b>.</div><div class='step-line'><b>(iv) Empirical Check:</b><br>LHS: 3 × 33.333 = <b>100.00</b>.<br>RHS: 34.444 + 2(32.5) = 34.444 + 65 = <b>99.44</b> (diff = 0.56 — very close ✓!).</div><span class='ans-box'>Mean: 32.5 • Mode: 34.44 • Median: 33.33</span>",
+        visualHtml: "<div class='diagram-box'><svg viewBox='0 0 480 285' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Grouped frequency distribution histogram highlighting modal class 30 to 40 with f0, f1, f2, class width h, and graphical mode line'><rect x='2' y='2' width='476' height='281' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.5'/><text x='240' y='23' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='#0f172a' text-anchor='middle'>Grouped Frequency Histogram (Highlighting Modal Class 30–40)</text><line x1='60' y1='190' x2='430' y2='190' stroke='#e2e8f0' stroke-width='1'/><line x1='60' y1='157' x2='430' y2='157' stroke='#e2e8f0' stroke-width='1'/><line x1='60' y1='125' x2='430' y2='125' stroke='#e2e8f0' stroke-width='1'/><line x1='60' y1='92' x2='430' y2='92' stroke='#e2e8f0' stroke-width='1'/><line x1='60' y1='60' x2='430' y2='60' stroke='#e2e8f0' stroke-width='1'/><rect x='60' y='183' width='60' height='39' fill='#cbd5e1' stroke='#0f172a' stroke-width='1.6'/><rect x='120' y='157' width='60' height='65' fill='#cbd5e1' stroke='#0f172a' stroke-width='1.6'/><rect x='180' y='118' width='60' height='104' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.8'/><rect x='240' y='66' width='60' height='156' fill='#fcd34d' stroke='#0f172a' stroke-width='2.2'/><rect x='300' y='131' width='60' height='91' fill='#bfdbfe' stroke='#0f172a' stroke-width='1.8'/><rect x='360' y='157' width='60' height='65' fill='#cbd5e1' stroke='#0f172a' stroke-width='1.6'/><line x1='240' y1='66' x2='300' y2='131' stroke='#b91c1c' stroke-width='1.4' stroke-dasharray='4 2'/><line x1='300' y1='66' x2='240' y2='118' stroke='#b91c1c' stroke-width='1.4' stroke-dasharray='4 2'/><line x1='266.7' y1='94.9' x2='266.7' y2='222' stroke='#b91c1c' stroke-width='1.8' stroke-dasharray='4 2'/><circle cx='266.7' cy='94.9' r='3.5' fill='#b91c1c'/><line x1='60' y1='222' x2='440' y2='222' stroke='#0f172a' stroke-width='2'/><line x1='60' y1='42' x2='60' y2='222' stroke='#0f172a' stroke-width='2'/><text x='90' y='177' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#334155' text-anchor='middle'>6</text><text x='150' y='151' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#334155' text-anchor='middle'>10</text><text x='210' y='111' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#1e3a8a' text-anchor='middle'>f₀ = 16</text><text x='270' y='54' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#9a3412' text-anchor='middle'>f₁ = 24 (Modal)</text><text x='330' y='124' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#1e3a8a' text-anchor='middle'>f₂ = 14</text><text x='390' y='151' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#334155' text-anchor='middle'>10</text><line x1='243' y1='206' x2='297' y2='206' stroke='#0f172a' stroke-width='1.4'/><polyline points='248,202 243,206 248,210' fill='none' stroke='#0f172a' stroke-width='1.4'/><polyline points='292,202 297,206 292,210' fill='none' stroke='#0f172a' stroke-width='1.4'/><text x='270' y='199' font-family='system-ui,sans-serif' font-size='10' font-weight='800' fill='#0f172a' text-anchor='middle'>h = 10</text><rect x='304' y='74' width='120' height='22' rx='5' fill='#fee2e2' stroke='#b91c1c' stroke-width='1.2'/><text x='364' y='89' font-family='system-ui,sans-serif' font-size='10' font-weight='800' fill='#991b1b' text-anchor='middle'>Mode = 34.44</text><line x1='270' y1='94' x2='304' y2='86' stroke='#b91c1c' stroke-width='1.1'/><text x='60' y='239' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a' text-anchor='middle'>0</text><text x='120' y='239' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a' text-anchor='middle'>10</text><text x='180' y='239' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a' text-anchor='middle'>20</text><text x='240' y='239' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#9a3412' text-anchor='middle'>30</text><text x='300' y='239' font-family='system-ui,sans-serif' font-size='10.5' font-weight='800' fill='#9a3412' text-anchor='middle'>40</text><text x='360' y='239' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a' text-anchor='middle'>50</text><text x='420' y='239' font-family='system-ui,sans-serif' font-size='10.5' font-weight='700' fill='#0f172a' text-anchor='middle'>60</text><text x='245' y='262' font-family='system-ui,sans-serif' font-size='11.5' font-weight='800' fill='#0f172a' text-anchor='middle'>Marks (Class Intervals, width h = 10)</text><text x='51' y='226' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#475569' text-anchor='end'>0</text><text x='51' y='193' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#475569' text-anchor='end'>5</text><text x='51' y='160' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#475569' text-anchor='end'>10</text><text x='51' y='128' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#475569' text-anchor='end'>15</text><text x='51' y='95' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#475569' text-anchor='end'>20</text><text x='51' y='63' font-family='system-ui,sans-serif' font-size='10' font-weight='700' fill='#475569' text-anchor='end'>25</text><text x='20' y='132' font-family='system-ui,sans-serif' font-size='11.5' font-weight='800' fill='#0f172a' text-anchor='middle' transform='rotate(-90 20 132)'>Frequency (f)</text></svg><div class='diagram-cap'>Notice the diagonal cross-lines in the modal bar pinpoint Mode = 34.44 (closer to 30 since f₀ = 16 &gt; f₂ = 14).</div></div>",
+        teacherNote: "<b>All-in-One 5-Mark Board Model!</b> Always sanity-check that BOTH Mode (34.44) and Median (33.33) lie cleanly inside <b>30–40</b>, and note that 3 Median ≈ Mode + 2 Mean is an <i>approximate</i> empirical check!",
+        practice: { q: "Verify the Direct Mean of this same table by computing Σfᵢxᵢ / 80.", ans: "30 + 150 + 400 + 840 + 630 + 550 = <b>2600</b> ⇒ 2600 / 80 = <b>32.5 marks ✓</b>." },
+        steps: [
+          {
+            badge: "Step 1: Mean via Step-Deviation",
+            html: "<div class='bb-factor-box'>Choose a = 35, h = 10 • Σfᵢ = <b>80</b><br>fᵢuᵢ: 6(-3) + 10(-2) + 16(-1) + 24(0) + 14(1) + 10(2)<br>= -18 - 20 - 16 + 0 + 14 + 20 = <b>-20</b><br>x̄ = 35 + 10 × (-20/80) = 35 - 2.5 = <span class='bb-ans-pill'>32.5 marks</span></div>",
+            note: "Picking the middle-ish class mark a = 35 turns large marks into tiny integers -3 to +2! Watch the minus sign on Σfᵢuᵢ = -20.",
+            speech: "First compute the mean using step deviation with assumed mean 35 and class width 10. Multiplying each frequency by u i gives minus 18, minus 20, minus 16, 0, plus 14, and plus 20. They sum to minus 20. So the mean equals 35 plus 10 times minus 20 by 80, which is 35 minus 2.5, equal to 32.5 marks."
+          },
+          {
+            badge: "Step 2: Mode (Modal Class 30–40)",
+            html: "<div class='bb-factor-box'>Max frequency f₁ = 24 ⇒ modal class <b>30–40</b><br>l = 30, h = 10, f₀ = 16, f₁ = 24, f₂ = 14<br>Mode = 30 + [(24 - 16) / (48 - 16 - 14)] × 10<br>= 30 + (8/18) × 10 = 30 + 4.44 = <span class='bb-ans-pill'>34.44 marks</span></div>",
+            note: "Check the histogram: because f₀ (16) is slightly higher than f₂ (14), the Mode sits slightly left of midpoint 35 — exactly at 34.44!",
+            speech: "The highest frequency is 24, so the modal class is 30 to 40, with f 0 equal to 16 and f 2 equal to 14. Plugging into the mode formula gives 30 plus 8 divided by 18, times 10. That is 30 plus 4.44, giving a mode of 34.44 marks."
+          },
+          {
+            badge: "Step 3: Median (n/2 = 40)",
+            html: "<div class='bb-factor-box'>cf: 6, 16, <b>32</b>, <b>56</b>, 70, 80<br>n/2 = 40 ⇒ median class <b>30–40</b> (l=30, cf=32, f=24, h=10)<br>Median = 30 + [(40 - 32)/24] × 10 = 30 + 10/3 = <span class='bb-ans-pill'>33.33 marks</span></div>",
+            note: "Remember: ALWAYS plug the cumulative frequency of the class BEFORE the median class (32, NOT 56!).",
+            speech: "Next build the cumulative frequency column: 6, 16, 32, 56, 70, 80. Half of 80 is 40, so the first cumulative frequency at least 40 is 56, giving median class 30 to 40. Using preceding c f equal to 32 and frequency 24 gives 30 plus 8 by 24 times 10, which is 33.33 marks."
+          },
+          {
+            badge: "Step 4: Empirical Verification",
+            html: "<div class='bb-factor-box'>3 Median = 3 × 33.333 = <b>100.00</b><br>Mode + 2 Mean = 34.444 + 2(32.5) = <b>99.44</b><br>Difference = 0.56 (very close ✓)</div><div class='bb-sub-ans'>Final: Mean = 32.5 • Mode = 34.44 • Median = 33.33</div>",
+            note: "The empirical rule checks that all three measures are consistent with each other — zero silly sign or slip errors!",
+            speech: "Finally verify the empirical relation. Three times the median is 100. Mode plus twice the mean is 34.44 plus 65, equal to 99.44. The two values match closely, confirming all three calculations."
+          }
+        ]
+      },
+      {
+        id: "c13_q47", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q47. A school counsellor surveyed the daily recreational screen time (in minutes) of 50 teenagers and recorded the data in <b>inclusive</b> classes:<br><b>21–30:</b> 4 &nbsp;•&nbsp; <b>31–40:</b> 8 &nbsp;•&nbsp; <b>41–50:</b> 14 &nbsp;•&nbsp; <b>51–60:</b> 12 &nbsp;•&nbsp; <b>61–70:</b> 7 &nbsp;•&nbsp; <b>71–80:</b> 5.<br>(i) Convert the classes into continuous (exclusive) form and state the class width h.<br>(ii) Find the <b>Mean</b> daily screen time.<br>(iii) Find the <b>Mode</b>.<br>(iv) Find the <b>Median</b>.<br>(v) What percentage of teenagers spend more than 50.5 minutes per day?",
+        ans: "<div class='step-line'><b>(i) Continuous (exclusive) classes (±0.5):</b><br>20.5–30.5 (4), 30.5–40.5 (8), 40.5–50.5 (14), 50.5–60.5 (12), 60.5–70.5 (7), 70.5–80.5 (5).<br>Class width <b>h = 30.5 - 20.5 = 10 min</b> (NOT 9!).</div><div class='step-line'><b>(ii) Mean (Step-Deviation, a = 45.5, h = 10):</b><br>xᵢ = 25.5, 35.5, 45.5, 55.5, 65.5, 75.5 • uᵢ = -2, -1, 0, +1, +2, +3.<br>fᵢuᵢ = -8, -8, 0, +12, +14, +15 ⇒ <b>Σfᵢuᵢ = +25</b>; Σfᵢ = 50.<br>x̄ = 45.5 + 10 × (25/50) = 45.5 + 5 = <b>50.5 minutes</b>.</div><div class='step-line'><b>(iii) Mode (Modal class = 40.5–50.5):</b><br>l = 40.5, h = 10, f₀ = 8, f₁ = 14, f₂ = 12.<br>Mode = 40.5 + [(14 - 8) / (28 - 8 - 12)] × 10 = 40.5 + (6/8) × 10 = 40.5 + 7.5 = <b>48.0 minutes</b>.</div><div class='step-line'><b>(iv) Median (n/2 = 25):</b><br>cf = 4, 12, 26, 38, 45, 50 ⇒ first cf ≥ 25 is 26 ⇒ median class = <b>40.5–50.5</b>.<br>l = 40.5, h = 10, preceding cf = 12, f = 14.<br>Median = 40.5 + [(25 - 12) / 14] × 10 = 40.5 + 130/14 = 40.5 + 9.29 ≈ <b>49.79 minutes</b>.</div><div class='step-line'><b>(v) Teenagers &gt; 50.5 min:</b><br>12 + 7 + 5 = 24 out of 50 ⇒ (24/50) × 100% = <b>48%</b>.</div><span class='ans-box'>h = 10 • Mean: 50.5 min • Mode: 48.0 min • Median: 49.79 min • 48%</span>",
+        teacherNote: "<b>#1 Inclusive-Class Trap:</b> Converting 21–30 → <b>20.5–30.5</b> changes BOTH the lower limit l (41 → 40.5) AND the class width h (9 → 10)! Check empirical rule: 3(49.79) = 149.37 vs 48 + 2(50.5) = 149.00 ✓!",
+        practice: { q: "Convert 1–10, 11–20, 21–30 into continuous form and state h and the midpoint of the middle class.", ans: "0.5–10.5, 10.5–20.5, 20.5–30.5 • <b>h = 10</b> • midpoint = <b>15.5</b>." },
+        steps: [
+          {
+            badge: "Step 1: Convert Inclusive → Continuous",
+            html: "<div class='bb-factor-box'>Gap = 31 - 30 = 1 ⇒ adjustment = ±0.5<br>20.5–30.5 (4), 30.5–40.5 (8), <b>40.5–50.5 (14)</b>,<br>50.5–60.5 (12), 60.5–70.5 (7), 70.5–80.5 (5)<br>True class width: h = 30.5 - 20.5 = <span class='bb-ans-pill'>h = 10</span></div>",
+            note: "ALWAYS convert inclusive classes before Mode or Median! Notice h is 10, not 9.",
+            speech: "Because the intervals jump from 30 to 31, subtract 0.5 from every lower limit and add 0.5 to every upper limit. That gives continuous classes 20.5 to 30.5, up to 70.5 to 80.5, with true class width h equal to 10."
+          },
+          {
+            badge: "Step 2: Mean (Step-Deviation)",
+            html: "<div class='bb-factor-box'>a = 45.5, h = 10, Σfᵢ = 50<br>Σfᵢuᵢ = -8 - 8 + 0 + 12 + 14 + 15 = <b>+25</b><br>Mean = 45.5 + 10 × (25/50) = 45.5 + 5 = <span class='bb-ans-pill'>50.5 min</span></div>",
+            note: "Fun check: class marks of 21–30 and 20.5–30.5 are both 25.5, so Mean is identical either way!",
+            speech: "Using assumed mean 45.5 and width 10, the f i u i values are minus 8, minus 8, 0, 12, 14, and 15, summing to plus 25. So the mean equals 45.5 plus 10 times 25 by 50, which is 50.5 minutes."
+          },
+          {
+            badge: "Step 3: Mode & Median",
+            html: "<div class='bb-factor-box'><b>Mode (40.5–50.5):</b> 40.5 + [(14-8)/(28-8-12)] × 10<br>= 40.5 + (6/8) × 10 = <span class='bb-ans-pill'>48.0 min</span><br><br><b>Median (n/2 = 25, cf = 12, f = 14):</b><br>40.5 + [(25 - 12)/14] × 10 = 40.5 + 9.29 = <span class='bb-ans-pill'>49.79 min</span></div>",
+            note: "Both Mode and Median share the class 40.5–50.5! Notice using l = 41 or h = 9 would ruin both answers.",
+            speech: "Both mode and median lie in class 40.5 to 50.5. For mode, 40.5 plus 6 divided by 8 times 10 gives exactly 48.0 minutes. For median, n by 2 is 25, preceding c f is 12, and f is 14, giving 40.5 plus 130 by 14, which is about 49.79 minutes."
+          },
+          {
+            badge: "Step 4: Percentage Above 50.5 Minutes",
+            html: "<div class='bb-factor-box'>Above 50.5 min: 12 + 7 + 5 = <b>24 teenagers</b><br>% = (24 / 50) × 100% = <span class='bb-ans-pill'>48%</span></div><div class='bb-sub-ans'>Final: h=10 • Mean 50.5 • Mode 48.0 • Median 49.79 • 48%</div>",
+            note: "Just double the numerator when denominator is 50: 24 × 2 = 48%!",
+            speech: "Finally, add the frequencies above 50.5 minutes: 12 plus 7 plus 5 equals 24 teenagers. Out of 50, that is 48 percent."
+          }
+        ]
+      },
+      {
+        id: "c13_q48", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "standard",
+        q: "Q48. The <b>Median</b> of the following distribution is <b>525</b>. Find the missing frequencies <b>x</b> and <b>y</b> if the total frequency is <b>100</b>:<br><b>0–100:</b> 2 • <b>100–200:</b> 5 • <b>200–300:</b> x • <b>300–400:</b> 12 • <b>400–500:</b> 17 • <b>500–600:</b> 20 • <b>600–700:</b> y • <b>700–800:</b> 9 • <b>800–900:</b> 7 • <b>900–1000:</b> 4.<br>After finding x and y:<br>(ii) identify the modal class and compute the exact <b>Mode</b>,<br>(iii) estimate the <b>Mean</b> using the empirical relationship 3 Median = Mode + 2 Mean.",
+        ans: "<div class='step-line'><b>(i) Equation 1 (Sum of frequencies):</b><br>2 + 5 + x + 12 + 17 + 20 + y + 9 + 7 + 4 = 100<br>76 + x + y = 100 ⇒ <b>x + y = 24</b> ... (1).</div><div class='step-line'><b>Cumulative frequencies (cf):</b><br>2, 7, 7 + x, 19 + x, <b>36 + x</b>, 56 + x, 56 + x + y, 65 + x + y, 72 + x + y, 76 + x + y (= 100).</div><div class='step-line'><b>Median = 525 lies in class 500–600:</b><br>l = 500, h = 100, f = 20, preceding <b>cf = 36 + x</b>, n/2 = 50.<br>525 = 500 + [(50 - (36 + x)) / 20] × 100<br>25 = 5 × (14 - x) ⇒ 5 = 14 - x ⇒ <b>x = 9</b>.<br>From (1): y = 24 - 9 = <b>15</b>.</div><div class='step-line'><b>(ii) Mode (with x = 9, y = 15):</b><br>Highest frequency f₁ = 20 ⇒ modal class = <b>500–600</b> (l = 500, h = 100, f₀ = 17, f₂ = 15).<br>Mode = 500 + [(20 - 17) / (40 - 17 - 15)] × 100 = 500 + (3/8) × 100 = 500 + 37.5 = <b>537.5</b>.</div><div class='step-line'><b>(iii) Estimated Mean (Empirical relation):</b><br>3(525) = 537.5 + 2 Mean ⇒ 1575 - 537.5 = 2 Mean<br>1037.5 = 2 Mean ⇒ <b>Mean ≈ 518.75</b>.</div><span class='ans-box'>x = 9, y = 15 • Mode = 537.5 • Est. Mean ≈ 518.75</span>",
+        teacherNote: "<b>#1 Standard 041 5-Mark Board Classic (NCERT Ex 13.3)!</b> Watch the bracket trap: <b>50 - (36 + x) = 14 - x</b> (never 14 + x!). Bonus check: exact Direct Mean with x = 9, y = 15 is <b>522</b> — within 3.25 of the empirical estimate 518.75 ✓!",
+        practice: { q: "Check Σf = 100 and calculate the exact Direct Mean using x = 9 and y = 15 for the table in Q48.", ans: "Sum = 2+5+9+12+17+20+15+9+7+4 = <b>100 ✓</b>. Σfᵢxᵢ = <b>52,200</b> ⇒ exact Mean = <b>522</b>." },
+        steps: [
+          {
+            badge: "Step 1: Total Frequency Equation",
+            html: "<div class='bb-factor-box'>Known sum: 2 + 5 + 12 + 17 + 20 + 9 + 7 + 4 = <b>76</b><br>76 + x + y = 100 ⇒ <span class='bb-ans-pill'>x + y = 24</span> &nbsp;… (1)</div>",
+            note: "Always build the frequency-sum equation FIRST before writing cumulative frequencies.",
+            speech: "First add all the known frequencies: 2, 5, 12, 17, 20, 9, 7, and 4. That gives 76. Subtracting 76 from the total 100 gives our first equation: x plus y equals 24."
+          },
+          {
+            badge: "Step 2: Locate Median Class & Solve x, y",
+            html: "<div class='bb-factor-box'>Median = <b>525</b> ∈ <b>500–600</b> (l=500, h=100, f=20)<br>n/2 = 50 • preceding cf = <b>36 + x</b><br>525 = 500 + [(50 - (36 + x)) / 20] × 100<br>25 = 5(14 - x) ⇒ 5 = 14 - x ⇒ <span class='bb-ans-pill'>x = 9</span><br>From (1): y = 24 - 9 = <span class='bb-ans-pill'>y = 15</span></div>",
+            note: "Put parentheses around (36 + x) so the minus sign distributes to BOTH terms: 50 - 36 - x = 14 - x!",
+            speech: "Since the median is 525, the median class is 500 to 600. The cumulative frequency before this class is 36 plus x, and its frequency is 20. Carefully subtract inside brackets: 50 minus 36 minus x equals 14 minus x. Cancelling 100 by 20 leaves 5. So 25 equals 5 times 14 minus x, giving 5 equals 14 minus x, hence x equals 9. From equation 1, y equals 24 minus 9, which is 15."
+          },
+          {
+            badge: "Step 3: Exact Mode (with x = 9, y = 15)",
+            html: "<div class='bb-factor-box'>Modal class: <b>500–600</b> (f₀ = 17, f₁ = 20, f₂ = 15)<br>Mode = 500 + [(20 - 17)/(40 - 17 - 15)] × 100<br>= 500 + (3/8) × 100 = 500 + 37.5 = <span class='bb-ans-pill'>537.5</span></div>",
+            note: "Double-check f₁ = 20 is strictly larger than BOTH f₀ = 17 and f₂ = y = 15, confirming 500–600 is the modal class!",
+            speech: "Substituting x as 9 and y as 15 confirms 500 to 600 is also the modal class, with frequency 20. Plugging f 0 as 17 and f 2 as 15 gives 500 plus 3 divided by 8 times 100, which equals 537.5."
+          },
+          {
+            badge: "Step 4: Estimate Mean (Empirical Rule)",
+            html: "<div class='bb-factor-box'>3 Median = Mode + 2 Mean<br>3(525) = 537.5 + 2 Mean<br>1575 - 537.5 = 1037.5 = 2 Mean<br>Mean ≈ 1037.5 ÷ 2 = <span class='bb-ans-pill'>518.75</span></div><div class='bb-sub-ans'>Final: x = 9, y = 15 • Mode = 537.5 • Est. Mean ≈ 518.75</div>",
+            note: "Exact Mean of this table is 522, showing how close the empirical estimate 518.75 is!",
+            speech: "Finally apply 3 median equals mode plus 2 mean. Three times 525 is 1575. Subtracting 537.5 gives 1037.5, and dividing by 2 gives an estimated mean of 518.75."
+          }
+        ]
       }
     ],
     mcqs: [
@@ -423,7 +526,9 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { q: "In Median = 28.5 (n=60), 0–10(5),10–20(x),20–30(20),30–40(15),40–50(y),50–60(5):", options: ["x=8, y=7", "x=7, y=8", "x=9, y=6", "x=6, y=9"], ans: 0, exp: "25-x = 17 ⇒ x=8." },
       { q: "Mean of squares of first 5 natural numbers:", options: ["9", "10", "11", "12"], ans: 2, exp: "55/5 = 11." },
       { q: "If every observation increases by 5, the mean:", options: ["stays same", "increases by 5", "multiplies by 5", "decreases by 5"], ans: 1, exp: "Shifts right by 5." },
-      { q: "Combined mean of 30 students (avg 72) and 20 students (avg 82):", options: ["75", "76", "77", "78"], ans: 1, exp: "3800/50 = 76." }
+      { q: "Combined mean of 30 students (avg 72) and 20 students (avg 82):", options: ["75", "76", "77", "78"], ans: 1, exp: "3800/50 = 76." },
+      { q: "Assertion (A): If every observation in a data set is increased by 7, its Mean increases by 7 while the class width h remains unchanged. Reason (R): Adding a constant c to every observation shifts all values by c without changing the spacing between them.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 0, exp: "Shifting every observation by +7 adds +7 to the mean and leaves spacing (class width h) unchanged; R explains A." },
+      { q: "Assertion (A): Converting an inclusive distribution (like 11–20, 21–30) into continuous form (10.5–20.5, 20.5–30.5) changes the value of the Mean. Reason (R): The class marks of 11–20 and 10.5–20.5 are both equal to 15.5.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 3, exp: "Because class marks stay identical (15.5), the Mean does NOT change (A false, R true)." }
     ]
   }
 ]);

@@ -33,7 +33,8 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { type: "PART B – 2 Marks", count: "10 (All Included ✓)" },
       { type: "PART C – 3 Marks", count: "10 (All Included ✓)" },
       { type: "PART D – 4 Marks (Case Study / Long)", count: "10 (All Included ✓)" },
-      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" }
+      { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" },
+      { type: "PART F – 5 Marks (Long Answer)", count: "3 (All Included ✓)" }
     ],
     questions: [
       /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
@@ -73,6 +74,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         id: "c2_q05", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
         q: "Q5. What is the shape of the graph of a quadratic polynomial y = ax² + bx + c (a ≠ 0)?",
         ans: "<div class='step-line'>A <b>parabola</b>. It opens <b>upwards</b> if a &gt; 0 and <b>downwards</b> if a &lt; 0.</div><span class='ans-box'>Parabola (up for a &gt; 0, down for a &lt; 0)</span>",
+        visualHtml: "<div class='diagram-box'><svg viewBox='0 0 540 198' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='2' width='536' height='194' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.5'/><text x='270' y='19' font-family='system-ui,sans-serif' font-size='12.5' font-weight='800' fill='#0f172a' text-anchor='middle'>Parabola Graphs of y = ax² + bx + c (a ≠ 0)</text><rect x='10' y='28' width='166' height='158' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='93' y='44' font-family='system-ui,sans-serif' font-size='11.5' font-weight='800' fill='#15803d' text-anchor='middle'>a &gt; 0 (Opens Up)</text><line x1='24' y1='115' x2='162' y2='115' stroke='#0f172a' stroke-width='1.4'/><line x1='93' y1='52' x2='93' y2='142' stroke='#0f172a' stroke-width='1.2' stroke-dasharray='3 2'/><text x='161' y='111' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a' text-anchor='end'>x</text><text x='98' y='60' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a'>y</text><path d='M 40 48 Q 93 210 146 48' fill='none' stroke='#2563eb' stroke-width='2.6' stroke-linecap='round'/><circle cx='71' cy='115' r='4.2' fill='#dc2626' stroke='#ffffff' stroke-width='1.2'/><circle cx='115' cy='115' r='4.2' fill='#dc2626' stroke='#ffffff' stroke-width='1.2'/><text x='93' y='158' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#0f172a' text-anchor='middle'>2 real zeroes</text><text x='93' y='173' font-family='system-ui,sans-serif' font-size='9.5' fill='#475569' text-anchor='middle'>(cuts x-axis twice)</text><rect x='187' y='28' width='166' height='158' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='270' y='44' font-family='system-ui,sans-serif' font-size='11.5' font-weight='800' fill='#0369a1' text-anchor='middle'>a &lt; 0 (Opens Down)</text><line x1='201' y1='108' x2='339' y2='108' stroke='#0f172a' stroke-width='1.4'/><line x1='270' y1='52' x2='270' y2='142' stroke='#0f172a' stroke-width='1.2' stroke-dasharray='3 2'/><text x='338' y='104' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a' text-anchor='end'>x</text><text x='275' y='60' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a'>y</text><path d='M 226 142 Q 270 74 314 142' fill='none' stroke='#d97706' stroke-width='2.6' stroke-linecap='round'/><circle cx='270' cy='108' r='4.2' fill='#dc2626' stroke='#ffffff' stroke-width='1.2'/><text x='270' y='158' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#0f172a' text-anchor='middle'>1 repeated zero</text><text x='270' y='173' font-family='system-ui,sans-serif' font-size='9.5' fill='#475569' text-anchor='middle'>(touches x-axis once)</text><rect x='364' y='28' width='166' height='158' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2'/><text x='447' y='44' font-family='system-ui,sans-serif' font-size='11.5' font-weight='800' fill='#b91c1c' text-anchor='middle'>a &lt; 0 (Opens Down)</text><line x1='378' y1='82' x2='516' y2='82' stroke='#0f172a' stroke-width='1.4'/><line x1='447' y1='52' x2='447' y2='142' stroke='#0f172a' stroke-width='1.2' stroke-dasharray='3 2'/><text x='515' y='78' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a' text-anchor='end'>x</text><text x='452' y='60' font-family='system-ui,sans-serif' font-size='9.5' font-weight='700' fill='#0f172a'>y</text><path d='M 402 142 Q 447 84 492 142' fill='none' stroke='#dc2626' stroke-width='2.6' stroke-linecap='round'/><text x='447' y='158' font-family='system-ui,sans-serif' font-size='11' font-weight='800' fill='#0f172a' text-anchor='middle'>0 real zeroes</text><text x='447' y='173' font-family='system-ui,sans-serif' font-size='9.5' fill='#475569' text-anchor='middle'>(no x-intercept)</text></svg><div class='diagram-cap'>Sign of 'a' fixes opening direction; red dots mark real zeroes (x-intercepts). Note: a &lt; 0 can also have 2 zeroes (see Q31).</div></div>",
         teacherNote: "Easy memory trick: <b>a &gt; 0 is positive → smile 😊 (opens up)</b>; <b>a &lt; 0 is negative → frown ☹️ (opens down)</b>!",
         practice: { q: "Which way does y = -2x² + 5x - 1 open?", ans: "Since a = -2 &lt; 0, it opens <b>downwards</b>." },
         steps: [{ badge: "Shape", html: "Parabola; sign of 'a' controls direction." }]
@@ -436,6 +438,107 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         teacherNote: "Verify A independently first, then check whether R explains A!",
         practice: { q: "Check whether x² - 7x + 12 has two positive zeroes.", ans: "(x - 3)(x - 4) ⇒ zeroes 3, 4 ⇒ <b>Yes, both positive</b>." },
         steps: [{ badge: "Verify A & R", html: "Zeroes -3, -4; both true &amp; linked." }]
+      },
+
+      /* ==================== PART F – 5 MARK LONG ANSWER QUESTIONS (3) ==================== */
+      {
+        id: "c2_q46", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q46. Consider the quadratic polynomial p(x) = 2x² - 11x + 12.<br>(i) Find its zeroes α and β by splitting the middle term.<br>(ii) Verify both relationships between zeroes and coefficients (α + β = -b/a and αβ = c/a).<br>(iii) Form a quadratic polynomial (with integer coefficients) whose zeroes are α + 2 and β + 2.",
+        ans: "<div class='step-line'><b>(i) Zeroes by splitting the middle term:</b><br>a = 2, b = -11, c = 12. Product a × c = 24; split -11x as -8x - 3x.<br>2x² - 8x - 3x + 12 = 2x(x - 4) - 3(x - 4) = (2x - 3)(x - 4) = 0.<br>⇒ 2x - 3 = 0 or x - 4 = 0 ⇒ <b>α = 4, β = 3/2</b>.</div><div class='step-line'><b>(ii) Verify relations with coefficients:</b><br>Sum: α + β = 4 + 3/2 = <b>11/2</b>; -b/a = -(-11)/2 = <b>11/2</b> ✓.<br>Product: αβ = 4 × (3/2) = <b>6</b>; c/a = 12/2 = <b>6</b> ✓.</div><div class='step-line'><b>(iii) New polynomial with zeroes α + 2 and β + 2:</b><br>New zeroes: 4 + 2 = <b>6</b> and 3/2 + 2 = <b>7/2</b>.<br>New Sum S = 6 + 7/2 = <b>19/2</b> (also α + β + 4 = 11/2 + 4 = 19/2 ✓).<br>New Product P = 6 × (7/2) = <b>21</b> (also αβ + 2(α + β) + 4 = 6 + 11 + 4 = 21 ✓).<br>q(x) = k[x² - (19/2)x + 21]. Taking k = 2 to clear fraction:<br><b>q(x) = 2x² - 19x + 42</b>.</div><span class='ans-box'>(i) α = 4, β = 3/2 • (ii) Sum = 11/2, Prod = 6 ✓ • (iii) 2x² - 19x + 42</span>",
+        teacherNote: "Always cross-check part (iii) by factoring your final polynomial: 2x² - 19x + 42 = (x - 6)(2x - 7) ⇒ zeroes 6 and 7/2 ✓! Clearing the denominator with k = 2 earns full presentation marks.",
+        practice: { q: "For p(x) = 3x² - 10x + 8, find its zeroes α, β, verify the relations with coefficients, and form a quadratic polynomial with zeroes α + 1 and β + 1.", ans: "(3x - 4)(x - 2) = 0 ⇒ <b>α = 2, β = 4/3</b> (Sum = 10/3 ✓, Prod = 8/3 ✓).<br>New zeroes: 3 and 7/3 ⇒ S = 16/3, P = 7 ⇒ k = 3 gives <b>3x² - 16x + 21</b>." },
+        steps: [
+          {
+            badge: "Step 1: Factorise p(x) = 2x² - 11x + 12",
+            html: "<div class='bb-factor-box'>a × c = 2 × 12 = <b>24</b>; sum = <b>-11</b> ⇒ pair: <b>-8, -3</b><br>2x² - 8x - 3x + 12 = 2x(x - 4) - 3(x - 4)<br>= <b>(2x - 3)(x - 4) = 0</b></div><div class='bb-sub-ans'>Zeroes: α = 4, β = 3/2</div>",
+            note: "Multiply a and c first (2 × 12 = 24), then find two negative numbers whose product is 24 and sum is -11: -8 and -3.",
+            speech: "First students, compare with a x squared plus b x plus c. Here a is 2, b is minus 11, and c is 12. Product a times c is 24. We split minus 11 x into minus 8 x and minus 3 x. Grouping gives 2 x minus 3 times x minus 4 equals 0. So the zeroes are alpha equals 4 and beta equals 3 by 2."
+          },
+          {
+            badge: "Step 2: Verify Sum & Product",
+            html: "<div class='bb-factor-box'><b>Sum:</b> α + β = 4 + 3/2 = <b>11/2</b> = -(-11)/2 = -b/a ✓<br><b>Product:</b> αβ = 4 × (3/2) = <b>6</b> = 12/2 = c/a ✓</div>",
+            note: "Double-check the double negative in -b/a: minus of (-11) gives +11!",
+            speech: "Now verify both relationships. Sum of zeroes: 4 plus 3 by 2 equals 11 by 2, which matches minus b by a, minus of minus 11 by 2. Product of zeroes: 4 times 3 by 2 equals 6, which matches c by a, 12 by 2. Both match!"
+          },
+          {
+            badge: "Step 3: Compute New Sum & Product",
+            html: "<div class='bb-factor-box'>New zeroes: 4 + 2 = <b>6</b> &nbsp;and&nbsp; 3/2 + 2 = <b>7/2</b><br>New Sum S = 6 + 7/2 = <b>19/2</b><br>New Product P = 6 × (7/2) = <b>21</b></div>",
+            note: "Using the actual values 6 and 7/2 is super fast, and you can verify using α + β + 4 = 11/2 + 4 = 19/2!",
+            speech: "For part 3, add 2 to each zero. The new zeroes are 6 and 7 by 2. Their sum S is 6 plus 7 by 2, equals 19 by 2. Their product P is 6 times 7 by 2, equals 21."
+          },
+          {
+            badge: "Step 4: Form Polynomial & Final Answer",
+            html: "<div class='bb-factor-box'>q(x) = k(x² - Sx + P) = k(x² - 19x/2 + 21)<br>Put <b>k = 2</b> to clear denominator:<br><span class='bb-ans-pill'>q(x) = 2x² - 19x + 42</span></div><div class='bb-sub-ans'>Final: (i) 4, 3/2 • (ii) Verified (11/2 &amp; 6) • (iii) 2x² - 19x + 42</div>",
+            note: "Quick verification: (x - 6)(2x - 7) expands to 2x² - 19x + 42 — guaranteed 100% accurate!",
+            speech: "Substitute S and P into k times x squared minus S x plus P. That gives k times x squared minus 19 x by 2 plus 21. Taking k equal to 2 removes the fraction and gives the final polynomial: 2 x squared minus 19 x plus 42."
+          }
+        ]
+      },
+      {
+        id: "c2_q47", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q47. A decorative fountain water jet in a park follows the parabolic path y = p(x) = -x² + 8x - 12, where x is the horizontal distance (in m) from a wall and y is the height of the water jet above the ground (in m).<br>(i) Find the two points on the ground (y = 0) where the water jet starts and lands.<br>(ii) Find the horizontal span of the water jet.<br>(iii) Using symmetry of the parabola, find the horizontal distance where the jet reaches its maximum height and calculate that maximum height.<br>(iv) Verify the sum and product of zeroes with the coefficients of p(x).",
+        ans: "<div class='step-line'><b>(i) Ground points (put y = 0):</b><br>-x² + 8x - 12 = 0 ⇒ x² - 8x + 12 = 0 ⇒ (x - 2)(x - 6) = 0 ⇒ <b>x = 2 m, x = 6 m</b>.<br>Ground points: <b>(2, 0) and (6, 0)</b>.</div><div class='step-line'><b>(ii) Horizontal span:</b><br>Span = 6 - 2 = <b>4 metres</b>.</div><div class='step-line'><b>(iii) Maximum height (using symmetry):</b><br>Since a parabola is symmetric, the peak lies midway between the two zeroes:<br>x = (2 + 6) / 2 = <b>4 m</b> from the wall.<br>Max height = p(4) = -(4)² + 8(4) - 12 = -16 + 32 - 12 = <b>4 metres</b>.</div><div class='step-line'><b>(iv) Verify relations:</b><br>Compare -x² + 8x - 12 with ax² + bx + c: <b>a = -1, b = 8, c = -12</b>.<br>Sum = 2 + 6 = <b>8</b>; -b/a = -8/(-1) = <b>8</b> ✓.<br>Product = 2 × 6 = <b>12</b>; c/a = (-12)/(-1) = <b>12</b> ✓.</div><span class='ans-box'>(i) (2, 0), (6, 0) • (ii) 4 m • (iii) Max 4 m at x = 4 m • (iv) Sum 8, Prod 12 ✓</span>",
+        teacherNote: "Watch the sign trap in <b>p(4) = -(4)²</b>! Because the square applies only to x, -(4)² = <b>-16</b> (NOT +16). Symmetry always places the vertex at <b>x = (α + β)/2 = -b/(2a)</b>!",
+        practice: { q: "A water jet follows h(x) = -x² + 6x - 5. Find its start and landing points, span, and maximum height.", ans: "(x - 1)(x - 5) = 0 ⇒ <b>(1, 0) and (5, 0)</b>; span = <b>4 m</b>; peak at x = 3 m gives h(3) = -9 + 18 - 5 = <b>4 m</b>." },
+        steps: [
+          {
+            badge: "Step 1: Find Ground Zeroes (y = 0)",
+            html: "<div class='bb-factor-box'>-x² + 8x - 12 = 0 &nbsp;(multiply by -1)<br>x² - 8x + 12 = 0 ⇒ <b>(x - 2)(x - 6) = 0</b><br>x = 2 m &nbsp;or&nbsp; x = 6 m</div><div class='bb-sub-ans'>Points on ground: (2, 0) and (6, 0)</div>",
+            note: "Multiplying the whole equation by -1 makes the x² coefficient positive (+1), making factorisation effortless!",
+            speech: "At ground level, height y equals zero. So minus x squared plus 8 x minus 12 equals 0. Multiply through by minus 1 to get x squared minus 8 x plus 12 equals 0. Factoring gives x minus 2 times x minus 6 equals 0. So the water jet starts at 2 comma 0 and lands at 6 comma 0."
+          },
+          {
+            badge: "Step 2: Horizontal Span",
+            html: "<div class='bb-factor-box'>Span = Landing x - Starting x<br>= 6 - 2 = <span class='bb-ans-pill'>4 metres</span></div>",
+            note: "Span is the straight horizontal gap between the two x-intercepts.",
+            speech: "The horizontal span is the distance between landing and starting points: 6 minus 2 equals 4 metres."
+          },
+          {
+            badge: "Step 3: Peak Position & Maximum Height",
+            html: "<div class='bb-factor-box'>By symmetry, peak is at midpoint:<br>x = (2 + 6) / 2 = <b>4 m</b><br>p(4) = -(4)² + 8(4) - 12 = -16 + 32 - 12 = <span class='bb-ans-pill'>4 metres</span></div>",
+            note: "Be careful: -(4)² means -(16) = -16, NOT (-4)² = +16!",
+            speech: "Because a parabola is symmetric, the highest point occurs midway between the two zeroes: x equals 2 plus 6 by 2, which is 4 metres. Substitute x equal to 4 into the original formula: minus 16 plus 32 minus 12 equals 4 metres. So the peak height is 4 metres at x equal to 4 metres."
+          },
+          {
+            badge: "Step 4: Verify Coefficients & Final Answer",
+            html: "<div class='bb-factor-box'>a = -1, b = 8, c = -12<br>Sum = 2 + 6 = <b>8</b> = -8/(-1) = -b/a ✓<br>Product = 2 × 6 = <b>12</b> = (-12)/(-1) = c/a ✓</div><div class='bb-sub-ans'>Final: (2, 0) &amp; (6, 0) • Span 4 m • Max 4 m at x = 4 m</div>",
+            note: "Notice that dividing both -b and c by a = -1 flips their signs cleanly to +8 and +12.",
+            speech: "Finally verify with coefficients a equals minus 1, b equals 8, and c equals minus 12. Sum is 2 plus 6 equals 8, matching minus 8 by minus 1. Product is 2 times 6 equals 12, matching minus 12 by minus 1. Everything checks out!"
+          }
+        ]
+      },
+      {
+        id: "c2_q48", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "standard",
+        q: "Q48. If α and β are the zeroes of p(x) = 2x² - 7x + 3, without finding α and β individually, evaluate:<br>(i) α² + β² &nbsp;&nbsp; (ii) α³ + β³ &nbsp;&nbsp; (iii) α/β + β/α &nbsp;&nbsp; (iv) (α - β)²<br>(v) Hence form a quadratic polynomial (with integer coefficients) whose zeroes are 1/α² and 1/β².",
+        ans: "<div class='step-line'>From 2x² - 7x + 3: a = 2, b = -7, c = 3.<br><b>S = α + β = 7/2</b> &nbsp;and&nbsp; <b>P = αβ = 3/2</b>.</div><div class='step-line'><b>(i) α² + β²</b> = S² - 2P = (7/2)² - 2(3/2) = 49/4 - 3 = 49/4 - 12/4 = <b>37/4</b>.</div><div class='step-line'><b>(ii) α³ + β³</b> = S³ - 3PS = (7/2)³ - 3(3/2)(7/2) = 343/8 - 63/4 = 343/8 - 126/8 = <b>217/8</b>.</div><div class='step-line'><b>(iii) α/β + β/α</b> = (α² + β²)/(αβ) = (37/4) ÷ (3/2) = (37/4) × (2/3) = <b>37/6</b>.</div><div class='step-line'><b>(iv) (α - β)²</b> = S² - 4P = 49/4 - 4(3/2) = 49/4 - 6 = 49/4 - 24/4 = <b>25/4</b>.</div><div class='step-line'><b>(v) Polynomial with zeroes 1/α² and 1/β²:</b><br>New Sum = 1/α² + 1/β² = (α² + β²)/(αβ)² = (37/4) ÷ (9/4) = <b>37/9</b>.<br>New Product = 1/(αβ)² = 1/(9/4) = <b>4/9</b>.<br>q(x) = k(x² - 37x/9 + 4/9). Taking k = 9: <b>9x² - 37x + 4</b>.</div><span class='ans-box'>(i) 37/4 • (ii) 217/8 • (iii) 37/6 • (iv) 25/4 • (v) 9x² - 37x + 4</span>",
+        teacherNote: "Standard 041 identity masterclass! Every symmetric expression reduces to just <b>S = α + β</b> and <b>P = αβ</b>. (Secret check with actual roots 3 &amp; 1/2: 9 + 1/4 = 37/4 ✓, 27 + 1/8 = 217/8 ✓, 6 + 1/6 = 37/6 ✓, (5/2)² = 25/4 ✓, (9x - 1)(x - 4) = 9x² - 37x + 4 ✓!)",
+        practice: { q: "For q(x) = x² - 5x + 4, use symmetric identities (without finding roots) to evaluate α² + β², α³ + β³, and α/β + β/α.", ans: "S = 5, P = 4 ⇒ α² + β² = 25 - 8 = <b>17</b>; α³ + β³ = 125 - 60 = <b>65</b>; α/β + β/α = <b>17/4</b>." },
+        steps: [
+          {
+            badge: "Step 1: Find S & P",
+            html: "<div class='bb-factor-box'>p(x) = 2x² - 7x + 3 (a = 2, b = -7, c = 3)<br>S = α + β = -b/a = <b>7/2</b><br>P = αβ = c/a = <b>3/2</b></div>",
+            note: "Compute S and P first and reuse them cleanly in all five sub-parts without ever solving for α or β.",
+            speech: "Start by extracting the sum and product of zeroes from 2 x squared minus 7 x plus 3. Sum S equals 7 by 2, and product P equals 3 by 2. Every single sub-part follows from just these two numbers."
+          },
+          {
+            badge: "Step 2: Parts (i) & (ii) — Squares & Cubes",
+            html: "<div class='bb-factor-box'><b>(i)</b> α² + β² = S² - 2P = 49/4 - 3 = <span class='bb-ans-pill'>37/4</span><br><b>(ii)</b> α³ + β³ = S³ - 3PS = 343/8 - 63/4<br>= 343/8 - 126/8 = <span class='bb-ans-pill'>217/8</span></div>",
+            note: "Double-check 7³ = 343 and 63/4 = 126/8 so the subtraction 343 - 126 = 217 is exact.",
+            speech: "For part 1, alpha squared plus beta squared equals S squared minus 2 P, giving 49 by 4 minus 3, which is 37 by 4. For part 2, alpha cubed plus beta cubed equals S cubed minus 3 P S, giving 343 by 8 minus 126 by 8, which is 217 by 8."
+          },
+          {
+            badge: "Step 3: Parts (iii) & (iv)",
+            html: "<div class='bb-factor-box'><b>(iii)</b> α/β + β/α = (α² + β²)/(αβ) = (37/4) × (2/3) = <span class='bb-ans-pill'>37/6</span><br><b>(iv)</b> (α - β)² = S² - 4P = 49/4 - 6 = <span class='bb-ans-pill'>25/4</span></div>",
+            note: "Reuse α² + β² = 37/4 directly inside part (iii) instead of recalculating it!",
+            speech: "For part 3, combine fractions to get alpha squared plus beta squared divided by alpha beta. Multiply 37 by 4 by 2 by 3 to get 37 by 6. For part 4, alpha minus beta whole squared equals S squared minus 4 P, which is 49 by 4 minus 6, equals 25 by 4."
+          },
+          {
+            badge: "Step 4: Form Polynomial for 1/α², 1/β²",
+            html: "<div class='bb-factor-box'>(αβ)² = (3/2)² = 9/4<br>New Sum = (37/4) ÷ (9/4) = <b>37/9</b><br>New Product = 1 ÷ (9/4) = <b>4/9</b><br>k = 9 ⇒ <span class='bb-ans-pill'>9x² - 37x + 4</span></div><div class='bb-sub-ans'>Final: (i) 37/4 • (ii) 217/8 • (iii) 37/6 • (iv) 25/4 • (v) 9x² - 37x + 4</div>",
+            note: "Notice the denominator 4 cancels neatly when dividing 37/4 by 9/4 — multiplying by k = 9 gives clean integer coefficients!",
+            speech: "For part 5, square the product to get 9 by 4. The new sum is 37 by 4 divided by 9 by 4, which simplifies to 37 by 9. The new product is 1 divided by 9 by 4, which is 4 by 9. Taking k equal to 9 gives the final polynomial: 9 x squared minus 37 x plus 4."
+          }
+        ]
       }
     ],
     mcqs: [
@@ -453,7 +556,9 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { q: "Shape of y = ax² + bx + c (a ≠ 0):", options: ["Line", "Circle", "Parabola", "Hyperbola"], ans: 2, exp: "Parabola." },
       { q: "If α, β are zeroes of x² - 5x + 6, then α² + β² is:", options: ["13", "19", "25", "37"], ans: 0, exp: "25 - 12 = 13." },
       { q: "Zero of linear polynomial px + q (p ≠ 0):", options: ["q/p", "-q/p", "p/q", "-p/q"], ans: 1, exp: "px + q = 0 ⇒ x = -q/p." },
-      { q: "Signs of zeroes of x² + 99x + 127:", options: ["Both +", "Both -", "One +, one -", "Both 0"], ans: 1, exp: "Sum < 0, Prod > 0 ⇒ both negative." }
+      { q: "Signs of zeroes of x² + 99x + 127:", options: ["Both +", "Both -", "One +, one -", "Both 0"], ans: 1, exp: "Sum < 0, Prod > 0 ⇒ both negative." },
+      { q: "Assertion (A): One zero of p(x) = 4x² - 9x + 4 is the reciprocal of the other. Reason (R): In ax² + bx + c (a ≠ 0), if a = c, then the product of zeroes equals 1.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 0, exp: "Here a = c = 4 (and D = 81 - 64 = 17 > 0, real zeroes), so αβ = c/a = 1 ⇒ reciprocal zeroes." },
+      { q: "Assertion (A): The graph of p(x) = x² + 4 has two distinct x-intercepts. Reason (R): The maximum number of zeroes of a quadratic polynomial is 2.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 3, exp: "x² + 4 ≥ 4 > 0 never cuts the x-axis (0 real zeroes), so A is false while R is true." }
     ]
   }
 ]);

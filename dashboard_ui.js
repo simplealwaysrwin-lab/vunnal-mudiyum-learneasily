@@ -621,6 +621,7 @@
         ],
         secondary: [
           { id: 'account', icon: '👤', label: 'Student Profile' },
+          { id: 'usage', icon: '⭐', label: 'Usage & Unlock', badge: (window.VunnalUsageMeter && window.VunnalUsageMeter.isProUnlocked()) ? 'PRO' : 'PILOT' },
           { id: 'settings', icon: '⚙️', label: 'Settings & Help' }
         ]
       };
@@ -863,6 +864,14 @@
         if (clearBtn) clearBtn.style.display = 'none';
         if (typeof goHome === 'function') goHome();
         else this.renderHome();
+        return;
+      }
+
+      if (sectionId === 'usage') {
+        if (typeof this.toggleSidebar === 'function') this.toggleSidebar(false);
+        if (window.VunnalUsageMeter && typeof window.VunnalUsageMeter.openModal === 'function') {
+          window.VunnalUsageMeter.openModal();
+        }
         return;
       }
 
@@ -1840,6 +1849,11 @@
               <button type="button" class="vm-mini-pill" style="padding:6px 11px;">Blueprint</button>
               <button type="button" class="vm-mini-pill" style="padding:6px 11px;" onclick="event.stopPropagation(); openCompetitionManualModal();">Manual</button>
             </div>
+          </div>
+          <div class="vm-panel-card">
+            <h3 style="margin:0 0 6px 0; font-size:15.5px; font-weight:800; display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span>⭐ Usage Meter &amp; Unlock</span><span id="vmSettingsPlanBadge" style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(37,99,235,0.12);color:#1d4ed8;white-space:nowrap;">${(window.VunnalUsageMeter && window.VunnalUsageMeter.isProUnlocked()) ? '✅ Pro Unlocked' : '⭐ Free Pilot'}</span></h3>
+            <p style="font-size:12.5px; color:var(--vm-ink-muted);">View today's active study time &amp; soft usage counts, or enter a manual pilot/school unlock code.</p>
+            <button type="button" class="vm-btn-orange" style="margin-top:10px; padding:7px 14px; font-size:12px;" onclick="if(window.VunnalUsageMeter) window.VunnalUsageMeter.openModal()">Open Usage &amp; Unlock</button>
           </div>
           <div class="vm-panel-card">
             <h3 style="margin:0 0 6px 0; font-size:15.5px; font-weight:800;">🤖 Gemini Key &amp; Contact</h3>

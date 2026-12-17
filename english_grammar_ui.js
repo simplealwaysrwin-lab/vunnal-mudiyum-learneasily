@@ -511,7 +511,7 @@
         <div class="eg-search-bar">
           <span>🔍</span>
           <input type="text" id="egSearchInput" value="${esc(state.searchQuery)}"
-            placeholder="Search grammar topics (e.g. Parts of Speech, Tenses, Pronoun, Past Perfect)..."
+            placeholder="Search grammar topics (e.g. Articles, Prepositions, Passive Voice, Speech, Question Tags, Conditionals)..."
             oninput="window.EnglishGrammarUI.onSearch(this.value)">
           ${state.searchQuery ? `<button type="button" class="eg-mini-btn" onclick="window.EnglishGrammarUI.onSearch('')">✕</button>` : ''}
         </div>
@@ -552,7 +552,7 @@
         </div>
 
         <div class="eg-future-note">
-          ✨ More 10th Standard English Grammar topics will be added here in the same format (Explanation • 10 Practice Q&amp;As • Exam Practice MCQs • Teacher Voice Narration).
+          🎉 All 10 core 10th Standard Samacheer English Grammar topics are ready (Explanation • 10 Practice Q&amp;As • 5 Exam MCQs • Teacher Voice Narration).
         </div>
       </div>
     `;

@@ -22,6 +22,8 @@
      EASY ADMIN CONFIGURATION — edit limits, contact & unlock code hashes here
      ========================================================================= */
   const CONFIG = {
+    // Temporarily pause QR code, UPI button & payment nudges. Set back to true after finalizing payment method.
+    paymentsEnabled: false,
     passName: 'SSLC Pro Exam Pass — Full Year',
     priceText: '₹99 (Ninety Nine Only)',
     qrImageUrl: 'images/upi_qr.jpg', // Exact uploaded payment QR image (offline-cached via sw.js)
@@ -448,6 +450,7 @@
   function shouldShowMeter(st) {
     const s = st || loadState();
     if (isProUnlocked(s)) return true;
+    if (!CONFIG.paymentsEnabled) return false;
     const summary = getUsageSummary(getToday(s));
     return summary.maxPct >= (CONFIG.showMeterThresholdPct || 90);
   }
@@ -464,6 +467,7 @@
   }
 
   function maybeShowSoftNudge(trigger) {
+    if (!CONFIG.paymentsEnabled) return;
     if (!trigger || !trigger.reason || nudgeOpen) return;
     const st = loadState();
     if (isProUnlocked(st)) return;
@@ -540,6 +544,7 @@
   }
 
   function openSoftNudge(trigger) {
+    if (!CONFIG.paymentsEnabled) return;
     injectStyles();
     const info = typeof trigger === 'string'
       ? { reason: trigger, pct: 100, reachedFull: true }
@@ -615,7 +620,7 @@
   }
 
   function buildQrHtml(compact) {
-    if (!CONFIG.qrImageUrl) return '';
+    if (!CONFIG.paymentsEnabled || !CONFIG.qrImageUrl) return '';
     const w = compact ? '170px' : '220px';
     return `
       <div class="vm-um-qr-wrap">
@@ -628,6 +633,7 @@
   }
 
   function buildContactHtml() {
+    if (!CONFIG.paymentsEnabled) return '';
     const parts = [];
     if (CONFIG.upiId) {
       const amountPart = CONFIG.upiAmount ? `&am=${encodeURIComponent(CONFIG.upiAmount)}` : '';
@@ -646,13 +652,18 @@
     const unlocked = isProUnlocked(st);
     const daysActive = Object.keys(st.days || {}).length || 1;
     const totalToday = totalActionsForDay(day);
+    const subline = unlocked
+      ? `${esc(CONFIG.passName)}`
+      : (CONFIG.paymentsEnabled
+          ? `${esc(CONFIG.passName)}${CONFIG.priceText ? ' • ' + esc(CONFIG.priceText) : ''}`
+          : 'Free Access • Payments Temporarily Paused');
 
     document.getElementById('vmUsageModalCard').innerHTML = `
       <div class="vm-um-head ${unlocked ? 'pro' : ''}">
         <div>
           <div class="vm-um-pill">${unlocked ? '✅ PRO UNLOCKED' : '⭐ FREE PLAN'}</div>
           <div style="font-size:18px;font-weight:800;line-height:1.25;">Usage Meter &amp; Manual Unlock</div>
-          <div style="font-size:12px;color:rgba(255,255,255,0.9);margin-top:3px;">${esc(CONFIG.passName)}${CONFIG.priceText ? ' • ' + esc(CONFIG.priceText) : ''}</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.9);margin-top:3px;">${subline}</div>
         </div>
         <button type="button" class="vm-um-close" onclick="window.VunnalUsageMeter.closeModal()" aria-label="Close">✕</button>
       </div>
@@ -692,6 +703,7 @@
             <div id="vmUnlockMsg" class="vm-um-msg ${flashType || ''}">${esc(flashMsg || '')}</div>
           </div>
 
+          ${CONFIG.paymentsEnabled ? `
           <div class="vm-um-box">
             <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📲 Pay ₹99 (Ninety Nine Only) for Full Year &amp; Get Unlock Code</div>
             ${buildQrHtml(false)}
@@ -702,6 +714,12 @@
             </ol>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">${buildContactHtml()}</div>
           </div>
+          ` : `
+          <div class="vm-um-box">
+            <div style="font-size:13px;font-weight:800;margin-bottom:4px;">ℹ️ Payments Temporarily Paused</div>
+            <div style="font-size:12.2px;line-height:1.5;color:var(--text-muted,#64748b);">Online payment and QR code are temporarily hidden while we finalize the payment method. Core textbook Q&amp;As and study features remain free.</div>
+          </div>
+          `}
         `}
 
         <div class="vm-um-note">
@@ -855,6 +873,7 @@
     submitCode,
     removeUnlock,
     isProUnlocked: () => isProUnlocked(),
+    isPaymentsEnabled: () => !!CONFIG.paymentsEnabled,
     shouldShowMeter: () => shouldShowMeter(),
     getUsagePercent: () => getUsageSummary(getToday(loadState())).displayPct,
     getPlanLabel: () => (isProUnlocked() ? 'PRO' : 'FREE'),

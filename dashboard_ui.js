@@ -868,7 +868,11 @@
 
       if (sectionId === 'usage') {
         if (typeof this.toggleSidebar === 'function') this.toggleSidebar(false);
-        if (window.VunnalUsageMeter && typeof window.VunnalUsageMeter.openModal === 'function') {
+        if (
+          window.VunnalUsageMeter &&
+          typeof window.VunnalUsageMeter.openModal === 'function' &&
+          (typeof window.VunnalUsageMeter.shouldShowMeter !== 'function' || window.VunnalUsageMeter.shouldShowMeter())
+        ) {
           window.VunnalUsageMeter.openModal();
         }
         return;
@@ -1855,7 +1859,13 @@
             <p style="font-size:12.5px; color:var(--vm-ink-muted);">View your pass validity and study usage summary.</p>
             <button type="button" class="vm-mini-pill" style="margin-top:10px; padding:7px 14px;" onclick="if(window.VunnalUsageMeter) window.VunnalUsageMeter.openModal()">View Pass Status</button>
           </div>
-          ` : ''}
+          ` : ((window.VunnalUsageMeter && typeof window.VunnalUsageMeter.shouldShowMeter === 'function' && window.VunnalUsageMeter.shouldShowMeter()) ? `
+          <div class="vm-panel-card">
+            <h3 style="margin:0 0 6px 0; font-size:15.5px; font-weight:800; display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span>⭐ Usage Meter &amp; Unlock</span><span id="vmSettingsPlanBadge" style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(217,119,6,0.15);color:#b45309;white-space:nowrap;">90%+ Used</span></h3>
+            <p style="font-size:12.5px; color:var(--vm-ink-muted);">You reached 90%+ of today's free use. Pay <b>₹99 (Ninety Nine Only)</b> for Full Year or enter your unlock code.</p>
+            <button type="button" class="vm-mini-pill" style="margin-top:10px; padding:7px 14px;" onclick="if(window.VunnalUsageMeter) window.VunnalUsageMeter.openModal()">Open Usage &amp; Pay ₹99</button>
+          </div>
+          ` : '')}
           <div class="vm-panel-card">
             <h3 style="margin:0 0 6px 0; font-size:15.5px; font-weight:800;">🤖 Gemini Key &amp; Contact</h3>
             <p style="font-size:12.5px; color:var(--vm-ink-muted); margin-bottom:8px;">Configure AI key or reach us:</p>

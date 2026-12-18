@@ -22,14 +22,18 @@
      EASY ADMIN CONFIGURATION — edit limits, contact & unlock code hashes here
      ========================================================================= */
   const CONFIG = {
-    passName: 'SSLC Pro Exam Pass (Pilot)',
-    priceText: '',          // Optional, e.g. '₹99 (valid till SSLC Public Exam)'
-    qrImageUrl: '',         // Upload your QR image to Git (e.g. 'images/upi_qr.png') and put path here
-    upiId: '',              // Optional non-phone UPI handle (e.g. 'yourname@okaxis' — avoid phone-number UPI!)
-    upiPayeeName: 'Vunnal Mudiyum',
+    passName: 'SSLC Pro Exam Pass — Full Year',
+    priceText: '₹99 (Ninety Nine Only)',
+    qrImageUrl: 'images/upi_qr.jpg', // Exact uploaded payment QR image (offline-cached via sw.js)
+    upiId: 'dharsanganesh90@oksbi',  // Non-phone UPI handle shown on QR
+    upiPayeeName: 'DHARSAN GANESH',
+    upiAmount: '99',
     supportEmail: 'simplealwaysrwin@gmail.com', // Email-only contact (no phone / WhatsApp shown)
 
-    // Soft daily thresholds — friendly reminder appears once crossed (never hard-locks!)
+    // Show usage meter & soft reminder ONLY after this percentage of any free limit is used
+    showMeterThresholdPct: 90,
+
+    // Soft daily thresholds — friendly reminder appears at 90%+ (never hard-locks!)
     limits: {
       dailyMinutes: 30,       // Active study minutes today
       dailyAi: 5,             // AI Teacher opens/questions today
@@ -377,6 +381,20 @@
         background: #f1f5f9;
         padding: 4px 10px;
         border-radius: 8px;
+        user-select: all;
+      }
+      .vm-um-price-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: linear-gradient(135deg, #059669, #047857);
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 5px 12px;
+        border-radius: 999px;
+        text-align: center;
       }
       .vm-um-steps {
         margin: 0 0 10px 18px;
@@ -396,33 +414,65 @@
   let lastActivityTs = Date.now();
   let nudgeOpen = false;
   let lastTriggerReason = '';
+  let wasMeterVisible = false;
 
   function markActive() {
     lastActivityTs = Date.now();
   }
 
-  function findReachedLimit(day) {
+  function getUsageSummary(day) {
     const L = CONFIG.limits;
-    if (day.minutes >= L.dailyMinutes) return `Active Study Time (${Math.floor(day.minutes)}/${L.dailyMinutes} min)`;
-    if (day.ai >= L.dailyAi) return `AI Teacher (${day.ai}/${L.dailyAi} uses today)`;
-    if (day.mock >= L.dailyMock) return `Mock Tests (${day.mock}/${L.dailyMock} today)`;
-    if (day.cs >= L.dailyCaseStudy) return `Case Studies (${day.cs}/${L.dailyCaseStudy} opens today)`;
-    if (day.audio >= L.dailyAudio) return `Continuous Audio (${day.audio}/${L.dailyAudio} plays today)`;
     const total = totalActionsForDay(day);
-    if (total >= L.dailyTotalActions) return `Daily Power Features (${total}/${L.dailyTotalActions} actions)`;
-    return '';
+    const checks = [
+      { key: 'minutes', val: day.minutes || 0, displayVal: Math.floor(day.minutes || 0), max: L.dailyMinutes, label: `Active Study Time (${Math.floor(day.minutes || 0)}/${L.dailyMinutes} min)` },
+      { key: 'ai', val: day.ai || 0, displayVal: day.ai || 0, max: L.dailyAi, label: `AI Teacher (${day.ai || 0}/${L.dailyAi} uses today)` },
+      { key: 'mock', val: day.mock || 0, displayVal: day.mock || 0, max: L.dailyMock, label: `Mock Tests (${day.mock || 0}/${L.dailyMock} today)` },
+      { key: 'cs', val: day.cs || 0, displayVal: day.cs || 0, max: L.dailyCaseStudy, label: `Case Studies (${day.cs || 0}/${L.dailyCaseStudy} opens today)` },
+      { key: 'audio', val: day.audio || 0, displayVal: day.audio || 0, max: L.dailyAudio, label: `Continuous Audio (${day.audio || 0}/${L.dailyAudio} plays today)` },
+      { key: 'total', val: total, displayVal: total, max: L.dailyTotalActions, label: `Daily Power Features (${total}/${L.dailyTotalActions} actions)` }
+    ].map(it => ({
+      ...it,
+      pct: it.max > 0 ? Math.round((it.val / it.max) * 100) : 0,
+      exactPct: it.max > 0 ? (it.val / it.max) * 100 : 0
+    }));
+    checks.sort((a, b) => b.exactPct - a.exactPct);
+    const top = checks[0] || { pct: 0, exactPct: 0, label: '' };
+    return {
+      checks,
+      top,
+      maxPct: top.exactPct,
+      displayPct: Math.min(100, Math.round(top.exactPct))
+    };
   }
 
-  function maybeShowSoftNudge(reason) {
-    if (!reason || nudgeOpen) return;
+  function shouldShowMeter(st) {
+    const s = st || loadState();
+    if (isProUnlocked(s)) return true;
+    const summary = getUsageSummary(getToday(s));
+    return summary.maxPct >= (CONFIG.showMeterThresholdPct || 90);
+  }
+
+  function findTriggeredLimit(day) {
+    const threshold = CONFIG.showMeterThresholdPct || 90;
+    const summary = getUsageSummary(day);
+    if (summary.maxPct < threshold) return null;
+    return {
+      reason: summary.top.label,
+      pct: Math.round(summary.top.exactPct),
+      reachedFull: summary.top.exactPct >= 100
+    };
+  }
+
+  function maybeShowSoftNudge(trigger) {
+    if (!trigger || !trigger.reason || nudgeOpen) return;
     const st = loadState();
     if (isProUnlocked(st)) return;
     if (Date.now() < (st.snoozedUntil || 0)) return;
     // Don't interrupt if full modal is already open
     const modal = document.getElementById('vmUsageModal');
     if (modal && modal.classList.contains('open')) return;
-    lastTriggerReason = reason;
-    openSoftNudge(reason);
+    lastTriggerReason = trigger.reason;
+    openSoftNudge(trigger);
   }
 
   function track(kind, amount) {
@@ -436,8 +486,13 @@
       day[kind] = (day[kind] || 0) + delta;
     }
     saveState(st);
-    const reason = findReachedLimit(day);
-    if (reason) maybeShowSoftNudge(reason);
+    const visibleNow = shouldShowMeter(st);
+    if (visibleNow && !wasMeterVisible) {
+      wasMeterVisible = true;
+      refreshExternalBadges();
+    }
+    const trigger = findTriggeredLimit(day);
+    if (trigger) maybeShowSoftNudge(trigger);
   }
 
   /* =========================================================================
@@ -455,7 +510,7 @@
     ];
     return items.map(it => {
       const pct = it.max > 0 ? Math.min(100, Math.round((it.val / it.max) * 100)) : 0;
-      const color = pct >= 100 ? '#d97706' : (pct >= 70 ? '#2563eb' : '#16a34a');
+      const color = pct >= (CONFIG.showMeterThresholdPct || 90) ? '#d97706' : (pct >= 70 ? '#2563eb' : '#16a34a');
       return `
         <div class="vm-um-bar-row">
           <div class="vm-um-bar-top">
@@ -484,30 +539,39 @@
     return el;
   }
 
-  function openSoftNudge(reason) {
+  function openSoftNudge(trigger) {
     injectStyles();
+    const info = typeof trigger === 'string'
+      ? { reason: trigger, pct: 100, reachedFull: true }
+      : (trigger || { reason: '', pct: CONFIG.showMeterThresholdPct || 90, reachedFull: false });
     const st = loadState();
     const day = getToday(st);
     const el = ensureNudgeOverlay();
     nudgeOpen = true;
+    const heading = info.reachedFull
+      ? 'Great dedication today! 🎉'
+      : `You've used ${Math.min(99, info.pct)}% of today's free limit`;
+    const subline = info.reachedFull
+      ? `You reached today's free soft limit: <b>${esc(info.reason)}</b>`
+      : `Friendly heads-up — you crossed ${CONFIG.showMeterThresholdPct || 90}% use: <b>${esc(info.reason)}</b>`;
     document.getElementById('vmUsageNudgeCard').innerHTML = `
       <div class="vm-um-head">
         <div>
-          <div class="vm-um-pill">⭐ Soft Usage Reminder • Pilot Mode</div>
-          <div style="font-size:18px;font-weight:800;line-height:1.25;">Great dedication today! 🎉</div>
-          <div style="font-size:12.5px;color:#e0f2fe;margin-top:3px;">You reached today's free soft limit: <b>${esc(reason)}</b></div>
+          <div class="vm-um-pill">⭐ Usage Alert (${Math.min(100, info.pct)}%) • Full Year Pass</div>
+          <div style="font-size:18px;font-weight:800;line-height:1.25;">${heading}</div>
+          <div style="font-size:12.5px;color:#e0f2fe;margin-top:3px;">${subline}</div>
         </div>
         <button type="button" class="vm-um-close" onclick="window.VunnalUsageMeter.snoozeNudge()" aria-label="Close">✕</button>
       </div>
       <div class="vm-um-body">
         <div class="vm-um-nudge-card">
-          Core textbook Q&amp;As remain <b>FREE</b> for your revision! You can continue free right now, or enter a manual unlock code to support Vunnal Mudiyum and turn off daily reminders.<br>
-          <span style="display:block;margin-top:5px;font-size:12px;">புத்தக வினா-விடைகள் எப்போதும் இலவசம்! இப்போதே தொடர்ந்து இலவசமாகப் படிக்கலாம், அல்லது Unlock Code உள்ளிட்டுத் தடையின்றிப் பயன்படுத்தலாம்.</span>
+          Core textbook Q&amp;As remain <b>FREE</b> for your revision! Pay <b>₹99 (Ninety Nine Only) for Full Year</b> to turn off daily reminders and unlock your pass, or continue free right now.<br>
+          <span style="display:block;margin-top:5px;font-size:12px;">புத்தக வினா-விடைகள் எப்போதும் இலவசம்! முழு ஆண்டிற்கு <b>₹99 மட்டும்</b> செலுத்தி Unlock Code பெற்றுத் தடையின்றிப் பயன்படுத்தலாம்.</span>
         </div>
         <div class="vm-um-bars">${buildBarsHtml(day)}</div>
         ${buildQrHtml(true)}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
-          <button type="button" class="vm-um-btn primary" style="flex:1;" onclick="window.VunnalUsageMeter.closeNudgeAndOpenModal()">🔑 ${CONFIG.qrImageUrl ? 'Pay / Enter Unlock Code' : 'Enter Unlock Code'}</button>
+          <button type="button" class="vm-um-btn primary" style="flex:1;" onclick="window.VunnalUsageMeter.closeNudgeAndOpenModal()">🔑 ${CONFIG.qrImageUrl ? 'Pay ₹99 / Enter Unlock Code' : 'Enter Unlock Code'}</button>
           <button type="button" class="vm-um-btn soft" style="flex:1;" onclick="window.VunnalUsageMeter.snoozeNudge()">Continue Free (${CONFIG.snoozeMinutes} min)</button>
         </div>
       </div>
@@ -552,11 +616,12 @@
 
   function buildQrHtml(compact) {
     if (!CONFIG.qrImageUrl) return '';
-    const w = compact ? '138px' : '190px';
+    const w = compact ? '170px' : '220px';
     return `
       <div class="vm-um-qr-wrap">
-        <img src="${esc(CONFIG.qrImageUrl)}" alt="UPI Payment QR Code" class="vm-um-qr-img" style="width:${w};" onerror="this.closest('.vm-um-qr-wrap').style.display='none';">
-        <div style="font-size:11.5px;font-weight:700;color:#475569;text-align:center;">Scan with PhonePe / GPay / Paytm / BHIM</div>
+        <div class="vm-um-price-badge">Pay ₹${esc(CONFIG.upiAmount || '99')} (Ninety Nine Only) • Full Year</div>
+        <img src="${esc(CONFIG.qrImageUrl)}" alt="UPI Payment QR Code — ${esc(CONFIG.upiPayeeName)}" class="vm-um-qr-img" style="width:${w};" onerror="this.closest('.vm-um-qr-wrap').style.display='none';">
+        <div style="font-size:11.5px;font-weight:700;color:#475569;text-align:center;">Scan to pay with GPay / PhonePe / Paytm / BHIM</div>
         ${CONFIG.upiId ? `<div class="vm-um-qr-upi">UPI ID: ${esc(CONFIG.upiId)}</div>` : ''}
       </div>
     `;
@@ -565,11 +630,12 @@
   function buildContactHtml() {
     const parts = [];
     if (CONFIG.upiId) {
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.upiPayeeName)}&cu=INR`;
-      parts.push(`<a class="vm-um-btn green" href="${upiUrl}">💸 Pay via UPI App</a>`);
+      const amountPart = CONFIG.upiAmount ? `&am=${encodeURIComponent(CONFIG.upiAmount)}` : '';
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.upiPayeeName)}${amountPart}&cu=INR&tn=${encodeURIComponent('Vunnal Mudiyum Full Year Pass')}`;
+      parts.push(`<a class="vm-um-btn green" href="${upiUrl}">💸 Pay ₹${esc(CONFIG.upiAmount || '99')} via UPI App</a>`);
     }
-    const mailSub = encodeURIComponent('Vunnal Mudiyum — Request Unlock Code (Payment Reference)');
-    const mailBody = encodeURIComponent('Hello Sir,\n\nI have completed the payment and would like my Unlock Code.\n\nName:\nUTR / Transaction ID:\nDate & Amount Paid:\n(Please attach the payment screenshot if available.)');
+    const mailSub = encodeURIComponent('Vunnal Mudiyum — Request Full Year Unlock Code (₹99 Paid)');
+    const mailBody = encodeURIComponent(`Hello Sir,\n\nI have paid ₹${CONFIG.upiAmount || '99'} for the Full Year Pass and would like my Unlock Code.\n\nName:\nUTR / Transaction ID:\nDate & Amount Paid: ₹${CONFIG.upiAmount || '99'} (Full Year Pass)\n(Please attach the payment screenshot if available.)`);
     parts.push(`<a class="vm-um-btn soft" href="mailto:${esc(CONFIG.supportEmail)}?subject=${mailSub}&body=${mailBody}">✉️ Email for Unlock Code (${esc(CONFIG.supportEmail)})</a>`);
     return parts.join('');
   }
@@ -584,7 +650,7 @@
     document.getElementById('vmUsageModalCard').innerHTML = `
       <div class="vm-um-head ${unlocked ? 'pro' : ''}">
         <div>
-          <div class="vm-um-pill">${unlocked ? '✅ PRO UNLOCKED' : '⭐ FREE PILOT PLAN'}</div>
+          <div class="vm-um-pill">${unlocked ? '✅ PRO UNLOCKED' : '⭐ FREE PLAN'}</div>
           <div style="font-size:18px;font-weight:800;line-height:1.25;">Usage Meter &amp; Manual Unlock</div>
           <div style="font-size:12px;color:rgba(255,255,255,0.9);margin-top:3px;">${esc(CONFIG.passName)}${CONFIG.priceText ? ' • ' + esc(CONFIG.priceText) : ''}</div>
         </div>
@@ -604,7 +670,7 @@
 
         ${unlocked ? `
           <div class="vm-um-box pro-box">
-            <div style="font-size:14.5px;font-weight:800;">🎉 Full Pilot Access Active!</div>
+            <div style="font-size:14.5px;font-weight:800;">🎉 Full Year Access Active!</div>
             <div style="font-size:12.5px;margin-top:4px;line-height:1.5;">
               <b>Pass:</b> ${esc(st.pro.label || CONFIG.passName)}<br>
               <b>Activated:</b> ${formatDate(st.pro.unlockedAt)}<br>
@@ -627,10 +693,10 @@
           </div>
 
           <div class="vm-um-box">
-            <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📲 How to Get Your Unlock Code (Email Only)</div>
+            <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📲 Pay ₹99 (Ninety Nine Only) for Full Year &amp; Get Unlock Code</div>
             ${buildQrHtml(false)}
             <ol class="vm-um-steps">
-              <li><b>Scan &amp; Pay:</b> ${CONFIG.qrImageUrl ? 'Scan the QR code above' : 'Pay using our UPI option or contact us by email for QR details'} with PhonePe / GPay / Paytm / BHIM.${CONFIG.priceText ? ` (${esc(CONFIG.priceText)})` : ''}</li>
+              <li><b>Scan &amp; Pay ₹99 (Ninety Nine Only) for Full Year:</b> ${CONFIG.qrImageUrl ? 'Scan the QR code above' : 'Pay using our UPI option or contact us by email for QR details'} with PhonePe / GPay / Paytm / BHIM.</li>
               <li><b>Share Payment Proof by Email:</b> Add your <b>Email ID</b> in the payment note (optional), or email your <b>UTR / Transaction ID</b> &amp; screenshot to <b>${esc(CONFIG.supportEmail)}</b>.</li>
               <li><b>Receive &amp; Enter Code:</b> We will send your Unlock Code by email (and in the PhonePe/GPay message too, where supported). No phone or WhatsApp number needed!</li>
             </ol>
@@ -694,6 +760,7 @@
     const st = loadState();
     st.pro = null;
     saveState(st);
+    wasMeterVisible = shouldShowMeter(st);
     renderModalContent('Unlock code removed from this device.', '');
     refreshExternalBadges();
   }
@@ -701,7 +768,7 @@
   function refreshExternalBadges() {
     const badge = document.getElementById('vmSettingsPlanBadge');
     if (badge) {
-      badge.textContent = isProUnlocked() ? '✅ Pro Unlocked' : '⭐ Free Pilot';
+      badge.textContent = isProUnlocked() ? 'Unlocked' : '90%+ Used';
     }
     if (global.DashboardUI && typeof global.DashboardUI.renderSidebar === 'function') {
       try { global.DashboardUI.renderSidebar(); } catch (e) {}
@@ -764,6 +831,7 @@
   }
 
   function boot() {
+    wasMeterVisible = shouldShowMeter();
     installHooks();
     startTimer();
     setTimeout(installHooks, 800);
@@ -787,13 +855,19 @@
     submitCode,
     removeUnlock,
     isProUnlocked: () => isProUnlocked(),
+    shouldShowMeter: () => shouldShowMeter(),
+    getUsagePercent: () => getUsageSummary(getToday(loadState())).displayPct,
     getPlanLabel: () => (isProUnlocked() ? 'PRO' : 'FREE'),
     getStatus: () => {
       const st = loadState();
       const day = getToday(st);
+      const summary = getUsageSummary(day);
       return {
         date: todayKey(),
         unlocked: isProUnlocked(st),
+        shouldShowMeter: shouldShowMeter(st),
+        maxUsagePct: summary.displayPct,
+        thresholdPct: CONFIG.showMeterThresholdPct || 90,
         pro: st.pro || null,
         today: { ...day, totalActions: totalActionsForDay(day) },
         limits: { ...CONFIG.limits },
@@ -813,12 +887,15 @@
       }
       st.snoozedUntil = 0;
       saveState(st);
-      const reason = findReachedLimit(day);
-      if (reason) maybeShowSoftNudge(reason);
+      wasMeterVisible = shouldShowMeter(st);
+      refreshExternalBadges();
+      const trigger = findTriggeredLimit(day);
+      if (trigger) maybeShowSoftNudge(trigger);
       return global.VunnalUsageMeter.getStatus();
     },
     debugReset: () => {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      wasMeterVisible = false;
       refreshExternalBadges();
       return global.VunnalUsageMeter.getStatus();
     }

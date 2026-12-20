@@ -325,6 +325,26 @@
     <button class="btn-refresh" onclick="fetchLiveStats()">🔄 புதுப்பி (Refresh)</button>
   </div>
 
+  <!-- Payment ON/OFF Switch Card -->
+  <div class="user-details-card" style="border-color: rgba(16, 185, 129, 0.35);">
+    <div class="card-title" style="justify-content:space-between; flex-wrap:wrap;">
+      <span>💳 கட்டண நிலைக் கட்டுப்பாடு (Payment ON / OFF Switch)</span>
+      <span id="payStatusBadge" style="font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(148,163,184,0.2); color:#cbd5e1;">சரிபார்க்கிறது...</span>
+    </div>
+    <p style="font-size:13px; color:#cbd5e1; line-height:1.55; margin-bottom:12px;">
+      அனைத்து மாணவர்களுக்கும் <b>₹99 கட்டண வசதி / QR Code</b> எப்போது வேண்டுமானாலும் <b>ON</b> அல்லது <b>OFF</b> செய்ய கீழே உள்ள பட்டனை அழுத்தி, <code>payment_config.json</code> கோப்பில் <code>"paymentsEnabled"</code> மதிப்பை <b>true</b> (ON) அல்லது <b>false</b> (OFF) என மாற்றி <b>Commit changes</b> செய்யவும்.
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="https://github.com/simplealwaysrwin-lab/vunnal-mudiyum-learneasily/edit/main/payment_config.json" target="_blank" rel="noopener" class="action-btn" style="flex:1; min-width:220px; background:linear-gradient(135deg,#059669,#047857);">
+        <span>✏️ Turn ON / OFF on GitHub (All Students)</span>
+      </a>
+      <button type="button" class="btn-refresh" onclick="fetchPaymentStatus()" style="padding:12px 16px; border-radius:10px;">🔄 Check Status</button>
+    </div>
+    <div id="payStatusNote" style="margin-top:9px; font-size:12px; color:#94a3b8; line-height:1.45;">
+      Cloudflare ZIP பயன்படுத்துகிறீர்கள் என்றால் <code>payment_config.json</code> கோப்பை மாற்றி <code>sync_and_zip.ps1</code> இயக்கி மீண்டும் upload செய்யவும். (பாதுகாப்பிற்காக மாணவர்கள் இந்த நிலையை மாற்ற முடியாது.)
+    </div>
+  </div>
+
   <!-- Student Feedback & Support Hub Section -->
   <div class="user-details-card">
     <div class="card-title">
@@ -464,7 +484,40 @@
   }
 
   // Initial load
+  async function fetchPaymentStatus() {
+    const badge = document.getElementById('payStatusBadge');
+    const note = document.getElementById('payStatusNote');
+    if (!badge) return;
+    if (!window.location.protocol.startsWith('http')) {
+      badge.textContent = 'ℹ️ Open live link';
+      return;
+    }
+    try {
+      const res = await fetch('./payment_config.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const cfg = await res.json();
+      const on = cfg && cfg.paymentsEnabled === true;
+      const amt = (cfg && cfg.upiAmount) ? String(cfg.upiAmount).replace(/[^\d.]/g, '') || '99' : '99';
+      if (on) {
+        badge.textContent = `🟢 ON — ₹${amt} Mode`;
+        badge.style.background = 'rgba(16,185,129,0.22)';
+        badge.style.color = '#6ee7b7';
+        if (note) note.innerHTML = 'இப்போது அனைத்து மாணவர்களுக்கும் <b>₹' + amt + ' QR / UPI கட்டண வசதி இயக்கத்தில்</b> உள்ளது. இலவசமாக்க GitHub-இல் <code>false</code> என மாற்றவும்.';
+      } else {
+        badge.textContent = '⚪ OFF — Free Mode';
+        badge.style.background = 'rgba(148,163,184,0.22)';
+        badge.style.color = '#e2e8f0';
+        if (note) note.innerHTML = 'இப்போது செயலி <b>இலவச நிலையில் (Payments Paused)</b> உள்ளது. ₹' + amt + ' கட்டணத்தை இயக்க GitHub-இல் <code>true</code> என மாற்றவும்.';
+      }
+    } catch (e) {
+      badge.textContent = '⚠️ Unavailable';
+      badge.style.background = 'rgba(245,158,11,0.22)';
+      badge.style.color = '#fde68a';
+    }
+  }
+
   fetchLiveStats();
+  fetchPaymentStatus();
 
   // Auto-refresh every 30 seconds
   setInterval(fetchLiveStats, 30000);

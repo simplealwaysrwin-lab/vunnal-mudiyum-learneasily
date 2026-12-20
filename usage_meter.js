@@ -22,13 +22,18 @@
      EASY ADMIN CONFIGURATION — edit limits, contact & unlock code hashes here
      ========================================================================= */
   const CONFIG = {
-    // Temporarily pause QR code, UPI button & payment nudges. Set back to true after finalizing payment method.
+    // Global ON/OFF switch is controlled by payment_config.json (edit that tiny file on GitHub anytime!).
+    // This value is only the fallback before payment_config.json loads or if offline with no saved config.
     paymentsEnabled: false,
+    remoteConfigUrl: 'payment_config.json',
     passName: 'SSLC Pro Exam Pass — Full Year',
     priceText: '₹99 (Ninety Nine Only)',
     qrImageUrl: 'images/upi_qr.jpg', // Exact uploaded payment QR image (offline-cached via sw.js)
     upiId: 'dharsanganesh90@oksbi',  // Non-phone UPI handle shown on QR
     upiPayeeName: 'DHARSAN GANESH',
+    upiAid: 'uGICAgIDjg8LmPg',       // Exact GPay QR identifier embedded in images/upi_qr.jpg
+    // Exact URI decoded from images/upi_qr.jpg (literal '@' and no am/cu/tn so personal @oksbi links are not blocked by UPI risk filters)
+    upiExactUrl: 'upi://pay?pa=dharsanganesh90@oksbi&pn=DHARSAN%20GANESH&aid=uGICAgIDjg8LmPg',
     upiAmount: '99',
     supportEmail: 'simplealwaysrwin@gmail.com', // Email-only contact (no phone / WhatsApp shown)
 
@@ -61,6 +66,60 @@
   };
 
   const STORAGE_KEY = 'vm_usage_meter_v1';
+  const REMOTE_CFG_KEY = 'vm_remote_payments_cfg';
+
+  function applyRemotePaymentConfig(data, persist) {
+    if (!data || typeof data !== 'object') return;
+    if (typeof data.paymentsEnabled === 'boolean') {
+      CONFIG.paymentsEnabled = data.paymentsEnabled;
+    }
+    if (data.upiAmount != null && /^\d+(?:\.\d{1,2})?$/.test(String(data.upiAmount).trim())) {
+      CONFIG.upiAmount = String(data.upiAmount).trim().replace(/\.00$/, '');
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(REMOTE_CFG_KEY, JSON.stringify({
+          paymentsEnabled: CONFIG.paymentsEnabled,
+          upiAmount: CONFIG.upiAmount,
+          fetchedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+    wasMeterVisible = shouldShowMeter();
+    refreshExternalBadges();
+    if (!CONFIG.paymentsEnabled && nudgeOpen) {
+      nudgeOpen = false;
+      const n = document.getElementById('vmUsageNudge');
+      if (n) n.classList.remove('open');
+    }
+    const modal = document.getElementById('vmUsageModal');
+    if (modal && modal.classList.contains('open')) {
+      renderModalContent('', '');
+    }
+  }
+
+  function loadCachedRemotePaymentConfig() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(REMOTE_CFG_KEY) || 'null');
+      if (cached && typeof cached.paymentsEnabled === 'boolean') {
+        CONFIG.paymentsEnabled = cached.paymentsEnabled;
+        if (cached.upiAmount != null && /^\d+(?:\.\d{1,2})?$/.test(String(cached.upiAmount).trim())) {
+          CONFIG.upiAmount = String(cached.upiAmount).trim().replace(/\.00$/, '');
+        }
+      }
+    } catch (e) {}
+  }
+
+  function syncRemotePaymentConfig() {
+    if (!CONFIG.remoteConfigUrl || typeof fetch !== 'function') return;
+    if (!global.location || !/^https?:$/i.test(global.location.protocol)) return;
+    fetch(CONFIG.remoteConfigUrl, { cache: 'no-store' })
+      .then((res) => (res && res.ok ? res.json() : null))
+      .then((data) => { if (data) applyRemotePaymentConfig(data, true); })
+      .catch(() => {});
+  }
+
+  loadCachedRemotePaymentConfig();
 
   /* =========================================================================
      Pure-JS Synchronous SHA-256 (FIPS 180-4) — works on https, http & file://
@@ -619,15 +678,61 @@
     return el;
   }
 
+  function buildUpiIntentUrl() {
+    if (CONFIG.upiExactUrl) return CONFIG.upiExactUrl;
+    if (!CONFIG.upiId) return '';
+    // Keep literal '@' in pa and omit am/cu/tn for personal handles (@oksbi) so P2P risk checks do not reject it
+    const aidPart = CONFIG.upiAid ? `&aid=${encodeURIComponent(CONFIG.upiAid)}` : '';
+    return `upi://pay?pa=${CONFIG.upiId}&pn=${encodeURIComponent(CONFIG.upiPayeeName || '')}${aidPart}`;
+  }
+
+  function copyUpiId(btn) {
+    const id = CONFIG.upiId || '';
+    if (!id) return;
+    const done = () => {
+      if (!btn) return;
+      const orig = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = orig;
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = id;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {
+        if (typeof global.prompt === 'function') global.prompt('Copy UPI ID:', id);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(id).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
   function buildQrHtml(compact) {
     if (!CONFIG.paymentsEnabled || !CONFIG.qrImageUrl) return '';
     const w = compact ? '170px' : '220px';
     return `
       <div class="vm-um-qr-wrap">
-        <div class="vm-um-price-badge">Pay ₹${esc(CONFIG.upiAmount || '99')} (Ninety Nine Only) • Full Year</div>
-        <img src="${esc(CONFIG.qrImageUrl)}" alt="UPI Payment QR Code — ${esc(CONFIG.upiPayeeName)}" class="vm-um-qr-img" style="width:${w};" onerror="this.closest('.vm-um-qr-wrap').style.display='none';">
+        <div class="vm-um-price-badge">Pay ₹${esc(CONFIG.upiAmount || '99')}.00 (Ninety Nine Only) • Full Year</div>
+        <img src="${esc(CONFIG.qrImageUrl)}" alt="UPI Payment QR Code — ${esc(CONFIG.upiPayeeName)}" class="vm-um-qr-img" style="width:${w};" onerror="this.style.display='none';">
         <div style="font-size:11.5px;font-weight:700;color:#475569;text-align:center;">Scan to pay with GPay / PhonePe / Paytm / BHIM</div>
         ${CONFIG.upiId ? `<div class="vm-um-qr-upi">UPI ID: ${esc(CONFIG.upiId)}</div>` : ''}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+          ${CONFIG.upiId ? `<button type="button" class="vm-um-btn soft" style="padding:6px 11px;font-size:11.5px;" onclick="window.VunnalUsageMeter.copyUpiId(this)">📋 Copy UPI ID</button>` : ''}
+          <a class="vm-um-btn soft" style="padding:6px 11px;font-size:11.5px;" href="${esc(CONFIG.qrImageUrl)}" download="vunnal_mudiyum_upi_qr.jpg">⬇️ Save QR Image</a>
+        </div>
+        <div style="font-size:10.8px;line-height:1.45;color:#64748b;text-align:center;">Same phone? Tap <b>Save QR Image</b> → open GPay/PhonePe/Paytm → <b>Scan from Gallery</b> (or paste UPI ID) and pay <b>₹${esc(CONFIG.upiAmount || '99')}.00</b>.</div>
       </div>
     `;
   }
@@ -635,10 +740,9 @@
   function buildContactHtml() {
     if (!CONFIG.paymentsEnabled) return '';
     const parts = [];
-    if (CONFIG.upiId) {
-      const amountPart = CONFIG.upiAmount ? `&am=${encodeURIComponent(CONFIG.upiAmount)}` : '';
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.upiPayeeName)}${amountPart}&cu=INR&tn=${encodeURIComponent('Vunnal Mudiyum Full Year Pass')}`;
-      parts.push(`<a class="vm-um-btn green" href="${upiUrl}">💸 Pay ₹${esc(CONFIG.upiAmount || '99')} via UPI App</a>`);
+    const upiUrl = buildUpiIntentUrl();
+    if (upiUrl) {
+      parts.push(`<a class="vm-um-btn green" href="${upiUrl}">💸 Open UPI App (Enter ₹${esc(CONFIG.upiAmount || '99')}.00)</a>`);
     }
     const mailSub = encodeURIComponent('Vunnal Mudiyum — Request Full Year Unlock Code (₹99 Paid)');
     const mailBody = encodeURIComponent(`Hello Sir,\n\nI have paid ₹${CONFIG.upiAmount || '99'} for the Full Year Pass and would like my Unlock Code.\n\nName:\nUTR / Transaction ID:\nDate & Amount Paid: ₹${CONFIG.upiAmount || '99'} (Full Year Pass)\n(Please attach the payment screenshot if available.)`);
@@ -708,7 +812,7 @@
             <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📲 Pay ₹99 (Ninety Nine Only) for Full Year &amp; Get Unlock Code</div>
             ${buildQrHtml(false)}
             <ol class="vm-um-steps">
-              <li><b>Scan &amp; Pay ₹99 (Ninety Nine Only) for Full Year:</b> ${CONFIG.qrImageUrl ? 'Scan the QR code above' : 'Pay using our UPI option or contact us by email for QR details'} with PhonePe / GPay / Paytm / BHIM.</li>
+              <li><b>Scan &amp; Pay ₹99.00 (Ninety Nine Only) for Full Year:</b> ${CONFIG.qrImageUrl ? 'Scan or save the QR code above (or copy the UPI ID)' : 'Pay using our UPI option or contact us by email for QR details'} and pay <b>₹99.00</b> with PhonePe / GPay / Paytm / BHIM.</li>
               <li><b>Share Payment Proof by Email:</b> Add your <b>Email ID</b> in the payment note (optional), or email your <b>UTR / Transaction ID</b> &amp; screenshot to <b>${esc(CONFIG.supportEmail)}</b>.</li>
               <li><b>Receive &amp; Enter Code:</b> We will send your Unlock Code by email (and in the PhonePe/GPay message too, where supported). No phone or WhatsApp number needed!</li>
             </ol>
@@ -852,6 +956,7 @@
     wasMeterVisible = shouldShowMeter();
     installHooks();
     startTimer();
+    syncRemotePaymentConfig();
     setTimeout(installHooks, 800);
   }
 
@@ -872,6 +977,8 @@
     closeNudgeAndOpenModal,
     submitCode,
     removeUnlock,
+    copyUpiId,
+    reloadRemoteConfig: syncRemotePaymentConfig,
     isProUnlocked: () => isProUnlocked(),
     isPaymentsEnabled: () => !!CONFIG.paymentsEnabled,
     shouldShowMeter: () => shouldShowMeter(),

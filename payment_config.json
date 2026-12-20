@@ -1,0 +1,5 @@
+{
+  "paymentsEnabled": false,
+  "upiAmount": "99",
+  "note": "Change paymentsEnabled to true to turn ON the ₹99 pass & QR code for ALL students, or false to keep the app free."
+}

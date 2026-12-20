@@ -4,7 +4,7 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261218_v240';
+const CACHE_NAME = 'vm-offline-v20261220_v242';
 
 // Core essential assets for instant offline app shell and subject question banks
 const LAUNCHER_ASSETS = [
@@ -72,6 +72,8 @@ const SAMACHEER_ASSETS = [
   'dashboard_ui.js',
   './usage_meter.js',
   'usage_meter.js',
+  './payment_config.json',
+  'payment_config.json',
   './data_maths_10stage_coach.js',
   'data_maths_10stage_coach.js',
   './data_maths_formulas_and_bb_upgrade.js',
@@ -143,9 +145,8 @@ const SAMACHEER_ASSETS = [
   './images/app_logo.png',
   './images/og_banner.jpg',
   './images/qr_code.png',
-  // Temporarily paused — re-enable when payment method is finalized:
-  // './images/upi_qr.jpg',
-  // 'images/upi_qr.jpg',
+  './images/upi_qr.jpg',
+  'images/upi_qr.jpg',
   './images/math_bb_ex1_1.jpg',
   './images/math_bb_ex1_4.png',
   './images/math_bb_ex1_4_en.png',
@@ -459,7 +460,7 @@ self.addEventListener('fetch', (event) => {
 
   // 3. Subject Data Files (data_*.js)
   // Network-First so updates on Cloudflare are fetched IMMEDIATELY! Offline seamlessly served from cache.
-  if (url.origin === self.location.origin && (url.pathname.includes('data_') || url.pathname.includes('map_') || url.pathname.includes('english_grammar_ui.js') || url.pathname.includes('dashboard_ui.js') || url.pathname.includes('usage_meter.js') || url.pathname.includes('cbse10_app.js') || url.pathname.includes('cbse10.css'))) {
+  if (url.origin === self.location.origin && (url.pathname.includes('data_') || url.pathname.includes('map_') || url.pathname.includes('english_grammar_ui.js') || url.pathname.includes('dashboard_ui.js') || url.pathname.includes('usage_meter.js') || url.pathname.includes('payment_config.json') || url.pathname.includes('cbse10_app.js') || url.pathname.includes('cbse10.css'))) {
     event.respondWith(
       fetch(req)
         .then((fresh) => {

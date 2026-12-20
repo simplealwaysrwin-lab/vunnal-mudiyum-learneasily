@@ -1039,11 +1039,22 @@
     }, 30000);
   }
 
+  function checkUnlockHash() {
+    try {
+      const h = (global.location && global.location.hash ? global.location.hash : '').toLowerCase();
+      if (h === '#unlock' || h === '#pay') {
+        openModal();
+      }
+    } catch (e) {}
+  }
+
   function boot() {
     wasMeterVisible = shouldShowMeter();
     installHooks();
     startTimer();
     syncRemotePaymentConfig();
+    checkUnlockHash();
+    global.addEventListener('hashchange', checkUnlockHash);
     setTimeout(installHooks, 800);
   }
 

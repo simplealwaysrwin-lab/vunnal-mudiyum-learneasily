@@ -87,7 +87,7 @@ const SCIENCE_EM_UNIT_3_DATA = {
           examTag: "Board Exam",
           q: "What is the universal value of the Universal Gas Constant (R)?",
           options: ["a) 8.31 J mol⁻¹ K⁻¹", "b) 6.023 × 10²³ mol⁻¹", "c) 1.38 × 10⁻²³ J K⁻¹", "d) 9.8 m s⁻²"],
-          ans: "Answer: <b>a) 8.31 J mol⁻¹ K⁻¹</b>",
+          ans: "Answer: <b>a) 8.31 J mol⁻¹ K⁻¹</b><br><b>Explanation:</b> The universal gas constant R = 8.31 J mol⁻¹ K⁻¹ in SI units.",
           explanation: "Universal Gas Constant R equals 8.31 J mol⁻¹ K⁻¹."
         },
         {

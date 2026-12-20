@@ -524,10 +524,7 @@ Britain and France.<br>
           isImportant: true,
           isAdditionalPractice: true,
           q: "What was the Pearl Harbour attack?",
-          ans: `<div style="line-height:1.8;">
-• Japan attacked the American naval base at Pearl Harbour in Hawaii on 7 December 1941.<br>
-• This attack brought the USA directly into World War II.<br>
-</div>`,
+          ans: "<div style=\"line-height:1.7;\">\n            • <b>Date:</b> December 7, 1941.<br>\n            • Japan launched a surprise air attack on the US naval base at Pearl Harbor in Hawaii without prior declaration of war.<br>\n            • Numerous American battleships, aircraft, and personnel were destroyed.<br>\n            • As an immediate consequence, <b>the United States ended its isolationism and entered World War II</b> on the Allied side.\n          </div>",
           explanation: "Japan attacked the American naval base at Pearl Harbour in Hawaii on 7 December 1941. This attack brought the USA directly into World War II.",
           audioScript: "Two marks question: What was the Pearl Harbour attack?. The key points are: Japan attacked the American naval base at Pearl Harbour in Hawaii on 7 December 1941. This attack brought the USA directly into World War II."
         },

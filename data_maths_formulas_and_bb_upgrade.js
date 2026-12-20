@@ -415,7 +415,7 @@
     2: [
       {
         title: "Euclid's Division Lemma & HCF",
-        rule: "a = bq + r, where 0 ≤ r < b",
+        rule: "a = bq + r, where 0 ≤ r &lt; b",
         usedIn: "Ex 2.1 & 2.2 (1M, 2M, 5M): Finding HCF of two or three numbers.",
         ifLikeThis: "If question asks HCF of large integers using division algorithm → divide larger by smaller repeatedly until remainder r = 0.",
         howToUse: "Write a = bq + r. Next step, old divisor b becomes new 'a', old remainder r becomes new 'b'. Last non-zero divisor is HCF.",
@@ -768,7 +768,7 @@
     2: [
       {
         title: "யூக்ளிடின் வகுத்தல் துணைத் தேற்றம் (மீ.பொ.வ)",
-        rule: "a = bq + r, இங்கு 0 ≤ r < b",
+        rule: "a = bq + r, இங்கு 0 ≤ r &lt; b",
         usedIn: "பயிற்சி 2.1 & 2.2 (1M, 2M, 5M): இரு அல்லது மூன்று எண்களின் மீ.பொ.வ (HCF) காணல்.",
         ifLikeThis: "பெரிய எண்களுக்கு யூக்ளிட் முறையில் மீ.பொ.வ கேட்டால் → மீதி r = 0 வரும் வரை தொடர்ந்து வகுக்கவும்.",
         howToUse: "a = bq + r என எழுதி, அடுத்த படியில் b-ஐ a ஆகவும் r-ஐ b ஆகவும் மாற்றவும். மீதி 0 வரும்போது உள்ள வகுத்தி b தான் மீ.பொ.வ.",

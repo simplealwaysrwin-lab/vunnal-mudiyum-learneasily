@@ -54,6 +54,9 @@
     idleTimeoutMs: 120000,    // Pause active timer after 2 min of no user interaction
     maxDaysRetained: 60,
 
+    // Google Sheets Apps Script Web App URL for one-time, device-locked unlock code verification
+    unlockVerifyUrl: 'https://script.google.com/macros/s/AKfycbxYLSY8Clg6CJjgCJ_ukhgT85b8Qe6_JkQ9UyFxN7uN3oDyUTAwRwsiFwcokX_v-xK2/exec',
+
     // SHA-256 hashes of normalized codes (UPPERCASE, spaces & hyphens removed).
     // Generate more hashes anytime via Console: VunnalUsageMeter.hashCode('NEWCODE')
     unlockCodes: [
@@ -67,6 +70,27 @@
 
   const STORAGE_KEY = 'vm_usage_meter_v1';
   const REMOTE_CFG_KEY = 'vm_remote_payments_cfg';
+  const DEVICE_ID_KEY = 'vm_device_id_v1';
+
+  function getDeviceId() {
+    try {
+      let id = localStorage.getItem(DEVICE_ID_KEY);
+      if (id && id.length >= 8) return id;
+      let rand = '';
+      if (global.crypto && typeof global.crypto.getRandomValues === 'function') {
+        const bytes = new Uint8Array(6);
+        global.crypto.getRandomValues(bytes);
+        rand = Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+      } else {
+        rand = Math.random().toString(36).slice(2, 10).toUpperCase() + Date.now().toString(36).slice(-4).toUpperCase();
+      }
+      id = 'VM-' + rand;
+      localStorage.setItem(DEVICE_ID_KEY, id);
+      return id;
+    } catch (e) {
+      return 'VM-' + Date.now().toString(36).toUpperCase();
+    }
+  }
 
   function applyRemotePaymentConfig(data, persist) {
     if (!data || typeof data !== 'object') return;
@@ -802,7 +826,7 @@
             <div class="vm-um-code-row">
               <input type="text" id="vmUnlockInput" class="vm-um-input" placeholder="Enter your unlock code" autocomplete="off"
                 onkeydown="if(event.key==='Enter') window.VunnalUsageMeter.submitCode()">
-              <button type="button" class="vm-um-btn primary" onclick="window.VunnalUsageMeter.submitCode()">Unlock</button>
+              <button type="button" id="vmUnlockBtn" class="vm-um-btn primary" onclick="window.VunnalUsageMeter.submitCode()">Unlock</button>
             </div>
             <div id="vmUnlockMsg" class="vm-um-msg ${flashType || ''}">${esc(flashMsg || '')}</div>
           </div>
@@ -845,8 +869,34 @@
     if (el) el.classList.remove('open');
   }
 
-  function submitCode() {
+  function activateProPass(label, days, codeHash, source, successMsg) {
+    const st = loadState();
+    const now = Date.now();
+    const validDays = (days && Number(days) > 0) ? Number(days) : 365;
+    st.pro = {
+      unlocked: true,
+      label: label || CONFIG.passName,
+      unlockedAt: now,
+      expiresAt: now + (validDays * 86400 * 1000),
+      codeHash: codeHash ? String(codeHash).slice(0, 12) : '',
+      source: source || 'local'
+    };
+    st.snoozedUntil = 0;
+    saveState(st);
+    wasMeterVisible = shouldShowMeter(st);
+    renderModalContent(successMsg || 'Unlocked successfully! Thank you for supporting Vunnal Mudiyum.', 'ok');
+    refreshExternalBadges();
+    if (typeof global.showToast === 'function') {
+      try { global.showToast(`✅ ${st.pro.label} activated!`); } catch (e) {}
+    }
+  }
+
+  let verifyInFlight = false;
+
+  async function submitCode() {
+    if (verifyInFlight) return;
     const inp = document.getElementById('vmUnlockInput');
+    const btn = document.getElementById('vmUnlockBtn');
     const msgEl = document.getElementById('vmUnlockMsg');
     if (!inp) return;
     const norm = normalizeCode(inp.value);
@@ -854,27 +904,64 @@
       if (msgEl) { msgEl.className = 'vm-um-msg err'; msgEl.textContent = 'Please enter an unlock code first.'; }
       return;
     }
+
+    // 1. Check built-in pilot/demo SHA-256 hashes (works offline)
     const h = sha256Hex(norm);
-    const match = CONFIG.unlockCodes.find(c => c.hash === h);
-    if (!match) {
+    const localMatch = CONFIG.unlockCodes.find(c => c.hash === h);
+    if (localMatch) {
+      activateProPass(localMatch.label, localMatch.days || 365, h, 'local', 'Unlocked successfully! Thank you for supporting Vunnal Mudiyum.');
+      return;
+    }
+
+    // 2. Verify online against Google Sheets UnlockCodes Web App (one-time, device-locked)
+    if (!CONFIG.unlockVerifyUrl) {
       if (msgEl) { msgEl.className = 'vm-um-msg err'; msgEl.textContent = 'Invalid code. Please check spelling or request a valid code.'; }
       return;
     }
-    const st = loadState();
-    const now = Date.now();
-    st.pro = {
-      unlocked: true,
-      label: match.label,
-      unlockedAt: now,
-      expiresAt: now + ((match.days || 365) * 86400 * 1000),
-      codeHash: h.slice(0, 12)
-    };
-    st.snoozedUntil = 0;
-    saveState(st);
-    renderModalContent('Unlocked successfully! Thank you for supporting Vunnal Mudiyum.', 'ok');
-    refreshExternalBadges();
-    if (typeof global.showToast === 'function') {
-      try { global.showToast(`✅ ${match.label} activated!`); } catch (e) {}
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      if (msgEl) { msgEl.className = 'vm-um-msg err'; msgEl.textContent = 'Internet connection is required to verify your unlock code. Please connect and try again.'; }
+      return;
+    }
+
+    verifyInFlight = true;
+    inp.disabled = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Checking...'; }
+    if (msgEl) { msgEl.className = 'vm-um-msg'; msgEl.textContent = '⏳ Verifying unlock code...'; }
+
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+    try {
+      const url = `${CONFIG.unlockVerifyUrl}?code=${encodeURIComponent(norm)}&deviceId=${encodeURIComponent(getDeviceId())}`;
+      const res = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (data && data.ok === true) {
+        const msg = data.reusedOnSameDevice
+          ? 'Code re-activated on this device! Thank you for supporting Vunnal Mudiyum.'
+          : 'Unlocked successfully! Thank you for supporting Vunnal Mudiyum.';
+        activateProPass(data.label || CONFIG.passName, data.days || 365, h, 'sheet', msg);
+        return;
+      }
+      if (msgEl) {
+        msgEl.className = 'vm-um-msg err';
+        msgEl.textContent = (data && data.error) ? data.error : 'Invalid code. Please check spelling or request a valid code.';
+      }
+    } catch (e) {
+      if (msgEl) {
+        msgEl.className = 'vm-um-msg err';
+        msgEl.textContent = 'Could not reach verification server. Please check your internet connection and try again.';
+      }
+    } finally {
+      if (timer) clearTimeout(timer);
+      verifyInFlight = false;
+      const curInp = document.getElementById('vmUnlockInput');
+      const curBtn = document.getElementById('vmUnlockBtn');
+      if (curInp) curInp.disabled = false;
+      if (curBtn) { curBtn.disabled = false; curBtn.textContent = 'Unlock'; }
     }
   }
 

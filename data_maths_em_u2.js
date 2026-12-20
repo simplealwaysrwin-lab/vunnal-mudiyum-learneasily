@@ -10,7 +10,7 @@ const MATHS_EM_UNIT_2_DATA = {
   "formulas": [
     {
       "title": "Euclid's Division Lemma",
-      "rule": "a = bq + r, where 0 ≤ r < b (a: dividend, b: divisor, q: quotient, r: remainder)"
+      "rule": "a = bq + r, where 0 ≤ r &lt; b (a: dividend, b: divisor, q: quotient, r: remainder)"
     },
     {
       "title": "Modular Arithmetic",
@@ -62,12 +62,12 @@ const MATHS_EM_UNIT_2_DATA = {
           "examTag": "Govt Model",
           "q": "Euclid's division lemma states that for positive integers a and b, there exist unique integers q and r such that a = bq + r, where r must satisfy:",
           "options": [
-            "A) 0 < r < b",
+            "A) 0 &lt; r &lt; b",
             "B) 0 ≤ r ≤ b",
-            "C) 0 ≤ r < b",
-            "D) 0 < r ≤ b"
+            "C) 0 ≤ r &lt; b",
+            "D) 0 &lt; r ≤ b"
           ],
-          "ans": "Answer: <b>C) 0 ≤ r < b</b>. By Euclid's Division Lemma, the remainder r is always non-negative and strictly less than the divisor b.",
+          "ans": "Answer: <b>C) 0 ≤ r &lt; b</b>. By Euclid's Division Lemma, the remainder r is always non-negative and strictly less than the divisor b.",
           "explanation": "The remainder cannot be negative and cannot be equal to or greater than the divisor."
         },
         {
@@ -918,7 +918,7 @@ const MATHS_EM_UNIT_2_DATA = {
           "isAdditionalPractice": true,
           "subSectionId": "sec_math_em_u2_add_practice",
           "q": "Find the HCF of 96 and 144 using the Euclidean Division Algorithm.",
-          "ans": "<div style=\"line-height:1.8;\">\n            <b>Euclid's Division Lemma:</b> a = bq + r, where 0 ≤ r < b.<br><br>\n            <b>Step 1:</b> Divide the larger number 144 by 96:<br>\n            144 = 96 × 1 + 48 &nbsp;(Remainder r = 48 ≠ 0)<br><br>\n            <b>Step 2:</b> Apply the lemma to divisor 96 and remainder 48:<br>\n            96 = 48 × 2 + 0 &nbsp;(Remainder r = 0)<br><br>\n            Since the remainder is 0, the divisor at this step is the HCF.<br><br>\n            <div style=\"padding:10px 14px; background:#f0fdf4; border-left:4px solid #16a34a; border-radius:6px; font-weight:700; color:#15803d;\">\n              HCF(96, 144) = 48\n            </div>\n          </div>",
+          "ans": "<div style=\"line-height:1.8;\">\n            <b>Euclid's Division Lemma:</b> a = bq + r, where 0 ≤ r &lt; b.<br><br>\n            <b>Step 1:</b> Divide the larger number 144 by 96:<br>\n            144 = 96 × 1 + 48 &nbsp;(Remainder r = 48 ≠ 0)<br><br>\n            <b>Step 2:</b> Apply the lemma to divisor 96 and remainder 48:<br>\n            96 = 48 × 2 + 0 &nbsp;(Remainder r = 0)<br><br>\n            Since the remainder is 0, the divisor at this step is the HCF.<br><br>\n            <div style=\"padding:10px 14px; background:#f0fdf4; border-left:4px solid #16a34a; border-radius:6px; font-weight:700; color:#15803d;\">\n              HCF(96, 144) = 48\n            </div>\n          </div>",
           "audioScript": "Euclidean Division Algorithm: a equals bq plus r. Step 1: Divide 144 by 96. 144 equals 96 times 1 plus 48. Step 2: Divide 96 by 48. 96 equals 48 times 2 plus 0. Since the remainder is 0, the HCF is 48.",
           "blackboard": {
             "title": "Euclid's Algorithm: HCF of 96 and 144",

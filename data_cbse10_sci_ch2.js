@@ -6,7 +6,8 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     num: 2, id: "s10_ch2", subject: "science",
     unit: "Unit I: Chemistry", unitMarks: 25,
     title: "Acids, Bases and Salts",
-    summary: "Indicators, reactions of acids and bases, neutralisation, pH scale in daily life, chlor-alkali process, bleaching powder, baking soda, washing soda, and Plaster of Paris.",
+    summary: "Indicators, strong vs weak acids & bases, reactions of acids and bases, neutralisation, pH scale in daily life, chlor-alkali process, bleaching powder, baking soda, washing soda, and Plaster of Paris.",
+    deletedNote: "Not in CBSE Class 10 Science (086) Board Exam: Logarithmic pH / pOH numerical calculations (pH = −log₁₀[H⁺], pOH = −log₁₀[OH⁻], pH + pOH = 14, [H⁺] = 10⁻ᵖᴴ) belong to Class 11 Chemistry (Equilibrium). In Class 10, focus on the conceptual pH scale (0–14), Universal Indicator, comparing [H⁺(aq)] qualitatively, and everyday pH applications.",
     formulas: [
       { title: "Base + Metal", expr: "2NaOH + Zn → Na₂ZnO₂ + H₂↑ (sodium zincate)" },
       { title: "Acid + Metal Carbonate", expr: "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑" },
@@ -22,14 +23,16 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
       { topic: "Acid rain pH", rule: "Rainwater pH below 5.6 harms aquatic life" },
       { topic: "Blue vitriol", rule: "CuSO₄·5H₂O (blue hydrated → white anhydrous on heating)" },
       { topic: "Water of crystallisation", rule: "Fixed H₂O molecules in one formula unit of a salt" },
-      { topic: "Antacid / Bee sting", rule: "Mild base like Mg(OH)₂ (milk of magnesia) or baking soda" }
+      { topic: "Antacid / Bee sting", rule: "Mild base like Mg(OH)₂ (milk of magnesia) or baking soda" },
+      { topic: "Strong vs Weak Acids", rule: "Strong (complete ionisation): HCl, H₂SO₄, HNO₃ • Weak (partial): CH₃COOH, H₂CO₃" },
+      { topic: "Strong vs Weak Bases", rule: "Strong (alkalis): NaOH, KOH • Weak: NH₄OH, Mg(OH)₂ (mild antacid)" }
     ],
     practiceTargets: [
       { type: "PART A – 1 Mark", count: "8 Qs (incl. 2 Assertion–Reason ✓)" },
       { type: "PART B – 2 Marks", count: "7 Qs (Included ✓)" },
-      { type: "PART C – 3 Marks", count: "7 Qs (Included ✓)" },
+      { type: "PART C – 3 Marks", count: "8 Qs (Included ✓)" },
       { type: "PART D – 4 Marks (Case Study)", count: "4 Qs (Included ✓)" },
-      { type: "PART E – 5 Marks (Long Answer)", count: "4 Qs (Included ✓)" }
+      { type: "PART E – 5 Marks (Long Answer)", count: "5 Qs (Included ✓)" }
     ],
     questions: [
       { id: "sc2_q01", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
@@ -192,6 +195,22 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
         steps: [
           { badge: "Baking Powder", html: "<b>NaHCO₃</b> + mild edible acid (<b>tartaric acid</b>)", note: "Baking soda alone leaves bitter sodium carbonate behind.", speech: "Baking powder is a mixture of baking soda and a mild edible acid such as tartaric acid." },
           { badge: "Roles & Equation", html: "2NaHCO₃ → Na₂CO₃ + H₂O + CO₂↑ (spongy); acid neutralises bitter Na₂CO₃.", note: "Carbon dioxide makes the cake rise, while tartaric acid removes bitterness.", speech: "On heating, two sodium hydrogencarbonate decompose into sodium carbonate, water, and carbon dioxide gas which makes the cake spongy. Tartaric acid neutralises the bitter sodium carbonate." }
+        ] },
+      { id: "sc2_q31", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
+        q: "Q31. (a) Define an acid and a base in terms of ions produced in aqueous solution. What are alkalis? (b) Write dissociation equations for HCl and NaOH in water. (c) All acids contain hydrogen, yet glucose (C₆H₁₂O₆) and alcohol (C₂H₅OH) are not acids. Why?",
+        ans: "<div class='step-line'><b>(a) Chemical Definitions:</b><br>• <b>Acid:</b> A substance that dissociates in <b>aqueous solution (water)</b> to produce hydrogen ions <b>H⁺(aq)</b> (which combine with water to form hydronium ions, <b>H₃O⁺</b>).<br>• <b>Base:</b> A substance that produces hydroxide (hydroxyl) ions <b>OH⁻(aq)</b> in water. Water-soluble bases are called <b>alkalis</b> (e.g., NaOH, KOH).</div><div class='step-line'><b>(b) Dissociation in Water:</b><br>• HCl(aq) → <b>H⁺(aq) + Cl⁻(aq)</b> <i>(or HCl + H₂O → H₃O⁺ + Cl⁻)</i><br>• NaOH(aq) → <b>Na⁺(aq) + OH⁻(aq)</b></div><div class='step-line'><b>(c) Why Glucose &amp; Alcohol Are Not Acids:</b> Although glucose (C₆H₁₂O₆) and alcohol (C₂H₅OH) contain hydrogen atoms, they do <b>not ionise in water</b> to produce free H⁺(aq) ions. Therefore, their aqueous solutions do not conduct electricity and do not turn blue litmus red.</div><span class='ans-box'>Acids → H⁺(aq)/H₃O⁺ • Bases → OH⁻(aq) • Glucose/alcohol do not ionise</span>",
+        teacherNote: "<b>NCERT Competency Trap:</b> Never define acids only as 'sour' or bases only as 'bitter' (and never taste lab chemicals!). Always specify <b>in aqueous solution (water)</b> — H⁺ cannot exist alone, so it forms H₃O⁺. Remember: all alkalis are bases, but not all bases are alkalis!",
+        practice: { q: "Do aqueous solutions of glucose and alcohol turn blue litmus red? Give a reason.", ans: "<b>No</b> — they do not dissociate in water to release free <b>H⁺(aq)</b> ions." },
+        steps: [
+          { badge: "(a) Acid, Base & Alkali", html: "<div class='bb-factor-box'><div class='bb-detail-lines'><div class='bb-detail-line'><b>Acid:</b> Releases <b>H⁺(aq) / H₃O⁺</b> ions in water</div><div class='bb-detail-line'><b>Base:</b> Releases <b>OH⁻(aq)</b> (hydroxide/hydroxyl) ions in water</div><div class='bb-detail-line'><b>Alkali:</b> A base that is <b>soluble in water</b> (e.g., NaOH, KOH)</div></div></div>",
+            note: "In lower classes we identified acids by sour taste and bases by bitter taste. In Class 10 chemistry, always define them by the ions they release in water!",
+            speech: "Students, define acids and bases chemically by the ions they form in water. An acid produces hydrogen ions or hydronium ions in aqueous solution. A base produces hydroxide ions, also called hydroxyl ions, in water. And a water-soluble base is called an alkali." },
+          { badge: "(b) Dissociation Equations", html: "<div class='bb-factor-box'><div class='bb-detail-lines'><div class='bb-detail-line'><b>HCl in water:</b> HCl(aq) → <b>H⁺(aq)</b> + Cl⁻(aq) &nbsp;<i>(HCl + H₂O → H₃O⁺ + Cl⁻)</i></div><div class='bb-detail-line'><b>NaOH in water:</b> NaOH(aq) → Na⁺(aq) + <b>OH⁻(aq)</b></div></div></div>",
+            note: "Remember: H⁺ ions cannot exist independently — they combine with water molecules to form hydronium ions (H₃O⁺).",
+            speech: "In water, hydrochloric acid splits into H plus and C l minus ions, forming hydronium ions with water. Sodium hydroxide splits into N a plus and O H minus ions." },
+          { badge: "(c) Glucose & Alcohol Trap", html: "<div class='bb-factor-box'><div>All acids contain <b>hydrogen</b> — <b>but NOT all H-containing compounds are acids!</b></div><div style='margin-top:6px;'>Glucose (C₆H₁₂O₆) and alcohol (C₂H₅OH) contain H atoms, yet they <b>do NOT ionise</b> in water to give H⁺(aq) ions.</div></div><div class='bb-tip-box'><b>⚠️ Exam Tip:</b> In the NCERT bulb-circuit activity, glucose and alcohol do <b>not</b> glow the bulb because no free ions form!</div>",
+            note: "Mention both phrases: 'do not ionise in water' and 'no free H⁺(aq) ions' to clinch full marks.",
+            speech: "Even though glucose and alcohol contain hydrogen atoms, they do not ionise in water to release free H plus ions. So they do not conduct electricity, do not turn blue litmus red, and are not acids." }
         ] },
       { id: "sc2_q13", part: "PART D – 4 MARK CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
         q: "Q23. Four solutions A, B, C, D have pH values 2, 7, 9, and 13 respectively. (i) Which is neutral? (ii) Which is strongly acidic? (iii) Which is strongly basic? (iv) Arrange in increasing order of H⁺ ion concentration.",
@@ -370,6 +389,25 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
           { badge: "Summary table — chemicals from NaCl", html: "<table class='bb-table'><thead><tr><th>Product</th><th>Formula</th><th>Key Raw Link</th></tr></thead><tbody><tr><td>Bleaching powder</td><td><b>CaOCl₂</b></td><td>Dry Ca(OH)₂ + Cl₂</td></tr><tr><td>Washing soda</td><td><b>Na₂CO₃·10H₂O</b></td><td>Recrystallised Na₂CO₃</td></tr><tr><td>Caustic soda</td><td><b>NaOH</b></td><td>Electrolysis of brine</td></tr></tbody></table><div class='bb-tip-box'><b>⚠️ Exam Tip:</b> Keep formulas exact: <b>CaOCl₂</b> (1 O, 2 Cl), <b>Na₂CO₃·10H₂O</b> (10 water), <b>NaOH</b> (strong alkali)!</div>",
             note: "Mastering these three formulas guarantees easy marks across MCQs, 3M, and 5M questions.",
             speech: "Review this summary table: bleaching powder is CaOCl₂, washing soda is Na₂CO₃ dot ten H₂O, and caustic soda is NaOH. All three originate from common salt, sodium chloride." }
+        ] },
+      { id: "sc2_q32", part: "PART E – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        q: "Q32. (a) Differentiate between strong and weak acids, and strong and weak bases, in terms of ionisation in water. (b) Classify the following: HCl, CH₃COOH, H₂SO₄, NaOH, NH₄OH, HNO₃, KOH, Mg(OH)₂. (c) Why does 1 M acetic acid (CH₃COOH) have a higher pH than 1 M hydrochloric acid (HCl)?",
+        ans: "<div class='step-line'><b>(a) Strong vs Weak Acids &amp; Bases (by ionisation in water):</b><br>• <b>Strong Acid:</b> Ionises (dissociates) <b>completely</b> in water, producing a high concentration of H⁺(aq) ions.<br>• <b>Weak Acid:</b> Ionises only <b>partially</b> in water (most molecules remain undissociated), producing fewer H⁺(aq) ions.<br>• <b>Strong Base:</b> Ionises <b>completely</b> in water, producing a high concentration of OH⁻(aq) ions.<br>• <b>Weak Base:</b> Ionises only <b>partially</b> in water, producing fewer OH⁻(aq) ions.</div><div class='step-line'><b>(b) Classification:</b><br>• <b>Strong Acids:</b> HCl, H₂SO₄, HNO₃<br>• <b>Weak Acid:</b> CH₃COOH <i>(acetic acid, found in vinegar; also weak: H₂CO₃, citric, oxalic, tartaric acids)</i><br>• <b>Strong Bases (alkalis):</b> NaOH, KOH<br>• <b>Weak Bases:</b> NH₄OH, Mg(OH)₂ <i>(milk of magnesia — mild base used as an antacid)</i></div><div class='step-line'><b>(c) Why 1 M CH₃COOH has higher pH than 1 M HCl:</b> At equal concentration, HCl is completely ionised so it produces a <b>higher [H⁺(aq)]</b> (lower pH). Acetic acid is only partially ionised so it produces <b>fewer H⁺(aq) ions</b> — and lower [H⁺(aq)] means a <b>higher pH</b> (less acidic).</div><span class='ans-box'>Strong: complete ionisation • Weak: partial ionisation</span>",
+        teacherNote: "<b>Watch out for common online errors!</b> (1) <b>H₃PO₄</b> (phosphoric acid) is a <b>weak</b> acid, NOT strong. (2) <b>Mg(OH)₂</b> (milk of magnesia) is a <b>weak/mild</b> base, NOT strong (that's why it is safe to swallow as an antacid!). (3) Weak acids like CH₃COOH ionise only slightly (~1%, not 30–50%).",
+        practice: { q: "Classify H₂CO₃ (carbonic acid) and KOH as strong/weak acid or base.", ans: "<b>H₂CO₃:</b> Weak acid • <b>KOH:</b> Strong base (alkali)." },
+        steps: [
+          { badge: "Complete vs Partial Ionisation", html: "<div class='bb-factor-box'><div class='bb-detail-lines'><div class='bb-detail-line'><b>Strong acid / base:</b> Ionises <b>completely</b> in water → <b>high</b> H⁺(aq) or OH⁻(aq) ions</div><div class='bb-detail-line'><b>Weak acid / base:</b> Ionises only <b>partially</b> in water (only a small fraction splits into ions) → <b>low</b> H⁺(aq) or OH⁻(aq) ions</div></div></div>",
+            note: "Focus on one key word pair: 'completely' for strong, 'partially' for weak.",
+            speech: "Students, the difference between strong and weak is simply how completely they ionise in water. Strong acids and strong bases ionise completely, giving a high concentration of ions. Weak acids and weak bases ionise only partially, so only a small fraction of molecules form ions." },
+          { badge: "Classification Table (NCERT Examples)", html: "<table class='bb-table'><thead><tr><th>Type</th><th>Ion in Water</th><th>Dissociation</th><th>NCERT Examples</th></tr></thead><tbody><tr><td><b>Strong Acid</b></td><td>H⁺(aq) / H₃O⁺</td><td>Complete</td><td><b>HCl, H₂SO₄, HNO₃</b></td></tr><tr><td><b>Weak Acid</b></td><td>H⁺(aq) / H₃O⁺</td><td>Partial</td><td><b>CH₃COOH</b>, H₂CO₃, citric</td></tr><tr><td><b>Strong Base</b></td><td>OH⁻(aq)</td><td>Complete</td><td><b>NaOH, KOH</b></td></tr><tr><td><b>Weak Base</b></td><td>OH⁻(aq)</td><td>Partial</td><td><b>NH₄OH, Mg(OH)₂</b></td></tr></tbody></table>",
+            note: "Memorise the core 3 strong acids (HCl, H₂SO₄, HNO₃) and 2 strong bases (NaOH, KOH)!",
+            speech: "Memorise this clean NCERT classification table. Strong acids: H C l, H 2 S O 4, and H N O 3. Weak acids: acetic acid, carbonic acid, and organic food acids like citric acid. Strong bases: N a O H and K O H. Weak bases: ammonium hydroxide and magnesium hydroxide." },
+          { badge: "Classify the 8 Given Substances", html: "<div class='bb-factor-box'><div class='bb-detail-lines'><div class='bb-detail-line'><b>Strong Acids:</b> <span class='bb-ans-pill'>HCl, H₂SO₄, HNO₃</span></div><div class='bb-detail-line'><b>Weak Acid:</b> <span class='bb-ans-pill'>CH₃COOH</span> (acetic acid — vinegar)</div><div class='bb-detail-line'><b>Strong Bases:</b> <span class='bb-ans-pill'>NaOH, KOH</span></div><div class='bb-detail-line'><b>Weak Bases:</b> <span class='bb-ans-pill'>NH₄OH, Mg(OH)₂</span></div></div></div>",
+            note: "Remember: Mg(OH)₂ is a mild weak base — that is why doctors safely use milk of magnesia as an antacid!",
+            speech: "Checking all eight: H C l, H 2 S O 4, and H N O 3 are strong acids. Acetic acid is a weak acid. N a O H and K O H are strong bases. Ammonium hydroxide and magnesium hydroxide are weak bases." },
+          { badge: "Why 1 M CH₃COOH Has Higher pH Than 1 M HCl", html: "<div class='bb-factor-box'><div class='bb-detail-lines'><div class='bb-detail-line'>• <b>1 M HCl</b> (strong): completely ionised → <b>more H⁺(aq)</b> → <b>lower pH</b></div><div class='bb-detail-line'>• <b>1 M CH₃COOH</b> (weak): partially ionised → <b>fewer H⁺(aq)</b> → <b>higher pH</b></div></div></div><div class='bb-tip-box'><b>⚠️ Common Mistake Alert:</b> Do <b>not</b> classify Mg(OH)₂ as a strong base or H₃PO₄ as a strong acid — both are weak! And pH = −log₁₀[H⁺] / pOH calculations are Class 11, not CBSE Class 10.</div>",
+            note: "Always connect ionisation strength → [H⁺(aq)] → pH value clearly.",
+            speech: "Even at the same one molar concentration, H C l ionises completely and releases more hydrogen ions, giving a lower pH. Acetic acid ionises only partially and releases fewer hydrogen ions, so its pH is higher." }
         ] }
     ],
     mcqs: [
@@ -387,7 +425,9 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
       { q: "When zinc reacts with warm sodium hydroxide solution, the salt formed is:", options: ["Zn(OH)₂", "NaZnO", "Na₂ZnO₂", "ZnO₂"], ans: 2, exp: "2NaOH + Zn → Na₂ZnO₂ (sodium zincate) + H₂↑." },
       { q: "On heating blue CuSO₄·5H₂O crystals strongly, their colour changes to:", options: ["White", "Black", "Green", "Red"], ans: 0, exp: "Loss of 5 water molecules forms white anhydrous CuSO₄." },
       { q: "Assertion (A): Dry HCl gas does not turn dry blue litmus paper red. Reason (R): Acids release H⁺(aq) ions only in the presence of water.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 0, exp: "Without water, HCl cannot ionise to form H⁺(aq) / H₃O⁺ ions." },
-      { q: "Assertion (A): Sodium hydroxide solution turns phenolphthalein colourless. Reason (R): Phenolphthalein turns pink in basic solutions.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 3, exp: "NaOH is basic, so it turns phenolphthalein pink, not colourless — A is false and R is true." }
+      { q: "Assertion (A): Sodium hydroxide solution turns phenolphthalein colourless. Reason (R): Phenolphthalein turns pink in basic solutions.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 3, exp: "NaOH is basic, so it turns phenolphthalein pink, not colourless — A is false and R is true." },
+      { q: "Which of the following is a weak acid that ionises only partially in water?", options: ["HCl", "H₂SO₄", "HNO₃", "CH₃COOH"], ans: 3, exp: "Acetic acid (CH₃COOH) is a weak acid and undergoes only partial ionisation in water." },
+      { q: "Which acid is present in vinegar?", options: ["Citric acid", "Acetic acid (CH₃COOH)", "Oxalic acid", "Tartaric acid"], ans: 1, exp: "Vinegar contains acetic acid (CH₃COOH), a weak organic acid." }
     ]
   }
 ]);

@@ -1,25 +1,24 @@
 /**
- * Vunnal Mudiyum (உன்னால் முடியும்) — Stage 1 Soft Usage Meter & Manual Unlock Code
+ * Vunnal Mudiyum (உன்னால் முடியும்) — Soft Usage Meter & Google Sheets Unlock Verification
  * ---------------------------------------------------------------------------------
- * Lightweight, 100% client-side pilot module (no server required).
  *  - Soft limits ONLY: never hard-locks core textbook Q&As or student revision.
  *  - Tracks active study time (visible + recently interacted) and heavy feature uses.
- *  - Manual Unlock Codes are checked against SHA-256 hashes (pure-JS, works on https & file://).
+ *  - Global Payment ON/OFF switch is controlled via payment_config.json.
+ *  - Manual Unlock Codes are verified strictly online via Google Sheets (UnlockCodes)
+ *    and locked to the student's device (one-time redemption).
  *
  * Admin Console Helpers (press F12 → Console):
- *   VunnalUsageMeter.hashCode('YOUR_NEW_CODE')   // get SHA-256 hash to add below
  *   VunnalUsageMeter.getStatus()                 // view today's counts & unlock state
  *   VunnalUsageMeter.debugSetUsage({ minutes: 35, ai: 5 }) // preview soft nudge
  *   VunnalUsageMeter.debugReset()                // reset meter & unlock state
  *
- * NOTE: Because Stage 1 stores data in localStorage, clearing browser storage resets
- * counts and unlock status. Move validation to Cloudflare Worker + D1 for Stage 2.
+ * NOTE: Usage counts and unlocked state are cached locally in localStorage.
  */
 (function (global) {
   'use strict';
 
   /* =========================================================================
-     EASY ADMIN CONFIGURATION — edit limits, contact & unlock code hashes here
+     EASY ADMIN CONFIGURATION — edit limits & contact details here
      ========================================================================= */
   const CONFIG = {
     // Global ON/OFF switch is controlled by payment_config.json (edit that tiny file on GitHub anytime!).
@@ -34,6 +33,31 @@
     upiAid: 'uGICAgIDjg8LmPg',       // Exact GPay QR identifier embedded in images/upi_qr.jpg
     // Exact URI decoded from images/upi_qr.jpg (literal '@' and no am/cu/tn so personal @oksbi links are not blocked by UPI risk filters)
     upiExactUrl: 'upi://pay?pa=dharsanganesh90@oksbi&pn=DHARSAN%20GANESH&aid=uGICAgIDjg8LmPg',
+    // Multiple payment QR options shown as tabs (GPay + PhonePe)
+    qrOptions: [
+      {
+        id: 'gpay',
+        label: 'GPay',
+        imageUrl: 'images/upi_qr.jpg',
+        downloadName: 'vunnal_mudiyum_gpay_qr.jpg',
+        payeeName: 'DHARSAN GANESH',
+        upiId: 'dharsanganesh90@oksbi',
+        upiExactUrl: 'upi://pay?pa=dharsanganesh90@oksbi&pn=DHARSAN%20GANESH&aid=uGICAgIDjg8LmPg',
+        hint: 'Scan to pay with GPay / PhonePe / Paytm / BHIM',
+        saveNote: 'GPay/PhonePe/Paytm'
+      },
+      {
+        id: 'phonepe',
+        label: 'PhonePe',
+        imageUrl: 'images/upi_qr_phonepe.jpg',
+        downloadName: 'vunnal_mudiyum_phonepe_qr.jpg',
+        payeeName: 'DARSHAN G',
+        upiId: '',
+        upiExactUrl: '',
+        hint: 'Scan & pay using PhonePe App (or any UPI App)',
+        saveNote: 'PhonePe'
+      }
+    ],
     upiAmount: '99',
     supportEmail: 'simplealwaysrwin@gmail.com', // Email-only contact (no phone / WhatsApp shown)
 
@@ -55,17 +79,7 @@
     maxDaysRetained: 60,
 
     // Google Sheets Apps Script Web App URL for one-time, device-locked unlock code verification
-    unlockVerifyUrl: 'https://script.google.com/macros/s/AKfycbxYLSY8Clg6CJjgCJ_ukhgT85b8Qe6_JkQ9UyFxN7uN3oDyUTAwRwsiFwcokX_v-xK2/exec',
-
-    // SHA-256 hashes of normalized codes (UPPERCASE, spaces & hyphens removed).
-    // Generate more hashes anytime via Console: VunnalUsageMeter.hashCode('NEWCODE')
-    unlockCodes: [
-      { hash: '0c8b16e77a7495a5f91b054e3bb88ffa05d7fdef3e1ecfff1e1693e53ede18ff', label: 'SSLC 2027 Pilot Pass #1', days: 365 },
-      { hash: '05399d9689e30400ffa07f528eba980c9fc0fc53cc723f0faa34687de93c4f73', label: 'SSLC 2027 Pilot Pass #2', days: 365 },
-      { hash: '9daedfd0d1c245c101a61c4dbbeef1c01e4123d07c474d8bfb0aa647ba5d127c', label: 'SSLC 2027 Pilot Pass #3', days: 365 },
-      { hash: 'b1e1e83ca4d8bd29800d7776c94f6ebe0a42c530fac853c3698a9c03ba3ca253', label: '30-Day Full Access Pass', days: 30 },
-      { hash: '540d21c0cd2917db4c641c03c18b5eae0299a814aeb4ce14bf8ba23f3cd68982', label: 'School / Tuition Demo Pass', days: 180 }
-    ]
+    unlockVerifyUrl: 'https://script.google.com/macros/s/AKfycbxYLSY8Clg6CJjgCJ_ukhgT85b8Qe6_JkQ9UyFxN7uN3oDyUTAwRwsiFwcokX_v-xK2/exec'
   };
 
   const STORAGE_KEY = 'vm_usage_meter_v1';
@@ -144,78 +158,6 @@
   }
 
   loadCachedRemotePaymentConfig();
-
-  /* =========================================================================
-     Pure-JS Synchronous SHA-256 (FIPS 180-4) — works on https, http & file://
-     ========================================================================= */
-  const SHA_K = [
-    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-  ];
-
-  function rrot(n, x) { return (x >>> n) | (x << (32 - n)); }
-
-  function utf8Bytes(str) {
-    const out = [];
-    for (let i = 0; i < str.length; i++) {
-      let c = str.charCodeAt(i);
-      if (c < 0x80) out.push(c);
-      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
-      else if (c < 0xd800 || c >= 0xe000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
-      else {
-        i++;
-        c = 0x10000 + (((c & 0x3ff) << 10) | (str.charCodeAt(i) & 0x3ff));
-        out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 0x3f), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
-      }
-    }
-    return out;
-  }
-
-  function sha256Hex(str) {
-    const msg = utf8Bytes(String(str));
-    const bitLen = msg.length * 8;
-    msg.push(0x80);
-    while ((msg.length % 64) !== 56) msg.push(0);
-    const hi = Math.floor(bitLen / 0x100000000);
-    const lo = bitLen >>> 0;
-    msg.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
-    msg.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
-
-    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
-    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
-    const w = new Array(64);
-
-    for (let i = 0; i < msg.length; i += 64) {
-      for (let t = 0; t < 16; t++) {
-        w[t] = (msg[i + t * 4] << 24) | (msg[i + t * 4 + 1] << 16) | (msg[i + t * 4 + 2] << 8) | msg[i + t * 4 + 3];
-      }
-      for (let t = 16; t < 64; t++) {
-        const s0 = rrot(7, w[t - 15]) ^ rrot(18, w[t - 15]) ^ (w[t - 15] >>> 3);
-        const s1 = rrot(17, w[t - 2]) ^ rrot(19, w[t - 2]) ^ (w[t - 2] >>> 10);
-        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
-      }
-      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
-      for (let t = 0; t < 64; t++) {
-        const S1 = rrot(6, e) ^ rrot(11, e) ^ rrot(25, e);
-        const ch = (e & f) ^ ((~e) & g);
-        const temp1 = (h + S1 + ch + SHA_K[t] + w[t]) | 0;
-        const S0 = rrot(2, a) ^ rrot(13, a) ^ rrot(22, a);
-        const maj = (a & b) ^ (a & c) ^ (b & c);
-        const temp2 = (S0 + maj) | 0;
-        h = g; g = f; f = e; e = (d + temp1) | 0;
-        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
-      }
-      h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0;
-      h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
-    }
-    return [h0, h1, h2, h3, h4, h5, h6, h7].map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
-  }
 
   function normalizeCode(raw) {
     return String(raw || '').toUpperCase().replace(/[\s\-_]/g, '').trim();
@@ -450,6 +392,42 @@
         border-radius: 12px;
         padding: 12px;
         margin-bottom: 10px;
+      }
+      .vm-um-qr-tabs {
+        display: inline-flex;
+        gap: 6px;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 3px;
+        width: 100%;
+        max-width: 280px;
+      }
+      .vm-um-qr-tab {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 6px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      .vm-um-qr-tab.active {
+        background: linear-gradient(135deg, #1d4ed8, #0f766e);
+        color: #ffffff;
+      }
+      .vm-um-qr-tab.phonepe.active {
+        background: linear-gradient(135deg, #5f259f, #7e22ce);
+        color: #ffffff;
+      }
+      .vm-um-qr-payee {
+        font-size: 12px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: 0.3px;
       }
       .vm-um-qr-img {
         width: 190px;
@@ -743,22 +721,74 @@
     }
   }
 
-  function buildQrHtml(compact) {
-    if (!CONFIG.paymentsEnabled || !CONFIG.qrImageUrl) return '';
+  let activeQrOptionId = 'gpay';
+
+  function getQrOptions() {
+    if (Array.isArray(CONFIG.qrOptions) && CONFIG.qrOptions.length) {
+      return CONFIG.qrOptions.filter(opt => opt && opt.imageUrl);
+    }
+    if (!CONFIG.qrImageUrl) return [];
+    return [{
+      id: 'gpay',
+      label: 'GPay',
+      imageUrl: CONFIG.qrImageUrl,
+      downloadName: 'vunnal_mudiyum_upi_qr.jpg',
+      payeeName: CONFIG.upiPayeeName || '',
+      upiId: CONFIG.upiId || '',
+      upiExactUrl: CONFIG.upiExactUrl || '',
+      hint: 'Scan to pay with GPay / PhonePe / Paytm / BHIM',
+      saveNote: 'GPay/PhonePe/Paytm'
+    }];
+  }
+
+  function getActiveQrOption() {
+    const opts = getQrOptions();
+    if (!opts.length) return null;
+    return opts.find(o => o.id === activeQrOptionId) || opts[0];
+  }
+
+  function buildQrInnerHtml(compact) {
+    const opts = getQrOptions();
+    const opt = getActiveQrOption();
+    if (!opt) return '';
     const w = compact ? '170px' : '220px';
-    return `
-      <div class="vm-um-qr-wrap">
-        <div class="vm-um-price-badge">Pay ₹${esc(CONFIG.upiAmount || '99')}.00 (Ninety Nine Only) • Full Year</div>
-        <img src="${esc(CONFIG.qrImageUrl)}" alt="UPI Payment QR Code — ${esc(CONFIG.upiPayeeName)}" class="vm-um-qr-img" style="width:${w};" onerror="this.style.display='none';">
-        <div style="font-size:11.5px;font-weight:700;color:#475569;text-align:center;">Scan to pay with GPay / PhonePe / Paytm / BHIM</div>
-        ${CONFIG.upiId ? `<div class="vm-um-qr-upi">UPI ID: ${esc(CONFIG.upiId)}</div>` : ''}
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-          ${CONFIG.upiId ? `<button type="button" class="vm-um-btn soft" style="padding:6px 11px;font-size:11.5px;" onclick="window.VunnalUsageMeter.copyUpiId(this)">📋 Copy UPI ID</button>` : ''}
-          <a class="vm-um-btn soft" style="padding:6px 11px;font-size:11.5px;" href="${esc(CONFIG.qrImageUrl)}" download="vunnal_mudiyum_upi_qr.jpg">⬇️ Save QR Image</a>
-        </div>
-        <div style="font-size:10.8px;line-height:1.45;color:#64748b;text-align:center;">Same phone? Tap <b>Save QR Image</b> → open GPay/PhonePe/Paytm → <b>Scan from Gallery</b> (or paste UPI ID) and pay <b>₹${esc(CONFIG.upiAmount || '99')}.00</b>.</div>
+    const tabsHtml = opts.length > 1 ? `
+      <div class="vm-um-qr-tabs" role="tablist" aria-label="Payment QR Options">
+        ${opts.map(o => `
+          <button type="button" role="tab" aria-selected="${o.id === opt.id ? 'true' : 'false'}"
+            class="vm-um-qr-tab ${esc(o.id)} ${o.id === opt.id ? 'active' : ''}"
+            onclick="window.VunnalUsageMeter.selectQrOption('${esc(o.id)}')">${esc(o.label)}</button>
+        `).join('')}
       </div>
+    ` : '';
+    return `
+      <div class="vm-um-price-badge">Pay ₹${esc(CONFIG.upiAmount || '99')}.00 (Ninety Nine Only) • Full Year</div>
+      ${tabsHtml}
+      <img src="${esc(opt.imageUrl)}" alt="${esc(opt.label)} QR Code — ${esc(opt.payeeName)}" class="vm-um-qr-img" style="width:${w};" onerror="this.style.display='none';">
+      ${opt.payeeName ? `<div class="vm-um-qr-payee">${esc(opt.label)} • ${esc(opt.payeeName)}</div>` : ''}
+      <div style="font-size:11.5px;font-weight:700;color:#475569;text-align:center;">${esc(opt.hint || 'Scan to pay with GPay / PhonePe / Paytm / BHIM')}</div>
+      ${opt.upiId ? `<div class="vm-um-qr-upi">UPI ID: ${esc(opt.upiId)}</div>` : ''}
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+        ${opt.upiId ? `<button type="button" class="vm-um-btn soft" style="padding:6px 11px;font-size:11.5px;" onclick="window.VunnalUsageMeter.copyUpiId(this)">📋 Copy UPI ID</button>` : ''}
+        <a class="vm-um-btn soft" style="padding:6px 11px;font-size:11.5px;" href="${esc(opt.imageUrl)}" download="${esc(opt.downloadName || 'vunnal_mudiyum_upi_qr.jpg')}">⬇️ Save ${esc(opt.label)} QR</a>
+      </div>
+      <div style="font-size:10.8px;line-height:1.45;color:#64748b;text-align:center;">Same phone? Tap <b>Save ${esc(opt.label)} QR</b> → open ${esc(opt.saveNote || opt.label)} → <b>Scan from Gallery</b>${opt.upiId ? ' (or paste UPI ID)' : ''} and pay <b>₹${esc(CONFIG.upiAmount || '99')}.00</b>.</div>
     `;
+  }
+
+  function buildQrHtml(compact) {
+    if (!CONFIG.paymentsEnabled || !getQrOptions().length) return '';
+    return `<div class="vm-um-qr-wrap" data-vm-qr-compact="${compact ? '1' : '0'}">${buildQrInnerHtml(compact)}</div>`;
+  }
+
+  function selectQrOption(id) {
+    const opts = getQrOptions();
+    if (!opts.some(o => o.id === id)) return;
+    activeQrOptionId = id;
+    document.querySelectorAll('.vm-um-qr-wrap').forEach(el => {
+      const compact = el.getAttribute('data-vm-qr-compact') === '1';
+      el.innerHTML = buildQrInnerHtml(compact);
+    });
   }
 
   function buildContactHtml() {
@@ -766,7 +796,7 @@
     const parts = [];
     const upiUrl = buildUpiIntentUrl();
     if (upiUrl) {
-      parts.push(`<a class="vm-um-btn green" href="${upiUrl}">💸 Open UPI App (Enter ₹${esc(CONFIG.upiAmount || '99')}.00)</a>`);
+      parts.push(`<a class="vm-um-btn green" href="${upiUrl}">💸 Open GPay / UPI App (Enter ₹${esc(CONFIG.upiAmount || '99')}.00)</a>`);
     }
     const mailSub = encodeURIComponent('Vunnal Mudiyum — Request Full Year Unlock Code (₹99 Paid)');
     const mailBody = encodeURIComponent(`Hello Sir,\n\nI have paid ₹${CONFIG.upiAmount || '99'} for the Full Year Pass and would like my Unlock Code.\n\nName:\nUTR / Transaction ID:\nDate & Amount Paid: ₹${CONFIG.upiAmount || '99'} (Full Year Pass)\n(Please attach the payment screenshot if available.)`);
@@ -822,7 +852,7 @@
         ` : `
           <div class="vm-um-box">
             <div style="font-size:13.5px;font-weight:800;">🔑 Enter Manual Unlock Code</div>
-            <div style="font-size:12px;color:var(--text-muted,#64748b);margin-top:2px;">Have a pilot or school unlock code? Enter it below (spaces/dashes optional).</div>
+            <div style="font-size:12px;color:var(--text-muted,#64748b);margin-top:2px;">Enter the unlock code sent to you after payment confirmation (spaces/dashes optional).</div>
             <div class="vm-um-code-row">
               <input type="text" id="vmUnlockInput" class="vm-um-input" placeholder="Enter your unlock code" autocomplete="off"
                 onkeydown="if(event.key==='Enter') window.VunnalUsageMeter.submitCode()">
@@ -836,7 +866,7 @@
             <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📲 Pay ₹99 (Ninety Nine Only) for Full Year &amp; Get Unlock Code</div>
             ${buildQrHtml(false)}
             <ol class="vm-um-steps">
-              <li><b>Scan &amp; Pay ₹99.00 (Ninety Nine Only) for Full Year:</b> ${CONFIG.qrImageUrl ? 'Scan or save the QR code above (or copy the UPI ID)' : 'Pay using our UPI option or contact us by email for QR details'} and pay <b>₹99.00</b> with PhonePe / GPay / Paytm / BHIM.</li>
+              <li><b>Scan &amp; Pay ₹99.00 (Ninety Nine Only) for Full Year:</b> ${getQrOptions().length ? 'Choose GPay or PhonePe above, scan or save the QR code (or copy the GPay UPI ID)' : 'Pay using our UPI option or contact us by email for QR details'} and pay <b>₹99.00</b> with PhonePe / GPay / Paytm / BHIM.</li>
               <li><b>Share Payment Proof by Email:</b> Add your <b>Email ID</b> in the payment note (optional), or email your <b>UTR / Transaction ID</b> &amp; screenshot to <b>${esc(CONFIG.supportEmail)}</b>.</li>
               <li><b>Receive &amp; Enter Code:</b> We will send your Unlock Code by email (and in the PhonePe/GPay message too, where supported). No phone or WhatsApp number needed!</li>
             </ol>
@@ -851,7 +881,7 @@
         `}
 
         <div class="vm-um-note">
-          ℹ️ <b>Stage 1 Pilot Note:</b> This meter only shows gentle reminders — core textbook Q&amp;As are never locked. Usage and unlock status are stored locally in this browser (clearing site data resets them). Total active study recorded: <b>${Math.floor(st.totalMinutes || 0)} min</b>.
+          ℹ️ <b>Note:</b> Core textbook Q&amp;As are never locked. Usage is tracked locally in this browser, and unlock codes are verified online and locked to this device. Total active study recorded: <b>${Math.floor(st.totalMinutes || 0)} min</b>.
         </div>
       </div>
     `;
@@ -869,7 +899,7 @@
     if (el) el.classList.remove('open');
   }
 
-  function activateProPass(label, days, codeHash, source, successMsg) {
+  function activateProPass(label, days, successMsg) {
     const st = loadState();
     const now = Date.now();
     const validDays = (days && Number(days) > 0) ? Number(days) : 365;
@@ -878,8 +908,7 @@
       label: label || CONFIG.passName,
       unlockedAt: now,
       expiresAt: now + (validDays * 86400 * 1000),
-      codeHash: codeHash ? String(codeHash).slice(0, 12) : '',
-      source: source || 'local'
+      source: 'sheet'
     };
     st.snoozedUntil = 0;
     saveState(st);
@@ -905,17 +934,9 @@
       return;
     }
 
-    // 1. Check built-in pilot/demo SHA-256 hashes (works offline)
-    const h = sha256Hex(norm);
-    const localMatch = CONFIG.unlockCodes.find(c => c.hash === h);
-    if (localMatch) {
-      activateProPass(localMatch.label, localMatch.days || 365, h, 'local', 'Unlocked successfully! Thank you for supporting Vunnal Mudiyum.');
-      return;
-    }
-
-    // 2. Verify online against Google Sheets UnlockCodes Web App (one-time, device-locked)
+    // Verify strictly online against Google Sheets UnlockCodes Web App (one-time, device-locked)
     if (!CONFIG.unlockVerifyUrl) {
-      if (msgEl) { msgEl.className = 'vm-um-msg err'; msgEl.textContent = 'Invalid code. Please check spelling or request a valid code.'; }
+      if (msgEl) { msgEl.className = 'vm-um-msg err'; msgEl.textContent = 'Verification service is not configured.'; }
       return;
     }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -943,7 +964,7 @@
         const msg = data.reusedOnSameDevice
           ? 'Code re-activated on this device! Thank you for supporting Vunnal Mudiyum.'
           : 'Unlocked successfully! Thank you for supporting Vunnal Mudiyum.';
-        activateProPass(data.label || CONFIG.passName, data.days || 365, h, 'sheet', msg);
+        activateProPass(data.label || CONFIG.passName, data.days || 365, msg);
         return;
       }
       if (msgEl) {
@@ -1076,6 +1097,7 @@
     submitCode,
     removeUnlock,
     copyUpiId,
+    selectQrOption,
     reloadRemoteConfig: syncRemotePaymentConfig,
     isProUnlocked: () => isProUnlocked(),
     isPaymentsEnabled: () => !!CONFIG.paymentsEnabled,
@@ -1100,7 +1122,6 @@
         snoozedUntil: st.snoozedUntil || 0
       };
     },
-    hashCode: (raw) => sha256Hex(normalizeCode(raw)),
     debugSetUsage: (overrides) => {
       const st = loadState();
       const day = getToday(st);

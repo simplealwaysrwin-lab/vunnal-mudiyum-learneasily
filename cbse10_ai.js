@@ -222,7 +222,7 @@ Format your response clearly in English using clean Unicode math/science symbols
   }
 
   function fallbackMindmapSvg(title, content) {
-    const cleanTitle = esc(stripHtml(title || 'CBSE Maths Concept').slice(0, 42));
+    const cleanTitle = esc(stripHtml(title || 'CBSE Concept').slice(0, 42));
     const lines = stripHtml(content).split(/[.!?\n]+/).map(s => s.trim()).filter(s => s.length > 8);
     const n1 = esc((lines[0] || 'Read given values & theorem').slice(0, 48));
     const n2 = esc((lines[1] || 'Apply formula step by step').slice(0, 48));
@@ -317,11 +317,11 @@ Format your response clearly in English using clean Unicode math/science symbols
     return `
       <div class="cbse-ai-card bot">
         <div class="cbse-ai-card-head">
-          <span>🤖 CBSE Class 10 AI Maths Teacher</span>
+          <span>🤖 CBSE Class 10 AI Maths &amp; Science Teacher</span>
           <span class="cbse-ai-pill">24/7 Ready</span>
         </div>
         <div class="cbse-ai-msg-content">
-          <strong>Welcome!</strong> Ask any Class 10 CBSE Maths doubt in English — formulas, proofs, step-by-step solutions, or diagrams.<br><br>
+          <strong>Welcome!</strong> Ask any Class 10 CBSE Maths or Science doubt in English — formulas, balanced equations, proofs, diagrams, or step-by-step solutions.<br><br>
           Tip: On any question card, tap <strong>🤖 Ask AI ▾</strong> for instant help or <strong>📝 Evaluate / Photo</strong> to check your handwritten solution!
         </div>
       </div>`;
@@ -346,7 +346,7 @@ Format your response clearly in English using clean Unicode math/science symbols
     div.className = 'cbse-ai-card bot' + (isErr ? ' err' : '');
     div.innerHTML = `
       <div class="cbse-ai-card-head">
-        <span>${isErr ? '⚠️ Notice' : '🤖 AI Maths Teacher'}</span>
+        <span>${isErr ? '⚠️ Notice' : '🤖 AI Maths &amp; Science Teacher'}</span>
         <span class="cbse-ai-pill">${isErr ? 'Check' : 'Gemini AI'}</span>
       </div>
       <div class="cbse-ai-msg-content">${html}</div>
@@ -456,10 +456,10 @@ Format your response clearly in English using clean Unicode math/science symbols
     window.cbseOpenAiTutor(found ? found.question.id : null);
     if (!found) {
       const defaults = {
-        simple: 'Explain a key CBSE Class 10 Maths concept with a simple real-life example.',
-        steps: 'Give a step-by-step solved example for a CBSE Class 10 Maths 3-mark question.',
-        mindmap: 'Draw a visual mind map SVG summarizing CBSE Class 10 Real Numbers and Polynomials.',
-        tips: 'Share top CBSE Class 10 Maths Board Exam scoring and presentation tips.'
+        simple: 'Explain a key CBSE Class 10 Maths or Science concept with a simple real-life example.',
+        steps: 'Give a step-by-step solved example for a CBSE Class 10 Maths or Science 3-mark question.',
+        mindmap: 'Draw a visual mind map SVG summarizing a key CBSE Class 10 Maths or Science chapter.',
+        tips: 'Share top CBSE Class 10 Maths & Science Board Exam scoring and presentation tips.'
       };
       const inp = document.getElementById('cbseAiInput');
       if (inp) inp.value = defaults[mode] || defaults.simple;

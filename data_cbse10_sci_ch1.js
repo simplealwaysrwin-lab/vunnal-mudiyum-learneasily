@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit I: Chemistry", unitMarks: 25,
     title: "Chemical Reactions and Equations",
     summary: "Balanced equations, combination, decomposition (thermal, electrolytic, photolytic), displacement, double displacement, redox reactions, corrosion, and rancidity.",
+    deletedNote: "Full chapter included in CBSE Class 10 Science (Code 086, 2026–27) — no topics removed from this chapter. Focus on balancing equations, reaction types, redox identification, corrosion, and rancidity.",
     formulas: [
       { title: "Magnesium Burning", expr: "2Mg(s) + O₂(g) → 2MgO(s) (dazzling white flame)" },
       { title: "Iron with Steam", expr: "3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g)" },

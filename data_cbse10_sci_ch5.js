@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit II: Biology", unitMarks: 25,
     title: "Life Processes",
     summary: "Nutrition (autotrophic & human digestive system), respiration (aerobic vs anaerobic), transportation (human heart double circulation, xylem & phloem), and excretion (nephron).",
+    deletedNote: "Full chapter included in CBSE Class 10 Science (Code 086, 2026–27) — no topics removed from this chapter. Master photosynthesis, aerobic vs anaerobic pathways, double circulation, and nephron structure.",
     formulas: [
       { title: "Photosynthesis", expr: "6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O (sunlight, chlorophyll)" },
       { title: "Aerobic Respiration", expr: "Glucose → Pyruvate → 6CO₂ + 6H₂O + Energy (38 ATP in mitochondria)" },

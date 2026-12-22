@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit V: Environment", unitMarks: 5,
     title: "Our Environment",
     summary: "Ecosystem components (biotic & abiotic), food chains & webs, 10% energy law, unidirectional energy flow, biological magnification, ozone depletion (CFCs), and biodegradable vs non-biodegradable waste.",
+    deletedNote: "Full chapter included in CBSE Class 10 Science (Code 086, 2026–27). Note: Old NCERT Ch 14 (Sources of Energy) is deleted, and old Ch 16 (Management of Natural Resources) is for internal assessment only — NOT in the Board Exam.",
     formulas: [
       { title: "Ecosystem Components", expr: "Biotic (living) + Abiotic (temperature, water, soil, light, wind)" },
       { title: "10% Energy Law (Lindeman)", expr: "Only 10% energy passes to the next trophic level (90% lost as heat/life)" },

@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit III: Physics", unitMarks: 12,
     title: "Light – Reflection and Refraction",
     summary: "Spherical mirrors (concave/convex), mirror & magnification formulas, Cartesian sign convention, refraction, Snell's law, refractive index, lenses, and power of a lens.",
+    deletedNote: "Full chapter included in CBSE Class 10 Science (Code 086, 2026–27). Note: Derivation of mirror/lens formulas is not required — focus on ray diagrams, Cartesian sign convention, numericals, magnification, and lens power.",
     formulas: [
       { title: "Focal Length & Radius", expr: "f = R / 2" },
       { title: "Mirror Formula & Mag.", expr: "1/v + 1/u = 1/f  •  m = h′/h = -v/u" },

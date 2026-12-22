@@ -78,7 +78,7 @@ window.CBSE10_SYLLABUS = {
         { sec: "Section D", qRange: "Q34 – Q36", type: "Long Answer (LA)", count: 3, markEach: 5, total: 15 },
         { sec: "Section E", qRange: "Q37 – Q39", type: "Case-Based / Source-Based", count: 3, markEach: 4, total: 12 }
       ],
-      removedNote: "Rationalised out (NOT in Board Exam): Periodic Classification of Elements (old Ch 5), Evolution portion in Heredity (old Ch 9), Electric Motor / Electromagnetic Induction / Fleming's Right-Hand Rule / Electric Generator (Ch 12), Sources of Energy (old Ch 14), and Management of Natural Resources (old Ch 16 — internal assessment only).",
+      removedNote: "Rationalised out (NOT in Board Exam): Periodic Classification of Elements (old Ch 5), Evolution portion in Heredity (old Ch 9), Colour of the Sun at sunrise & sunset / two-eye vision & visual system damage boxes (Ch 10), Electric Motor / Electromagnetic Induction / Fleming's Right-Hand Rule / Electric Generator (Ch 12), Sources of Energy (old Ch 14), and Management of Natural Resources (old Ch 16 — internal assessment only).",
       plannedChapters: [
         { num: 1, title: "Chemical Reactions and Equations", unit: "Unit I (Chemistry)" },
         { num: 2, title: "Acids, Bases and Salts", unit: "Unit I (Chemistry)" },

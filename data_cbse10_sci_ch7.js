@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit II: Biology", unitMarks: 25,
     title: "How do Organisms Reproduce?",
     summary: "DNA copying & variation, asexual modes (fission, fragmentation, regeneration, budding, vegetative propagation, spore formation), flower reproduction, human reproductive systems, placenta, and contraception.",
+    deletedNote: "Full chapter included in CBSE Class 10 Science (Code 086, 2026–27) — no topics removed from this chapter. Focus on asexual modes, flower pollination & fertilisation, human reproduction, and contraception.",
     formulas: [
       { title: "Asexual Modes (6)", expr: "Fission • Fragmentation • Regeneration • Budding • Vegetative Propagation • Spores" },
       { title: "Flower Reproductive Parts", expr: "Stamen (anther + filament) • Pistil/Carpel (stigma + style + ovary)" },

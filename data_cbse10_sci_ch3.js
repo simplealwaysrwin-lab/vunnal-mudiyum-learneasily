@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit I: Chemistry", unitMarks: 25,
     title: "Metals and Non-metals",
     summary: "Physical & chemical properties, amphoteric oxides, reactivity series, ionic bonding, metallurgy (roasting, calcination, thermit, electrolytic refining), and corrosion prevention.",
+    deletedNote: "Full chapter included in CBSE Class 10 Science (Code 086, 2026–27) — no topics removed from this chapter. Emphasise reactivity series, ionic bond formation, extraction steps, and alloys.",
     formulas: [
       { title: "Amphoteric Oxide + Acid", expr: "Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O" },
       { title: "Amphoteric Oxide + Base", expr: "Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O (sodium aluminate)" },

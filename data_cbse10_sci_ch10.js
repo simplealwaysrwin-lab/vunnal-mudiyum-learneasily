@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit III: Physics", unitMarks: 12,
     title: "The Human Eye and the Colourful World",
     summary: "Human eye parts & power of accommodation, defects of vision (myopia, hypermetropia, presbyopia) with corrective numericals, prism dispersion, rainbow, atmospheric refraction, and Tyndall scattering.",
+    deletedNote: "Excluded from rationalised NCERT (NOT in Board Exam): Colour of the Sun at sunrise and sunset, 'Damage to or malfunction of any part of the visual system' box, and 'Why do we have two eyes for vision and not just one?' box. Scattering of light and why the sky appears blue remain included.",
     formulas: [
       { title: "Normal Range of Vision", expr: "Near point (D) = 25 cm  •  Far point = Infinity (∞)" },
       { title: "Myopia (Near-sightedness)", expr: "Concave lens: u = ∞, v = -far point  ⇒  P = -1 / (far pt in m)" },

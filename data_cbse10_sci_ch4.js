@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit I: Chemistry", unitMarks: 25,
     title: "Carbon and its Compounds",
     summary: "Covalent bonding, versatile nature of carbon (catenation & tetravalency), homologous series, functional groups, IUPAC naming, ethanol & ethanoic acid, and soaps vs detergents.",
+    deletedNote: "Full chapter included in CBSE Class 10 Science (Code 086, 2026–27). Note: Old NCERT Ch 5 (Periodic Classification of Elements) is deleted from the rationalised syllabus and NOT tested in the Board Exam.",
     formulas: [
       { title: "Alkane / Alkene / Alkyne", expr: "CₙH₂ₙ₊₂  •  CₙH₂ₙ  •  CₙH₂ₙ₋₂" },
       { title: "Combustion of Methane", expr: "CH₄ + 2O₂ → CO₂ + 2H₂O + Heat + Light" },

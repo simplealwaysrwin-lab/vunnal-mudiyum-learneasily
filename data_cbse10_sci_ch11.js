@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit IV: Physics", unitMarks: 13,
     title: "Electricity",
     summary: "Electric current & potential difference, Ohm's law, resistance & resistivity, series vs parallel combinations, Joule's heating law, electric power, commercial unit (kWh), and practical applications.",
+    deletedNote: "Full chapter included in CBSE Class 10 Science (Code 086, 2026–27) — no topics removed from this chapter. Focus on Ohm's law, resistivity, series/parallel numericals, heating effect, electric power, and kWh conversions.",
     formulas: [
       { title: "Current & Charge", expr: "I = Q / t  (1 A = 1 C/s)  •  1 e⁻ = 1.6 × 10⁻¹⁹ C" },
       { title: "Potential Difference & Ohm's Law", expr: "V = W / Q  •  V = I R  (SI unit of R: Ω)" },

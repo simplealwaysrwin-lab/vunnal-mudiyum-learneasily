@@ -7,6 +7,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     unit: "Unit II: Biology", unitMarks: 25,
     title: "Control and Coordination",
     summary: "Neuron & synapse, reflex arc, human brain (fore, mid, hind brain), plant tropic movements, phytohormones (auxin, gibberellin, cytokinin, ABA), and human endocrine hormones.",
+    deletedNote: "Full chapter included in CBSE Class 10 Science (Code 086, 2026–27) — no topics removed from this chapter. Practice neuron/brain diagrams, reflex arc flow, plant tropisms, and hormone functions.",
     formulas: [
       { title: "Reflex Arc Pathway", expr: "Receptor → Sensory neuron → Spinal cord → Motor neuron → Effector" },
       { title: "Impulse Direction", expr: "Dendrite → Cell body → Axon → Nerve ending → Synapse" },

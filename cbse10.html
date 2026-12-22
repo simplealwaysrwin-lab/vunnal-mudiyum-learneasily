@@ -13,8 +13,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Vunnal Mudiyum — CBSE Class 10 (English Medium) | NCERT Guide</title>
-<meta name="description" content="Official CBSE Class 10 (2026–27) English Medium Study App based on NCERT prescribed textbooks. Mathematics (14 chapters) & Science (13 chapters) with Teaching Mode, Voice Narration, Ask AI, Evaluation & Quizzes.">
-<link rel="stylesheet" href="cbse10.css?v=20261216_v231">
+<meta name="description" content="Official CBSE Class 10 (2026–27) English Medium Study App based on NCERT prescribed textbooks. Mathematics (14 chapters) & Science (13 chapters) with Teaching Mode, Voice Narration, Mock Tests with Certificates, 80M Sample Papers, Ask AI, Evaluation & Quizzes.">
+<link rel="stylesheet" href="cbse10.css?v=20261222_v249">
 <script>
   try {
     if (window.location.hostname && window.location.hostname.indexOf('workers.dev') !== -1) {
@@ -121,7 +121,7 @@
   </div>
 
   <!-- Floating Ask AI Button -->
-  <button type="button" id="cbseFloatingAiBtn" class="cbse-float-ai" onclick="cbseOpenAiTutor()" title="Ask AI Maths Teacher">
+  <button type="button" id="cbseFloatingAiBtn" class="cbse-float-ai" onclick="cbseOpenAiTutor()" title="Ask AI Maths &amp; Science Teacher">
     <span>🤖</span><span>Ask AI</span>
   </button>
 
@@ -147,11 +147,11 @@
       <div id="cbseAiChatBody" class="cbse-ai-body">
         <div class="cbse-ai-card bot">
           <div class="cbse-ai-card-head">
-            <span>🤖 CBSE Class 10 AI Maths Teacher</span>
+            <span>🤖 CBSE Class 10 AI Maths &amp; Science Teacher</span>
             <span class="cbse-ai-pill">24/7 Ready</span>
           </div>
           <div class="cbse-ai-msg-content">
-            <strong>Welcome!</strong> Ask any Class 10 CBSE Maths doubt in English — formulas, proofs, step-by-step solutions, or diagrams.<br><br>
+            <strong>Welcome!</strong> Ask any Class 10 CBSE Maths or Science doubt in English — formulas, balanced equations, proofs, diagrams, or step-by-step solutions.<br><br>
             Tip: On any question card, tap <strong>🤖 Ask AI ▾</strong> for instant help or <strong>📝 Evaluate</strong> to check your handwritten solution!
           </div>
         </div>
@@ -163,7 +163,7 @@
         <button type="button" onclick="cbseOpenAiMode(null, 'tips')">⭐ Tips</button>
       </div>
       <div class="cbse-ai-input-bar">
-        <input type="text" id="cbseAiInput" placeholder="Type your CBSE Maths doubt or use mic..." onkeydown="if(event.key==='Enter')cbseSendAiMessage()">
+        <input type="text" id="cbseAiInput" placeholder="Type your CBSE Maths or Science doubt or use mic..." onkeydown="if(event.key==='Enter')cbseSendAiMessage()">
         <button type="button" id="cbseAiMicBtn" class="cbse-ai-mic" onclick="cbseToggleAiMic()" title="Voice input">🎙️</button>
         <button type="button" class="cbse-ai-send" onclick="cbseSendAiMessage()" title="Send">➔</button>
       </div>
@@ -240,11 +240,25 @@
     </div>
   </div>
 
+  <!-- CBSE Mock Test & Competition Modal -->
+  <div id="cbseMockModal" class="cbse-modal" onclick="if(event.target===this)cbseCloseMockModal();">
+    <div class="cbse-modal-box cbse-mock-box">
+      <div class="cbse-modal-head">
+        <div>
+          <div class="cbse-modal-title" id="cbseMockTitle">🏆 Mock Test &amp; Competition</div>
+          <div class="cbse-modal-sub" id="cbseMockSub">CBSE Class 10 • Maths &amp; Science</div>
+        </div>
+        <div class="cbse-head-btns">
+          <button type="button" id="cbseMockSoundBtn" class="cbse-head-btn" onclick="cbseMockToggleSound()" title="Toggle sound effects">🔊</button>
+          <button type="button" class="cbse-modal-close" onclick="cbseCloseMockModal()" aria-label="Close Mock Test">✕</button>
+        </div>
+      </div>
+      <div class="cbse-mock-body" id="cbseMockBody"></div>
+    </div>
+  </div>
+
   <!-- Board Data & App Scripts -->
-  <script src="data_cbse10_syllabus.js?v=20261216_v230"></script>
-  <script src="data_cbse10_maths_p1.js?v=20261216_v230"></script>
-  <script src="data_cbse10_maths_p2.js?v=20261216_v230"></script>
-  <script src="data_cbse10_maths_p3.js?v=20261216_v230"></script>
+  <script src="data_cbse10_syllabus.js?v=20261222_v249"></script>
   <script src="data_cbse10_maths_ch1.js?v=20261220_v244"></script>
   <script src="data_cbse10_maths_ch2.js?v=20261216_v230"></script>
   <script src="data_cbse10_maths_ch3.js?v=20261216_v230"></script>
@@ -259,21 +273,21 @@
   <script src="data_cbse10_maths_ch12.js?v=20261216_v230"></script>
   <script src="data_cbse10_maths_ch13.js?v=20261216_v230"></script>
   <script src="data_cbse10_maths_ch14.js?v=20261216_v230"></script>
-  <script src="data_cbse10_sci_ch1.js?v=20261216_v230"></script>
+  <script src="data_cbse10_sci_ch1.js?v=20261222_v249"></script>
   <script src="data_cbse10_sci_ch2.js?v=20261220_v245"></script>
-  <script src="data_cbse10_sci_ch3.js?v=20261216_v230"></script>
-  <script src="data_cbse10_sci_ch4.js?v=20261216_v230"></script>
-  <script src="data_cbse10_sci_ch5.js?v=20261216_v230"></script>
-  <script src="data_cbse10_sci_ch6.js?v=20261216_v230"></script>
-  <script src="data_cbse10_sci_ch7.js?v=20261216_v230"></script>
+  <script src="data_cbse10_sci_ch3.js?v=20261222_v249"></script>
+  <script src="data_cbse10_sci_ch4.js?v=20261222_v249"></script>
+  <script src="data_cbse10_sci_ch5.js?v=20261222_v249"></script>
+  <script src="data_cbse10_sci_ch6.js?v=20261222_v249"></script>
+  <script src="data_cbse10_sci_ch7.js?v=20261222_v249"></script>
   <script src="data_cbse10_sci_ch8.js?v=20261216_v230"></script>
-  <script src="data_cbse10_sci_ch9.js?v=20261216_v230"></script>
-  <script src="data_cbse10_sci_ch10.js?v=20261216_v230"></script>
-  <script src="data_cbse10_sci_ch11.js?v=20261216_v230"></script>
+  <script src="data_cbse10_sci_ch9.js?v=20261222_v249"></script>
+  <script src="data_cbse10_sci_ch10.js?v=20261222_v249"></script>
+  <script src="data_cbse10_sci_ch11.js?v=20261222_v249"></script>
   <script src="data_cbse10_sci_ch12.js?v=20261216_v230"></script>
-  <script src="data_cbse10_sci_ch13.js?v=20261216_v230"></script>
+  <script src="data_cbse10_sci_ch13.js?v=20261222_v249"></script>
   <script src="data_cbse10_sample_papers.js?v=20261216_v230"></script>
-  <script src="cbse10_app.js?v=20261216_v232"></script>
-  <script src="cbse10_ai.js?v=20261221_v246"></script>
+  <script src="cbse10_app.js?v=20261222_v249"></script>
+  <script src="cbse10_ai.js?v=20261222_v249"></script>
 </body>
 </html>

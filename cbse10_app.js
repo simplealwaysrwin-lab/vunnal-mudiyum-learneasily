@@ -12,7 +12,11 @@
     ACTIVITY: 'vm_cbse10_activity_v1',
     THEME: 'vm_cbse10_theme_v1',
     TRACK: 'vm_cbse10_track_v1',
-    UI_STATE: 'vm_cbse10_ui_state_v1'
+    UI_STATE: 'vm_cbse10_ui_state_v1',
+    MOCK_NAME: 'vm_cbse10_student_name',
+    MOCK_SCHOOL: 'vm_cbse10_student_school',
+    MOCK_SOUND: 'vm_cbse10_mock_sound',
+    MOCK_LEADER_PREFIX: 'vm_cbse10_leaderboard_'
   };
 
   const CBSE_APP_URL = 'https://simplealwaysrwin-lab.github.io/vunnal-mudiyum-learneasily/';
@@ -20,10 +24,44 @@
   const CBSE_MATHS_CLOSING_SPEECH = 'Closing message. Students, learn your 10th Standard Public Exam portions well and score 100 percent marks! Download the Vunnal Mudiyum, Learn Easily app and help your classmates score good marks by sharing this app.';
 
   function isCbseMathsClosingQ(ch, q) {
-    if (!ch || !q || isScienceChapter(ch)) return false;
+    if (!ch || !q) return false;
     const m = Number(q.marks) || 0;
     if (m === 4 || m === 5) return true;
     return /\b[45]\s*Marks?\b/i.test(String(q.type || ''));
+  }
+
+  function buildAutoSelfTest(ch, q) {
+    if (Array.isArray(q.selfTest) && q.selfTest.length > 0) return q.selfTest;
+    const m = Number(q.marks) || 0;
+    const isMajor = (m === 4 || m === 5 || /\b[45]\s*Marks?\b/i.test(String(q.type || '')));
+    if (!isMajor || !ch || !Array.isArray(ch.mcqs) || ch.mcqs.length < 3) return [];
+    const valid = ch.mcqs.filter(it => it && it.q && Array.isArray(it.options) && it.options.length >= 2 && typeof it.ans === 'number' && it.ans >= 0 && it.ans < it.options.length);
+    if (valid.length < 3) return [];
+    const idStr = String(q.id || '');
+    let hash = 0;
+    for (let i = 0; i < idStr.length; i++) hash = (hash * 31 + idStr.charCodeAt(i)) >>> 0;
+    const start = hash % valid.length;
+    const step = Math.max(1, Math.floor(valid.length / 3));
+    const picks = [];
+    const seen = new Set();
+    for (let k = 0; picks.length < 3 && k < valid.length * 2; k++) {
+      const idx = (start + k * step) % valid.length;
+      if (seen.has(idx)) {
+        const nextIdx = (idx + 1) % valid.length;
+        if (seen.has(nextIdx)) continue;
+        seen.add(nextIdx);
+        picks.push(valid[nextIdx]);
+      } else {
+        seen.add(idx);
+        picks.push(valid[idx]);
+      }
+    }
+    return picks.map((it, i) => ({
+      q: `Q${i + 1}. ${String(it.q).replace(/^Q\d+\.\s*/i, '')}`,
+      options: it.options.slice(),
+      ans: it.ans,
+      exp: it.exp || ''
+    }));
   }
 
   try { localStorage.setItem('vm_board', 'cbse10'); } catch (e) {}
@@ -869,12 +907,13 @@
         kind: 'practice'
       });
     }
-    if (Array.isArray(q.selfTest) && q.selfTest.length > 0) {
+    const bbSelfTest = buildAutoSelfTest(ch, q);
+    if (bbSelfTest.length > 0) {
       steps.push({
-        badge: `🧪 Digi Guide — Student Self-Test (${q.selfTest.length} MCQs)`,
+        badge: `🧪 Digi Guide — Student Self-Test (${bbSelfTest.length} MCQs)`,
         html: '',
-        selfTest: q.selfTest,
-        speech: `Quick practice! Tap the correct answers for these ${q.selfTest.length} multiple-choice self-test questions on the board to check your understanding.`,
+        selfTest: bbSelfTest,
+        speech: `Quick practice! Tap the correct answers for these ${bbSelfTest.length} multiple-choice self-test questions on the board to check your understanding.`,
         kind: 'selftest'
       });
     }
@@ -1458,7 +1497,7 @@
       <div class="hero-card">
         <div class="hero-kicker">📘 Official CBSE ${esc(syl.session)} • NCERT Prescribed Textbooks</div>
         <h1>Class 10 CBSE — English Medium</h1>
-        <p>Rationalised 2026–27 syllabus for <strong>Maths (14 Ch)</strong> &amp; <strong>Science (13 Ch)</strong> with step-by-step Teaching Mode, Voice Narration, Equations, Ask AI &amp; Quizzes.</p>
+        <p>Rationalised 2026–27 syllabus for <strong>Maths (14 Ch)</strong> &amp; <strong>Science (13 Ch)</strong> with step-by-step Teaching Mode, Voice Narration, Mock Tests with Certificates, 80M Sample Papers, Equations, Ask AI &amp; Quizzes.</p>
         <div class="stats-grid">
           <div class="stat-box"><div class="stat-val">${doneList.length}/${totalCh}</div><div class="stat-lbl">Chapters Done</div></div>
           <div class="stat-box"><div class="stat-val">${acc}</div><div class="stat-lbl">Quiz Best</div></div>
@@ -1476,6 +1515,7 @@
         <div class="quick-row">
           <button type="button" class="q-chip" onclick="cbseGo('maths')">📐 Maths (${mathsCh.length} Ch)</button>
           <button type="button" class="q-chip" onclick="cbseGo('science')">🔬 Science (${sciCh.length} Ch)</button>
+          <button type="button" class="q-chip mock-chip-home" onclick="cbseOpenMockTest()">🏆 Mock Test</button>
           <button type="button" class="q-chip" onclick="cbseGo('papers')">📄 Sample Papers (80M)</button>
           <button type="button" class="q-chip" onclick="cbseGo('formulas')">🧮 Formulas &amp; Equations</button>
           <button type="button" class="q-chip" onclick="cbseGo('blueprint')">📊 Blueprint (80+20)</button>
@@ -1519,9 +1559,10 @@
           <div>
             <span class="ch-num">NCERT Mathematics • Class X</span>
             <h2>CBSE Class 10 Mathematics (${state.track === 'standard' ? 'Standard 041' : 'Basic 241'})</h2>
-            <p>${all.length} rationalised chapters • ${totalQs} solved board-style questions with Teaching Mode &amp; voice • ${totalMcqs} interactive MCQs.</p>
+            <p>${all.length} rationalised chapters • ${totalQs} solved board-style questions with Teaching Mode, Self-Tests &amp; voice • ${totalMcqs} MCQs &amp; Timed Mock Test with Certificate.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="done-btn mock-hero-btn" onclick="cbseOpenMockTest('maths')">🏆 Mock Test</button>
             <button type="button" class="done-btn" onclick="cbseGo('papers', '${state.track === 'basic' ? 'maths_basic' : 'maths_std'}')">📄 Sample Papers</button>
             <button type="button" class="done-btn" onclick="cbseGo('blueprint')">📊 Marks Blueprint</button>
           </div>
@@ -1560,9 +1601,10 @@
           <div>
             <span class="ch-num">NCERT Science • Code 086</span>
             <h2>CBSE Class 10 Science (2026–27)</h2>
-            <p>${all.length} rationalised chapters • ${totalQs} solved board-style questions with Teaching Mode, voice narration &amp; AI evaluation • ${totalMcqs} interactive MCQs.</p>
+            <p>${all.length} rationalised chapters • ${totalQs} solved board-style questions with Teaching Mode, Self-Tests, voice &amp; AI evaluation • ${totalMcqs} MCQs &amp; Timed Mock Test with Certificate.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="done-btn mock-hero-btn" onclick="cbseOpenMockTest('science')">🏆 Mock Test</button>
             <button type="button" class="done-btn" onclick="cbseGo('papers','science')">📄 Sample Papers</button>
             <button type="button" class="done-btn" onclick="cbseGo('blueprint','science')">📊 Marks Blueprint</button>
           </div>
@@ -1699,7 +1741,10 @@
             <strong>Score: ${correctCount} / ${ch.mcqs.length}</strong>
             <span class="sec-sub"> • Answered: ${answeredCount}/${ch.mcqs.length}${bestRec ? ` • Best: ${bestRec.best}/${bestRec.total}` : ''}</span>
           </div>
-          <button type="button" class="act-btn" onclick="cbseResetQuiz('${esc(ch.id)}')">🔄 Restart Quiz</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="act-btn mock-launch-btn" onclick="cbseOpenMockTest('${isSci ? 'science' : 'maths'}','${esc(ch.id)}')">🏆 Mock Test</button>
+            <button type="button" class="act-btn" onclick="cbseResetQuiz('${esc(ch.id)}')">🔄 Restart Quiz</button>
+          </div>
         </div>
         ${(ch.mcqs || []).map((m, idx) => {
           const picked = ansMap[idx];
@@ -1734,9 +1779,12 @@
             <h2>${esc(ch.title)}</h2>
             <p>${esc(ch.summary)}</p>
           </div>
-          <button type="button" class="done-btn ${isDone ? 'is-done' : ''}" onclick="cbseToggleDone('${esc(ch.id)}')">
-            ${isDone ? '✓ Completed' : 'Mark Complete'}
-          </button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="done-btn mock-hero-btn" onclick="cbseOpenMockTest('${isSci ? 'science' : 'maths'}','${esc(ch.id)}')">🏆 Mock Test</button>
+            <button type="button" class="done-btn ${isDone ? 'is-done' : ''}" onclick="cbseToggleDone('${esc(ch.id)}')">
+              ${isDone ? '✓ Completed' : 'Mark Complete'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2021,6 +2069,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (state.bb.open) closeBlackboard();
+      if (window.CbseMockTest && window.CbseMockTest.isOpen) window.cbseCloseMockModal();
       closeCbseVideo();
     }
   });
@@ -2294,7 +2343,7 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261216_v230')
+      navigator.serviceWorker.register('./sw.js?v=20261222_v249')
         .then((reg) => {
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });
@@ -2323,6 +2372,827 @@
   } else {
     restoringUi = false;
   }
+  /* --------------------------------------------------------------------------
+     CBSE Mock Test & Competition Engine (Maths 14 Ch & Science 13 Ch)
+     Uses all verified chapter MCQs with Timer, Streaks, Speed Bonus,
+     Certificate, WhatsApp Challenge (with App URL), Review & Leaderboard.
+     -------------------------------------------------------------------------- */
+  const CbseMockTest = {
+    isOpen: false,
+    subject: 'maths',       // 'maths' | 'science'
+    scopeType: 'all',       // 'all' | 'unit' | 'chapter'
+    unitValue: 'Unit I',
+    chapterId: '',
+    countPref: 10,          // 10 | 15 | 20 | 'all'
+    mode: 'competition',    // 'competition' | 'practice'
+    soundEnabled: loadRaw(STORE.MOCK_SOUND, 'true') !== 'false',
+    studentName: loadRaw(STORE.MOCK_NAME, '') || loadRaw('vm_student_name', ''),
+    studentSchool: loadRaw(STORE.MOCK_SCHOOL, '') || loadRaw('vm_student_school', ''),
+
+    questions: [],
+    currentIdx: 0,
+    userAnswers: [],
+    score: 0,
+    basePoints: 0,
+    streak: 0,
+    maxStreak: 0,
+    streakPoints: 0,
+    speedBonus: 0,
+    speedTierName: '',
+    totalPoints: 0,
+    startMs: 0,
+    totalTimeElapsed: 0,
+    timerId: null,
+    advanceId: null,
+    activeScopeKey: '',
+    activeSubjLabel: '',
+    activeScopeShort: '',
+    activeTopicTitle: '',
+    activeIsFullChapter: false,
+    activeChapterId: '',
+    lastResult: null,
+
+    clearTimers() {
+      if (this.timerId) { clearInterval(this.timerId); this.timerId = null; }
+      if (this.advanceId) { clearTimeout(this.advanceId); this.advanceId = null; }
+    },
+
+    updateHeader(title, sub) {
+      const t = document.getElementById('cbseMockTitle');
+      const s = document.getElementById('cbseMockSub');
+      const sb = document.getElementById('cbseMockSoundBtn');
+      if (t) t.textContent = title;
+      if (s) s.textContent = sub;
+      if (sb) sb.textContent = this.soundEnabled ? '🔊' : '🔇';
+    },
+
+    playSound(kind) {
+      if (!this.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const beep = (freq, start, dur, type = 'sine', gain = 0.08) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + start);
+          g.gain.setValueAtTime(gain, now + start);
+          g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.02);
+        };
+        if (kind === 'correct') { beep(587.33, 0, 0.11); beep(880, 0.08, 0.16); }
+        else if (kind === 'wrong') { beep(240, 0, 0.18, 'triangle', 0.09); beep(190, 0.12, 0.2, 'triangle', 0.08); }
+        else if (kind === 'win') { beep(523.25, 0, 0.12); beep(659.25, 0.1, 0.12); beep(783.99, 0.2, 0.14); beep(1046.5, 0.3, 0.26); }
+      } catch (e) {}
+    },
+
+    getChaptersFor(subj) {
+      return subj === 'science' ? getScienceChapters() : getMathsChapters();
+    },
+
+    getUnitsFor(subj) {
+      const meta = (getSyllabus().subjects || []).find(s => s.id === subj);
+      return (meta && Array.isArray(meta.units)) ? meta.units : [];
+    },
+
+    getPool(subj, scopeType, unitValue, chapterId) {
+      const chapters = this.getChaptersFor(subj);
+      let selected = chapters;
+      if (scopeType === 'chapter' && chapterId) {
+        selected = chapters.filter(c => c.id === chapterId);
+      } else if (scopeType === 'unit' && unitValue) {
+        const prefix = 'Unit ' + unitValue;
+        selected = chapters.filter(c => String(c.unit || '').startsWith(prefix + ':') || String(c.unit || '') === prefix || String(c.unit || '').startsWith(unitValue + ':') || String(c.unit || '') === unitValue);
+      }
+      const pool = [];
+      selected.forEach(ch => {
+        (ch.mcqs || []).forEach(m => {
+          if (m && m.q && Array.isArray(m.options) && m.options.length === 4 && typeof m.ans === 'number' && m.ans >= 0 && m.ans <= 3) {
+            pool.push({
+              chId: ch.id,
+              chNum: ch.num,
+              chTitle: ch.title,
+              unit: String(ch.unit || '').split(':')[0],
+              q: m.q,
+              options: m.options.slice(),
+              ans: m.ans,
+              exp: m.exp || ''
+            });
+          }
+        });
+      });
+      return pool;
+    },
+
+    buildScopeMeta() {
+      const subjLabel = this.subject === 'science' ? 'Science (086)' : (state.track === 'basic' ? 'Mathematics Basic (241)' : 'Mathematics Std (041)');
+      if (this.scopeType === 'chapter') {
+        const ch = this.getChaptersFor(this.subject).find(c => c.id === this.chapterId) || this.getChaptersFor(this.subject)[0];
+        if (ch) {
+          return {
+            key: `${this.subject}_ch_${ch.id}`,
+            subjLabel,
+            shortLabel: `Chapter ${ch.num}`,
+            topicTitle: ch.title,
+            isFullChapter: true,
+            chapterId: ch.id
+          };
+        }
+      }
+      if (this.scopeType === 'unit') {
+        const units = this.getUnitsFor(this.subject);
+        const u = units.find(x => `Unit ${x.unit}` === this.unitValue) || units[0];
+        if (u) {
+          return {
+            key: `${this.subject}_unit_${u.unit}`,
+            subjLabel,
+            shortLabel: `Unit ${u.unit}`,
+            topicTitle: u.name,
+            isFullChapter: false,
+            chapterId: ''
+          };
+        }
+      }
+      const countCh = this.getChaptersFor(this.subject).length;
+      return {
+        key: `${this.subject}_all`,
+        subjLabel,
+        shortLabel: `Full Subject (${countCh} Ch)`,
+        topicTitle: this.subject === 'science' ? 'All 13 NCERT Science Chapters' : 'All 14 NCERT Maths Chapters',
+        isFullChapter: false,
+        chapterId: ''
+      };
+    },
+
+    shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    },
+
+    formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m > 0 ? `${m}m ${r}s` : `${r}s`;
+    },
+
+    generateHash(score, points, timeSeconds, speedBonus) {
+      const d = new Date();
+      const dateStr = d.getFullYear().toString() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+      const cleanName = (this.studentName || 'STU').replace(/[^a-zA-Z0-9]/g, '').slice(0, 4).toUpperCase() || 'STU';
+      const seed = (points * 7) + (timeSeconds * 13) + (score * 31) + (speedBonus * 17);
+      const checkSum = Math.abs(seed % 9999).toString(16).toUpperCase().padStart(4, '0');
+      return `VM-CBSE-${dateStr}-${points}-${cleanName}-${checkSum}`;
+    },
+
+    open(subject, chapterId) {
+      this.clearTimers();
+      if (subject === 'maths' || subject === 'science') {
+        this.subject = subject;
+      }
+      const chapters = this.getChaptersFor(this.subject);
+      const units = this.getUnitsFor(this.subject);
+      if (chapterId && chapters.some(c => c.id === chapterId)) {
+        this.scopeType = 'chapter';
+        this.chapterId = chapterId;
+      } else {
+        if (this.scopeType === 'chapter' && !chapters.some(c => c.id === this.chapterId)) {
+          this.scopeType = 'all';
+        }
+        this.chapterId = chapters[0] ? chapters[0].id : '';
+      }
+      if (!units.some(u => `Unit ${u.unit}` === this.unitValue)) {
+        this.unitValue = units[0] ? `Unit ${units[0].unit}` : 'Unit I';
+      }
+      this.isOpen = true;
+      const modal = document.getElementById('cbseMockModal');
+      if (modal) modal.classList.add('open');
+      this.renderIntro();
+    },
+
+    close() {
+      this.clearTimers();
+      this.isOpen = false;
+      const modal = document.getElementById('cbseMockModal');
+      if (modal) modal.classList.remove('open');
+    },
+
+    toggleSound() {
+      this.soundEnabled = !this.soundEnabled;
+      saveRaw(STORE.MOCK_SOUND, this.soundEnabled ? 'true' : 'false');
+      const sb = document.getElementById('cbseMockSoundBtn');
+      if (sb) sb.textContent = this.soundEnabled ? '🔊' : '🔇';
+    },
+
+    syncProfileInputs() {
+      const nEl = document.getElementById('cbseMockNameInput');
+      const sEl = document.getElementById('cbseMockSchoolInput');
+      if (nEl) {
+        this.studentName = nEl.value.trim();
+        saveRaw(STORE.MOCK_NAME, this.studentName);
+      }
+      if (sEl) {
+        this.studentSchool = sEl.value.trim();
+        saveRaw(STORE.MOCK_SCHOOL, this.studentSchool);
+      }
+    },
+
+    setSubject(subj) {
+      this.syncProfileInputs();
+      this.subject = subj === 'science' ? 'science' : 'maths';
+      const units = this.getUnitsFor(this.subject);
+      const chapters = this.getChaptersFor(this.subject);
+      this.unitValue = units[0] ? `Unit ${units[0].unit}` : 'Unit I';
+      this.chapterId = chapters[0] ? chapters[0].id : '';
+      if (this.scopeType === 'chapter' && !chapters.length) this.scopeType = 'all';
+      this.renderIntro();
+    },
+
+    setScopeType(t) {
+      this.syncProfileInputs();
+      this.scopeType = ['all', 'unit', 'chapter'].includes(t) ? t : 'all';
+      this.renderIntro();
+    },
+
+    setUnitValue(v) {
+      this.syncProfileInputs();
+      this.unitValue = v;
+      this.renderIntro();
+    },
+
+    setChapterId(id) {
+      this.syncProfileInputs();
+      this.chapterId = id;
+      this.renderIntro();
+    },
+
+    setCountPref(c) {
+      this.syncProfileInputs();
+      this.countPref = c === 'all' ? 'all' : (Number(c) || 10);
+      this.renderIntro();
+    },
+
+    setMode(m) {
+      this.syncProfileInputs();
+      this.mode = m === 'practice' ? 'practice' : 'competition';
+      this.renderIntro();
+    },
+
+    renderIntro() {
+      this.clearTimers();
+      const body = document.getElementById('cbseMockBody');
+      if (!body) return;
+      const meta = this.buildScopeMeta();
+      const pool = this.getPool(this.subject, this.scopeType, this.unitValue, this.chapterId);
+      const units = this.getUnitsFor(this.subject);
+      const chapters = this.getChaptersFor(this.subject);
+      const willAsk = this.countPref === 'all' ? pool.length : Math.min(this.countPref, pool.length);
+
+      this.updateHeader('🏆 Mock Test & Competition', `${meta.subjLabel} • ${meta.shortLabel}`);
+
+      const unitOptions = units.map(u => {
+        const val = `Unit ${u.unit}`;
+        return `<option value="${esc(val)}" ${this.unitValue === val ? 'selected' : ''}>${esc(val)}: ${esc(u.name)} (${u.marks}M)</option>`;
+      }).join('');
+
+      const chOptions = chapters.map(ch => (
+        `<option value="${esc(ch.id)}" ${this.chapterId === ch.id ? 'selected' : ''}>Ch ${ch.num}: ${esc(ch.title)} (${(ch.mcqs || []).length} MCQs)</option>`
+      )).join('');
+
+      const mTotal = this.getPool('maths', 'all').length;
+      const sTotal = this.getPool('science', 'all').length;
+      const leaderCount = loadJSON(STORE.MOCK_LEADER_PREFIX + meta.key, []).length;
+
+      body.innerHTML = `
+        <div class="cbse-mock-intro-hero">
+          <div class="ico">🏆</div>
+          <h3>CBSE Class 10 Mock Test Challenge</h3>
+          <p>Timed competition with points, speed bonus, merit certificate &amp; WhatsApp Challenge — built from all verified NCERT Maths &amp; Science MCQs (including Assertion–Reason).</p>
+        </div>
+
+        <div class="cbse-mock-panel">
+          <div class="cbse-mock-panel-lbl">1. Student Details (for Certificate &amp; Challenge)</div>
+          <div class="cbse-mock-form-grid">
+            <div class="cbse-mock-field">
+              <label for="cbseMockNameInput">Student Name</label>
+              <input id="cbseMockNameInput" class="cbse-mock-input" type="text" maxlength="40" value="${esc(this.studentName)}" placeholder="Enter your name">
+            </div>
+            <div class="cbse-mock-field">
+              <label for="cbseMockSchoolInput">School / Class</label>
+              <input id="cbseMockSchoolInput" class="cbse-mock-input" type="text" maxlength="50" value="${esc(this.studentSchool)}" placeholder="e.g. KV / Class 10-A">
+            </div>
+          </div>
+        </div>
+
+        <div class="cbse-mock-panel">
+          <div class="cbse-mock-panel-lbl">2. Choose Subject &amp; Portion</div>
+          <div class="cbse-mock-seg" style="margin-bottom:8px;">
+            <button type="button" class="cbse-mock-seg-btn ${this.subject === 'maths' ? 'active' : ''}" onclick="CbseMockTest.setSubject('maths')">📐 Mathematics (${mTotal} MCQs)</button>
+            <button type="button" class="cbse-mock-seg-btn ${this.subject === 'science' ? 'active' : ''}" onclick="CbseMockTest.setSubject('science')">🔬 Science (${sTotal} MCQs)</button>
+          </div>
+          <div class="cbse-mock-seg" style="margin-bottom:8px;">
+            <button type="button" class="cbse-mock-seg-btn ${this.scopeType === 'all' ? 'active' : ''}" onclick="CbseMockTest.setScopeType('all')">Full Subject</button>
+            <button type="button" class="cbse-mock-seg-btn ${this.scopeType === 'unit' ? 'active' : ''}" onclick="CbseMockTest.setScopeType('unit')">By Unit</button>
+            <button type="button" class="cbse-mock-seg-btn ${this.scopeType === 'chapter' ? 'active' : ''}" onclick="CbseMockTest.setScopeType('chapter')">Single Chapter</button>
+          </div>
+          ${this.scopeType === 'unit' ? `
+            <select class="cbse-mock-select" onchange="CbseMockTest.setUnitValue(this.value)">${unitOptions}</select>
+          ` : ''}
+          ${this.scopeType === 'chapter' ? `
+            <select class="cbse-mock-select" onchange="CbseMockTest.setChapterId(this.value)">${chOptions}</select>
+          ` : ''}
+          <div style="font-size:11.5px; color:var(--muted); margin-top:7px; font-weight:600;">
+            Selected: <strong>${esc(meta.topicTitle)}</strong> • <strong>${pool.length}</strong> verified MCQs available
+          </div>
+        </div>
+
+        <div class="cbse-mock-panel">
+          <div class="cbse-mock-panel-lbl">3. Questions &amp; Mode</div>
+          <div class="cbse-mock-seg" style="margin-bottom:10px;">
+            <button type="button" class="cbse-mock-seg-btn ${this.countPref === 10 ? 'active' : ''}" onclick="CbseMockTest.setCountPref(10)">10 Qs</button>
+            <button type="button" class="cbse-mock-seg-btn ${this.countPref === 15 ? 'active' : ''}" onclick="CbseMockTest.setCountPref(15)">15 Qs</button>
+            <button type="button" class="cbse-mock-seg-btn ${this.countPref === 20 ? 'active' : ''}" onclick="CbseMockTest.setCountPref(20)">20 Qs</button>
+            <button type="button" class="cbse-mock-seg-btn ${this.countPref === 'all' ? 'active' : ''}" onclick="CbseMockTest.setCountPref('all')">All (${pool.length})</button>
+          </div>
+          <div class="cbse-mock-mode-grid">
+            <button type="button" class="cbse-mock-mode-card ${this.mode === 'competition' ? 'active' : ''}" onclick="CbseMockTest.setMode('competition')">
+              <strong>⚡ Competition Mode</strong>
+              <small>Live timer, +100/Q, streak bonus, up to +300 speed bonus, medal &amp; certificate</small>
+            </button>
+            <button type="button" class="cbse-mock-mode-card ${this.mode === 'practice' ? 'active' : ''}" onclick="CbseMockTest.setMode('practice')">
+              <strong>📘 Practice Mode</strong>
+              <small>Untimed with instant answer feedback &amp; step-by-step explanation</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="cbse-mock-start-row">
+          <button type="button" class="cbse-mock-btn primary" ${willAsk === 0 ? 'disabled' : ''} onclick="CbseMockTest.start()">
+            🚀 Start ${this.mode === 'competition' ? 'Competition' : 'Practice'} (${willAsk} Qs)
+          </button>
+          <button type="button" class="cbse-mock-btn" onclick="CbseMockTest.renderLeaderboard(false)">
+            🏆 Hall of Fame${leaderCount ? ` (${leaderCount})` : ''}
+          </button>
+        </div>
+      `;
+    },
+
+    start() {
+      this.syncProfileInputs();
+      this.clearTimers();
+      const meta = this.buildScopeMeta();
+      const pool = this.getPool(this.subject, this.scopeType, this.unitValue, this.chapterId);
+      if (!pool.length) return;
+      const limit = this.countPref === 'all' ? pool.length : Math.min(this.countPref, pool.length);
+
+      this.questions = this.shuffle(pool).slice(0, limit);
+      this.activeScopeKey = meta.key;
+      this.activeSubjLabel = meta.subjLabel;
+      this.activeScopeShort = meta.shortLabel;
+      this.activeTopicTitle = meta.topicTitle;
+      this.activeIsFullChapter = meta.isFullChapter && limit === pool.length;
+      this.activeChapterId = meta.chapterId;
+
+      this.currentIdx = 0;
+      this.userAnswers = new Array(limit).fill(null);
+      this.score = 0;
+      this.basePoints = 0;
+      this.streak = 0;
+      this.maxStreak = 0;
+      this.streakPoints = 0;
+      this.speedBonus = 0;
+      this.speedTierName = '';
+      this.totalPoints = 0;
+      this.totalTimeElapsed = 0;
+      this.lastResult = null;
+      this.startMs = Date.now();
+      touchActivity();
+
+      if (this.mode === 'competition') {
+        this.timerId = setInterval(() => {
+          const elapsed = Math.floor((Date.now() - this.startMs) / 1000);
+          const el = document.getElementById('cbseMockLiveTimer');
+          if (el) el.textContent = `⏱ ${this.formatTime(elapsed)}`;
+        }, 500);
+      }
+
+      this.renderQuestion();
+    },
+
+    renderQuestion() {
+      const body = document.getElementById('cbseMockBody');
+      if (!body) return;
+      const total = this.questions.length;
+      const q = this.questions[this.currentIdx];
+      if (!q) { this.finish(); return; }
+      const pickedObj = this.userAnswers[this.currentIdx];
+      const isAnswered = !!pickedObj;
+      const isAr = /assertion\s*\(a\)/i.test(q.q || '');
+      const pct = Math.round(((this.currentIdx + (isAnswered ? 1 : 0)) / total) * 100);
+      const elapsed = Math.floor((Date.now() - this.startMs) / 1000);
+
+      this.updateHeader(
+        this.mode === 'competition' ? '⚡ Competition Mode' : '📘 Practice Mode',
+        `${this.activeSubjLabel} • ${this.activeScopeShort}`
+      );
+
+      body.innerHTML = `
+        <div class="cbse-mock-topbar">
+          <span class="cbse-mock-pill">Question ${this.currentIdx + 1} / ${total}</span>
+          ${this.mode === 'competition' ? `
+            <span class="cbse-mock-pill streak">🔥 ${this.basePoints + this.streakPoints} pts${this.streak >= 2 ? ` • ${this.streak}x` : ''}</span>
+            <span class="cbse-mock-pill timer" id="cbseMockLiveTimer">⏱ ${this.formatTime(elapsed)}</span>
+          ` : `
+            <span class="cbse-mock-pill">Score: ${this.score} / ${total}</span>
+          `}
+        </div>
+        <div class="cbse-mock-progress"><div class="cbse-mock-progress-fill" style="width:${pct}%"></div></div>
+
+        <div class="cbse-mock-qcard">
+          <div class="cbse-mock-qmeta">
+            <span>Ch ${q.chNum}: ${esc(q.chTitle)}</span>
+            ${isAr ? '<span class="q-tag std">Assertion–Reason</span>' : `<span>${esc(q.unit)}</span>`}
+          </div>
+          <div class="cbse-mock-qtext">${esc(q.q)}</div>
+          <div class="cbse-mock-opts">
+            ${q.options.map((opt, oi) => {
+              let cls = 'cbse-mock-opt';
+              if (isAnswered) {
+                if (this.mode === 'practice') {
+                  if (oi === q.ans) cls += ' correct';
+                  else if (oi === pickedObj.selectedIdx) cls += ' wrong';
+                } else {
+                  if (oi === pickedObj.selectedIdx) cls += pickedObj.isCorrect ? ' correct' : ' wrong';
+                }
+              }
+              return `
+                <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="CbseMockTest.answer(${oi})">
+                  <span class="opt-letter">${String.fromCharCode(65 + oi)}</span>
+                  <span>${esc(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${(isAnswered && this.mode === 'practice') ? `
+            <div class="cbse-mock-exp ${pickedObj.isCorrect ? 'ok' : 'bad'}">
+              <strong>${pickedObj.isCorrect ? '✓ Correct!' : `✗ Correct Answer: ${String.fromCharCode(65 + q.ans)}`}</strong>
+              ${q.exp ? ` — ${esc(q.exp)}` : ''}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="cbse-mock-nav-row">
+          <button type="button" class="cbse-mock-btn" onclick="if(confirm('Exit current mock test?')) CbseMockTest.renderIntro();">← Setup</button>
+          ${this.mode === 'practice' && isAnswered ? `
+            <button type="button" class="cbse-mock-btn primary" onclick="CbseMockTest.next()">
+              ${this.currentIdx < total - 1 ? 'Next Question →' : 'View Results 🏆'}
+            </button>
+          ` : `
+            <span style="font-size:12px; color:var(--muted); font-weight:700;">
+              ${this.mode === 'competition' ? 'Tap an option to lock & advance' : 'Choose the best option'}
+            </span>
+          `}
+        </div>
+      `;
+    },
+
+    answer(optIdx) {
+      if (this.userAnswers[this.currentIdx]) return;
+      const q = this.questions[this.currentIdx];
+      if (!q) return;
+      const isCorrect = optIdx === q.ans;
+      this.userAnswers[this.currentIdx] = { selectedIdx: optIdx, isCorrect };
+
+      if (isCorrect) {
+        this.score++;
+        this.basePoints += 100;
+        this.streak++;
+        if (this.streak > this.maxStreak) this.maxStreak = this.streak;
+        if (this.mode === 'competition' && this.streak >= 2) {
+          this.streakPoints += Math.min((this.streak - 1) * 20, 100);
+        }
+        this.playSound('correct');
+      } else {
+        this.streak = 0;
+        this.playSound('wrong');
+      }
+
+      this.renderQuestion();
+      if (this.mode === 'competition') {
+        this.advanceId = setTimeout(() => {
+          this.advanceId = null;
+          this.next();
+        }, 420);
+      }
+    },
+
+    next() {
+      if (this.currentIdx < this.questions.length - 1) {
+        this.currentIdx++;
+        this.renderQuestion();
+      } else {
+        this.finish(true);
+      }
+    },
+
+    finish(isFresh) {
+      this.clearTimers();
+      if (isFresh && !this.lastResult) {
+        this.totalTimeElapsed = Math.max(1, Math.round((Date.now() - this.startMs) / 1000));
+        const totalQ = this.questions.length;
+        const accuracy = totalQ > 0 ? Math.round((this.score / totalQ) * 100) : 0;
+        const avgTimePerQ = totalQ > 0 ? (this.totalTimeElapsed / totalQ) : 0;
+        const timeStr = this.formatTime(this.totalTimeElapsed);
+        const todayDate = new Date().toLocaleDateString('en-GB');
+
+        let speedBonus = 0;
+        let speedTierName = 'Practice Mode (Untimed)';
+        let speedBadgeColor = '#64748b';
+        if (this.mode === 'competition' && accuracy >= 50) {
+          if (avgTimePerQ <= 8) { speedBonus = 300; speedTierName = '⚡ Lightning Speed (+300 pts)'; speedBadgeColor = '#7c3aed'; }
+          else if (avgTimePerQ <= 14) { speedBonus = 200; speedTierName = '🚀 High Speed (+200 pts)'; speedBadgeColor = '#2563eb'; }
+          else if (avgTimePerQ <= 22) { speedBonus = 100; speedTierName = '✨ Good Speed (+100 pts)'; speedBadgeColor = '#16a34a'; }
+          else if (avgTimePerQ <= 35) { speedBonus = 50; speedTierName = '👍 Steady Pace (+50 pts)'; speedBadgeColor = '#d97706'; }
+          else { speedBonus = 20; speedTierName = '⏱️ Completion Bonus (+20 pts)'; speedBadgeColor = '#475569'; }
+        } else if (this.mode === 'competition') {
+          speedTierName = 'Accuracy below 50% (Need ≥50% for Speed Bonus)';
+        }
+
+        this.speedBonus = speedBonus;
+        this.speedTierName = speedTierName;
+        this.totalPoints = this.basePoints + this.streakPoints + speedBonus;
+
+        let medalEmoji = '🌟';
+        let medalTitle = 'Keep Practicing';
+        if (accuracy >= 90) { medalEmoji = '🥇'; medalTitle = 'Gold Medal - Super Star (Rank 1)'; }
+        else if (accuracy >= 75) { medalEmoji = '🥈'; medalTitle = 'Silver Medal - Champion (Rank 2)'; }
+        else if (accuracy >= 50) { medalEmoji = '🥉'; medalTitle = 'Bronze Medal - Achiever'; }
+
+        const hash = this.generateHash(this.score, this.totalPoints, this.totalTimeElapsed, speedBonus);
+        this.lastResult = { totalQ, accuracy, avgTimePerQ, timeStr, todayDate, speedBonus, speedTierName, speedBadgeColor, medalEmoji, medalTitle, hash };
+
+        // Save to per-scope leaderboard (Competition mode)
+        if (this.mode === 'competition') {
+          const lKey = STORE.MOCK_LEADER_PREFIX + this.activeScopeKey;
+          const recs = loadJSON(lKey, []);
+          recs.push({
+            name: this.studentName || 'Student',
+            school: this.studentSchool || 'CBSE Class 10',
+            score: this.score,
+            total: totalQ,
+            points: this.totalPoints,
+            speedBonus,
+            accuracy,
+            timeStr,
+            timeSeconds: this.totalTimeElapsed,
+            date: todayDate,
+            medal: medalEmoji
+          });
+          recs.sort((a, b) => (b.points - a.points) || (a.timeSeconds - b.timeSeconds));
+          saveJSON(lKey, recs.slice(0, 10));
+        }
+
+        // Sync chapter best score if full chapter test was taken
+        if (this.activeIsFullChapter && this.activeChapterId) {
+          const qs = loadJSON(STORE.QUIZ, {});
+          const prev = qs[this.activeChapterId] || { best: 0, total: totalQ };
+          qs[this.activeChapterId] = { best: Math.max(prev.best, this.score), total: totalQ, last: this.score };
+          saveJSON(STORE.QUIZ, qs);
+          render();
+        }
+        this.playSound('win');
+      }
+
+      if (!this.lastResult) return;
+      const r = this.lastResult;
+      const body = document.getElementById('cbseMockBody');
+      if (!body) return;
+      this.updateHeader('🏆 Mock Test & Certificate', `${this.activeSubjLabel} • ${this.activeScopeShort}`);
+
+      const studentDisplay = this.studentName || 'A student';
+      const schoolDisplay = this.studentSchool || 'CBSE Class 10';
+      const waText = encodeURIComponent(
+        `🏆 *CBSE Class 10 Mock Test & Competition Result!*\n\n` +
+        `👤 Student: ${studentDisplay}\n` +
+        `🏫 School: ${schoolDisplay}\n` +
+        `📘 Subject: ${this.activeSubjLabel} • ${this.activeScopeShort}\n` +
+        `📖 Topic: ${this.activeTopicTitle}\n` +
+        `🏅 Medal: ${r.medalEmoji} ${r.medalTitle}\n` +
+        `✅ Score: ${this.score} / ${r.totalQ} (${r.accuracy}%)\n` +
+        `⚡ Points: ${this.totalPoints} Points (Speed Bonus: +${r.speedBonus} pts)\n` +
+        `⏱️ Total Time: ${r.timeStr} (Avg: ${r.avgTimePerQ.toFixed(1)}s / Q)\n\n` +
+        `🔥 Can you beat my score? Accept the challenge and try now! 👇\n` +
+        `📱 *Vunnal Mudiyum — CBSE Class 10 Digital Guide App*\n` +
+        `👉 ${CBSE_APP_URL}`
+      );
+
+      const teacherWaText = encodeURIComponent(
+        `Hello Teacher,\n\n` +
+        `Student Name: ${this.studentName || '..................'}\n` +
+        `School / Class: ${schoolDisplay}\n` +
+        `Subject: ${this.activeSubjLabel} - ${this.activeScopeShort}: ${this.activeTopicTitle}\n` +
+        `Mock Test Score: ${this.score} / ${r.totalQ} (${r.accuracy}%)\n` +
+        `Points: ${this.totalPoints} Points (Speed Bonus: +${r.speedBonus})\n` +
+        `Total Time: ${r.timeStr}\n` +
+        `Medal: ${r.medalEmoji} ${r.medalTitle}\n` +
+        `Date: ${r.todayDate}\n` +
+        `Verification Code: ${r.hash}\n\n` +
+        `(Verified via Vunnal Mudiyum — CBSE Class 10 App)`
+      );
+
+      body.innerHTML = `
+        <div class="cbse-mock-no-print" style="text-align:center; padding:4px 0 12px;">
+          <div style="font-size:48px; line-height:1.1;">${r.medalEmoji}</div>
+          <h3 style="font-size:20px; font-weight:800; margin:4px 0 2px; color:var(--text);">${esc(r.medalTitle)}</h3>
+          <div style="font-size:12.5px; color:var(--muted); font-weight:600;">${esc(this.activeSubjLabel)} • ${esc(this.activeScopeShort)}</div>
+        </div>
+
+        <div class="cbse-mock-stats cbse-mock-no-print">
+          <div class="cbse-mock-stat">
+            <div class="lbl">Accuracy</div>
+            <div class="val">${this.score}/${r.totalQ}</div>
+            <div class="sub">${r.accuracy}%</div>
+          </div>
+          <div class="cbse-mock-stat">
+            <div class="lbl">Total Time</div>
+            <div class="val">${esc(r.timeStr)}</div>
+            <div class="sub" style="color:var(--muted);">${r.avgTimePerQ.toFixed(1)}s / Q</div>
+          </div>
+          <div class="cbse-mock-stat green">
+            <div class="lbl">Speed Bonus</div>
+            <div class="val">+${r.speedBonus}</div>
+            <div class="sub">${esc(r.speedTierName.split('(')[0].trim())}</div>
+          </div>
+          <div class="cbse-mock-stat amber">
+            <div class="lbl">Total Points</div>
+            <div class="val">${this.totalPoints}</div>
+            <div class="sub">${this.maxStreak >= 2 ? `🔥 ${this.maxStreak}x Streak` : 'Points'}</div>
+          </div>
+        </div>
+
+        ${this.mode === 'competition' ? `
+          <div class="cbse-mock-panel cbse-mock-no-print" style="margin-bottom:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <strong style="font-size:12.5px;">⚡ Timing Verification &amp; Points Breakdown</strong>
+              <span style="background:${r.speedBadgeColor};color:#fff;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;">${esc(r.speedTierName)}</span>
+            </div>
+            <div style="margin-top:6px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;">
+              <span>• Base: <strong>${this.basePoints} pts</strong></span>
+              <span>• Streak Bonus: <strong>+${this.streakPoints} pts</strong></span>
+              <span>• Speed Bonus: <strong>+${r.speedBonus} pts</strong></span>
+              <span style="color:#b45309;font-weight:800;">= ${this.totalPoints} pts</span>
+            </div>
+          </div>
+        ` : ''}
+
+        <div id="cbseMockCertArea" class="cbse-mock-cert">
+          <div class="seal">${r.medalEmoji}</div>
+          <div class="eyebrow">CBSE Class 10 • NCERT • Vunnal Mudiyum</div>
+          <h4>CERTIFICATE OF ACHIEVEMENT</h4>
+          <p style="margin-bottom:4px;">This is to certify that Class 10 student</p>
+          <div class="stu-name">${esc(this.studentName || 'Student Name')}</div>
+          <div class="stu-school">${esc(schoolDisplay)}</div>
+          <p>
+            has successfully completed the <strong>${esc(this.activeSubjLabel)} — ${esc(this.activeScopeShort)}: ${esc(this.activeTopicTitle)}</strong>
+            mock test and scored <strong style="color:#b45309;">${this.score}/${r.totalQ} (${this.totalPoints} Points)</strong>,
+            earning <strong style="color:#b45309;">${esc(r.medalTitle)}</strong>.
+            ${r.speedBonus > 0 ? `<br><span style="color:#15803d;font-weight:800;font-size:12px;">⏱ Time Verified: ${esc(r.timeStr)} (${esc(r.speedTierName)})</span>` : ''}
+          </p>
+          <div class="meta">
+            <span>📅 Date: <strong>${esc(r.todayDate)}</strong></span>
+            <span>🔐 Code: <strong class="hash">${esc(r.hash)}</strong></span>
+            <span>🛡️ Vunnal Mudiyum Learn Easily</span>
+          </div>
+        </div>
+
+        <div class="cbse-mock-actions">
+          <a href="https://api.whatsapp.com/send?text=${waText}" target="_blank" rel="noopener noreferrer" class="cbse-mock-btn wa">
+            📲 Challenge Friends on WhatsApp
+          </a>
+          <div class="cbse-mock-action-grid2">
+            <button type="button" class="cbse-mock-btn blue" onclick="CbseMockTest.printCert()">🖨️ Print / Save Certificate</button>
+            <a href="https://api.whatsapp.com/send?text=${teacherWaText}" target="_blank" rel="noopener noreferrer" class="cbse-mock-btn teal">👨‍🏫 Send Score to Teacher</a>
+          </div>
+          <div class="cbse-mock-action-grid3">
+            <button type="button" class="cbse-mock-btn" onclick="CbseMockTest.renderReview()">📑 Review Answers</button>
+            <button type="button" class="cbse-mock-btn" onclick="CbseMockTest.renderLeaderboard(true)">🏆 Hall of Fame</button>
+            <button type="button" class="cbse-mock-btn soft-amber" onclick="CbseMockTest.start()">🔄 Retake Test</button>
+          </div>
+          <button type="button" class="cbse-mock-btn" onclick="CbseMockTest.renderIntro()">← Change Subject / Chapter</button>
+        </div>
+      `;
+    },
+
+    printCert() {
+      document.body.classList.add('cbse-printing-cert');
+      const cleanup = () => {
+        document.body.classList.remove('cbse-printing-cert');
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(() => window.print(), 60);
+      setTimeout(cleanup, 4000);
+    },
+
+    renderReview() {
+      const body = document.getElementById('cbseMockBody');
+      if (!body) return;
+      this.updateHeader('📑 Review All Answers', `${this.activeSubjLabel} • ${this.activeScopeShort}`);
+
+      body.innerHTML = `
+        <div class="cbse-mock-topbar">
+          <strong style="font-size:14px;">${this.score} / ${this.questions.length} Correct</strong>
+          <button type="button" class="cbse-mock-btn" style="padding:6px 12px;font-size:12px;" onclick="CbseMockTest.finish(false)">← Back to Certificate</button>
+        </div>
+        ${this.questions.map((q, qi) => {
+          const ua = this.userAnswers[qi] || { selectedIdx: -1, isCorrect: false };
+          return `
+            <div class="cbse-mock-review-card ${ua.isCorrect ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;margin-bottom:6px;color:${ua.isCorrect ? '#16a34a' : '#dc2626'};">
+                <span>${ua.isCorrect ? '✓ Correct' : '✗ Incorrect'}</span>
+                <span style="color:var(--muted);">Q${qi + 1} • Ch ${q.chNum}: ${esc(q.chTitle)}</span>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--text);line-height:1.45;margin-bottom:6px;">${esc(q.q)}</div>
+              ${q.options.map((opt, oi) => {
+                let cls = 'cbse-mock-review-opt';
+                let tag = '';
+                if (oi === q.ans) { cls += ' right'; tag = '✓ Answer'; }
+                else if (oi === ua.selectedIdx && !ua.isCorrect) { cls += ' picked-wrong'; tag = 'Your pick'; }
+                return `<div class="${cls}"><span>${String.fromCharCode(65 + oi)}) ${esc(opt)}</span>${tag ? `<span style="white-space:nowrap;font-size:11px;">${tag}</span>` : ''}</div>`;
+              }).join('')}
+              ${q.exp ? `<div style="margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.45;"><strong style="color:var(--primary);">Explanation:</strong> ${esc(q.exp)}</div>` : ''}
+            </div>
+          `;
+        }).join('')}
+        <div style="text-align:center;margin-top:12px;">
+          <button type="button" class="cbse-mock-btn primary" onclick="CbseMockTest.finish(false)">← Back to Certificate</button>
+        </div>
+      `;
+    },
+
+    renderLeaderboard(useActive) {
+      const body = document.getElementById('cbseMockBody');
+      if (!body) return;
+      const meta = this.buildScopeMeta();
+      const fromResult = !!(useActive && this.lastResult && this.activeScopeKey);
+      const key = fromResult ? this.activeScopeKey : meta.key;
+      const title = fromResult ? this.activeTopicTitle : meta.topicTitle;
+      const subLabel = fromResult ? `${this.activeSubjLabel} • ${this.activeScopeShort}` : `${meta.subjLabel} • ${meta.shortLabel}`;
+      const recs = loadJSON(STORE.MOCK_LEADER_PREFIX + key, []);
+      this.updateHeader('🏆 Hall of Fame (Top 10)', subLabel);
+
+      body.innerHTML = `
+        <div class="cbse-mock-topbar">
+          <div>
+            <strong style="font-size:14px;">${esc(title)}</strong>
+          </div>
+          <button type="button" class="cbse-mock-btn" style="padding:6px 12px;font-size:12px;" onclick="${fromResult ? 'CbseMockTest.finish(false)' : 'CbseMockTest.renderIntro()'}">← Back</button>
+        </div>
+        ${recs.length === 0 ? `
+          <div class="cbse-mock-panel" style="text-align:center;padding:28px 16px;">
+            <div style="font-size:38px;margin-bottom:6px;">🌟</div>
+            <div style="font-weight:800;font-size:14.5px;">No competition attempts yet.</div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">Complete a Competition Mode mock test to claim Rank 1!</div>
+          </div>
+        ` : recs.map((rec, i) => {
+          const rank = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : String(i + 1)));
+          return `
+            <div class="cbse-mock-leader-row ${i === 0 ? 'top' : ''}">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <span style="font-size:${i < 3 ? '22px' : '15px'};font-weight:800;min-width:26px;text-align:center;">${rank}</span>
+                <div style="min-width:0;">
+                  <div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(rec.name)}</div>
+                  <div style="font-size:11.5px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(rec.school)} • ${esc(rec.date)}</div>
+                </div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-weight:800;font-size:14px;color:#b45309;">${rec.points} pts</div>
+                <div style="font-size:11px;opacity:0.8;font-weight:700;">${rec.score}/${rec.total} (${esc(rec.timeStr)})</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+        <div style="text-align:center;margin-top:12px;">
+          <button type="button" class="cbse-mock-btn primary" onclick="CbseMockTest.start()">🚀 Start Competition</button>
+        </div>
+      `;
+    }
+  };
+
+  window.CbseMockTest = CbseMockTest;
+  window.cbseOpenMockTest = function (subject, chapterId) { CbseMockTest.open(subject, chapterId); };
+  window.cbseCloseMockModal = function () { CbseMockTest.close(); };
+  window.cbseMockToggleSound = function () { CbseMockTest.toggleSound(); };
+
   // Export helpers for AI module & automated testing
   window.CBSE10_TTS_FORMAT = formatMathForSpeech;
   window.CBSE10_FIND_QUESTION = findQuestion;

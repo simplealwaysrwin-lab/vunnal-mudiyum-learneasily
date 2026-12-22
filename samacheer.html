@@ -22196,6 +22196,7 @@ ${this.studentName || 'மாணவர்'}`;
       } catch(e) {}
 
       const studentDisplayName = this.studentName || (isEm ? 'A student' : 'நான்');
+      const appUrl = 'https://simplealwaysrwin-lab.github.io/vunnal-mudiyum-learneasily/';
       const waText = encodeURIComponent(
         `🏆 *10-ஆம் வகுப்பு மாதிரித் தேர்வு & போட்டி சாதனை!*\n\n` +
         `👤 மாணவர்: ${studentDisplayName}\n` +
@@ -22207,7 +22208,8 @@ ${this.studentName || 'மாணவர்'}`;
         `⚡ போட்டிப் புள்ளிகள்: ${this.totalPoints} Points (வேக போனஸ்: +${speedBonus} pts)\n` +
         `⏱️ மொத்த நேரம்: ${timeStr} (சராசரி: ${avgTimePerQ.toFixed(1)}வி / வினா)\n\n` +
         `🔥 என்னை விட அதிக மதிப்பெண் எடுக்க உங்களால் முடியுமா? இன்றே சவால் ஏற்று முயற்சித்துப் பார்! 👇\n` +
-        `📱 *உன்னால் முடியும் - 10-ஆம் வகுப்பு டிஜிட்டல் வழிகாட்டி செயலி*`
+        `📱 *உன்னால் முடியும் - 10-ஆம் வகுப்பு டிஜிட்டல் வழிகாட்டி செயலி*\n` +
+        `👉 ${appUrl}`
       );
 
       const teacherWaText = encodeURIComponent(

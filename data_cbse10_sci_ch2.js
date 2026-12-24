@@ -34,6 +34,134 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
       { type: "PART D – 4 Marks (Case Study)", count: "4 Qs (Included ✓)" },
       { type: "PART E – 5 Marks (Long Answer)", count: "5 Qs (Included ✓)" }
     ],
+    slides: [
+      {
+        id: "sc2_s01",
+        title: "Acids vs Bases: Ions in Water & Alkalis",
+        tag: "Core Concept",
+        img: "images/cbse_sci_ch2/slide_01_acids_vs_bases.webp",
+        summary: "Acids taste sour, turn blue litmus red, and release H⁺(aq) ions in water (e.g., citric acid in lemons). Bases taste bitter, feel soapy, turn red litmus blue, and release OH⁻(aq) ions in water (e.g., baking soda). CBSE Tip: All alkalis are water-soluble bases (like NaOH), but not all bases are alkalis!",
+        speech: "Slide 1: Acids versus Bases. Acids are sour in taste, turn blue litmus red, and release hydrogen ions H plus in water. Bases are bitter, soapy to touch, turn red litmus blue, and release hydroxide ions O H minus in water. Remember the key CBSE tip: all alkalis are bases, like sodium hydroxide, but not all bases are alkalis.",
+        qIds: ["sc2_q31", "sc2_q17"]
+      },
+      {
+        id: "sc2_s02",
+        title: "Indicators: The Chemical Detectives",
+        tag: "Lab Diagnostics",
+        img: "images/cbse_sci_ch2/slide_02_indicators.webp",
+        summary: "Indicators change colour or smell (olfactory indicators like onion, vanilla, clove oil) to detect acids and bases. Litmus: purple → red (acid), blue (base). Turmeric: yellow → reddish-brown in base (soap turns curry stains reddish-brown!). Phenolphthalein: colourless → pink in base. Methyl orange: orange → red (acid), yellow (base).",
+        speech: "Slide 2: Indicators, the chemical detectives. Indicators change colour or smell to reveal if a substance is acidic or basic. Litmus turns red in acid and blue in base. Turmeric stays yellow in acid and turns reddish-brown in base, which is why soap turns turmeric curry stains reddish-brown. Phenolphthalein is colourless in acid and pink in base, while methyl orange turns red in acid and yellow in base.",
+        qIds: ["sc2_q06", "sc2_q29"]
+      },
+      {
+        id: "sc2_s03",
+        title: "Chemical Properties: Acids Reacting with Metals",
+        tag: "Activity & Pop Test",
+        img: "images/cbse_sci_ch2/slide_03_acids_with_metals.webp",
+        summary: "Active metals displace hydrogen from dilute acids: Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g)↑. Passing H₂ through soap solution forms gas bubbles that burn with a 'pop' sound near a burning candle. Real-life rule: never store sour curd (lactic acid) in brass or copper vessels as toxic salts form!",
+        speech: "Slide 3: Acids reacting with metals. Active metals like zinc displace hydrogen from dilute sulphuric acid to form zinc sulphate and hydrogen gas. Bubbling the gas through soap solution makes bubbles that burn with a pop sound near a candle. Never store sour curd in copper or brass vessels because lactic acid reacts with metal to form toxic salts.",
+        qIds: ["sc2_q05", "sc2_q22", "sc2_q25"]
+      },
+      {
+        id: "sc2_s04",
+        title: "Reactions with Metal Carbonates & Lime Water Test",
+        tag: "Activity & CO₂ Test",
+        img: "images/cbse_sci_ch2/slide_04_metal_carbonates.webp",
+        summary: "Acids react with metal carbonates/bicarbonates to release brisk CO₂ fizz: Na₂CO₃(s) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g)↑. Passing CO₂ through lime water Ca(OH)₂ forms an insoluble white precipitate of CaCO₃ (milky). Crushed eggshells fizz in vinegar because shells contain CaCO₃!",
+        speech: "Slide 4: Reactions with metal carbonates. Acids react with metal carbonates like sodium carbonate or eggshell calcium carbonate to produce salt, water, and carbon dioxide gas. Passing carbon dioxide into lime water turns it milky due to insoluble calcium carbonate precipitate.",
+        qIds: ["sc2_q14"]
+      },
+      {
+        id: "sc2_s05",
+        title: "The Neutralisation Reaction",
+        tag: "Core Reaction",
+        img: "images/cbse_sci_ch2/slide_05_neutralisation.webp",
+        summary: "An acid and a base cancel each other's effect to form salt and water: NaOH(aq) + HCl(aq) → NaCl(aq) + H₂O(l). At the ionic level, H⁺ from the acid combines with OH⁻ from the base to make H₂O. Taking a mild base antacid like Milk of Magnesia relieves excess stomach acidity.",
+        speech: "Slide 5: The neutralisation reaction. An acid and a base cancel each other out to produce salt and water, as in sodium hydroxide plus hydrochloric acid giving sodium chloride and water. Inside the solution, H plus and O H minus ions combine to form water. An antacid pill like Milk of Magnesia neutralises excess stomach acid.",
+        qIds: ["sc2_q22", "sc2_q21", "sc2_q24"]
+      },
+      {
+        id: "sc2_s06",
+        title: "Chemical Properties of Bases (Non-Metallic Oxides)",
+        tag: "Acidic Oxides",
+        img: "images/cbse_sci_ch2/slide_06_bases_nonmetallic_oxides.webp",
+        summary: "Non-metallic oxides (like CO₂) are acidic in nature, so they react with bases to form salt and water just like neutralisation: Ca(OH)₂(aq) + CO₂(g) → CaCO₃(s) + H₂O(l). Real-life example: whitewashing walls with slaked lime reacts with CO₂ in air over 2–3 days to form a shiny CaCO₃ layer!",
+        speech: "Slide 6: Chemical properties of bases. Bases react with non-metallic oxides, which are acidic in nature, to form salt and water. Calcium hydroxide reacts with carbon dioxide to form calcium carbonate and water. When we whitewash walls with slaked lime, it slowly reacts with carbon dioxide in air to form a shiny white protective layer of calcium carbonate.",
+        qIds: ["sc2_q23"]
+      },
+      {
+        id: "sc2_s07",
+        title: "Acids in Water & The Safety Rule of Dilution",
+        tag: "Water & Safety",
+        img: "images/cbse_sci_ch2/slide_07_water_and_dilution.webp",
+        summary: "Dry HCl gas does NOT turn dry blue litmus red because acids release H⁺/H₃O⁺ ions ONLY in water (HCl + H₂O → H₃O⁺ + Cl⁻). Dilution Safety Rule: ALWAYS add concentrated acid slowly to water along a glass rod with stirring — NEVER add water to acid, or exothermic heat causes splashing and burns!",
+        speech: "Slide 7: Acids in water and the rule of dilution. Dry H C l gas causes no colour change on dry blue litmus paper, because acids form hydronium ions only in the presence of water. Safety rule: never add water to concentrated acid, because sudden exothermic heat makes it splash. Always add acid slowly to water with continuous stirring.",
+        qIds: ["sc2_q01", "sc2_q02", "sc2_q08", "sc2_q31"]
+      },
+      {
+        id: "sc2_s08",
+        title: "The pH Scale: Measuring Chemical Strength",
+        tag: "pH 0–14 & Strength",
+        img: "images/cbse_sci_ch2/slide_08_ph_scale_strength.webp",
+        summary: "The pH scale (0–14) measures H⁺ ion concentration: < 7 Acidic, = 7 Neutral, > 7 Basic. Lower pH = more acidic (higher [H⁺]). Strong acids (e.g., HCl) ionise 100% into ions in water; weak acids (e.g., acetic acid) ionise only partially.",
+        speech: "Slide 8: The pH scale and chemical strength. Zero to six is acidic, seven is neutral, and eight to fourteen is alkaline or basic. Lower pH means higher hydrogen ion concentration and stronger acidity. Strong acids like hydrochloric acid split completely into ions in water, while weak acids like acetic acid split only partially.",
+        qIds: ["sc2_q19", "sc2_q13", "sc2_q29", "sc2_q32"]
+      },
+      {
+        id: "sc2_s09",
+        title: "Importance of pH in Everyday Life",
+        tag: "Daily Life pH",
+        img: "images/cbse_sci_ch2/slide_09_ph_everyday_life.webp",
+        summary: "Plants and animals survive in narrow pH ranges: (1) Tooth decay starts when mouth pH drops below 5.5 — basic toothpaste neutralises bacterial acids. (2) Overly acidic soil is treated by farmers with quick lime (CaO) or chalk (CaCO₃). (3) Bee stings inject methanoic acid — rubbing baking soda paste gives relief!",
+        speech: "Slide 9: Importance of pH in everyday life. First, tooth decay starts when mouth pH drops below five point five, and basic toothpaste neutralises the acid. Second, farmers neutralise overly acidic soil using quick lime or chalk. Third, bee stings inject acidic methanoic acid, and rubbing a mild base like baking soda paste gives instant relief.",
+        qIds: ["sc2_q04", "sc2_q18", "sc2_q28", "sc2_q16"]
+      },
+      {
+        id: "sc2_s10",
+        title: "The Chlor-Alkali Process (Electrolysis of Brine)",
+        tag: "Industrial Process",
+        img: "images/cbse_sci_ch2/slide_10_chlor_alkali.webp",
+        summary: "Passing electricity through brine (NaCl + water) gives three major industrial products: 2NaCl(aq) + 2H₂O(l) → 2NaOH(aq) + Cl₂(g) + H₂(g). Chlorine (Cl₂) at anode disinfects water and makes PVC; Hydrogen (H₂) forms at cathode; Sodium hydroxide (NaOH) forms near cathode.",
+        speech: "Slide 10: The chlor-alkali process. Passing electricity through brine, concentrated aqueous sodium chloride, produces chlorine gas at the anode, hydrogen gas at the cathode, and sodium hydroxide alkali near the cathode. Chlorine is vital for disinfecting drinking water and manufacturing P V C pipes.",
+        qIds: ["sc2_q09", "sc2_q30"]
+      },
+      {
+        id: "sc2_s11",
+        title: "Everyday Salts: The Essential Four",
+        tag: "NCERT Salts",
+        img: "images/cbse_sci_ch2/slide_11_everyday_salts.webp",
+        summary: "Baking Soda (NaHCO₃): Solvay process, makes baked goods rise. Washing Soda (Na₂CO₃·10H₂O): 10H₂O water of crystallisation, removes permanent water hardness. Bleaching Powder (CaOCl₂): Ca(OH)₂ + Cl₂, bleaches cotton & disinfects water. Plaster of Paris (CaSO₄·½H₂O): store moisture-proof so it does not turn into hard Gypsum (CaSO₄·2H₂O)!",
+        speech: "Slide 11: Everyday salts, the essential four. Baking soda is sodium hydrogencarbonate, releasing carbon dioxide so cakes rise. Washing soda has ten water molecules of crystallisation and removes permanent hardness of water. Bleaching powder is calcium oxychloride used for bleaching cotton and disinfecting water. Plaster of Paris sets into hard gypsum with water, so always store it in a moisture-proof container.",
+        qIds: ["sc2_q03", "sc2_q20", "sc2_q10", "sc2_q11", "sc2_q12", "sc2_q26", "sc2_q27", "sc2_q15", "sc2_q30"]
+      },
+      {
+        id: "sc2_s12",
+        title: "Test Yourself: 5 CBSE Board-Level Questions",
+        tag: "Quick Self-Check",
+        img: "images/cbse_sci_ch2/slide_12_test_yourself.webp",
+        summary: "Check 5 frequently tested board answers: (1) Rainwater dissolves CO₂ to form ions that conduct electricity; (2) Milk (pH 6) turns acidic (< 6) as lactic acid forms; (3) POP reacts with moisture to form hard gypsum; (4) Blue CuSO₄·5H₂O loses water on heating and turns white; (5) Curd reacts with brass/copper to form toxic salts.",
+        speech: "Slide 12: Test yourself on five board-level questions. One, rainwater conducts electricity because dissolved carbon dioxide forms free ions. Two, fresh milk drops below pH six when forming curd due to lactic acid. Three, Plaster of Paris needs moisture-proof storage so it does not harden into gypsum. Four, heating blue copper sulphate removes water of crystallisation, turning it white. Five, never store curd in brass vessels because lactic acid forms toxic salts.",
+        qIds: ["sc2_q08", "sc2_q18", "sc2_q12", "sc2_q07", "sc2_q05"]
+      },
+      {
+        id: "sc2_s13",
+        title: "Mind Map: Complete Chapter 2 at a Glance",
+        tag: "Visual Mind Map",
+        img: "images/cbse_sci_ch2/slide_13_mind_map.webp",
+        summary: "One-screen revision map connecting all 4 pillars of Acids, Bases & Salts: Properties (H⁺/OH⁻, metals, carbonates, neutralisation), Indicators (litmus, phenolphthalein, methyl orange, olfactory), pH Scale (0–14, strong vs weak, tooth decay, soil health), and Important Salts (chlor-alkali, baking soda, washing soda, bleaching powder, POP).",
+        speech: "Slide 13: The complete visual mind map for Acids, Bases and Salts. Use the four branches for instant revision: properties and ion reactions, colour and olfactory indicators, the pH scale with tooth decay and soil health, and the five important industrial salts.",
+        qIds: []
+      },
+      {
+        id: "sc2_s14",
+        title: "Chapter Synthesis: Definitions & Equations Cheat Sheet",
+        tag: "Exam Cheat Sheet",
+        img: "images/cbse_sci_ch2/slide_14_cheat_sheet.webp",
+        summary: "Final exam memory sheet pairing 5 crisp definitions (Acid, Base, Alkali, Neutralisation, Water of Crystallisation) with 4 must-know balanced equations: Acid + Metal, Acid + Carbonate, Lime Water Test, and Neutralisation.",
+        speech: "Slide 14: Chapter synthesis cheat sheet. Review the five essential definitions — acid, base, alkali, neutralisation, and water of crystallisation — alongside the four crucial balanced equations for acid plus metal, acid plus carbonate, lime water test, and neutralisation.",
+        qIds: ["sc2_q07", "sc2_q14"]
+      }
+    ],
     questions: [
       { id: "sc2_q01", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
         q: "Q1. Why does dry HCl gas not change the colour of dry blue litmus paper?",

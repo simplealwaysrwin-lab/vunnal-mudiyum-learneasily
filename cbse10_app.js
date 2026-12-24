@@ -73,7 +73,10 @@
     view: 'home', // home | maths | science | chapter | blueprint | formulas | bookmarks | papers | preview
     unitFilter: 'all',
     chapterId: null,
-    chapterTab: 'concepts', // concepts | qa | quiz
+    chapterTab: 'concepts', // concepts | slides | qa | quiz
+    slideIdx: 0,
+    slidePlaying: false,
+    slideZoom: { open: false, chId: null, idx: 0, singleSlide: null },
     partFilter: 'all', // all | 1m | 2m | 3m | 4m | 5m | hots | ar
     blueprintSubject: 'maths', // maths | science
     formulaSubject: 'maths', // maths | science
@@ -110,6 +113,7 @@
       unitFilter: state.unitFilter || 'all',
       chapterId: state.chapterId || null,
       chapterTab: state.chapterTab || 'concepts',
+      slideIdx: Math.max(0, Number(state.slideIdx) || 0),
       partFilter: state.partFilter || 'all',
       blueprintSubject: state.blueprintSubject === 'science' ? 'science' : 'maths',
       formulaSubject: state.formulaSubject === 'science' ? 'science' : 'maths',
@@ -143,7 +147,13 @@
     state.view = view;
     state.unitFilter = (typeof saved.unitFilter === 'string' && saved.unitFilter) ? saved.unitFilter : 'all';
     state.chapterId = chapterId;
-    state.chapterTab = ['concepts', 'qa', 'quiz'].includes(saved.chapterTab) ? saved.chapterTab : 'concepts';
+    const chForTab = chapterId ? getChapter(chapterId) : null;
+    const chSlidesLen = (chForTab && Array.isArray(chForTab.slides)) ? chForTab.slides.length : 0;
+    const validTabs = chSlidesLen > 0 ? ['concepts', 'slides', 'qa', 'quiz'] : ['concepts', 'qa', 'quiz'];
+    state.chapterTab = validTabs.includes(saved.chapterTab) ? saved.chapterTab : 'concepts';
+    state.slideIdx = (typeof saved.slideIdx === 'number' && isFinite(saved.slideIdx) && saved.slideIdx >= 0 && chSlidesLen > 0)
+      ? Math.min(chSlidesLen - 1, Math.floor(saved.slideIdx)) : 0;
+    state.slidePlaying = false;
     state.partFilter = (typeof saved.partFilter === 'string' && saved.partFilter) ? saved.partFilter : 'all';
     state.blueprintSubject = saved.blueprintSubject === 'science' ? 'science' : 'maths';
     state.formulaSubject = saved.formulaSubject === 'science' ? 'science' : 'maths';
@@ -668,10 +678,15 @@
       try { window.speechSynthesis.cancel(); } catch (e) {}
     }
     state.playingId = null;
+    state.slidePlaying = false;
     document.querySelectorAll('.act-btn.listen.playing').forEach(b => {
       b.classList.remove('playing');
       b.innerHTML = '🔊 Listen';
     });
+    const spBtn = document.getElementById('cbseSlidePlayBtn');
+    if (spBtn) spBtn.textContent = '▶ Voice Explain';
+    const zpBtn = document.getElementById('cbseZoomPlayBtn');
+    if (zpBtn) zpBtn.textContent = '▶ Voice Explain';
   }
 
   function speakText(text, opts) {
@@ -751,6 +766,153 @@
     const wrap = document.getElementById('cbseVideoFrameWrap');
     if (wrap) wrap.innerHTML = '';
     if (modal) modal.classList.remove('open');
+  };
+
+  /* --------------------------------------------------------------------------
+     Visual Lesson Slides Helpers & Fullscreen Slide Zoom
+     -------------------------------------------------------------------------- */
+  function getChapterSlides(ch) {
+    return (ch && Array.isArray(ch.slides)) ? ch.slides : [];
+  }
+
+  function getQuestionSlides(ch, q) {
+    if (!ch || !q) return [];
+    const slides = getChapterSlides(ch);
+    if (!slides.length) return [];
+    return slides.filter(s => s && Array.isArray(s.qIds) && s.qIds.includes(q.id)).slice(0, 2);
+  }
+
+  function buildBbSlideHtml(ch, sl) {
+    const slides = getChapterSlides(ch);
+    const idx = slides.findIndex(s => s.id === sl.id);
+    return `
+      <div class="bb-slide-box">
+        <button type="button" class="bb-slide-img-btn" onclick="openCbseSlideZoomById('${esc(ch.id)}','${esc(sl.id)}')" title="Tap to view fullscreen slide">
+          <img src="${esc(sl.img)}" alt="${esc(sl.title)}" class="bb-slide-img" loading="lazy">
+          <span class="bb-slide-zoom-hint">🔍 Tap slide to zoom fullscreen</span>
+        </button>
+        ${idx >= 0 ? `<div class="bb-slide-foot"><button type="button" class="bb-closing-qr-btn" onclick="closeBlackboard();cbseOpenChapterSlides('${esc(ch.id)}',${idx});">📽️ Open Full Lesson Slideshow (${idx + 1}/${slides.length})</button></div>` : ''}
+      </div>
+    `;
+  }
+
+  function renderSlideZoomModal() {
+    const modal = document.getElementById('cbseSlideZoomModal');
+    if (!modal || !state.slideZoom.open) return;
+    const titleEl = document.getElementById('cbseSlideZoomTitle');
+    const countEl = document.getElementById('cbseSlideZoomCount');
+    const imgEl = document.getElementById('cbseSlideZoomImg');
+    const sumEl = document.getElementById('cbseSlideZoomSummary');
+    const navEl = document.getElementById('cbseSlideZoomNav');
+    const prevBtn = document.getElementById('cbseZoomPrevBtn');
+    const nextBtn = document.getElementById('cbseZoomNextBtn');
+    const playBtn = document.getElementById('cbseZoomPlayBtn');
+
+    const ch = state.slideZoom.chId ? getChapter(state.slideZoom.chId) : null;
+    const slides = getChapterSlides(ch);
+    const sl = state.slideZoom.singleSlide || slides[state.slideZoom.idx];
+    if (!sl) return;
+
+    const isDeck = !state.slideZoom.singleSlide && slides.length > 0;
+    if (titleEl) titleEl.textContent = sl.title || 'Visual Concept Slide';
+    if (countEl) countEl.textContent = isDeck
+      ? `Ch ${ch.num}: ${ch.title} • Slide ${state.slideZoom.idx + 1} of ${slides.length}`
+      : (ch ? `Ch ${ch.num}: ${ch.title} • ${sl.tag || 'Concept Slide'}` : 'Visual Concept Slide');
+    if (imgEl) {
+      imgEl.src = sl.img;
+      imgEl.alt = sl.title || 'Visual Concept Slide';
+    }
+    if (sumEl) sumEl.textContent = sl.summary || '';
+    if (navEl) navEl.style.display = 'flex';
+    if (prevBtn) {
+      prevBtn.style.display = isDeck ? 'inline-flex' : 'none';
+      prevBtn.disabled = state.slideZoom.idx <= 0;
+    }
+    if (nextBtn) {
+      nextBtn.style.display = isDeck ? 'inline-flex' : 'none';
+      nextBtn.disabled = state.slideZoom.idx >= slides.length - 1;
+    }
+    if (playBtn) playBtn.textContent = state.slidePlaying ? '⏸ Pause' : '▶ Voice Explain';
+  }
+
+  window.openCbseSlideZoomById = function (chId, slideId) {
+    const ch = getChapter(chId);
+    const slides = getChapterSlides(ch);
+    const sl = slides.find(s => s.id === slideId);
+    if (!sl) return;
+    state.slideZoom = { open: true, chId, idx: Math.max(0, slides.indexOf(sl)), singleSlide: sl };
+    renderSlideZoomModal();
+    const modal = document.getElementById('cbseSlideZoomModal');
+    if (modal) modal.classList.add('open');
+  };
+
+  window.openCbseSlideZoomDeck = function (chId, idx) {
+    const ch = getChapter(chId);
+    const slides = getChapterSlides(ch);
+    if (!slides.length) return;
+    const safeIdx = Math.max(0, Math.min(slides.length - 1, Number(idx) || 0));
+    state.slideIdx = safeIdx;
+    state.slideZoom = { open: true, chId, idx: safeIdx, singleSlide: null };
+    renderSlideZoomModal();
+    const modal = document.getElementById('cbseSlideZoomModal');
+    if (modal) modal.classList.add('open');
+  };
+
+  window.closeCbseSlideZoom = function () {
+    const modal = document.getElementById('cbseSlideZoomModal');
+    if (modal) modal.classList.remove('open');
+    state.slideZoom = { open: false, chId: null, idx: 0, singleSlide: null };
+    if (state.slidePlaying) stopSpeech();
+  };
+
+  window.cbseZoomSlideStep = function (delta) {
+    if (!state.slideZoom.open || state.slideZoom.singleSlide) return;
+    const ch = getChapter(state.slideZoom.chId);
+    const slides = getChapterSlides(ch);
+    if (!slides.length) return;
+    const nextIdx = Math.max(0, Math.min(slides.length - 1, state.slideZoom.idx + delta));
+    state.slideZoom.idx = nextIdx;
+    state.slideIdx = nextIdx;
+    const wasPlaying = state.slidePlaying;
+    stopSpeech();
+    renderSlideZoomModal();
+    if (state.view === 'chapter' && state.chapterTab === 'slides' && state.chapterId === ch.id) {
+      updateSlideStageInPlace(ch);
+    }
+    if (wasPlaying) {
+      state.slidePlaying = true;
+      renderSlideZoomModal();
+      cbseSpeakCurrentSlide(ch);
+    }
+    saveUiState();
+  };
+
+  window.cbseZoomSlideTogglePlay = function () {
+    if (!state.slideZoom.open) return;
+    const ch = state.slideZoom.chId ? getChapter(state.slideZoom.chId) : null;
+    const slides = getChapterSlides(ch);
+    const sl = state.slideZoom.singleSlide || slides[state.slideZoom.idx];
+    if (!sl) return;
+    if (state.slidePlaying) {
+      stopSpeech();
+      renderSlideZoomModal();
+      if (state.view === 'chapter' && state.chapterTab === 'slides' && ch) updateSlideStageInPlace(ch);
+      return;
+    }
+    stopSpeech();
+    state.slidePlaying = true;
+    renderSlideZoomModal();
+    if (state.slideZoom.singleSlide) {
+      speakText(`${sl.title}. ${sl.speech || sl.summary}`, {
+        rate: 0.88,
+        onDone: () => {
+          state.slidePlaying = false;
+          renderSlideZoomModal();
+        }
+      });
+    } else if (ch) {
+      cbseSpeakCurrentSlide(ch);
+    }
   };
 
   /* --------------------------------------------------------------------------
@@ -895,6 +1057,17 @@
         });
       }
     }
+
+    const matchedSlides = getQuestionSlides(ch, q);
+    matchedSlides.forEach((sl, sIdx) => {
+      steps.push({
+        badge: `🖼️ Visual Concept Slide${matchedSlides.length > 1 ? ` (${sIdx + 1}/${matchedSlides.length})` : ''}: ${sl.title}`,
+        html: buildBbSlideHtml(ch, sl),
+        note: sl.summary || '',
+        speech: sl.speech || sl.summary || sl.title,
+        kind: 'slide'
+      });
+    });
 
     if (q.teacherNote) {
       steps.push({ badge: '👨‍🏫 Teacher Explanation', html: q.teacherNote, kind: 'teacher' });
@@ -1076,7 +1249,7 @@
     bodyEl.scrollTop = bodyEl.scrollHeight;
 
     dotsEl.innerHTML = state.bb.steps.map((st, i) => {
-      const label = i === 0 ? 'Q' : (st.kind === 'teacher' ? '💡' : (st.kind === 'practice' ? '✏️' : (st.kind === 'selftest' ? '🧪' : (st.kind === 'closing' ? '🌟' : String(i)))));
+      const label = i === 0 ? 'Q' : (st.kind === 'slide' ? '🖼️' : (st.kind === 'teacher' ? '💡' : (st.kind === 'practice' ? '✏️' : (st.kind === 'selftest' ? '🧪' : (st.kind === 'closing' ? '🌟' : String(i))))));
       return `<button type="button" class="bb-dot ${i === state.bb.idx ? 'active' : ''}" onclick="bbGo(${i})">${label}</button>`;
     }).join('');
   }
@@ -1176,9 +1349,11 @@
     if (view === 'maths' || view === 'science') {
       if (prevView !== view) state.unitFilter = 'all';
     } else if (view === 'chapter') {
+      if (state.chapterId !== param) state.slideIdx = 0;
       state.chapterId = param;
       state.chapterTab = 'concepts';
       state.partFilter = 'all';
+      state.slidePlaying = false;
       touchActivity();
     } else if (view === 'blueprint' && (param === 'maths' || param === 'science')) {
       state.blueprintSubject = param;
@@ -1205,6 +1380,180 @@
 
   window.cbseSetUnit = function (u) { state.unitFilter = u; render(); saveUiState(); };
   window.cbseSetTab = function (t) { stopSpeech(); state.chapterTab = t; state.partFilter = 'all'; render(); saveUiState(0); };
+  window.cbseOpenChapterSlides = function (chId, slideIdx) {
+    stopSpeech();
+    const ch = getChapter(chId);
+    if (!ch) return;
+    const slides = getChapterSlides(ch);
+    state.view = 'chapter';
+    state.chapterId = chId;
+    state.chapterTab = slides.length ? 'slides' : 'concepts';
+    state.slideIdx = slides.length ? Math.max(0, Math.min(slides.length - 1, Number(slideIdx) || 0)) : 0;
+    state.slidePlaying = false;
+    touchActivity();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    saveUiState(0);
+  };
+
+  function buildSlideRelatedQChips(ch, sl) {
+    const qIds = Array.isArray(sl && sl.qIds) ? sl.qIds : [];
+    if (!qIds.length) return '';
+    const qs = (ch.questions || []);
+    const chips = qIds.map(qId => {
+      const q = qs.find(x => x.id === qId);
+      if (!q) return '';
+      const qNumMatch = String(q.q || '').match(/^Q\d+/i);
+      const qLabel = qNumMatch ? qNumMatch[0] : q.type;
+      return `<button type="button" class="slide-q-chip" onclick="openBlackboard('${esc(q.id)}')" title="${esc(stripTagsPlain(q.q))}">👨‍🏫 Teach ${esc(qLabel)}</button>`;
+    }).filter(Boolean).join('');
+    if (!chips) return '';
+    return `
+      <div class="slide-q-wrap">
+        <span class="slide-q-lbl">Practice in Teach Mode:</span>
+        <div class="slide-q-chips">${chips}</div>
+      </div>
+    `;
+  }
+
+  function renderSlideStageHtml(ch, idx) {
+    const slides = getChapterSlides(ch);
+    if (!slides.length) return '';
+    const safeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+    const sl = slides[safeIdx];
+    return `
+      <div class="slide-stage-head">
+        <div class="slide-stage-meta">
+          <span class="slide-counter-pill">Slide ${safeIdx + 1} / ${slides.length}</span>
+          ${sl.tag ? `<span class="slide-tag-pill">${esc(sl.tag)}</span>` : ''}
+        </div>
+        <button type="button" class="act-btn" onclick="openCbseSlideZoomDeck('${esc(ch.id)}', ${safeIdx})">🔍 Fullscreen</button>
+      </div>
+      <h3 class="slide-stage-title">${esc(sl.title)}</h3>
+      <button type="button" class="slide-img-btn" onclick="openCbseSlideZoomDeck('${esc(ch.id)}', ${safeIdx})" title="Tap to enlarge slide">
+        <img src="${esc(sl.img)}" alt="${esc(sl.title)}" class="slide-stage-img">
+        <span class="slide-tap-badge">🔍 Tap for fullscreen</span>
+      </button>
+      <div class="slide-controls">
+        <button type="button" class="slide-ctrl-btn" onclick="cbseSlideGo(0)" ${safeIdx <= 0 ? 'disabled' : ''}>⏮ First</button>
+        <button type="button" class="slide-ctrl-btn" onclick="cbseSlideStep(-1)" ${safeIdx <= 0 ? 'disabled' : ''}>◀ Prev</button>
+        <button type="button" class="slide-ctrl-btn play" id="cbseSlidePlayBtn" onclick="cbseSlideTogglePlay()">${state.slidePlaying ? '⏸ Pause' : '▶ Voice Explain'}</button>
+        <button type="button" class="slide-ctrl-btn" onclick="cbseSlideStep(1)" ${safeIdx >= slides.length - 1 ? 'disabled' : ''}>Next ▶</button>
+      </div>
+      <div class="slide-explain-box">
+        <div class="slide-explain-lbl">💡 Easy Concept Summary</div>
+        <div class="slide-explain-text">${esc(sl.summary)}</div>
+        ${buildSlideRelatedQChips(ch, sl)}
+      </div>
+    `;
+  }
+
+  function updateSlideStageInPlace(ch) {
+    const stage = document.getElementById('cbseSlideStage');
+    if (!stage) {
+      render();
+      return;
+    }
+    stage.innerHTML = renderSlideStageHtml(ch, state.slideIdx);
+    document.querySelectorAll('.slide-nav-pill').forEach((btn, i) => {
+      btn.classList.toggle('active', i === state.slideIdx);
+    });
+  }
+
+  function cbseSpeakCurrentSlide(ch) {
+    const slides = getChapterSlides(ch);
+    if (!slides.length || !state.slidePlaying) return;
+    const myIdx = state.slideZoom.open && !state.slideZoom.singleSlide ? state.slideZoom.idx : state.slideIdx;
+    const sl = slides[myIdx];
+    if (!sl) {
+      state.slidePlaying = false;
+      return;
+    }
+    speakText(`${sl.title}. ${sl.speech || sl.summary}`, {
+      rate: 0.88,
+      onDone: () => {
+        if (!state.slidePlaying) return;
+        const stillInSlides = (state.view === 'chapter' && state.chapterId === ch.id && state.chapterTab === 'slides');
+        const stillInZoom = (state.slideZoom.open && !state.slideZoom.singleSlide && state.slideZoom.chId === ch.id);
+        if (!stillInSlides && !stillInZoom) {
+          state.slidePlaying = false;
+          return;
+        }
+        if (myIdx < slides.length - 1) {
+          state.slideIdx = myIdx + 1;
+          if (stillInZoom) state.slideZoom.idx = myIdx + 1;
+          if (stillInSlides) updateSlideStageInPlace(ch);
+          if (stillInZoom) renderSlideZoomModal();
+          saveUiState();
+          setTimeout(() => {
+            if (state.slidePlaying) cbseSpeakCurrentSlide(ch);
+          }, 450);
+        } else {
+          state.slidePlaying = false;
+          if (stillInSlides) updateSlideStageInPlace(ch);
+          if (stillInZoom) renderSlideZoomModal();
+        }
+      }
+    });
+  }
+
+  window.cbseSlideGo = function (idx) {
+    const ch = getChapter(state.chapterId);
+    const slides = getChapterSlides(ch);
+    if (!slides.length) return;
+    const wasPlaying = state.slidePlaying;
+    stopSpeech();
+    state.slideIdx = Math.max(0, Math.min(slides.length - 1, Number(idx) || 0));
+    if (wasPlaying) state.slidePlaying = true;
+    updateSlideStageInPlace(ch);
+    saveUiState();
+    if (state.slidePlaying) cbseSpeakCurrentSlide(ch);
+  };
+
+  window.cbseSlideStep = function (delta) {
+    window.cbseSlideGo(state.slideIdx + delta);
+  };
+
+  window.cbseSlideTogglePlay = function () {
+    const ch = getChapter(state.chapterId);
+    const slides = getChapterSlides(ch);
+    if (!slides.length) return;
+    if (state.slidePlaying) {
+      stopSpeech();
+      updateSlideStageInPlace(ch);
+      return;
+    }
+    stopSpeech();
+    state.slidePlaying = true;
+    updateSlideStageInPlace(ch);
+    cbseSpeakCurrentSlide(ch);
+  };
+
+  function renderChapterSlidesTab(ch) {
+    const slides = getChapterSlides(ch);
+    if (!slides.length) return '';
+    const safeIdx = Math.max(0, Math.min(slides.length - 1, state.slideIdx));
+    state.slideIdx = safeIdx;
+    return `
+      <div class="slide-deck-wrap">
+        <div class="info-box"><strong>📽️ Visual Lesson Slide Show (${slides.length} Slides):</strong> Swipe through the full chapter visually, tap <strong>▶ Voice Explain</strong> to listen step-by-step, or tap any <strong>👨‍🏫 Teach Q#</strong> button below a slide to practice that board question.</div>
+        <div class="slide-stage-card" id="cbseSlideStage">
+          ${renderSlideStageHtml(ch, safeIdx)}
+        </div>
+        <div class="panel" style="margin-top:14px;">
+          <div class="sec-title" style="margin-bottom:10px;"><span>🗂️ Jump to Any Topic Slide</span><span class="sec-sub">${slides.length} Slides</span></div>
+          <div class="slide-nav-grid">
+            ${slides.map((s, i) => `
+              <button type="button" class="slide-nav-pill ${i === safeIdx ? 'active' : ''}" onclick="cbseSlideGo(${i})">
+                <span class="slide-nav-num">${i + 1}</span>
+                <span class="slide-nav-txt">${esc(s.title)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
   window.cbseSetPartFilter = function (p) { stopSpeech(); state.partFilter = p; render(); saveUiState(); };
   window.cbseSearch = function (val) { state.search = val; render(); saveUiState(); };
 
@@ -1352,6 +1701,8 @@
     const isPracOpen = !!state.openPracIds[q.id];
     const isPlaying = state.playingId === q.id;
     const prac = q.practice;
+    const qSlides = getQuestionSlides(ch, q);
+    const chSlides = getChapterSlides(ch);
     return `
       <div class="q-card">
         <div class="q-head">
@@ -1359,6 +1710,7 @@
             ${showChLabel ? `<span class="q-tag">${isScienceChapter(ch) ? 'Sci' : 'Maths'} Ch ${ch.num}: ${esc(ch.title)}</span>` : ''}
             <span class="q-tag marks">${esc(q.type)}</span>
             ${isScienceChapter(ch) ? `<span class="q-tag" title="CBSE Class 10 Science (Code 086)">NCERT 086</span>` : (q.level === 'standard' ? `<span class="q-tag std" title="Higher Order Thinking Skills — key for Standard (041)">Standard / HOTS</span>` : `<span class="q-tag" title="Important for both Basic (241) and Standard (041)">Basic &amp; Standard</span>`)}
+            ${qSlides.length ? `<span class="q-tag slide-tag" title="Includes visual concept slide in Teach Mode">🖼️ Slide</span>` : ''}
           </div>
           <div class="q-actions">
             ${q.videoUrl ? `<button type="button" class="act-btn video" onclick="openCbseVideo('${esc(q.id)}')" title="Watch Video Solution">🎬 Video</button>` : ''}
@@ -1397,6 +1749,27 @@
               <div class="sol-label">1. Step-by-Step Solution</div>
               ${q.ans}
               ${q.visualHtml || ''}
+              ${qSlides.length ? `
+                <div class="q-slide-wrap">
+                  <div class="q-slide-head">
+                    <span>🖼️ Visual Concept Slide${qSlides.length > 1 ? 's' : ''}</span>
+                    <button type="button" class="q-slide-deck-btn" onclick="cbseOpenChapterSlides('${esc(ch.id)}', ${Math.max(0, chSlides.findIndex(s => s.id === qSlides[0].id))})">📽️ Open Lesson Slideshow (${chSlides.length})</button>
+                  </div>
+                  <div class="q-slide-grid">
+                    ${qSlides.map(sl => `
+                      <div class="q-slide-card">
+                        <button type="button" class="q-slide-img-btn" onclick="openCbseSlideZoomById('${esc(ch.id)}','${esc(sl.id)}')" title="Tap to zoom fullscreen">
+                          <img src="${esc(sl.img)}" alt="${esc(sl.title)}" class="q-slide-img" loading="lazy">
+                        </button>
+                        <div class="q-slide-cap">
+                          <strong>${esc(sl.title)}</strong>
+                          <button type="button" class="q-slide-zoom-btn" onclick="openCbseSlideZoomById('${esc(ch.id)}','${esc(sl.id)}')">🔍 Zoom</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
             </div>
             ${q.teacherNote ? `
               <div class="sol-section teacher-exp">
@@ -1474,6 +1847,7 @@
         <div class="ch-meta">
           <span class="mini-tag">📝 ${qCount} Q&amp;A</span>
           <span class="mini-tag">🎯 ${mCount} MCQs</span>
+          ${(ch.slides && ch.slides.length) ? `<span class="mini-tag slides-tag">📽️ ${ch.slides.length} Slides</span>` : ''}
           ${qs ? `<span class="mini-tag ok">Best: ${qs.best}/${qs.total}</span>` : ''}
           ${isDone ? `<span class="mini-tag ok">✓ Done</span>` : ''}
         </div>
@@ -1631,11 +2005,22 @@
     const isDone = doneList.includes(ch.id);
     const quizStore = loadJSON(STORE.QUIZ, {});
     const bestRec = quizStore[ch.id];
+    const chSlides = getChapterSlides(ch);
+    const activeTab = (state.chapterTab === 'slides' && !chSlides.length) ? 'concepts' : state.chapterTab;
 
     let tabBody = '';
-    if (state.chapterTab === 'concepts') {
+    if (activeTab === 'concepts') {
       tabBody = `
         ${ch.deletedNote ? `<div class="alert-box"><strong>✂️ Exam Scope Note:</strong> ${esc(ch.deletedNote)}</div>` : ''}
+        ${chSlides.length ? `
+          <div class="slide-promo-bar">
+            <div>
+              <strong>📽️ Visual Lesson Slide Show (${chSlides.length} Illustrated Slides)</strong>
+              <div class="slide-promo-sub">Understand every concept visually before solving board questions — with Voice Tour &amp; Mind Map!</div>
+            </div>
+            <button type="button" class="slide-promo-btn" onclick="cbseSetTab('slides')">Start Slideshow →</button>
+          </div>
+        ` : ''}
         <div class="sec-title"><span>${isSci ? 'Key Equations, Laws &amp; Concepts' : 'Key Formulas &amp; Concepts'}</span><span class="sec-sub">${ch.formulas.length} items</span></div>
         <div class="formula-list">
           ${ch.formulas.map(f => `
@@ -1671,7 +2056,9 @@
           </div>
         ` : ''}
       `;
-    } else if (state.chapterTab === 'qa') {
+    } else if (activeTab === 'slides') {
+      tabBody = renderChapterSlidesTab(ch);
+    } else if (activeTab === 'qa') {
       const allQs = (ch.questions || []);
       const bucketOf = (q) => {
         const pt = (q.part || '').toUpperCase();
@@ -1780,6 +2167,7 @@
             <p>${esc(ch.summary)}</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${chSlides.length ? `<button type="button" class="done-btn slides-hero-btn" onclick="cbseSetTab('slides')">📽️ Visual Slides (${chSlides.length})</button>` : ''}
             <button type="button" class="done-btn mock-hero-btn" onclick="cbseOpenMockTest('${isSci ? 'science' : 'maths'}','${esc(ch.id)}')">🏆 Mock Test</button>
             <button type="button" class="done-btn ${isDone ? 'is-done' : ''}" onclick="cbseToggleDone('${esc(ch.id)}')">
               ${isDone ? '✓ Completed' : 'Mark Complete'}
@@ -1789,9 +2177,10 @@
       </div>
 
       <div class="tabs">
-        <button type="button" class="tab-btn ${state.chapterTab === 'concepts' ? 'active' : ''}" onclick="cbseSetTab('concepts')">${isSci ? '⚗️ Equations' : '📘 Formulas'} (${ch.formulas.length})</button>
-        <button type="button" class="tab-btn ${state.chapterTab === 'qa' ? 'active' : ''}" onclick="cbseSetTab('qa')">📝 Q&amp;A (${(ch.questions || []).length})</button>
-        <button type="button" class="tab-btn ${state.chapterTab === 'quiz' ? 'active' : ''}" onclick="cbseSetTab('quiz')">🎯 Quiz (${(ch.mcqs || []).length})</button>
+        <button type="button" class="tab-btn ${activeTab === 'concepts' ? 'active' : ''}" onclick="cbseSetTab('concepts')">${isSci ? '⚗️ Equations' : '📘 Formulas'} (${ch.formulas.length})</button>
+        ${chSlides.length ? `<button type="button" class="tab-btn ${activeTab === 'slides' ? 'active' : ''}" onclick="cbseSetTab('slides')">📽️ Slides (${chSlides.length})</button>` : ''}
+        <button type="button" class="tab-btn ${activeTab === 'qa' ? 'active' : ''}" onclick="cbseSetTab('qa')">📝 Q&amp;A (${(ch.questions || []).length})</button>
+        <button type="button" class="tab-btn ${activeTab === 'quiz' ? 'active' : ''}" onclick="cbseSetTab('quiz')">🎯 Quiz (${(ch.mcqs || []).length})</button>
       </div>
 
       ${tabBody}
@@ -2068,9 +2457,27 @@
   if (loadRaw(STORE.THEME, 'light') === 'dark') document.body.classList.add('dark');
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (state.slideZoom && state.slideZoom.open) { closeCbseSlideZoom(); return; }
       if (state.bb.open) closeBlackboard();
       if (window.CbseMockTest && window.CbseMockTest.isOpen) window.cbseCloseMockModal();
       closeCbseVideo();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      if (state.slideZoom && state.slideZoom.open && !state.slideZoom.singleSlide) {
+        e.preventDefault();
+        window.cbseZoomSlideStep(delta);
+      } else if (state.bb.open) {
+        e.preventDefault();
+        window.bbStep(delta);
+      } else if (state.view === 'chapter' && state.chapterTab === 'slides') {
+        const ch = getChapter(state.chapterId);
+        if (getChapterSlides(ch).length) {
+          e.preventDefault();
+          window.cbseSlideStep(delta);
+        }
+      }
     }
   });
   window.addEventListener('beforeinstallprompt', (e) => {

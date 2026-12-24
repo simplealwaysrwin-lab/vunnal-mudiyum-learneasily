@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Vunnal Mudiyum — CBSE Class 10 (English Medium) | NCERT Guide</title>
 <meta name="description" content="Official CBSE Class 10 (2026–27) English Medium Study App based on NCERT prescribed textbooks. Mathematics (14 chapters) & Science (13 chapters) with Teaching Mode, Voice Narration, Mock Tests with Certificates, 80M Sample Papers, Ask AI, Evaluation & Quizzes.">
-<link rel="stylesheet" href="cbse10.css?v=20261222_v249">
+<link rel="stylesheet" href="cbse10.css?v=20261224_v250">
 <script>
   try {
     if (window.location.hostname && window.location.hostname.indexOf('workers.dev') !== -1) {
@@ -116,6 +116,31 @@
           <a id="cbseVideoExtLink" href="#" target="_blank" rel="noopener noreferrer" class="cbse-video-ext">Open on YouTube ↗</a>
           <button type="button" class="cbse-video-close-btn" onclick="closeCbseVideo()">Close</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Visual Concept Slide Modal -->
+  <div id="cbseSlideZoomModal" class="cbse-modal" onclick="if(event.target===this)closeCbseSlideZoom();">
+    <div class="cbse-modal-box slide-zoom-box">
+      <div class="cbse-modal-head">
+        <div>
+          <div class="cbse-modal-title" id="cbseSlideZoomTitle">Visual Concept Slide</div>
+          <div class="cbse-modal-sub" id="cbseSlideZoomCount">CBSE Class 10 Science</div>
+        </div>
+        <button type="button" class="cbse-modal-close" onclick="closeCbseSlideZoom()" aria-label="Close Slide Zoom">✕</button>
+      </div>
+      <div class="slide-zoom-stage">
+        <img id="cbseSlideZoomImg" src="" alt="Visual Concept Slide">
+      </div>
+      <div class="slide-zoom-summary" id="cbseSlideZoomSummary"></div>
+      <div class="slide-zoom-foot">
+        <div class="slide-zoom-nav" id="cbseSlideZoomNav">
+          <button type="button" class="bb-ctrl" id="cbseZoomPrevBtn" onclick="cbseZoomSlideStep(-1)">◀ Prev</button>
+          <button type="button" class="bb-ctrl play" id="cbseZoomPlayBtn" onclick="cbseZoomSlideTogglePlay()">▶ Voice Explain</button>
+          <button type="button" class="bb-ctrl" id="cbseZoomNextBtn" onclick="cbseZoomSlideStep(1)">Next ▶</button>
+        </div>
+        <button type="button" class="cbse-video-close-btn" onclick="closeCbseSlideZoom()">Close</button>
       </div>
     </div>
   </div>
@@ -274,7 +299,7 @@
   <script src="data_cbse10_maths_ch13.js?v=20261216_v230"></script>
   <script src="data_cbse10_maths_ch14.js?v=20261216_v230"></script>
   <script src="data_cbse10_sci_ch1.js?v=20261222_v249"></script>
-  <script src="data_cbse10_sci_ch2.js?v=20261220_v245"></script>
+  <script src="data_cbse10_sci_ch2.js?v=20261224_v250"></script>
   <script src="data_cbse10_sci_ch3.js?v=20261222_v249"></script>
   <script src="data_cbse10_sci_ch4.js?v=20261222_v249"></script>
   <script src="data_cbse10_sci_ch5.js?v=20261222_v249"></script>
@@ -287,7 +312,7 @@
   <script src="data_cbse10_sci_ch12.js?v=20261216_v230"></script>
   <script src="data_cbse10_sci_ch13.js?v=20261222_v249"></script>
   <script src="data_cbse10_sample_papers.js?v=20261216_v230"></script>
-  <script src="cbse10_app.js?v=20261222_v249"></script>
+  <script src="cbse10_app.js?v=20261224_v250"></script>
   <script src="cbse10_ai.js?v=20261222_v249"></script>
 </body>
 </html>

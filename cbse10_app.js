@@ -779,7 +779,7 @@
     if (!ch || !q) return [];
     const slides = getChapterSlides(ch);
     if (!slides.length) return [];
-    return slides.filter(s => s && Array.isArray(s.qIds) && s.qIds.includes(q.id)).slice(0, 2);
+    return slides.filter(s => s && Array.isArray(s.qIds) && s.qIds.includes(q.id));
   }
 
   function buildBbSlideHtml(ch, sl) {
@@ -1752,10 +1752,10 @@
               ${qSlides.length ? `
                 <div class="q-slide-wrap">
                   <div class="q-slide-head">
-                    <span>🖼️ Visual Concept Slide${qSlides.length > 1 ? 's' : ''}</span>
+                    <span>🖼️ Visual Concept Slide${qSlides.length > 1 ? `s (${qSlides.length})` : ''}</span>
                     <button type="button" class="q-slide-deck-btn" onclick="cbseOpenChapterSlides('${esc(ch.id)}', ${Math.max(0, chSlides.findIndex(s => s.id === qSlides[0].id))})">📽️ Open Lesson Slideshow (${chSlides.length})</button>
                   </div>
-                  <div class="q-slide-grid">
+                  <div class="q-slide-grid${qSlides.length > 2 ? ' compact' : ''}">
                     ${qSlides.map(sl => `
                       <div class="q-slide-card">
                         <button type="button" class="q-slide-img-btn" onclick="openCbseSlideZoomById('${esc(ch.id)}','${esc(sl.id)}')" title="Tap to zoom fullscreen">

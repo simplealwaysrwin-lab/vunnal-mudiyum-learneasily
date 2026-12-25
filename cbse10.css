@@ -2441,6 +2441,17 @@ body.dark .q-slide-deck-btn {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 10px;
 }
+.q-slide-grid.compact {
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+.q-slide-grid.compact .q-slide-img {
+  max-height: 125px;
+}
+.q-slide-grid.compact .q-slide-cap {
+  font-size: 11px;
+  padding: 5px 7px;
+}
 .q-slide-card {
   border: 1px solid var(--border);
   border-radius: 10px;

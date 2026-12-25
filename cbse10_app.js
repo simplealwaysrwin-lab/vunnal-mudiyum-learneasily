@@ -13,6 +13,7 @@
     THEME: 'vm_cbse10_theme_v1',
     TRACK: 'vm_cbse10_track_v1',
     UI_STATE: 'vm_cbse10_ui_state_v1',
+    FLASH: 'vm_cbse10_flash_v1',
     MOCK_NAME: 'vm_cbse10_student_name',
     MOCK_SCHOOL: 'vm_cbse10_student_school',
     MOCK_SOUND: 'vm_cbse10_mock_sound',
@@ -73,10 +74,14 @@
     view: 'home', // home | maths | science | chapter | blueprint | formulas | bookmarks | papers | preview
     unitFilter: 'all',
     chapterId: null,
-    chapterTab: 'concepts', // concepts | slides | qa | quiz
+    chapterTab: 'concepts', // concepts | slides | flashcards | qa | quiz
     slideIdx: 0,
     slidePlaying: false,
     slideZoom: { open: false, chId: null, idx: 0, singleSlide: null },
+    flashIdx: 0,
+    flashFlipped: false,
+    flashFilter: 'all', // all | review
+    flashOrder: {},
     partFilter: 'all', // all | 1m | 2m | 3m | 4m | 5m | hots | ar
     blueprintSubject: 'maths', // maths | science
     formulaSubject: 'maths', // maths | science
@@ -148,12 +153,14 @@
     state.unitFilter = (typeof saved.unitFilter === 'string' && saved.unitFilter) ? saved.unitFilter : 'all';
     state.chapterId = chapterId;
     const chForTab = chapterId ? getChapter(chapterId) : null;
-    const chSlidesLen = (chForTab && Array.isArray(chForTab.slides)) ? chForTab.slides.length : 0;
-    const validTabs = chSlidesLen > 0 ? ['concepts', 'slides', 'qa', 'quiz'] : ['concepts', 'qa', 'quiz'];
+    const chSlidesLen = chForTab ? getChapterSlides(chForTab).length : 0;
+    const validTabs = ['concepts', 'slides', 'flashcards', 'qa', 'quiz'];
     state.chapterTab = validTabs.includes(saved.chapterTab) ? saved.chapterTab : 'concepts';
     state.slideIdx = (typeof saved.slideIdx === 'number' && isFinite(saved.slideIdx) && saved.slideIdx >= 0 && chSlidesLen > 0)
       ? Math.min(chSlidesLen - 1, Math.floor(saved.slideIdx)) : 0;
     state.slidePlaying = false;
+    state.flashIdx = 0;
+    state.flashFlipped = false;
     state.partFilter = (typeof saved.partFilter === 'string' && saved.partFilter) ? saved.partFilter : 'all';
     state.blueprintSubject = saved.blueprintSubject === 'science' ? 'science' : 'maths';
     state.formulaSubject = saved.formulaSubject === 'science' ? 'science' : 'maths';
@@ -769,17 +776,201 @@
   };
 
   /* --------------------------------------------------------------------------
-     Visual Lesson Slides Helpers & Fullscreen Slide Zoom
+     Visual Lesson Slides & Flashcards Engines (Every Lesson!)
      -------------------------------------------------------------------------- */
+  const autoSlidesCache = {};
+  const autoFlashCache = {};
+
+  function buildAutoChapterSlides(ch) {
+    if (!ch) return [];
+    const isSci = isScienceChapter(ch);
+    const slides = [];
+    const formulas = Array.isArray(ch.formulas) ? ch.formulas : [];
+    const rev = Array.isArray(ch.revisionTable) ? ch.revisionTable : [];
+    const qs = Array.isArray(ch.questions) ? ch.questions : [];
+    const targets = Array.isArray(ch.practiceTargets) ? ch.practiceTargets : [];
+
+    // Slide 1: Chapter Overview & Scope
+    slides.push({
+      id: `${ch.id}_auto_s1`,
+      title: `Lesson Overview: ${ch.title}`,
+      tag: 'Chapter Overview',
+      html: `
+        <div class="auto-slide-board">
+          <div class="auto-slide-hero">
+            <span class="auto-slide-badge">${isSci ? '🔬 CBSE Science (086)' : '📐 CBSE Maths (041/241)'} • ${esc(ch.unit)} (${ch.unitMarks} Marks)</span>
+            <div class="auto-slide-h">${esc(ch.title)}</div>
+            <p class="auto-slide-p">${esc(ch.summary)}</p>
+          </div>
+          <div class="auto-slide-stats">
+            <div class="auto-stat-box"><b>${formulas.length}</b><span>${isSci ? 'Equations & Laws' : 'Key Formulas'}</span></div>
+            <div class="auto-stat-box"><b>${qs.length}</b><span>Solved Questions</span></div>
+            <div class="auto-stat-box"><b>${(ch.mcqs || []).length}</b><span>Board MCQs</span></div>
+          </div>
+          ${ch.deletedNote ? `<div class="auto-slide-note"><strong>✂️ Exam Scope Note:</strong> ${esc(ch.deletedNote)}</div>` : ''}
+        </div>
+      `,
+      summary: `${ch.title} belongs to ${ch.unit} (${ch.unitMarks} marks). ${ch.summary}`,
+      speech: `Slide 1: Lesson overview of ${ch.title}. ${ch.summary}`,
+      qIds: []
+    });
+
+    // Slide 2: Key Formulas / Equations Board
+    if (formulas.length) {
+      slides.push({
+        id: `${ch.id}_auto_s2`,
+        title: isSci ? 'Key Equations, Laws & Concepts' : 'Key Formulas & Theorems',
+        tag: isSci ? 'Equations Board' : 'Formula Board',
+        html: `
+          <div class="auto-slide-board">
+            <div class="auto-formula-grid">
+              ${formulas.map((f, i) => `
+                <div class="auto-formula-card">
+                  <div class="auto-formula-num">${i + 1}</div>
+                  <div>
+                    <div class="auto-formula-t">${esc(f.title)}</div>
+                    <div class="auto-formula-e">${esc(f.expr)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `,
+        summary: formulas.map(f => `${f.title}: ${f.expr}`).join(' • '),
+        speech: `${isSci ? 'Key equations and laws' : 'Key formulas'} in ${ch.title}. ` + formulas.map(f => `${f.title}: ${f.expr}`).join('. '),
+        qIds: []
+      });
+    }
+
+    // Slides 3..K: Labeled Visual SVG Diagrams from chapter questions
+    let visNum = 0;
+    qs.forEach(q => {
+      if (!q || !q.visualHtml) return;
+      visNum++;
+      const cleanQ = stripTagsPlain(q.q).replace(/^Q\d+\.\s*/i, '');
+      const cleanNote = stripTagsPlain(q.teacherNote || q.ans);
+      slides.push({
+        id: `${ch.id}_auto_v${visNum}`,
+        title: cleanQ.slice(0, 82) + (cleanQ.length > 82 ? '…' : ''),
+        tag: `Visual Diagram ${visNum}`,
+        html: `<div class="auto-slide-visual">${q.visualHtml}</div>`,
+        summary: cleanNote.slice(0, 240) + (cleanNote.length > 240 ? '…' : ''),
+        speech: `Visual diagram ${visNum}. ${cleanQ}. ${cleanNote.slice(0, 240)}`,
+        qIds: [q.id]
+      });
+    });
+
+    // Quick Revision Rules Slide
+    if (rev.length) {
+      slides.push({
+        id: `${ch.id}_auto_rev`,
+        title: 'Quick Revision Cheat Sheet',
+        tag: 'Must-Remember Rules',
+        html: `
+          <div class="auto-slide-board">
+            <div class="auto-rev-grid">
+              ${rev.map(r => `
+                <div class="auto-rev-row">
+                  <div class="auto-rev-topic">${esc(r.topic)}</div>
+                  <div class="auto-rev-rule">${esc(r.rule)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `,
+        summary: rev.map(r => `${r.topic}: ${r.rule}`).join(' • '),
+        speech: `Quick revision sheet for ${ch.title}. ` + rev.map(r => `${r.topic}: ${r.rule}`).join('. '),
+        qIds: []
+      });
+    }
+
+    // Exam Blueprint / Practice Targets Slide
+    if (targets.length) {
+      slides.push({
+        id: `${ch.id}_auto_targets`,
+        title: 'Board Exam Question Blueprint',
+        tag: 'Exam Strategy',
+        html: `
+          <div class="auto-slide-board">
+            <div class="auto-target-list">
+              ${targets.map(t => `
+                <div class="auto-target-row">
+                  <span>${esc(t.type)}</span>
+                  <strong>${esc(t.count)}</strong>
+                </div>
+              `).join('')}
+            </div>
+            <div class="auto-slide-note" style="margin-top:10px;">
+              <strong>💡 Study Tip:</strong> Master the <strong>Flashcards</strong> tab next, then try <strong>👨‍🏫 Teach</strong> on 3M–5M questions and take the <strong>Quiz</strong>!
+            </div>
+          </div>
+        `,
+        summary: `Practice target for ${ch.title}: ` + targets.map(t => `${t.type} (${t.count})`).join(' • '),
+        speech: `Exam practice targets for ${ch.title}. Practice all question types from 1 mark to 5 marks, then complete the quiz.`,
+        qIds: []
+      });
+    }
+
+    return slides;
+  }
+
   function getChapterSlides(ch) {
-    return (ch && Array.isArray(ch.slides)) ? ch.slides : [];
+    if (!ch) return [];
+    if (Array.isArray(ch.slides) && ch.slides.length) return ch.slides;
+    if (!autoSlidesCache[ch.id]) autoSlidesCache[ch.id] = buildAutoChapterSlides(ch);
+    return autoSlidesCache[ch.id];
   }
 
   function getQuestionSlides(ch, q) {
-    if (!ch || !q) return [];
-    const slides = getChapterSlides(ch);
-    if (!slides.length) return [];
-    return slides.filter(s => s && Array.isArray(s.qIds) && s.qIds.includes(q.id));
+    if (!ch || !q || !Array.isArray(ch.slides)) return [];
+    return ch.slides.filter(s => s && Array.isArray(s.qIds) && s.qIds.includes(q.id));
+  }
+
+  function buildAutoChapterFlashcards(ch) {
+    if (!ch) return [];
+    const cards = [];
+    const seenQ = new Set();
+    const pushCard = (qTxt, aTxt) => {
+      const qClean = String(qTxt || '').replace(/\s+/g, ' ').trim();
+      const aClean = String(aTxt || '').replace(/\s+/g, ' ').trim();
+      if (!qClean || !aClean) return;
+      const key = qClean.toLowerCase().slice(0, 60);
+      if (seenQ.has(key)) return;
+      seenQ.add(key);
+      cards.push({ q: qClean, a: aClean });
+    };
+
+    const isSci = isScienceChapter(ch);
+    (ch.formulas || []).forEach(f => {
+      pushCard(
+        isSci ? `State the law, reaction, or key concept for: ${f.title}` : `What is the formula / theorem for: ${f.title}?`,
+        f.expr
+      );
+    });
+    (ch.revisionTable || []).forEach(r => {
+      pushCard(`Key exam rule — ${r.topic}?`, r.rule);
+    });
+    (ch.questions || []).forEach(q => {
+      if (cards.length >= 24) return;
+      const qt = stripTagsPlain(q.q).replace(/^Q\d+\.\s*/i, '');
+      if (!/assertion\s*\(a\)/i.test(qt) && (Number(q.marks) === 1 || qt.length <= 130)) {
+        const at = stripTagsPlain(q.ans);
+        if (at && at.length <= 240) pushCard(qt, at);
+      }
+      if (cards.length < 24 && q.practice && q.practice.q && q.practice.ans) {
+        const pq = stripTagsPlain(q.practice.q);
+        const pa = stripTagsPlain(q.practice.ans);
+        if (pq.length <= 150 && pa.length <= 180) pushCard(pq, pa);
+      }
+    });
+    return cards.slice(0, 24);
+  }
+
+  function getChapterFlashcards(ch) {
+    if (!ch) return [];
+    if (Array.isArray(ch.flashcards) && ch.flashcards.length) return ch.flashcards;
+    if (!autoFlashCache[ch.id]) autoFlashCache[ch.id] = buildAutoChapterFlashcards(ch);
+    return autoFlashCache[ch.id];
   }
 
   function buildBbSlideHtml(ch, sl) {
@@ -802,6 +993,7 @@
     const titleEl = document.getElementById('cbseSlideZoomTitle');
     const countEl = document.getElementById('cbseSlideZoomCount');
     const imgEl = document.getElementById('cbseSlideZoomImg');
+    const htmlEl = document.getElementById('cbseSlideZoomHtml');
     const sumEl = document.getElementById('cbseSlideZoomSummary');
     const navEl = document.getElementById('cbseSlideZoomNav');
     const prevBtn = document.getElementById('cbseZoomPrevBtn');
@@ -818,9 +1010,16 @@
     if (countEl) countEl.textContent = isDeck
       ? `Ch ${ch.num}: ${ch.title} • Slide ${state.slideZoom.idx + 1} of ${slides.length}`
       : (ch ? `Ch ${ch.num}: ${ch.title} • ${sl.tag || 'Concept Slide'}` : 'Visual Concept Slide');
-    if (imgEl) {
-      imgEl.src = sl.img;
-      imgEl.alt = sl.title || 'Visual Concept Slide';
+    if (sl.img) {
+      if (imgEl) {
+        imgEl.style.display = 'block';
+        imgEl.src = sl.img;
+        imgEl.alt = sl.title || 'Visual Concept Slide';
+      }
+      if (htmlEl) { htmlEl.style.display = 'none'; htmlEl.innerHTML = ''; }
+    } else {
+      if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
+      if (htmlEl) { htmlEl.style.display = 'block'; htmlEl.innerHTML = sl.html || ''; }
     }
     if (sumEl) sumEl.textContent = sl.summary || '';
     if (navEl) navEl.style.display = 'flex';
@@ -1349,7 +1548,12 @@
     if (view === 'maths' || view === 'science') {
       if (prevView !== view) state.unitFilter = 'all';
     } else if (view === 'chapter') {
-      if (state.chapterId !== param) state.slideIdx = 0;
+      if (state.chapterId !== param) {
+        state.slideIdx = 0;
+        state.flashIdx = 0;
+        state.flashFlipped = false;
+        state.flashFilter = 'all';
+      }
       state.chapterId = param;
       state.chapterTab = 'concepts';
       state.partFilter = 'all';
@@ -1430,10 +1634,14 @@
         <button type="button" class="act-btn" onclick="openCbseSlideZoomDeck('${esc(ch.id)}', ${safeIdx})">🔍 Fullscreen</button>
       </div>
       <h3 class="slide-stage-title">${esc(sl.title)}</h3>
-      <button type="button" class="slide-img-btn" onclick="openCbseSlideZoomDeck('${esc(ch.id)}', ${safeIdx})" title="Tap to enlarge slide">
-        <img src="${esc(sl.img)}" alt="${esc(sl.title)}" class="slide-stage-img">
-        <span class="slide-tap-badge">🔍 Tap for fullscreen</span>
-      </button>
+      ${sl.img ? `
+        <button type="button" class="slide-img-btn" onclick="openCbseSlideZoomDeck('${esc(ch.id)}', ${safeIdx})" title="Tap to enlarge slide">
+          <img src="${esc(sl.img)}" alt="${esc(sl.title)}" class="slide-stage-img">
+          <span class="slide-tap-badge">🔍 Tap for fullscreen</span>
+        </button>
+      ` : `
+        <div class="slide-html-stage">${sl.html || ''}</div>
+      `}
       <div class="slide-controls">
         <button type="button" class="slide-ctrl-btn" onclick="cbseSlideGo(0)" ${safeIdx <= 0 ? 'disabled' : ''}>⏮ First</button>
         <button type="button" class="slide-ctrl-btn" onclick="cbseSlideStep(-1)" ${safeIdx <= 0 ? 'disabled' : ''}>◀ Prev</button>
@@ -1536,7 +1744,7 @@
     state.slideIdx = safeIdx;
     return `
       <div class="slide-deck-wrap">
-        <div class="info-box"><strong>📽️ Visual Lesson Slide Show (${slides.length} Slides):</strong> Swipe through the full chapter visually, tap <strong>▶ Voice Explain</strong> to listen step-by-step, or tap any <strong>👨‍🏫 Teach Q#</strong> button below a slide to practice that board question.</div>
+        <div class="info-box"><strong>📽️ Visual Lesson Slide Show (${slides.length} Slides):</strong> Step through the lesson visually, tap <strong>▶ Voice Explain</strong> to listen, or tap any <strong>👨‍🏫 Teach Q#</strong> button below a slide to practice that board question.</div>
         <div class="slide-stage-card" id="cbseSlideStage">
           ${renderSlideStageHtml(ch, safeIdx)}
         </div>
@@ -1550,6 +1758,222 @@
               </button>
             `).join('')}
           </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* --------------------------------------------------------------------------
+     Chapter Flashcards Mode (Available for Every Lesson)
+     -------------------------------------------------------------------------- */
+  function getFlashProgress(chId) {
+    const all = loadJSON(STORE.FLASH, {});
+    return (all && all[chId] && typeof all[chId] === 'object') ? all[chId] : {};
+  }
+
+  function saveFlashProgress(chId, map) {
+    const all = loadJSON(STORE.FLASH, {});
+    all[chId] = map;
+    saveJSON(STORE.FLASH, all);
+  }
+
+  function getFlashDisplayIndices(ch) {
+    const raw = getChapterFlashcards(ch);
+    const total = raw.length;
+    if (!total) return [];
+    let order = state.flashOrder[ch.id];
+    if (!Array.isArray(order) || order.length !== total) {
+      order = Array.from({ length: total }, (_, i) => i);
+      state.flashOrder[ch.id] = order;
+    }
+    if (state.flashFilter === 'review') {
+      const prog = getFlashProgress(ch.id);
+      return order.filter(idx => prog[idx] !== 'got');
+    }
+    return order;
+  }
+
+  function formatFlashTextHtml(str) {
+    return esc(String(str || '')).replace(/\n/g, '<br>');
+  }
+
+  function renderFlashStageHtml(ch) {
+    const raw = getChapterFlashcards(ch);
+    const prog = getFlashProgress(ch.id);
+    let mastered = 0;
+    raw.forEach((_, i) => { if (prog[i] === 'got') mastered++; });
+    const needReviewCount = raw.length - mastered;
+    const indices = getFlashDisplayIndices(ch);
+    const pct = raw.length ? Math.round((mastered / raw.length) * 100) : 0;
+
+    const topBar = `
+      <div class="flash-top-bar">
+        <div class="flash-prog-wrap">
+          <div class="flash-prog-meta">
+            <span><strong>Mastered: ${mastered} / ${raw.length}</strong> (${pct}%)</span>
+            ${mastered > 0 || Object.keys(prog).length > 0 ? `<button type="button" class="flash-reset-link" onclick="cbseFlashReset()">↻ Reset</button>` : ''}
+          </div>
+          <div class="flash-prog-track"><div class="flash-prog-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="flash-filter-row">
+          <button type="button" class="f-chip ${state.flashFilter === 'all' ? 'active' : ''}" onclick="cbseFlashSetFilter('all')">All Cards (${raw.length})</button>
+          <button type="button" class="f-chip ${state.flashFilter === 'review' ? 'active' : ''}" onclick="cbseFlashSetFilter('review')">Need Practice (${needReviewCount})</button>
+        </div>
+      </div>
+    `;
+
+    if (!indices.length) {
+      return `
+        ${topBar}
+        <div class="flash-done-card">
+          <div style="font-size:38px;">🏆</div>
+          <h3>All ${raw.length} Flashcards Mastered!</h3>
+          <p>Awesome job revising <strong>${esc(ch.title)}</strong>. Switch to <strong>All Cards</strong> or tap <strong>↻ Reset</strong> to practice again.</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" class="slide-promo-btn" onclick="cbseFlashSetFilter('all')">View All Cards</button>
+            <button type="button" class="slide-ctrl-btn" onclick="cbseFlashReset()">↻ Reset Progress</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const safeIdx = Math.max(0, Math.min(indices.length - 1, state.flashIdx));
+    state.flashIdx = safeIdx;
+    const origIdx = indices[safeIdx];
+    const card = raw[origIdx];
+    const status = prog[origIdx] || '';
+    const isFlipped = !!state.flashFlipped;
+
+    return `
+      ${topBar}
+      <button type="button" id="cbseFlashCard" class="flash-card ${isFlipped ? 'is-flipped' : ''}" onclick="cbseFlashFlip()" aria-live="polite">
+        <div class="flash-card-head">
+          <span class="flash-side-badge ${isFlipped ? 'ans' : 'q'}">${isFlipped ? '✓ ANSWER' : '❓ QUESTION'} • ${safeIdx + 1} / ${indices.length}</span>
+          ${status === 'got' ? `<span class="flash-status-pill ok">✓ Mastered</span>` : (status === 'review' ? `<span class="flash-status-pill rev">↻ Practice</span>` : '')}
+        </div>
+        <div class="flash-card-body">
+          ${isFlipped ? formatFlashTextHtml(card.a) : formatFlashTextHtml(card.q)}
+        </div>
+        <div class="flash-card-hint">${isFlipped ? '👆 Tap card to see Question' : '👆 Tap card to see Answer'}</div>
+      </button>
+
+      <div class="flash-rate-row">
+        <button type="button" class="flash-rate-btn rev" onclick="cbseFlashMark('review')">↻ Need Practice</button>
+        <button type="button" class="flash-rate-btn got" onclick="cbseFlashMark('got')">✓ Got It!</button>
+      </div>
+
+      <div class="slide-controls">
+        <button type="button" class="slide-ctrl-btn" onclick="cbseFlashStep(-1)" ${safeIdx <= 0 ? 'disabled' : ''}>◀ Prev</button>
+        <button type="button" class="slide-ctrl-btn" onclick="cbseFlashListen()">🔊 Listen</button>
+        <button type="button" class="slide-ctrl-btn" onclick="cbseFlashShuffle()">🔀 Shuffle</button>
+        <button type="button" class="slide-ctrl-btn" onclick="cbseFlashStep(1)" ${safeIdx >= indices.length - 1 ? 'disabled' : ''}>Next ▶</button>
+      </div>
+    `;
+  }
+
+  function updateFlashStageInPlace(ch) {
+    const el = document.getElementById('cbseFlashStage');
+    if (!el) { render(); return; }
+    el.innerHTML = renderFlashStageHtml(ch);
+  }
+
+  window.cbseFlashFlip = function () {
+    const ch = getChapter(state.chapterId);
+    if (!ch) return;
+    state.flashFlipped = !state.flashFlipped;
+    updateFlashStageInPlace(ch);
+  };
+
+  window.cbseFlashStep = function (delta) {
+    stopSpeech();
+    const ch = getChapter(state.chapterId);
+    if (!ch) return;
+    const indices = getFlashDisplayIndices(ch);
+    if (!indices.length) return;
+    state.flashIdx = Math.max(0, Math.min(indices.length - 1, state.flashIdx + delta));
+    state.flashFlipped = false;
+    updateFlashStageInPlace(ch);
+  };
+
+  window.cbseFlashMark = function (status) {
+    stopSpeech();
+    const ch = getChapter(state.chapterId);
+    if (!ch) return;
+    const indices = getFlashDisplayIndices(ch);
+    if (!indices.length) return;
+    const origIdx = indices[Math.max(0, Math.min(indices.length - 1, state.flashIdx))];
+    const prog = getFlashProgress(ch.id);
+    prog[origIdx] = status;
+    saveFlashProgress(ch.id, prog);
+    touchActivity();
+    state.flashFlipped = false;
+    const nextIndices = getFlashDisplayIndices(ch);
+    if (state.flashFilter === 'review') {
+      state.flashIdx = nextIndices.length ? Math.min(state.flashIdx, nextIndices.length - 1) : 0;
+    } else if (state.flashIdx < nextIndices.length - 1) {
+      state.flashIdx++;
+    }
+    updateFlashStageInPlace(ch);
+  };
+
+  window.cbseFlashShuffle = function () {
+    stopSpeech();
+    const ch = getChapter(state.chapterId);
+    if (!ch) return;
+    const raw = getChapterFlashcards(ch);
+    const arr = Array.from({ length: raw.length }, (_, i) => i);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    state.flashOrder[ch.id] = arr;
+    state.flashIdx = 0;
+    state.flashFlipped = false;
+    updateFlashStageInPlace(ch);
+  };
+
+  window.cbseFlashSetFilter = function (f) {
+    stopSpeech();
+    const ch = getChapter(state.chapterId);
+    if (!ch) return;
+    state.flashFilter = (f === 'review') ? 'review' : 'all';
+    state.flashIdx = 0;
+    state.flashFlipped = false;
+    updateFlashStageInPlace(ch);
+  };
+
+  window.cbseFlashReset = function () {
+    stopSpeech();
+    const ch = getChapter(state.chapterId);
+    if (!ch) return;
+    saveFlashProgress(ch.id, {});
+    state.flashFilter = 'all';
+    state.flashIdx = 0;
+    state.flashFlipped = false;
+    updateFlashStageInPlace(ch);
+  };
+
+  window.cbseFlashListen = function () {
+    const ch = getChapter(state.chapterId);
+    if (!ch) return;
+    const raw = getChapterFlashcards(ch);
+    const indices = getFlashDisplayIndices(ch);
+    if (!indices.length) return;
+    const card = raw[indices[Math.max(0, Math.min(indices.length - 1, state.flashIdx))]];
+    if (!card) return;
+    stopSpeech();
+    const txt = state.flashFlipped ? `Answer. ${card.a}` : `Question. ${card.q}`;
+    speakText(txt);
+  };
+
+  function renderChapterFlashcardsTab(ch) {
+    const cards = getChapterFlashcards(ch);
+    if (!cards.length) return '';
+    return `
+      <div class="flash-deck-wrap">
+        <div class="info-box"><strong>🃏 Quick Revision Flashcards (${cards.length} Cards):</strong> Tap the card to flip between <strong>Question</strong> and <strong>Answer</strong>, then mark <strong>✓ Got It!</strong> or <strong>↻ Need Practice</strong> for fast exam recall.</div>
+        <div id="cbseFlashStage">
+          ${renderFlashStageHtml(ch)}
         </div>
       </div>
     `;
@@ -1836,6 +2260,8 @@
     const qs = quizStore[ch.id];
     const qCount = (ch.questions || []).length;
     const mCount = (ch.mcqs || []).length;
+    const sCount = getChapterSlides(ch).length;
+    const fCount = getChapterFlashcards(ch).length;
     return `
       <div class="chapter-card ${isDone ? 'done' : ''}" onclick="cbseGo('chapter','${esc(ch.id)}')">
         <div class="ch-top">
@@ -1845,9 +2271,10 @@
         <div class="ch-title">${esc(ch.title)}</div>
         <div class="ch-summary">${esc(ch.summary)}</div>
         <div class="ch-meta">
+          <span class="mini-tag slides-tag">📽️ ${sCount} Slides</span>
+          <span class="mini-tag flash-tag">🃏 ${fCount} Cards</span>
           <span class="mini-tag">📝 ${qCount} Q&amp;A</span>
           <span class="mini-tag">🎯 ${mCount} MCQs</span>
-          ${(ch.slides && ch.slides.length) ? `<span class="mini-tag slides-tag">📽️ ${ch.slides.length} Slides</span>` : ''}
           ${qs ? `<span class="mini-tag ok">Best: ${qs.best}/${qs.total}</span>` : ''}
           ${isDone ? `<span class="mini-tag ok">✓ Done</span>` : ''}
         </div>
@@ -2006,21 +2433,25 @@
     const quizStore = loadJSON(STORE.QUIZ, {});
     const bestRec = quizStore[ch.id];
     const chSlides = getChapterSlides(ch);
-    const activeTab = (state.chapterTab === 'slides' && !chSlides.length) ? 'concepts' : state.chapterTab;
+    const chFlash = getChapterFlashcards(ch);
+    const activeTab = (state.chapterTab === 'slides' && !chSlides.length)
+      ? 'concepts'
+      : ((state.chapterTab === 'flashcards' && !chFlash.length) ? 'concepts' : state.chapterTab);
 
     let tabBody = '';
     if (activeTab === 'concepts') {
       tabBody = `
         ${ch.deletedNote ? `<div class="alert-box"><strong>✂️ Exam Scope Note:</strong> ${esc(ch.deletedNote)}</div>` : ''}
-        ${chSlides.length ? `
-          <div class="slide-promo-bar">
-            <div>
-              <strong>📽️ Visual Lesson Slide Show (${chSlides.length} Illustrated Slides)</strong>
-              <div class="slide-promo-sub">Understand every concept visually before solving board questions — with Voice Tour &amp; Mind Map!</div>
-            </div>
-            <button type="button" class="slide-promo-btn" onclick="cbseSetTab('slides')">Start Slideshow →</button>
+        <div class="slide-promo-bar">
+          <div>
+            <strong>📚 Quick Visual &amp; Active-Recall Study</strong>
+            <div class="slide-promo-sub">Start with the <strong>${chSlides.length}-Slide Visual Tour</strong>, then drill <strong>${chFlash.length} Flip Flashcards</strong> before solving Board Q&amp;A!</div>
           </div>
-        ` : ''}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="slide-promo-btn" onclick="cbseSetTab('slides')">📽️ Slides (${chSlides.length})</button>
+            <button type="button" class="slide-promo-btn flash" onclick="cbseSetTab('flashcards')">🃏 Flashcards (${chFlash.length})</button>
+          </div>
+        </div>
         <div class="sec-title"><span>${isSci ? 'Key Equations, Laws &amp; Concepts' : 'Key Formulas &amp; Concepts'}</span><span class="sec-sub">${ch.formulas.length} items</span></div>
         <div class="formula-list">
           ${ch.formulas.map(f => `
@@ -2058,6 +2489,8 @@
       `;
     } else if (activeTab === 'slides') {
       tabBody = renderChapterSlidesTab(ch);
+    } else if (activeTab === 'flashcards') {
+      tabBody = renderChapterFlashcardsTab(ch);
     } else if (activeTab === 'qa') {
       const allQs = (ch.questions || []);
       const bucketOf = (q) => {
@@ -2167,7 +2600,6 @@
             <p>${esc(ch.summary)}</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${chSlides.length ? `<button type="button" class="done-btn slides-hero-btn" onclick="cbseSetTab('slides')">📽️ Visual Slides (${chSlides.length})</button>` : ''}
             <button type="button" class="done-btn mock-hero-btn" onclick="cbseOpenMockTest('${isSci ? 'science' : 'maths'}','${esc(ch.id)}')">🏆 Mock Test</button>
             <button type="button" class="done-btn ${isDone ? 'is-done' : ''}" onclick="cbseToggleDone('${esc(ch.id)}')">
               ${isDone ? '✓ Completed' : 'Mark Complete'}
@@ -2178,7 +2610,8 @@
 
       <div class="tabs">
         <button type="button" class="tab-btn ${activeTab === 'concepts' ? 'active' : ''}" onclick="cbseSetTab('concepts')">${isSci ? '⚗️ Equations' : '📘 Formulas'} (${ch.formulas.length})</button>
-        ${chSlides.length ? `<button type="button" class="tab-btn ${activeTab === 'slides' ? 'active' : ''}" onclick="cbseSetTab('slides')">📽️ Slides (${chSlides.length})</button>` : ''}
+        <button type="button" class="tab-btn ${activeTab === 'slides' ? 'active' : ''}" onclick="cbseSetTab('slides')">📽️ Slides (${chSlides.length})</button>
+        <button type="button" class="tab-btn ${activeTab === 'flashcards' ? 'active' : ''}" onclick="cbseSetTab('flashcards')">🃏 Flashcards (${chFlash.length})</button>
         <button type="button" class="tab-btn ${activeTab === 'qa' ? 'active' : ''}" onclick="cbseSetTab('qa')">📝 Q&amp;A (${(ch.questions || []).length})</button>
         <button type="button" class="tab-btn ${activeTab === 'quiz' ? 'active' : ''}" onclick="cbseSetTab('quiz')">🎯 Quiz (${(ch.mcqs || []).length})</button>
       </div>
@@ -2477,6 +2910,15 @@
           e.preventDefault();
           window.cbseSlideStep(delta);
         }
+      } else if (state.view === 'chapter' && state.chapterTab === 'flashcards') {
+        e.preventDefault();
+        window.cbseFlashStep(delta);
+      }
+    } else if (e.key === ' ' && state.view === 'chapter' && state.chapterTab === 'flashcards') {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'BUTTON') {
+        e.preventDefault();
+        window.cbseFlashFlip();
       }
     }
   });

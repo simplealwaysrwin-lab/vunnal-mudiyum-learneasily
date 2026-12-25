@@ -1,4 +1,4 @@
-﻿/* ============================================================================
+/* ============================================================================
    CBSE Class 10 Science (Code 086, NCERT 2026–27) — Ch 3: Metals and Non-metals
    ============================================================================ */
 window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
@@ -26,7 +26,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
     ],
     practiceTargets: [
       { type: "PART A – 1 Mark", count: "8 Qs (incl. 2 Assertion–Reason ✓)" },
-      { type: "PART B – 2 Marks", count: "7 Qs (Included ✓)" },
+      { type: "PART B – 2 Marks", count: "8 Qs (Included ✓)" },
       { type: "PART C – 3 Marks", count: "7 Qs (Included ✓)" },
       { type: "PART D – 4 Marks (Case Study)", count: "4 Qs (Included ✓)" },
       { type: "PART E – 5 Marks (Long Answer)", count: "4 Qs (Included ✓)" }
@@ -223,6 +223,15 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
         steps: [
           { badge: "Mineral vs Ore", html: "Mineral = natural compound; Ore = profitable metal source.", note: "Only minerals rich enough for economical extraction are called ores.", speech: "Minerals are naturally occurring compounds in the earth's crust. Ores are those minerals from which a metal can be profitably extracted." },
           { badge: "Gangue", html: "Sand, soil, and rock impurities mixed with ore.", note: "Gangue must be removed before extracting the pure metal.", speech: "Gangue refers to unwanted impurities such as soil, sand, and rock found mixed with mined ores." }
+        ] },
+      { id: "sc3_q31", part: "PART B – 2 MARK QUESTIONS", marks: 2, type: "2 Marks", level: "both",
+        q: "Q31. (i) Write balanced equations for: magnesium ribbon reacting with dilute HCl, and copper heated strongly in air. (ii) State the decreasing order of reactivity of Mg, Al, Zn, and Fe with dilute HCl, and explain why copper does not react with dilute HCl.",
+        ans: "<div class='step-line'><b>(i) Balanced equations:</b><br>• Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)↑<br>• 2Cu(s) + O₂(g) —(Heat)→ <b>2CuO(s)</b> <i>(black surface coating)</i></div><div class='step-line'><b>(ii) Reactivity with dilute HCl:</b> <b>Mg &gt; Al &gt; Zn &gt; Fe</b>.<br>Copper does <b>not</b> react with dilute HCl because Cu lies <b>below hydrogen</b> in the reactivity series and cannot displace H₂ from dilute acids.</div><span class='ans-box'>Mg &gt; Al &gt; Zn &gt; Fe • Cu + dil. HCl → No reaction</span>",
+        teacherNote: "Heating shiny brown copper gives <b>black CuO</b>; passing H₂ over hot CuO turns it shiny brown again!",
+        practice: { q: "Which metal produces the fastest bubbles and highest temperature rise with dilute HCl: Mg, Al, Zn, or Fe?", ans: "<b>Magnesium (Mg)</b>." },
+        steps: [
+          { badge: "(i) Mg + HCl & Heating Cu", html: "Mg + 2HCl → MgCl₂ + H₂↑<br>2Cu + O₂ → <b>2CuO</b> (black coating)", note: "Remember copper forms black copper(II) oxide on strong heating in air.", speech: "Magnesium reacts with dilute hydrochloric acid to form magnesium chloride and hydrogen gas. When copper is heated strongly in air, it forms a black surface coating of copper two oxide." },
+          { badge: "(ii) Reactivity Order & Copper", html: "Order: <b>Mg &gt; Al &gt; Zn &gt; Fe</b><br>Cu lies <b>below H</b> → cannot displace H₂ from dilute HCl.", note: "Only metals above hydrogen in the reactivity series displace hydrogen from dilute acids.", speech: "With dilute hydrochloric acid, the decreasing reactivity order is magnesium greater than aluminium greater than zinc greater than iron. Copper does not react because it sits below hydrogen in the reactivity series." }
         ] },
       { id: "sc3_q09", part: "PART C – 3 MARK QUESTIONS", marks: 3, type: "3 Marks", level: "both",
         q: "Q16. Explain the formation of MgCl₂ by electron transfer (ionic bond).",
@@ -446,7 +455,30 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
       { q: "Which alloy is composed of copper and zinc?", options: ["Brass", "Bronze", "Solder", "Steel"], ans: 0, exp: "Brass is Cu + Zn; Bronze is Cu + Sn; Solder is Pb + Sn." },
       { q: "22-carat gold used for making ornaments consists of:", options: ["22 parts gold + 2 parts iron", "20 parts gold + 4 parts silver", "22 parts gold + 2 parts copper or silver", "24 parts pure gold"], ans: 2, exp: "2 parts Cu or Ag harden soft 24-carat gold." },
       { q: "Assertion (A): Hydrogen gas is generally not evolved when metals react with nitric acid. Reason (R): Nitric acid is a strong oxidising agent that oxidises hydrogen to water.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 0, exp: "Only Mg and Mn evolve H₂ with very dilute HNO₃." },
-      { q: "Assertion (A): Aluminium oxide is classified solely as a basic oxide because it is a metal oxide. Reason (R): Aluminium oxide reacts with both HCl and NaOH to form salt and water.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 3, exp: "Al₂O₃ is amphoteric, not solely basic — A is false and R is true." }
+      { q: "Assertion (A): Aluminium oxide is classified solely as a basic oxide because it is a metal oxide. Reason (R): Aluminium oxide reacts with both HCl and NaOH to form salt and water.", options: ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is NOT the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], ans: 3, exp: "Al₂O₃ is amphoteric, not solely basic — A is false and R is true." },
+      { q: "What is the decreasing order of reactivity of Mg, Al, Zn, and Fe with dilute hydrochloric acid?", options: ["Fe > Zn > Al > Mg", "Al > Mg > Zn > Fe", "Mg > Al > Zn > Fe", "Mg > Zn > Al > Fe"], ans: 2, exp: "Magnesium reacts most vigorously with dilute HCl, followed by Al, Zn, and Fe (Mg > Al > Zn > Fe)." },
+      { q: "When copper metal is heated strongly in air, its surface turns black due to the formation of:", options: ["Cu₂O", "CuO", "CuCO₃", "CuSO₄"], ans: 1, exp: "Copper reacts with oxygen on heating to form a black coating of copper(II) oxide (2Cu + O₂ → 2CuO)." }
+    ],
+    flashcards: [
+      { q: "Write the balanced equation for magnesium ribbon reacting with dilute hydrochloric acid.", a: "Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)" },
+      { q: "What happens when copper metal is added to dilute hydrochloric acid?", a: "No reaction occurs — copper lies below hydrogen in the reactivity series and cannot displace H₂ from dilute acids." },
+      { q: "What is the decreasing order of reactivity of Mg, Al, Zn, and Fe with dilute HCl?", a: "Mg > Al > Zn > Fe" },
+      { q: "Why is hydrogen gas usually not evolved when metals react with dilute nitric acid (HNO₃)?", a: "Nitric acid is a strong oxidising agent that oxidises the produced H₂ to water (H₂O) while getting reduced to nitrogen oxides (N₂O, NO, NO₂)." },
+      { q: "Which two metals can react with very dilute nitric acid to evolve hydrogen gas?", a: "Magnesium (Mg) and Manganese (Mn)." },
+      { q: "What happens when sodium or potassium metal contacts cold water?", a: "They react violently to produce hydroxide solution and hydrogen gas, evolving enough heat to ignite the hydrogen immediately." },
+      { q: "Why does calcium float when added to water?", a: "Bubbles of evolved hydrogen gas (H₂) stick to the surface of the calcium metal, lifting it up." },
+      { q: "How does magnesium react with cold water versus hot water?", a: "Magnesium does NOT react with cold water; it reacts with hot water to form magnesium hydroxide Mg(OH)₂ and hydrogen gas." },
+      { q: "Which metals do not react with cold or hot water, yet react with steam?", a: "Aluminium (Al), Iron (Fe), and Zinc (Zn)." },
+      { q: "Write the balanced equation for iron reacting with steam.", a: "3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g)" },
+      { q: "What visual change occurs when copper metal is heated strongly in air?", a: "Copper combines with oxygen to form a black surface coating of copper(II) oxide:\n2Cu + O₂ → 2CuO" },
+      { q: "Why are sodium and potassium stored immersed in kerosene oil?", a: "They react vigorously with atmospheric moisture and oxygen, catching fire if kept in the open." },
+      { q: "What is anodising in aluminium metal processing?", a: "An electrochemical process that thickens the natural protective aluminium oxide (Al₂O₃) layer by making Al the anode in dilute H₂SO₄ electrolysis." },
+      { q: "What is an amphoteric oxide?", a: "A metal oxide that reacts with BOTH acids and bases to produce salt and water (e.g., Al₂O₃ and ZnO)." },
+      { q: "What products form when aluminium oxide reacts with sodium hydroxide?", a: "Sodium aluminate and water:\nAl₂O₃ + 2NaOH → 2NaAlO₂ + H₂O" },
+      { q: "What conditions are strictly required simultaneously for iron to rust (Activity 3.14)?", a: "BOTH Air (oxygen, O₂) and Moisture (water, H₂O) must be present together to form flaky brown rust (Fe₂O₃·xH₂O)." },
+      { q: "In Activity 3.14 (Test Tube B), why is distilled water boiled and covered with a layer of oil?", a: "Boiling drives out dissolved oxygen, and the floating oil layer blocks fresh air from dissolving back into the water." },
+      { q: "In Activity 3.14 (Test Tube C), what is the role of anhydrous calcium chloride (CaCl₂)?", a: "It acts as a drying agent that absorbs all moisture from the trapped air (leaving dry air only → no rust)." },
+      { q: "What is galvanisation, and why does it protect iron even if scratched?", a: "Coating iron/steel with a thin layer of Zinc (Zn). Because Zn is more reactive than Fe, zinc oxidises first and protects exposed iron." }
     ]
   }
 ]);

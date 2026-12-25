@@ -4,7 +4,7 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261224_v250';
+const CACHE_NAME = 'vm-offline-v20261225_v251';
 
 // Core essential assets for instant offline app shell and subject question banks
 const LAUNCHER_ASSETS = [
@@ -55,21 +55,7 @@ const CBSE10_ASSETS = [
   './data_cbse10_sci_ch11.js',
   './data_cbse10_sci_ch12.js',
   './data_cbse10_sci_ch13.js',
-  './data_cbse10_sample_papers.js',
-  './images/cbse_sci_ch2/slide_01_acids_vs_bases.webp',
-  './images/cbse_sci_ch2/slide_02_indicators.webp',
-  './images/cbse_sci_ch2/slide_03_acids_with_metals.webp',
-  './images/cbse_sci_ch2/slide_04_metal_carbonates.webp',
-  './images/cbse_sci_ch2/slide_05_neutralisation.webp',
-  './images/cbse_sci_ch2/slide_06_bases_nonmetallic_oxides.webp',
-  './images/cbse_sci_ch2/slide_07_water_and_dilution.webp',
-  './images/cbse_sci_ch2/slide_08_ph_scale_strength.webp',
-  './images/cbse_sci_ch2/slide_09_ph_everyday_life.webp',
-  './images/cbse_sci_ch2/slide_10_chlor_alkali.webp',
-  './images/cbse_sci_ch2/slide_11_everyday_salts.webp',
-  './images/cbse_sci_ch2/slide_12_test_yourself.webp',
-  './images/cbse_sci_ch2/slide_13_mind_map.webp',
-  './images/cbse_sci_ch2/slide_14_cheat_sheet.webp'
+  './data_cbse10_sample_papers.js'
 ];
 
 const SAMACHEER_ASSETS = [

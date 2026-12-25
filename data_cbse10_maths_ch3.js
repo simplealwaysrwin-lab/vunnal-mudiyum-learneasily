@@ -285,6 +285,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       /* ==================== PART D – 4 MARK WORD PROBLEMS & CASE STUDY (10) ==================== */
       {
         id: "c3_q31", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
+        videoUrl: "https://youtu.be/FBmxwUu_eA0?si=rL8u5aBPjwxr_qYw",
         q: "Q31. The sum of the digits of a two-digit number is 9. Nine times this number is twice the number obtained by reversing the digits. Find the number.",
         ans: "<div class='step-line'>x + y = 9; 9(10x + y) = 2(10y + x) ⇒ 88x = 11y ⇒ y = 8x.<br>x + 8x = 9 ⇒ x = 1, y = 8 ⇒ <b>18</b>.</div><span class='ans-box'>18</span>",
         teacherNote: "Check: 9 × 18 = 162 = 2 × 81 ✓.",
@@ -293,6 +294,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c3_q32", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        videoUrl: "https://youtu.be/HwBxeTOwUak?si=NBMafEggPyiFrZMH",
         q: "Q32. Taxi charges consist of a fixed charge plus a per-km charge. For 10 km, the charge is ₹105; for 15 km, ₹155. Find: (i) fixed charge &amp; rate/km, (ii) charge for 25 km.",
         ans: "<div class='step-line'>x + 10y = 105 ... (1)<br>x + 15y = 155 ... (2)<br>Subtract: 5y = 50 ⇒ <b>y = ₹10/km</b>; x = 105 - 100 = <b>₹5 fixed</b>.</div><div class='step-line'><b>(ii)</b> For 25 km: 5 + 25(10) = <b>₹255</b>.</div><span class='ans-box'>Fixed ₹5 • ₹10/km • 25 km = ₹255</span>",
         teacherNote: "Fixed + variable charge models are CBSE's favourite Case Study (taxi, hostel mess, library fine!).",
@@ -301,6 +303,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c3_q33", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
+        videoUrl: "https://youtube.com/shorts/SY1KgiRwZ1Y?si=7eOjFTA453CLdlRZ",
         q: "Q33. Meena withdrew ₹2000 from a bank in ₹50 and ₹100 notes only. She got 25 notes in total. Find how many notes of each kind she received.",
         ans: "<div class='step-line'>x + y = 25 ... (1)<br>50x + 100y = 2000 ⇒ divide by 50: x + 2y = 40 ... (2)<br>Subtract (1) from (2): <b>y = 15</b> (₹100 notes); x = 25 - 15 = <b>10</b> (₹50 notes).</div><span class='ans-box'>10 notes of ₹50 • 15 notes of ₹100</span>",
         teacherNote: "Divide money equation by 50 immediately! Check: 10×50 + 15×100 = 500 + 1500 = ₹2000 ✓.",
@@ -309,6 +312,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c3_q34", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
+        videoUrl: "https://youtu.be/ivnPNwEPND4?si=h1o49j37DW2iXLrT",
         q: "Q34. Yash scored 40 marks in a test, getting 3 marks for each right answer and losing 1 mark for each wrong answer. Had 4 marks been awarded for right and 2 deducted for wrong, he would have scored 50. How many questions were in the test?",
         ans: "<div class='step-line'>3x - y = 40 ... (1)<br>4x - 2y = 50 ⇒ 2x - y = 25 ... (2)<br>Subtract (2) from (1): <b>x = 15</b> (right); y = 45 - 40 = <b>5</b> (wrong).<br>Total questions = 15 + 5 = <b>20</b>.</div><span class='ans-box'>20 questions</span>",
         teacherNote: "Don't stop at x = 15! Add right + wrong = <b>20 total questions</b>!",
@@ -317,6 +321,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c3_q35", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "standard",
+        videoUrl: "https://youtu.be/Ozl2PuubnAc?si=ZAMuLav0bn_hFI1i",
         q: "Q35. Places A and B are 100 km apart on a highway. One car starts from A and another from B at the same time. If they travel in the same direction, they meet in 5 hours; if towards each other, they meet in 1 hour. Find their speeds.",
         ans: "<div class='step-line'>Same direction (relative speed x - y): 5(x - y) = 100 ⇒ x - y = 20 ... (1)<br>Opposite direction (relative speed x + y): 1(x + y) = 100 ⇒ x + y = 100 ... (2)<br>Add: 2x = 120 ⇒ <b>x = 60 km/h</b>; <b>y = 40 km/h</b>.</div><span class='ans-box'>60 km/h and 40 km/h</span>",
         teacherNote: "<b>Relative speed rule:</b> same direction → <b>subtract</b> speeds; opposite direction → <b>add</b> speeds!",
@@ -325,14 +330,16 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c3_q36", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
+        videoUrl: "https://youtu.be/BTJROcxmUsg?si=XlIun0R2Y1G7tA4f",
         q: "Q36. In a cyclic quadrilateral ABCD, ∠A = (2x + 4)°, ∠B = (y + 3)°, ∠C = (2y + 10)°, ∠D = (4x - 5)°. Find all four angles.",
         ans: "<div class='step-line'>Opposite angles of a cyclic quadrilateral sum to 180°:<br>∠A + ∠C = 180° ⇒ 2x + 2y + 14 = 180 ⇒ x + y = 83 ... (1)<br>∠B + ∠D = 180° ⇒ 4x + y - 2 = 180 ⇒ 4x + y = 182 ... (2)<br>Subtract: 3x = 99 ⇒ <b>x = 33</b>; y = 83 - 33 = <b>50</b>.</div><span class='ans-box'>∠A=70°, ∠B=53°, ∠C=110°, ∠D=127°</span>",
-        teacherNote: "Double-check sums: 70° + 110° = 180° ✓ and 53° + 127° = 180° ✓!",
+        teacherNote: "Double-check sums: 70° + 110° = 180° ✓ and 53° + 127° = 180° ✓! (In the video, the quadrilateral is labelled PQRS instead of ABCD — exact same equations &amp; answers.)",
         practice: { q: "In ΔABC, ∠C = 3∠B = 2(∠A + ∠B). Find ∠A, ∠B, ∠C.", ans: "∠C + ∠A + ∠B = 180 ⇒ ∠C = 120°, ∠B = 40°, ∠A = <b>20°</b>." },
         steps: [{ badge: "Opposite = 180°", html: "x + y = 83, 4x + y = 182" }, { badge: "Angles", html: "70°, 53°, 110°, 127°" }]
       },
       {
         id: "c3_q37", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "standard",
+        videoUrl: "https://youtu.be/8cnL3pYfJD0?si=0poG_7f9v5RQQG6B",
         q: "Q37. The area of a rectangle reduces by 9 sq. units if length decreases by 5 and breadth increases by 3. If length increases by 3 and breadth by 2, area increases by 67 sq. units. Find its dimensions.",
         ans: "<div class='step-line'>(x - 5)(y + 3) = xy - 9 ⇒ 3x - 5y = 6 ... (1)<br>(x + 3)(y + 2) = xy + 67 ⇒ 2x + 3y = 61 ... (2)<br>Multiply (1)×2 and (2)×3: 6x - 10y = 12; 6x + 9y = 183.<br>Subtract: 19y = 171 ⇒ <b>y = 9</b>; 3x = 51 ⇒ <b>x = 17</b>.</div><span class='ans-box'>Length = 17 units, Breadth = 9 units</span>",
         teacherNote: "The <b>xy term cancels out</b> from both sides immediately, leaving clean linear equations!",
@@ -341,6 +348,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c3_q38", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        videoUrl: "https://youtu.be/PSIpoiYT8dk?si=g9KWawO8gDcbL-1M",
         q: "Q38. Half the perimeter of a rectangular park is 36 m. The length is 4 m more than breadth. Find: (i) linear equations, (ii) dimensions, (iii) area of park.",
         ans: "<div class='step-line'><b>(i)</b> l + b = 36, l - b = 4.<br><b>(ii)</b> l = 20 m, b = 16 m.<br><b>(iii)</b> Area = 20 × 16 = <b>320 m²</b>.</div><span class='ans-box'>20 m × 16 m • Area = 320 m²</span>",
         teacherNote: "Three quick sub-parts — typical Section E Case Study format!",
@@ -349,6 +357,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c3_q39", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
+        videoUrl: "https://youtu.be/rMXF-q2il3w?si=5rYVsJppmRLV6W9-",
         q: "Q39. A part of monthly hostel charges is fixed and the rest depends on days food is taken. Student A pays ₹1000 for 20 days; B pays ₹1180 for 26 days. Find fixed charges and daily food cost.",
         ans: "<div class='step-line'>x + 20y = 1000; x + 26y = 1180.<br>Subtract: 6y = 180 ⇒ <b>y = ₹30/day</b>.<br>x = 1000 - 600 = <b>₹400 fixed</b>.</div><span class='ans-box'>Fixed ₹400 • Food ₹30/day</span>",
         teacherNote: "Check B: 400 + 26(30) = 400 + 780 = ₹1180 ✓.",
@@ -357,6 +366,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c3_q40", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "standard",
+        videoUrl: "https://youtube.com/shorts/WYwdXj66tpc?si=1N0y_6kYnKwxy_ta",
         q: "Q40. The vertices of a triangle formed by lines x - y + 1 = 0, 3x + 2y - 12 = 0, and the x-axis are to be found. Find all three vertices and the triangle's area.",
         ans: "<div class='step-line'>On x-axis (y = 0): x - 0 + 1 = 0 ⇒ <b>A(-1, 0)</b>; 3x - 12 = 0 ⇒ <b>B(4, 0)</b>.<br>Intersection of the two lines: y = x + 1 ⇒ 3x + 2(x + 1) = 12 ⇒ 5x = 10 ⇒ x = 2, y = 3 ⇒ <b>C(2, 3)</b>.<br>Base AB = 4 - (-1) = 5; height = 3 ⇒ Area = ½ × 5 × 3 = <b>7.5 sq. units</b>.</div><span class='ans-box'>(-1,0), (4,0), (2,3) • Area = 7.5 sq. units</span>",
         teacherNote: "Base on x-axis = difference of x-intercepts; height = y-coordinate of top vertex C!",

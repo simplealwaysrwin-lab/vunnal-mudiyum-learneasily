@@ -339,7 +339,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c3_q37", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "standard",
-        videoUrl: "https://youtu.be/8cnL3pYfJD0?si=0poG_7f9v5RQQG6B",
+        videoUrl: "https://youtu.be/awiBd2jp4_8?si=k-MEBgttg9vrRZf_",
         q: "Q37. The area of a rectangle reduces by 9 sq. units if length decreases by 5 and breadth increases by 3. If length increases by 3 and breadth by 2, area increases by 67 sq. units. Find its dimensions.",
         ans: "<div class='step-line'>(x - 5)(y + 3) = xy - 9 ⇒ 3x - 5y = 6 ... (1)<br>(x + 3)(y + 2) = xy + 67 ⇒ 2x + 3y = 61 ... (2)<br>Multiply (1)×2 and (2)×3: 6x - 10y = 12; 6x + 9y = 183.<br>Subtract: 19y = 171 ⇒ <b>y = 9</b>; 3x = 51 ⇒ <b>x = 17</b>.</div><span class='ans-box'>Length = 17 units, Breadth = 9 units</span>",
         teacherNote: "The <b>xy term cancels out</b> from both sides immediately, leaving clean linear equations!",

@@ -162,6 +162,16 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
         qIds: ["sc2_q07", "sc2_q14"]
       }
     ],
+    comics: [
+      {
+        id: "sc2_comic_activity28",
+        title: "The Hydrogen Mystery: Why Acids Light the Bulb",
+        subtitle: "NCERT Activity 2.8 • Dilute HCl vs Glucose & Alcohol",
+        pagesCount: 5,
+        file: "comics_cbse10_sci_ch2.js",
+        qIds: ["sc2_q31", "sc2_q08"]
+      }
+    ],
     questions: [
       { id: "sc2_q01", part: "PART A – 1 MARK QUESTIONS", marks: 1, type: "1 Mark", level: "both",
         q: "Q1. Why does dry HCl gas not change the colour of dry blue litmus paper?",

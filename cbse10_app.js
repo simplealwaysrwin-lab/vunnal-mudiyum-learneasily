@@ -77,7 +77,7 @@
     chapterTab: 'concepts', // concepts | slides | flashcards | qa | quiz
     slideIdx: 0,
     slidePlaying: false,
-    slideZoom: { open: false, chId: null, idx: 0, singleSlide: null },
+    slideZoom: { open: false, chId: null, idx: 0, singleSlide: null, comicMeta: null, customDeck: null, customTitle: '', loading: false, error: '' },
     flashIdx: 0,
     flashFlipped: false,
     flashFilter: 'all', // all | review
@@ -926,6 +926,55 @@
     return ch.slides.filter(s => s && Array.isArray(s.qIds) && s.qIds.includes(q.id));
   }
 
+  function getChapterComics(ch) {
+    return (ch && Array.isArray(ch.comics)) ? ch.comics : [];
+  }
+
+  function getQuestionComics(ch, q) {
+    if (!ch || !q) return [];
+    return getChapterComics(ch).filter(c => c && Array.isArray(c.qIds) && c.qIds.includes(q.id));
+  }
+
+  /** Renders a compact call-to-action card for an on-demand Story Comic. */
+  function buildComicStepCardHtml(ch, cm, btnLabel) {
+    return `
+      <div class="comic-launch-card">
+        <div class="comic-launch-info">
+          <div class="comic-launch-badge">📖 Visual Story Comic • ${cm.pagesCount || 5} Pages (On-Demand)</div>
+          <div class="comic-launch-title">${esc(cm.title)}</div>
+          ${cm.subtitle ? `<div class="comic-launch-sub">${esc(cm.subtitle)}</div>` : ''}
+        </div>
+        <button type="button" class="comic-launch-btn" onclick="openCbseComic('${esc(ch.id)}','${esc(cm.id)}')">${esc(btnLabel || '📖 Read Comic')}</button>
+      </div>
+    `;
+  }
+
+  const loadedComicBundles = {};
+  /** Lazily injects a chapter comic bundle once so startup size stays 0 KB. */
+  function loadComicBundle(fileName) {
+    if (!fileName) return Promise.reject(new Error('Missing comic bundle file.'));
+    if (loadedComicBundles[fileName]) return loadedComicBundles[fileName];
+    loadedComicBundles[fileName] = new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = fileName.startsWith('./') ? fileName : `./${fileName}`;
+      sc.async = true;
+      sc.onload = () => resolve();
+      sc.onerror = () => {
+        delete loadedComicBundles[fileName];
+        reject(new Error(`Could not load ${fileName}. Check your internet connection.`));
+      };
+      document.head.appendChild(sc);
+    });
+    return loadedComicBundles[fileName];
+  }
+
+  function getActiveZoomDeck(ch) {
+    if (state.slideZoom && state.slideZoom.comicMeta) {
+      return Array.isArray(state.slideZoom.customDeck) ? state.slideZoom.customDeck : [];
+    }
+    return getChapterSlides(ch);
+  }
+
   function buildAutoChapterFlashcards(ch) {
     if (!ch) return [];
     const cards = [];
@@ -1001,20 +1050,46 @@
     const playBtn = document.getElementById('cbseZoomPlayBtn');
 
     const ch = state.slideZoom.chId ? getChapter(state.slideZoom.chId) : null;
-    const slides = getChapterSlides(ch);
+    const comicMeta = state.slideZoom.comicMeta;
+    const isComic = !!comicMeta;
+
+    if (isComic && (state.slideZoom.loading || state.slideZoom.error)) {
+      if (titleEl) titleEl.textContent = state.slideZoom.customTitle || comicMeta.title || 'Story Comic';
+      if (countEl) countEl.textContent = ch
+        ? `Ch ${ch.num}: ${ch.title} • 📖 Story Comic (${comicMeta.pagesCount || 5} Pages)`
+        : '📖 Visual Story Comic';
+      if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
+      if (htmlEl) {
+        htmlEl.style.display = 'block';
+        htmlEl.innerHTML = state.slideZoom.error
+          ? `<div class="comic-status-box error"><strong>⚠️ Could not load Story Comic</strong><p>${esc(state.slideZoom.error)}</p><button type="button" class="comic-launch-btn" onclick="openCbseComic('${esc(ch ? ch.id : '')}','${esc(comicMeta.id)}')">↻ Retry</button></div>`
+          : `<div class="comic-status-box"><strong>⏳ Loading Story Comic...</strong><p>Downloading comic pages on demand (${comicMeta.pagesCount || 5} pages).</p></div>`;
+      }
+      if (sumEl) sumEl.textContent = comicMeta.subtitle || '';
+      if (navEl) navEl.style.display = 'none';
+      return;
+    }
+
+    const slides = getActiveZoomDeck(ch);
     const sl = state.slideZoom.singleSlide || slides[state.slideZoom.idx];
     if (!sl) return;
 
     const isDeck = !state.slideZoom.singleSlide && slides.length > 0;
-    if (titleEl) titleEl.textContent = sl.title || 'Visual Concept Slide';
-    if (countEl) countEl.textContent = isDeck
-      ? `Ch ${ch.num}: ${ch.title} • Slide ${state.slideZoom.idx + 1} of ${slides.length}`
-      : (ch ? `Ch ${ch.num}: ${ch.title} • ${sl.tag || 'Concept Slide'}` : 'Visual Concept Slide');
+    if (titleEl) titleEl.textContent = sl.title || (isComic ? 'Story Comic' : 'Visual Concept Slide');
+    if (countEl) {
+      if (isComic && ch) {
+        countEl.textContent = `Ch ${ch.num}: ${state.slideZoom.customTitle || comicMeta.title} • Page ${state.slideZoom.idx + 1} of ${slides.length}`;
+      } else {
+        countEl.textContent = isDeck
+          ? `Ch ${ch.num}: ${ch.title} • Slide ${state.slideZoom.idx + 1} of ${slides.length}`
+          : (ch ? `Ch ${ch.num}: ${ch.title} • ${sl.tag || 'Concept Slide'}` : 'Visual Concept Slide');
+      }
+    }
     if (sl.img) {
       if (imgEl) {
         imgEl.style.display = 'block';
         imgEl.src = sl.img;
-        imgEl.alt = sl.title || 'Visual Concept Slide';
+        imgEl.alt = sl.title || (isComic ? 'Story Comic Page' : 'Visual Concept Slide');
       }
       if (htmlEl) { htmlEl.style.display = 'none'; htmlEl.innerHTML = ''; }
     } else {
@@ -1034,12 +1109,66 @@
     if (playBtn) playBtn.textContent = state.slidePlaying ? '⏸ Pause' : '▶ Voice Explain';
   }
 
+  function resetSlideZoomState() {
+    return { open: false, chId: null, idx: 0, singleSlide: null, comicMeta: null, customDeck: null, customTitle: '', loading: false, error: '' };
+  }
+
+  window.openCbseComic = function (chId, comicId, pageIdx) {
+    stopSpeech();
+    const ch = getChapter(chId);
+    const meta = getChapterComics(ch).find(c => c.id === comicId) || getChapterComics(ch)[0];
+    if (!ch || !meta) return;
+    const modal = document.getElementById('cbseSlideZoomModal');
+    const safePage = Math.max(0, Number(pageIdx) || 0);
+    const existingList = (window.CBSE10_COMICS && Array.isArray(window.CBSE10_COMICS[chId])) ? window.CBSE10_COMICS[chId] : [];
+    const existing = existingList.find(c => c && c.id === meta.id);
+
+    if (existing && Array.isArray(existing.pages) && existing.pages.length) {
+      state.slideZoom = Object.assign(resetSlideZoomState(), {
+        open: true, chId, idx: Math.min(existing.pages.length - 1, safePage),
+        comicMeta: meta, customDeck: existing.pages, customTitle: existing.title || meta.title
+      });
+      renderSlideZoomModal();
+      if (modal) modal.classList.add('open');
+      return;
+    }
+
+    state.slideZoom = Object.assign(resetSlideZoomState(), {
+      open: true, chId, comicMeta: meta, customTitle: meta.title, loading: true
+    });
+    renderSlideZoomModal();
+    if (modal) modal.classList.add('open');
+    const reqId = meta.id;
+    loadComicBundle(meta.file).then(() => {
+      if (!state.slideZoom.open || !state.slideZoom.comicMeta || state.slideZoom.comicMeta.id !== reqId) return;
+      const loadedList = (window.CBSE10_COMICS && Array.isArray(window.CBSE10_COMICS[chId])) ? window.CBSE10_COMICS[chId] : [];
+      const comic = loadedList.find(c => c && c.id === reqId);
+      if (!comic || !Array.isArray(comic.pages) || !comic.pages.length) {
+        state.slideZoom.loading = false;
+        state.slideZoom.error = 'Story Comic pages were not found.';
+        renderSlideZoomModal();
+        return;
+      }
+      state.slideZoom.loading = false;
+      state.slideZoom.error = '';
+      state.slideZoom.customDeck = comic.pages;
+      state.slideZoom.customTitle = comic.title || meta.title;
+      state.slideZoom.idx = Math.min(comic.pages.length - 1, safePage);
+      renderSlideZoomModal();
+    }).catch((err) => {
+      if (!state.slideZoom.open || !state.slideZoom.comicMeta || state.slideZoom.comicMeta.id !== reqId) return;
+      state.slideZoom.loading = false;
+      state.slideZoom.error = (err && err.message) ? err.message : 'Unable to load Story Comic.';
+      renderSlideZoomModal();
+    });
+  };
+
   window.openCbseSlideZoomById = function (chId, slideId) {
     const ch = getChapter(chId);
     const slides = getChapterSlides(ch);
     const sl = slides.find(s => s.id === slideId);
     if (!sl) return;
-    state.slideZoom = { open: true, chId, idx: Math.max(0, slides.indexOf(sl)), singleSlide: sl };
+    state.slideZoom = Object.assign(resetSlideZoomState(), { open: true, chId, idx: Math.max(0, slides.indexOf(sl)), singleSlide: sl });
     renderSlideZoomModal();
     const modal = document.getElementById('cbseSlideZoomModal');
     if (modal) modal.classList.add('open');
@@ -1051,7 +1180,7 @@
     if (!slides.length) return;
     const safeIdx = Math.max(0, Math.min(slides.length - 1, Number(idx) || 0));
     state.slideIdx = safeIdx;
-    state.slideZoom = { open: true, chId, idx: safeIdx, singleSlide: null };
+    state.slideZoom = Object.assign(resetSlideZoomState(), { open: true, chId, idx: safeIdx });
     renderSlideZoomModal();
     const modal = document.getElementById('cbseSlideZoomModal');
     if (modal) modal.classList.add('open');
@@ -1060,22 +1189,23 @@
   window.closeCbseSlideZoom = function () {
     const modal = document.getElementById('cbseSlideZoomModal');
     if (modal) modal.classList.remove('open');
-    state.slideZoom = { open: false, chId: null, idx: 0, singleSlide: null };
+    state.slideZoom = resetSlideZoomState();
     if (state.slidePlaying) stopSpeech();
   };
 
   window.cbseZoomSlideStep = function (delta) {
     if (!state.slideZoom.open || state.slideZoom.singleSlide) return;
     const ch = getChapter(state.slideZoom.chId);
-    const slides = getChapterSlides(ch);
+    const isComic = !!state.slideZoom.comicMeta;
+    const slides = getActiveZoomDeck(ch);
     if (!slides.length) return;
     const nextIdx = Math.max(0, Math.min(slides.length - 1, state.slideZoom.idx + delta));
     state.slideZoom.idx = nextIdx;
-    state.slideIdx = nextIdx;
+    if (!isComic) state.slideIdx = nextIdx;
     const wasPlaying = state.slidePlaying;
     stopSpeech();
     renderSlideZoomModal();
-    if (state.view === 'chapter' && state.chapterTab === 'slides' && state.chapterId === ch.id) {
+    if (!isComic && state.view === 'chapter' && state.chapterTab === 'slides' && state.chapterId === ch.id) {
       updateSlideStageInPlace(ch);
     }
     if (wasPlaying) {
@@ -1083,19 +1213,19 @@
       renderSlideZoomModal();
       cbseSpeakCurrentSlide(ch);
     }
-    saveUiState();
+    if (!isComic) saveUiState();
   };
 
   window.cbseZoomSlideTogglePlay = function () {
     if (!state.slideZoom.open) return;
     const ch = state.slideZoom.chId ? getChapter(state.slideZoom.chId) : null;
-    const slides = getChapterSlides(ch);
+    const slides = getActiveZoomDeck(ch);
     const sl = state.slideZoom.singleSlide || slides[state.slideZoom.idx];
     if (!sl) return;
     if (state.slidePlaying) {
       stopSpeech();
       renderSlideZoomModal();
-      if (state.view === 'chapter' && state.chapterTab === 'slides' && ch) updateSlideStageInPlace(ch);
+      if (!state.slideZoom.comicMeta && state.view === 'chapter' && state.chapterTab === 'slides' && ch) updateSlideStageInPlace(ch);
       return;
     }
     stopSpeech();
@@ -1265,6 +1395,17 @@
         note: sl.summary || '',
         speech: sl.speech || sl.summary || sl.title,
         kind: 'slide'
+      });
+    });
+
+    const matchedComics = getQuestionComics(ch, q);
+    matchedComics.forEach((cm) => {
+      steps.push({
+        badge: `📖 Visual Story Comic (${cm.pagesCount || 5} Pages): ${cm.title}`,
+        html: buildComicStepCardHtml(ch, cm, `📖 Open ${cm.pagesCount || 5}-Page Story Comic`),
+        note: cm.subtitle || 'Loads only when opened so the app stays fast.',
+        speech: `Visual Story Comic available: ${cm.title}. Tap Open Story Comic to read the ${cm.pagesCount || 5}-page illustrated story for this concept.`,
+        kind: 'comic'
       });
     });
 
@@ -1669,7 +1810,8 @@
   }
 
   function cbseSpeakCurrentSlide(ch) {
-    const slides = getChapterSlides(ch);
+    const inCustomZoom = (state.slideZoom.open && !!state.slideZoom.comicMeta && state.slideZoom.chId === ch.id);
+    const slides = inCustomZoom ? getActiveZoomDeck(ch) : getChapterSlides(ch);
     if (!slides.length || !state.slidePlaying) return;
     const myIdx = state.slideZoom.open && !state.slideZoom.singleSlide ? state.slideZoom.idx : state.slideIdx;
     const sl = slides[myIdx];
@@ -1681,18 +1823,18 @@
       rate: 0.88,
       onDone: () => {
         if (!state.slidePlaying) return;
-        const stillInSlides = (state.view === 'chapter' && state.chapterId === ch.id && state.chapterTab === 'slides');
-        const stillInZoom = (state.slideZoom.open && !state.slideZoom.singleSlide && state.slideZoom.chId === ch.id);
+        const stillInSlides = (!inCustomZoom && state.view === 'chapter' && state.chapterId === ch.id && state.chapterTab === 'slides');
+        const stillInZoom = (state.slideZoom.open && !state.slideZoom.singleSlide && state.slideZoom.chId === ch.id && (!!state.slideZoom.comicMeta === inCustomZoom));
         if (!stillInSlides && !stillInZoom) {
           state.slidePlaying = false;
           return;
         }
         if (myIdx < slides.length - 1) {
-          state.slideIdx = myIdx + 1;
+          if (!inCustomZoom) state.slideIdx = myIdx + 1;
           if (stillInZoom) state.slideZoom.idx = myIdx + 1;
           if (stillInSlides) updateSlideStageInPlace(ch);
           if (stillInZoom) renderSlideZoomModal();
-          saveUiState();
+          if (!inCustomZoom) saveUiState();
           setTimeout(() => {
             if (state.slidePlaying) cbseSpeakCurrentSlide(ch);
           }, 450);
@@ -1739,6 +1881,7 @@
 
   function renderChapterSlidesTab(ch) {
     const slides = getChapterSlides(ch);
+    const comics = getChapterComics(ch);
     if (!slides.length) return '';
     const safeIdx = Math.max(0, Math.min(slides.length - 1, state.slideIdx));
     state.slideIdx = safeIdx;
@@ -1748,6 +1891,14 @@
         <div class="slide-stage-card" id="cbseSlideStage">
           ${renderSlideStageHtml(ch, safeIdx)}
         </div>
+        ${comics.length ? `
+          <div class="panel" style="margin-top:14px;">
+            <div class="sec-title" style="margin-bottom:10px;"><span>📖 Visual Story Comics (Loads on Demand)</span><span class="sec-sub">${comics.length} Comic${comics.length > 1 ? 's' : ''}</span></div>
+            <div class="comic-shelf">
+              ${comics.map(cm => buildComicStepCardHtml(ch, cm, `📖 Read (${cm.pagesCount || 5}p)`)).join('')}
+            </div>
+          </div>
+        ` : ''}
         <div class="panel" style="margin-top:14px;">
           <div class="sec-title" style="margin-bottom:10px;"><span>🗂️ Jump to Any Topic Slide</span><span class="sec-sub">${slides.length} Slides</span></div>
           <div class="slide-nav-grid">
@@ -2127,6 +2278,7 @@
     const prac = q.practice;
     const qSlides = getQuestionSlides(ch, q);
     const chSlides = getChapterSlides(ch);
+    const qComics = getQuestionComics(ch, q);
     return `
       <div class="q-card">
         <div class="q-head">
@@ -2135,9 +2287,11 @@
             <span class="q-tag marks">${esc(q.type)}</span>
             ${isScienceChapter(ch) ? `<span class="q-tag" title="CBSE Class 10 Science (Code 086)">NCERT 086</span>` : (q.level === 'standard' ? `<span class="q-tag std" title="Higher Order Thinking Skills — key for Standard (041)">Standard / HOTS</span>` : `<span class="q-tag" title="Important for both Basic (241) and Standard (041)">Basic &amp; Standard</span>`)}
             ${qSlides.length ? `<span class="q-tag slide-tag" title="Includes visual concept slide in Teach Mode">🖼️ Slide</span>` : ''}
+            ${qComics.length ? `<span class="q-tag comic-tag" title="${qComics[0].pagesCount || 5}-page visual story comic (loads on demand)">📖 Comic</span>` : ''}
           </div>
           <div class="q-actions">
             ${q.videoUrl ? `<button type="button" class="act-btn video" onclick="openCbseVideo('${esc(q.id)}')" title="Watch Video Solution">🎬 Video</button>` : ''}
+            ${qComics.length ? `<button type="button" class="act-btn comic" onclick="openCbseComic('${esc(ch.id)}','${esc(qComics[0].id)}')" title="Read ${qComics[0].pagesCount || 5}-page visual story comic">📖 Comic (${qComics[0].pagesCount || 5}p)</button>` : ''}
             <button type="button" class="act-btn listen ${isPlaying ? 'playing' : ''}" data-listen-id="${esc(q.id)}" onclick="cbseListenQuestion('${esc(q.id)}')">
               ${isPlaying ? '⏹ Stop' : '🔊 Listen'}
             </button>
@@ -2192,6 +2346,11 @@
                       </div>
                     `).join('')}
                   </div>
+                </div>
+              ` : ''}
+              ${qComics.length ? `
+                <div class="q-comic-wrap">
+                  ${qComics.map(cm => buildComicStepCardHtml(ch, cm, `📖 Read ${cm.pagesCount || 5}-Page Comic`)).join('')}
                 </div>
               ` : ''}
             </div>
@@ -2262,6 +2421,7 @@
     const mCount = (ch.mcqs || []).length;
     const sCount = getChapterSlides(ch).length;
     const fCount = getChapterFlashcards(ch).length;
+    const cCount = getChapterComics(ch).length;
     return `
       <div class="chapter-card ${isDone ? 'done' : ''}" onclick="cbseGo('chapter','${esc(ch.id)}')">
         <div class="ch-top">
@@ -2273,6 +2433,7 @@
         <div class="ch-meta">
           <span class="mini-tag slides-tag">📽️ ${sCount} Slides</span>
           <span class="mini-tag flash-tag">🃏 ${fCount} Cards</span>
+          ${cCount ? `<span class="mini-tag comic-tag">📖 ${cCount} Comic${cCount > 1 ? 's' : ''}</span>` : ''}
           <span class="mini-tag">📝 ${qCount} Q&amp;A</span>
           <span class="mini-tag">🎯 ${mCount} MCQs</span>
           ${qs ? `<span class="mini-tag ok">Best: ${qs.best}/${qs.total}</span>` : ''}
@@ -2434,6 +2595,7 @@
     const bestRec = quizStore[ch.id];
     const chSlides = getChapterSlides(ch);
     const chFlash = getChapterFlashcards(ch);
+    const chComics = getChapterComics(ch);
     const activeTab = (state.chapterTab === 'slides' && !chSlides.length)
       ? 'concepts'
       : ((state.chapterTab === 'flashcards' && !chFlash.length) ? 'concepts' : state.chapterTab);
@@ -2450,6 +2612,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="slide-promo-btn" onclick="cbseSetTab('slides')">📽️ Slides (${chSlides.length})</button>
             <button type="button" class="slide-promo-btn flash" onclick="cbseSetTab('flashcards')">🃏 Flashcards (${chFlash.length})</button>
+            ${chComics.length ? `<button type="button" class="slide-promo-btn comic" onclick="openCbseComic('${esc(ch.id)}','${esc(chComics[0].id)}')">📖 Comic (${chComics[0].pagesCount || 5}p)</button>` : ''}
           </div>
         </div>
         <div class="sec-title"><span>${isSci ? 'Key Equations, Laws &amp; Concepts' : 'Key Formulas &amp; Concepts'}</span><span class="sec-sub">${ch.formulas.length} items</span></div>

@@ -2824,3 +2824,78 @@ body.dark .flash-rate-btn.got { background: rgba(22, 163, 74, 0.24); color: #bbf
 }
 .flash-done-card h3 { margin: 8px 0 6px; font-size: 18px; }
 .flash-done-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+/* On-Demand Visual Story Comics */
+.act-btn.comic {
+  background: #fdf2f8;
+  color: #be185d;
+  border-color: #f9a8d4;
+}
+body.dark .act-btn.comic {
+  background: rgba(236, 72, 153, 0.2);
+  color: #f9a8d4;
+  border-color: rgba(244, 114, 182, 0.45);
+}
+.q-tag.comic-tag, .mini-tag.comic-tag {
+  background: #fce7f3;
+  color: #9d174d;
+  border-color: #f9a8d4;
+}
+body.dark .q-tag.comic-tag, body.dark .mini-tag.comic-tag {
+  background: rgba(236, 72, 153, 0.2);
+  color: #fbcfe8;
+  border-color: rgba(244, 114, 182, 0.4);
+}
+.slide-promo-btn.comic {
+  background: linear-gradient(135deg, #db2777, #9333ea);
+}
+.q-comic-wrap { margin-top: 12px; }
+.comic-shelf { display: flex; flex-direction: column; gap: 10px; }
+.comic-launch-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fdf2f8, #f5f3ff);
+  border: 1.5px solid #f5d0fe;
+  color: #1e293b;
+}
+body.dark .comic-launch-card {
+  background: linear-gradient(135deg, rgba(219, 39, 119, 0.16), rgba(147, 51, 234, 0.16));
+  border-color: rgba(232, 121, 249, 0.35);
+  color: #f8fafc;
+}
+.comic-launch-info { flex: 1; min-width: 200px; }
+.comic-launch-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: #be185d;
+  margin-bottom: 3px;
+}
+body.dark .comic-launch-badge { color: #f9a8d4; }
+.comic-launch-title { font-size: 14.5px; font-weight: 800; }
+.comic-launch-sub { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+.comic-launch-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #db2777, #7c3aed);
+  box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
+  flex-shrink: 0;
+}
+.comic-status-box {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.comic-status-box strong { display: block; font-size: 16px; margin-bottom: 6px; }
+.comic-status-box p { margin: 0 0 12px; opacity: 0.85; }
+.comic-status-box.error strong { color: #dc2626; }

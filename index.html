@@ -467,8 +467,17 @@
     }
 
     if ('serviceWorker' in navigator) {
+      var hadCtrl = !!navigator.serviceWorker.controller;
+      var reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadCtrl || reloading) return;
+        reloading = true;
+        window.location.reload();
+      });
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=20261216_v232').catch(function () {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+          if (navigator.onLine && reg.update) reg.update().catch(function () {});
+        }).catch(function () {});
       });
     }
   </script>

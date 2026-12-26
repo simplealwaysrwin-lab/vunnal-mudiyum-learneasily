@@ -4,7 +4,7 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261226_v260';
+const CACHE_NAME = 'vm-offline-v20261226_v261';
 
 // Core essential assets for instant offline app shell and subject question banks
 const LAUNCHER_ASSETS = [
@@ -392,6 +392,19 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+async function fetchFresh(req) {
+  const resp = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'follow' });
+  if (resp && resp.ok && resp.redirected) {
+    const buf = await resp.arrayBuffer();
+    return new Response(buf, {
+      status: resp.status,
+      statusText: resp.statusText,
+      headers: new Headers(resp.headers)
+    });
+  }
+  return resp;
+}
+
 // Fetch Event: Bulletproof Navigation & Fresh Asset Handling
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -415,7 +428,7 @@ self.addEventListener('fetch', (event) => {
   // 1. Admin & Manual Pages: ALWAYS load fresh from network
   if (url.pathname.includes('admin_stats') || url.pathname.includes('mock_test_manual')) {
     event.respondWith(
-      fetch(req).catch(async () => {
+      fetchFresh(req).catch(async () => {
         const target = url.pathname.includes('admin_stats') ? 'admin_stats.html' : 'mock_test_manual.html';
         return (await caches.match(target)) || 
                (await caches.match('./' + target)) || 
@@ -429,12 +442,14 @@ self.addEventListener('fetch', (event) => {
   // Network-First with instant Offline Fallback - 100% Mobile Safe
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetchFresh(req)
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => {
+              const bareCopy = url.search ? copy.clone() : null;
               cache.put(req, copy).catch(() => {});
+              if (bareCopy) cache.put(url.origin + url.pathname, bareCopy).catch(() => {});
             }).catch(() => {});
           }
           return response;
@@ -442,7 +457,7 @@ self.addEventListener('fetch', (event) => {
         .catch(async () => {
           const cached = await caches.match(req) ||
                          await caches.match(req, { ignoreSearch: true }) ||
-                         await caches.match('./index.html') ||
+                         (url.pathname.includes('cbse10') ? await caches.match('./cbse10.html') : (url.pathname.includes('samacheer') ? await caches.match('./samacheer.html') : null)) || await caches.match('./index.html') ||
                          await caches.match('/index.html') ||
                          await caches.match('index.html') ||
                          await caches.match('./') ||
@@ -461,12 +476,14 @@ self.addEventListener('fetch', (event) => {
   // Network-First so updates on Cloudflare are fetched IMMEDIATELY! Offline seamlessly served from cache.
   if (url.origin === self.location.origin && (url.pathname.includes('data_') || url.pathname.includes('comics_') || url.pathname.includes('map_') || url.pathname.includes('english_grammar_ui.js') || url.pathname.includes('dashboard_ui.js') || url.pathname.includes('dashboard_ui.css') || url.pathname.includes('usage_meter.js') || url.pathname.includes('payment_config.json') || url.pathname.includes('cbse10_app.js') || url.pathname.includes('cbse10_ai.js') || url.pathname.includes('cbse10.css'))) {
     event.respondWith(
-      fetch(req)
+      fetchFresh(req)
         .then((fresh) => {
           if (fresh && fresh.ok) {
             const copy = fresh.clone();
             caches.open(CACHE_NAME).then((cache) => {
+              const bareCopy = url.search ? copy.clone() : null;
               cache.put(req, copy).catch(() => {});
+              if (bareCopy) cache.put(url.origin + url.pathname, bareCopy).catch(() => {});
             }).catch(() => {});
           }
           return fresh;
@@ -485,7 +502,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) {
-          fetch(req).then((fresh) => {
+          fetchFresh(req).then((fresh) => {
             if (fresh && fresh.ok) {
               caches.open(CACHE_NAME).then((c) => c.put(req, fresh)).catch(() => {});
             }
@@ -497,7 +514,9 @@ self.addEventListener('fetch', (event) => {
           if (netResp && netResp.ok) {
             const copy = netResp.clone();
             caches.open(CACHE_NAME).then((cache) => {
+              const bareCopy = url.search ? copy.clone() : null;
               cache.put(req, copy).catch(() => {});
+              if (bareCopy) cache.put(url.origin + url.pathname, bareCopy).catch(() => {});
             }).catch(() => {});
           }
           return netResp;

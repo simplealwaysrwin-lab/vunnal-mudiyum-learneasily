@@ -20,6 +20,7 @@
     MOCK_LEADER_PREFIX: 'vm_cbse10_leaderboard_'
   };
 
+  const APP_BUILD_VER = '20261226_v261';
   const CBSE_APP_URL = 'https://simplealwaysrwin-lab.github.io/vunnal-mudiyum-learneasily/';
   const CBSE_MATHS_CLOSING_TEXT = 'Students, learn your 10th Standard Public Exam portions well and score 100% marks! Download the Vunnal Mudiyum – Learn Easily app and help your classmates score good marks by sharing this app.';
   const CBSE_MATHS_CLOSING_SPEECH = 'Closing message. Students, learn your 10th Standard Public Exam portions well and score 100 percent marks! Download the Vunnal Mudiyum, Learn Easily app and help your classmates score good marks by sharing this app.';
@@ -972,7 +973,8 @@
     if (loadedComicBundles[fileName]) return loadedComicBundles[fileName];
     loadedComicBundles[fileName] = new Promise((resolve, reject) => {
       const sc = document.createElement('script');
-      sc.src = fileName.startsWith('./') ? fileName : `./${fileName}`;
+      const baseSrc = fileName.startsWith('./') ? fileName : `./${fileName}`;
+      sc.src = baseSrc.includes('?') ? `${baseSrc}&v=${APP_BUILD_VER}` : `${baseSrc}?v=${APP_BUILD_VER}`;
       sc.async = true;
       sc.onload = () => resolve();
       sc.onerror = () => {
@@ -3483,10 +3485,65 @@
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
+  window.cbseForceUpdateApp = function () {
+    const btn = document.getElementById('cbseUpdateAppBtn');
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+      window.location.reload();
+      return;
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = '⚠️ Offline — connect to internet';
+        setTimeout(() => { btn.textContent = prev; }, 2200);
+      }
+      return;
+    }
+    if (btn) btn.textContent = '⏳ Updating...';
+    saveUiState();
+    const tasks = [];
+    if ('serviceWorker' in navigator) {
+      tasks.push(navigator.serviceWorker.getRegistrations().then(regs => Promise.all(regs.map(r => r.unregister()))).catch(() => {}));
+    }
+    if ('caches' in window) {
+      tasks.push(caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {}));
+    }
+    Promise.all(tasks).finally(() => {
+      try { sessionStorage.setItem('vm_cbse10_sw_reloaded_at', String(Date.now())); } catch (e) {}
+      window.location.replace(window.location.pathname + '?u=' + Date.now() + window.location.hash);
+    });
+  };
+
   if ('serviceWorker' in navigator) {
+    let swReg = null;
+    let isReloading = false;
+    let lastSwCheckAt = 0;
+    const hadController = !!navigator.serviceWorker.controller;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || isReloading) return;
+      try {
+        const last = Number(sessionStorage.getItem('vm_cbse10_sw_reloaded_at') || '0');
+        if (Date.now() - last < 10000) return;
+        sessionStorage.setItem('vm_cbse10_sw_reloaded_at', String(Date.now()));
+      } catch (e) {}
+      isReloading = true;
+      saveUiState();
+      window.location.reload();
+    });
+
+    const checkSwUpdate = () => {
+      if (!swReg || typeof swReg.update !== 'function' || navigator.onLine === false) return;
+      const now = Date.now();
+      if (now - lastSwCheckAt < 25000) return;
+      lastSwCheckAt = now;
+      swReg.update().catch(() => {});
+    };
+
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=20261222_v249')
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
         .then((reg) => {
+          swReg = reg;
           const target = navigator.serviceWorker.controller || reg.active;
           if (target) target.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });
           if (navigator.serviceWorker.ready) {
@@ -3494,9 +3551,25 @@
               if (r.active) r.active.postMessage({ type: 'CACHE_BOARD', board: 'cbse10' });
             }).catch(() => {});
           }
+          checkSwUpdate();
         }).catch(() => {});
     });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkSwUpdate();
+    });
+    window.addEventListener('online', checkSwUpdate);
   }
+
+  // Clean up one-time ?u= cache-bust query after manual mobile update
+  try {
+    const curUrl = new URL(window.location.href);
+    if (curUrl.searchParams.has('u')) {
+      curUrl.searchParams.delete('u');
+      const clean = curUrl.pathname + (curUrl.searchParams.toString() ? '?' + curUrl.searchParams.toString() : '') + curUrl.hash;
+      window.history.replaceState(null, '', clean);
+    }
+  } catch (e) {}
 
   renderFooterQR();
   const restoredUi = restoreUiState();

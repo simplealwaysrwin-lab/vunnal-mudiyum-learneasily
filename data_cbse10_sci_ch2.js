@@ -166,7 +166,7 @@ window.CBSE10_SCIENCE_CHAPTERS = (window.CBSE10_SCIENCE_CHAPTERS || []).concat([
       {
         id: "sc2_comic_activity28",
         title: "The Hydrogen Mystery: Why Acids Light the Bulb",
-        subtitle: "NCERT Activity 2.8 • Dilute HCl vs Glucose & Alcohol",
+        subtitle: "NCERT Activity 2.8 • Teacher & Student Conversation",
         pagesCount: 5,
         file: "comics_cbse10_sci_ch2.js",
         qIds: ["sc2_q31", "sc2_q08"]

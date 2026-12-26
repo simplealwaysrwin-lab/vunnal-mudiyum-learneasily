@@ -77,7 +77,7 @@
     chapterTab: 'concepts', // concepts | slides | flashcards | qa | quiz
     slideIdx: 0,
     slidePlaying: false,
-    slideZoom: { open: false, chId: null, idx: 0, singleSlide: null, comicMeta: null, customDeck: null, customTitle: '', loading: false, error: '' },
+    slideZoom: { open: false, chId: null, idx: 0, singleSlide: null, comicMeta: null, customDeck: null, customTitle: '', loading: false, error: '', lineIdx: -1 },
     flashIdx: 0,
     flashFlipped: false,
     flashFilter: 'all', // all | review
@@ -680,12 +680,24 @@
     );
   }
 
+  let speechSeq = 0;
+
+  function getActiveZoomSlideDialogue() {
+    if (typeof state === 'undefined' || !state.slideZoom || !state.slideZoom.open || !state.slideZoom.comicMeta) return [];
+    const deck = Array.isArray(state.slideZoom.customDeck) ? state.slideZoom.customDeck : [];
+    const sl = deck[state.slideZoom.idx];
+    return (sl && Array.isArray(sl.dialogue) && sl.dialogue.length) ? sl.dialogue : [];
+  }
+
   function stopSpeech() {
+    speechSeq++;
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
     }
     state.playingId = null;
     state.slidePlaying = false;
+    if (typeof state !== 'undefined' && state.slideZoom) state.slideZoom.lineIdx = -1;
+    document.querySelectorAll('.comic-line.speaking').forEach(el => el.classList.remove('speaking'));
     document.querySelectorAll('.act-btn.listen.playing').forEach(b => {
       b.classList.remove('playing');
       b.innerHTML = '🔊 Listen';
@@ -693,7 +705,7 @@
     const spBtn = document.getElementById('cbseSlidePlayBtn');
     if (spBtn) spBtn.textContent = '▶ Voice Explain';
     const zpBtn = document.getElementById('cbseZoomPlayBtn');
-    if (zpBtn) zpBtn.textContent = '▶ Voice Explain';
+    if (zpBtn) zpBtn.textContent = getActiveZoomSlideDialogue().length ? '▶ Play Conversation' : '▶ Voice Explain';
   }
 
   function speakText(text, opts) {
@@ -706,11 +718,15 @@
     const u = new SpeechSynthesisUtterance(clean);
     u.lang = 'en-IN';
     u.rate = (opts && opts.rate) || 0.88;
-    u.pitch = 1.0;
+    u.pitch = (opts && typeof opts.pitch === 'number') ? opts.pitch : 1.0;
     const v = pickEnglishVoice();
     if (v) u.voice = v;
     u.onend = () => { if (opts && opts.onDone) opts.onDone(); };
-    u.onerror = () => { if (opts && opts.onDone) opts.onDone(); };
+    u.onerror = (ev) => {
+      if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+      if (opts && opts.onError) { opts.onError(ev); return; }
+      if (opts && opts.onDone) opts.onDone();
+    };
     window.speechSynthesis.speak(u);
   }
 
@@ -975,6 +991,102 @@
     return getChapterSlides(ch);
   }
 
+  function getSlideDialogue(sl) {
+    return (sl && Array.isArray(sl.dialogue) && sl.dialogue.length) ? sl.dialogue : [];
+  }
+
+  function buildComicDialogueHtml(dlg, activeIdx) {
+    return `
+      <div class="comic-conv-head">
+        <span>💬 Teacher &amp; Student Conversation</span>
+        <span class="comic-conv-hint">Tap any bubble to listen • Or press ▶ Play Conversation</span>
+      </div>
+      <div class="comic-dialogue-list">
+        ${dlg.map((t, li) => {
+          const isStu = t.role === 'student';
+          return `
+            <button type="button" class="comic-line ${isStu ? 'student' : 'teacher'} ${activeIdx === li ? 'speaking' : ''}" data-comic-line="${li}" onclick="cbseSpeakComicLine(${li})">
+              <span class="comic-avatar">${isStu ? '👩‍🎓' : '👩‍🏫'}</span>
+              <span class="comic-bubble">
+                <span class="comic-speaker">${esc(t.name || (isStu ? 'Student' : 'Teacher'))} <small>(${isStu ? 'Student' : 'Teacher'})</small></span>
+                <span class="comic-text">${esc(t.text)}</span>
+              </span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function updateComicLineHighlight(lineIdx) {
+    if (!state.slideZoom) return;
+    state.slideZoom.lineIdx = lineIdx;
+    document.querySelectorAll('.comic-line[data-comic-line]').forEach(el => {
+      const idx = Number(el.getAttribute('data-comic-line'));
+      const on = idx === lineIdx;
+      el.classList.toggle('speaking', on);
+      if (on && typeof el.scrollIntoView === 'function') {
+        try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      }
+    });
+  }
+
+  /** Plays Teacher & Student conversation lines sequentially with distinct tones. */
+  function speakDialogueSequence(ch, sl, startIdx) {
+    const dlg = getSlideDialogue(sl);
+    const slides = getActiveZoomDeck(ch);
+    const pageIdx = state.slideZoom.idx;
+    if (!dlg.length || !state.slidePlaying) return;
+    const mySeq = speechSeq;
+    const lineIdx = Math.max(0, Number(startIdx) || 0);
+    if (lineIdx >= dlg.length) {
+      updateComicLineHighlight(-1);
+      if (pageIdx < slides.length - 1) {
+        setTimeout(() => {
+          if (mySeq !== speechSeq || !state.slidePlaying || !state.slideZoom.open || !state.slideZoom.comicMeta) return;
+          state.slideZoom.idx = pageIdx + 1;
+          state.slideZoom.lineIdx = 0;
+          renderSlideZoomModal();
+          cbseSpeakCurrentSlide(ch);
+        }, 450);
+      } else {
+        state.slidePlaying = false;
+        renderSlideZoomModal();
+      }
+      return;
+    }
+    const turn = dlg[lineIdx];
+    const isStudent = turn && turn.role === 'student';
+    updateComicLineHighlight(lineIdx);
+    speakText(turn && turn.text ? turn.text : '', {
+      rate: isStudent ? 0.94 : 0.86,
+      pitch: isStudent ? 1.15 : 0.93,
+      onDone: () => {
+        if (mySeq !== speechSeq || !state.slidePlaying || !state.slideZoom.open || state.slideZoom.idx !== pageIdx) return;
+        speakDialogueSequence(ch, sl, lineIdx + 1);
+      },
+      onError: () => {
+        if (mySeq !== speechSeq) return;
+        state.slidePlaying = false;
+        const zpBtn = document.getElementById('cbseZoomPlayBtn');
+        if (zpBtn) zpBtn.textContent = getActiveZoomSlideDialogue().length ? '▶ Play Conversation' : '▶ Voice Explain';
+      }
+    });
+  }
+
+  window.cbseSpeakComicLine = function (lineIdx) {
+    if (!state.slideZoom || !state.slideZoom.open || !state.slideZoom.comicMeta) return;
+    const ch = state.slideZoom.chId ? getChapter(state.slideZoom.chId) : null;
+    const slides = getActiveZoomDeck(ch);
+    const sl = slides[state.slideZoom.idx];
+    if (!ch || !sl || !getSlideDialogue(sl).length) return;
+    stopSpeech();
+    state.slidePlaying = true;
+    const zpBtn = document.getElementById('cbseZoomPlayBtn');
+    if (zpBtn) zpBtn.textContent = '⏸ Pause';
+    speakDialogueSequence(ch, sl, Number(lineIdx) || 0);
+  };
+
   function buildAutoChapterFlashcards(ch) {
     if (!ch) return [];
     const cards = [];
@@ -1039,6 +1151,7 @@
   function renderSlideZoomModal() {
     const modal = document.getElementById('cbseSlideZoomModal');
     if (!modal || !state.slideZoom.open) return;
+    const boxEl = modal.querySelector('.slide-zoom-box');
     const titleEl = document.getElementById('cbseSlideZoomTitle');
     const countEl = document.getElementById('cbseSlideZoomCount');
     const imgEl = document.getElementById('cbseSlideZoomImg');
@@ -1054,6 +1167,8 @@
     const isComic = !!comicMeta;
 
     if (isComic && (state.slideZoom.loading || state.slideZoom.error)) {
+      if (boxEl) boxEl.classList.remove('comic-dialogue-mode');
+      if (sumEl) sumEl.classList.remove('comic-dialogue-mode');
       if (titleEl) titleEl.textContent = state.slideZoom.customTitle || comicMeta.title || 'Story Comic';
       if (countEl) countEl.textContent = ch
         ? `Ch ${ch.num}: ${ch.title} • 📖 Story Comic (${comicMeta.pagesCount || 5} Pages)`
@@ -1073,6 +1188,11 @@
     const slides = getActiveZoomDeck(ch);
     const sl = state.slideZoom.singleSlide || slides[state.slideZoom.idx];
     if (!sl) return;
+
+    const dlg = getSlideDialogue(sl);
+    const hasDlg = dlg.length > 0;
+    if (boxEl) boxEl.classList.toggle('comic-dialogue-mode', hasDlg);
+    if (sumEl) sumEl.classList.toggle('comic-dialogue-mode', hasDlg);
 
     const isDeck = !state.slideZoom.singleSlide && slides.length > 0;
     if (titleEl) titleEl.textContent = sl.title || (isComic ? 'Story Comic' : 'Visual Concept Slide');
@@ -1096,7 +1216,10 @@
       if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
       if (htmlEl) { htmlEl.style.display = 'block'; htmlEl.innerHTML = sl.html || ''; }
     }
-    if (sumEl) sumEl.textContent = sl.summary || '';
+    if (sumEl) {
+      if (hasDlg) sumEl.innerHTML = buildComicDialogueHtml(dlg, state.slideZoom.lineIdx);
+      else sumEl.textContent = sl.summary || '';
+    }
     if (navEl) navEl.style.display = 'flex';
     if (prevBtn) {
       prevBtn.style.display = isDeck ? 'inline-flex' : 'none';
@@ -1106,11 +1229,13 @@
       nextBtn.style.display = isDeck ? 'inline-flex' : 'none';
       nextBtn.disabled = state.slideZoom.idx >= slides.length - 1;
     }
-    if (playBtn) playBtn.textContent = state.slidePlaying ? '⏸ Pause' : '▶ Voice Explain';
+    if (playBtn) {
+      playBtn.textContent = state.slidePlaying ? '⏸ Pause' : (hasDlg ? '▶ Play Conversation' : '▶ Voice Explain');
+    }
   }
 
   function resetSlideZoomState() {
-    return { open: false, chId: null, idx: 0, singleSlide: null, comicMeta: null, customDeck: null, customTitle: '', loading: false, error: '' };
+    return { open: false, chId: null, idx: 0, singleSlide: null, comicMeta: null, customDeck: null, customTitle: '', loading: false, error: '', lineIdx: -1 };
   }
 
   window.openCbseComic = function (chId, comicId, pageIdx) {
@@ -1819,10 +1944,15 @@
       state.slidePlaying = false;
       return;
     }
+    if (inCustomZoom && getSlideDialogue(sl).length) {
+      speakDialogueSequence(ch, sl, state.slideZoom.lineIdx >= 0 ? state.slideZoom.lineIdx : 0);
+      return;
+    }
+    const mySeq = speechSeq;
     speakText(`${sl.title}. ${sl.speech || sl.summary}`, {
       rate: 0.88,
       onDone: () => {
-        if (!state.slidePlaying) return;
+        if (mySeq !== speechSeq || !state.slidePlaying) return;
         const stillInSlides = (!inCustomZoom && state.view === 'chapter' && state.chapterId === ch.id && state.chapterTab === 'slides');
         const stillInZoom = (state.slideZoom.open && !state.slideZoom.singleSlide && state.slideZoom.chId === ch.id && (!!state.slideZoom.comicMeta === inCustomZoom));
         if (!stillInSlides && !stillInZoom) {
@@ -1836,7 +1966,7 @@
           if (stillInZoom) renderSlideZoomModal();
           if (!inCustomZoom) saveUiState();
           setTimeout(() => {
-            if (state.slidePlaying) cbseSpeakCurrentSlide(ch);
+            if (mySeq === speechSeq && state.slidePlaying) cbseSpeakCurrentSlide(ch);
           }, 450);
         } else {
           state.slidePlaying = false;

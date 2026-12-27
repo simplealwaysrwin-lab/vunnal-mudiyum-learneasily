@@ -17,10 +17,12 @@
     MOCK_NAME: 'vm_cbse10_student_name',
     MOCK_SCHOOL: 'vm_cbse10_student_school',
     MOCK_SOUND: 'vm_cbse10_mock_sound',
-    MOCK_LEADER_PREFIX: 'vm_cbse10_leaderboard_'
+    MOCK_LEADER_PREFIX: 'vm_cbse10_leaderboard_',
+    MCQ_STATS: 'vm_cbse10_mcq_stats_v1',
+    MOCK_HISTORY: 'vm_cbse10_mock_history_v1'
   };
 
-  const APP_BUILD_VER = '20261226_v261';
+  const APP_BUILD_VER = '20261227_v262';
   const CBSE_APP_URL = 'https://simplealwaysrwin-lab.github.io/vunnal-mudiyum-learneasily/';
   const CBSE_MATHS_CLOSING_TEXT = 'Students, learn your 10th Standard Public Exam portions well and score 100% marks! Download the Vunnal Mudiyum – Learn Easily app and help your classmates score good marks by sharing this app.';
   const CBSE_MATHS_CLOSING_SPEECH = 'Closing message. Students, learn your 10th Standard Public Exam portions well and score 100 percent marks! Download the Vunnal Mudiyum, Learn Easily app and help your classmates score good marks by sharing this app.';
@@ -75,7 +77,8 @@
     view: 'home', // home | maths | science | chapter | blueprint | formulas | bookmarks | papers | preview
     unitFilter: 'all',
     chapterId: null,
-    chapterTab: 'concepts', // concepts | slides | flashcards | qa | quiz
+    chapterTab: 'overview', // overview | exam | progress
+    overviewSub: 'formulas', // formulas | slides | flashcards | comics
     slideIdx: 0,
     slidePlaying: false,
     slideZoom: { open: false, chId: null, idx: 0, singleSlide: null, comicMeta: null, customDeck: null, customTitle: '', loading: false, error: '', lineIdx: -1 },
@@ -109,6 +112,22 @@
     return out;
   }
 
+  function normalizeChapterTab(rawTab, rawSub) {
+    const validSubs = ['formulas', 'slides', 'flashcards', 'comics'];
+    let overviewSub = validSubs.includes(rawSub) ? rawSub : 'formulas';
+    if (rawTab === 'slides') return { chapterTab: 'overview', overviewSub: 'slides' };
+    if (rawTab === 'flashcards') return { chapterTab: 'overview', overviewSub: 'flashcards' };
+    if (rawTab === 'comics') return { chapterTab: 'overview', overviewSub: 'comics' };
+    if (rawTab === 'concepts') return { chapterTab: 'overview', overviewSub: 'formulas' };
+    if (rawTab === 'qa' || rawTab === 'exam') return { chapterTab: 'exam', overviewSub };
+    if (rawTab === 'quiz' || rawTab === 'progress') return { chapterTab: 'progress', overviewSub };
+    return { chapterTab: 'overview', overviewSub };
+  }
+
+  function isOverviewSlidesOpen(chId) {
+    return state.view === 'chapter' && state.chapterTab === 'overview' && state.overviewSub === 'slides' && (!chId || state.chapterId === chId);
+  }
+
   function saveUiState(scrollOverride) {
     if (restoringUi) return;
     const scrollY = (typeof scrollOverride === 'number' && isFinite(scrollOverride))
@@ -118,7 +137,8 @@
       view: state.view,
       unitFilter: state.unitFilter || 'all',
       chapterId: state.chapterId || null,
-      chapterTab: state.chapterTab || 'concepts',
+      chapterTab: state.chapterTab || 'overview',
+      overviewSub: state.overviewSub || 'formulas',
       slideIdx: Math.max(0, Number(state.slideIdx) || 0),
       partFilter: state.partFilter || 'all',
       blueprintSubject: state.blueprintSubject === 'science' ? 'science' : 'maths',
@@ -155,8 +175,9 @@
     state.chapterId = chapterId;
     const chForTab = chapterId ? getChapter(chapterId) : null;
     const chSlidesLen = chForTab ? getChapterSlides(chForTab).length : 0;
-    const validTabs = ['concepts', 'slides', 'flashcards', 'qa', 'quiz'];
-    state.chapterTab = validTabs.includes(saved.chapterTab) ? saved.chapterTab : 'concepts';
+    const normTab = normalizeChapterTab(saved.chapterTab, saved.overviewSub);
+    state.chapterTab = normTab.chapterTab;
+    state.overviewSub = normTab.overviewSub;
     state.slideIdx = (typeof saved.slideIdx === 'number' && isFinite(saved.slideIdx) && saved.slideIdx >= 0 && chSlidesLen > 0)
       ? Math.min(chSlidesLen - 1, Math.floor(saved.slideIdx)) : 0;
     state.slidePlaying = false;
@@ -918,7 +939,7 @@
               `).join('')}
             </div>
             <div class="auto-slide-note" style="margin-top:10px;">
-              <strong>💡 Study Tip:</strong> Master the <strong>Flashcards</strong> tab next, then try <strong>👨‍🏫 Teach</strong> on 3M–5M questions and take the <strong>Quiz</strong>!
+              <strong>💡 Study Tip:</strong> Master the <strong>Flashcards</strong> next in <strong>1. Lesson Overview</strong>, practice 3M–5M questions in <strong>2. Exam Preparation</strong> with <strong>👨‍🏫 Teach</strong>, and track your score in <strong>3. Student Progress</strong>!
             </div>
           </div>
         `,
@@ -1332,7 +1353,7 @@
     const wasPlaying = state.slidePlaying;
     stopSpeech();
     renderSlideZoomModal();
-    if (!isComic && state.view === 'chapter' && state.chapterTab === 'slides' && state.chapterId === ch.id) {
+    if (!isComic && isOverviewSlidesOpen(ch.id)) {
       updateSlideStageInPlace(ch);
     }
     if (wasPlaying) {
@@ -1352,7 +1373,7 @@
     if (state.slidePlaying) {
       stopSpeech();
       renderSlideZoomModal();
-      if (!state.slideZoom.comicMeta && state.view === 'chapter' && state.chapterTab === 'slides' && ch) updateSlideStageInPlace(ch);
+      if (!state.slideZoom.comicMeta && isOverviewSlidesOpen(ch ? ch.id : null)) updateSlideStageInPlace(ch);
       return;
     }
     stopSpeech();
@@ -1729,6 +1750,12 @@
     return /assertion\s*\(a\)|assertion\s*[–—-]\s*reason/i.test(`${q.type || ''} ${q.q || ''}`);
   }
 
+  function isVisualQ(q) {
+    if (!q) return false;
+    if (q.visualHtml) return true;
+    return /<svg|diagram-box/i.test(`${q.q || ''} ${q.ans || ''}`);
+  }
+
   function getSamplePapers() {
     return Array.isArray(window.CBSE10_SAMPLE_PAPERS) ? window.CBSE10_SAMPLE_PAPERS : [];
   }
@@ -1823,7 +1850,8 @@
         state.flashFilter = 'all';
       }
       state.chapterId = param;
-      state.chapterTab = 'concepts';
+      state.chapterTab = 'overview';
+      state.overviewSub = 'formulas';
       state.partFilter = 'all';
       state.slidePlaying = false;
       touchActivity();
@@ -1851,7 +1879,32 @@
   window.cbseSetFormulaSubject = function (subj) { state.formulaSubject = subj; render(); saveUiState(0); };
 
   window.cbseSetUnit = function (u) { state.unitFilter = u; render(); saveUiState(); };
-  window.cbseSetTab = function (t) { stopSpeech(); state.chapterTab = t; state.partFilter = 'all'; render(); saveUiState(0); };
+  window.cbseSetTab = function (t) {
+    stopSpeech();
+    const norm = normalizeChapterTab(t, state.overviewSub);
+    state.chapterTab = norm.chapterTab;
+    state.overviewSub = norm.overviewSub;
+    state.partFilter = 'all';
+    render();
+    saveUiState(0);
+  };
+  window.cbseSetOverviewSub = function (sub) {
+    stopSpeech();
+    state.chapterTab = 'overview';
+    state.overviewSub = ['formulas', 'slides', 'flashcards', 'comics'].includes(sub) ? sub : 'formulas';
+    render();
+    saveUiState(0);
+  };
+  window.cbseOpenFlashReview = function () {
+    stopSpeech();
+    state.chapterTab = 'overview';
+    state.overviewSub = 'flashcards';
+    state.flashFilter = 'review';
+    state.flashIdx = 0;
+    state.flashFlipped = false;
+    render();
+    saveUiState(0);
+  };
   window.cbseOpenChapterSlides = function (chId, slideIdx) {
     stopSpeech();
     const ch = getChapter(chId);
@@ -1859,7 +1912,8 @@
     const slides = getChapterSlides(ch);
     state.view = 'chapter';
     state.chapterId = chId;
-    state.chapterTab = slides.length ? 'slides' : 'concepts';
+    state.chapterTab = 'overview';
+    state.overviewSub = slides.length ? 'slides' : 'formulas';
     state.slideIdx = slides.length ? Math.max(0, Math.min(slides.length - 1, Number(slideIdx) || 0)) : 0;
     state.slidePlaying = false;
     touchActivity();
@@ -1955,7 +2009,7 @@
       rate: 0.88,
       onDone: () => {
         if (mySeq !== speechSeq || !state.slidePlaying) return;
-        const stillInSlides = (!inCustomZoom && state.view === 'chapter' && state.chapterId === ch.id && state.chapterTab === 'slides');
+        const stillInSlides = (!inCustomZoom && isOverviewSlidesOpen(ch.id));
         const stillInZoom = (state.slideZoom.open && !state.slideZoom.singleSlide && state.slideZoom.chId === ch.id && (!!state.slideZoom.comicMeta === inCustomZoom));
         if (!stillInSlides && !stillInZoom) {
           state.slidePlaying = false;
@@ -2299,6 +2353,95 @@
     render();
   };
 
+  function recordMcqAttempt(chId, qIdx, isCorrect) {
+    if (!chId || qIdx === undefined || qIdx === null) return;
+    const all = loadJSON(STORE.MCQ_STATS, {});
+    if (!all[chId] || typeof all[chId] !== 'object') all[chId] = {};
+    const prev = all[chId][qIdx] || { right: 0, wrong: 0, streak: 0, lastOk: false };
+    if (isCorrect) {
+      prev.right = (prev.right || 0) + 1;
+      prev.streak = (prev.streak || 0) + 1;
+      prev.lastOk = true;
+    } else {
+      prev.wrong = (prev.wrong || 0) + 1;
+      prev.streak = 0;
+      prev.lastOk = false;
+    }
+    prev.updatedAt = Date.now();
+    all[chId][qIdx] = prev;
+    saveJSON(STORE.MCQ_STATS, all);
+  }
+
+  function getChapterMcqStats(chId) {
+    const all = loadJSON(STORE.MCQ_STATS, {});
+    return (all && all[chId] && typeof all[chId] === 'object') ? all[chId] : {};
+  }
+
+  function recordMockHistoryEntry(entry) {
+    if (!entry) return;
+    const list = loadJSON(STORE.MOCK_HISTORY, []);
+    const next = [entry].concat(Array.isArray(list) ? list : []).slice(0, 50);
+    saveJSON(STORE.MOCK_HISTORY, next);
+  }
+
+  function getChapterMockHistory(chId) {
+    const list = loadJSON(STORE.MOCK_HISTORY, []);
+    return (Array.isArray(list) ? list : []).filter(r => r && r.chapterId === chId);
+  }
+
+  function analyzeChapterProgress(ch) {
+    const mcqs = Array.isArray(ch.mcqs) ? ch.mcqs : [];
+    const stats = getChapterMcqStats(ch.id);
+    const ansMap = state.quizAnswers[ch.id] || {};
+    const strongMcqs = [];
+    const weakMcqs = [];
+    const unattemptedMcqs = [];
+    let totalRight = 0;
+    let totalWrong = 0;
+
+    mcqs.forEach((m, idx) => {
+      const rec = stats[idx];
+      if (rec) {
+        totalRight += (rec.right || 0);
+        totalWrong += (rec.wrong || 0);
+        const isMastered = rec.lastOk && (rec.wrong === 0 || rec.streak >= 2);
+        if (isMastered) strongMcqs.push({ idx, m, rec });
+        else weakMcqs.push({ idx, m, rec });
+      } else if (ansMap[idx] !== undefined) {
+        const ok = ansMap[idx] === m.ans;
+        if (ok) { totalRight += 1; strongMcqs.push({ idx, m, rec: { right: 1, wrong: 0, streak: 1, lastOk: true } }); }
+        else { totalWrong += 1; weakMcqs.push({ idx, m, rec: { right: 0, wrong: 1, streak: 0, lastOk: false } }); }
+      } else {
+        unattemptedMcqs.push({ idx, m });
+      }
+    });
+
+    const flashcards = getChapterFlashcards(ch);
+    const flashProg = getFlashProgress(ch.id);
+    let flashMastered = 0;
+    let flashReview = 0;
+    flashcards.forEach((_, i) => {
+      if (flashProg[i] === 'got') flashMastered++;
+      else if (flashProg[i] === 'review') flashReview++;
+    });
+
+    const chMocks = getChapterMockHistory(ch.id);
+    const bestMockPct = chMocks.reduce((mx, r) => Math.max(mx, Number(r.accuracy) || 0), 0);
+    const totalAttempts = totalRight + totalWrong;
+    const quizStore = loadJSON(STORE.QUIZ, {});
+    const bestRec = quizStore[ch.id];
+    const overallAcc = totalAttempts > 0
+      ? Math.round((totalRight / totalAttempts) * 100)
+      : (bestRec && bestRec.total ? Math.round((bestRec.best / bestRec.total) * 100) : null);
+
+    return {
+      mcqs, ansMap, strongMcqs, weakMcqs, unattemptedMcqs,
+      totalRight, totalWrong, totalAttempts, overallAcc,
+      flashcards, flashMastered, flashReview,
+      chMocks, bestMockPct, bestRec
+    };
+  }
+
   window.cbseAnswerMcq = function (chId, qIdx, optIdx) {
     if (!state.quizAnswers[chId]) state.quizAnswers[chId] = {};
     if (state.quizAnswers[chId][qIdx] !== undefined) return;
@@ -2306,7 +2449,8 @@
     touchActivity();
 
     const ch = getChapter(chId);
-    if (ch && ch.mcqs) {
+    if (ch && ch.mcqs && ch.mcqs[qIdx]) {
+      recordMcqAttempt(chId, qIdx, optIdx === ch.mcqs[qIdx].ans);
       const answered = Object.keys(state.quizAnswers[chId]).length;
       if (answered === ch.mcqs.length) {
         let correct = 0;
@@ -2717,76 +2861,110 @@
     `;
   }
 
+  function renderChapterComicsTab(ch) {
+    const comics = getChapterComics(ch);
+    if (!comics.length) return '';
+    return `
+      <div class="info-box"><strong>📖 Visual Story Comics (${comics.length}):</strong> Read interactive, illustrated teacher–student story comics for <strong>${esc(ch.title)}</strong>. Each comic loads on demand to keep the app fast.</div>
+      <div class="comic-shelf">
+        ${comics.map(cm => buildComicStepCardHtml(ch, cm, `📖 Read (${cm.pagesCount || 5} Pages)`)).join('')}
+      </div>
+    `;
+  }
+
   function renderChapter() {
     const ch = getChapter(state.chapterId);
     if (!ch) return renderMaths();
     const isSci = isScienceChapter(ch);
     const doneList = loadJSON(STORE.DONE, []);
     const isDone = doneList.includes(ch.id);
-    const quizStore = loadJSON(STORE.QUIZ, {});
-    const bestRec = quizStore[ch.id];
     const chSlides = getChapterSlides(ch);
     const chFlash = getChapterFlashcards(ch);
     const chComics = getChapterComics(ch);
-    const activeTab = (state.chapterTab === 'slides' && !chSlides.length)
-      ? 'concepts'
-      : ((state.chapterTab === 'flashcards' && !chFlash.length) ? 'concepts' : state.chapterTab);
+    const norm = normalizeChapterTab(state.chapterTab, state.overviewSub);
+    const activeTab = norm.chapterTab;
+    let activeOverviewSub = norm.overviewSub;
+    if (activeOverviewSub === 'slides' && !chSlides.length) activeOverviewSub = 'formulas';
+    if (activeOverviewSub === 'flashcards' && !chFlash.length) activeOverviewSub = 'formulas';
+    if (activeOverviewSub === 'comics' && !chComics.length) activeOverviewSub = 'formulas';
 
     let tabBody = '';
-    if (activeTab === 'concepts') {
-      tabBody = `
-        ${ch.deletedNote ? `<div class="alert-box"><strong>✂️ Exam Scope Note:</strong> ${esc(ch.deletedNote)}</div>` : ''}
-        <div class="slide-promo-bar">
-          <div>
-            <strong>📚 Quick Visual &amp; Active-Recall Study</strong>
-            <div class="slide-promo-sub">Start with the <strong>${chSlides.length}-Slide Visual Tour</strong>, then drill <strong>${chFlash.length} Flip Flashcards</strong> before solving Board Q&amp;A!</div>
+    if (activeTab === 'overview') {
+      let overviewBody = '';
+      if (activeOverviewSub === 'slides') {
+        overviewBody = renderChapterSlidesTab(ch);
+      } else if (activeOverviewSub === 'flashcards') {
+        overviewBody = renderChapterFlashcardsTab(ch);
+      } else if (activeOverviewSub === 'comics') {
+        overviewBody = renderChapterComicsTab(ch);
+      } else {
+        overviewBody = `
+          ${ch.deletedNote ? `<div class="alert-box"><strong>✂️ Exam Scope Note:</strong> ${esc(ch.deletedNote)}</div>` : ''}
+          <div class="slide-promo-bar">
+            <div>
+              <strong>📚 Quick Visual &amp; Active-Recall Study</strong>
+              <div class="slide-promo-sub">Start with the <strong>${chSlides.length}-Slide Visual Tour</strong>, review <strong>${chFlash.length} Flip Flashcards</strong>${chComics.length ? ', or read a <strong>Visual Story Comic</strong>' : ''} before solving exam questions.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="slide-promo-btn" onclick="cbseSetOverviewSub('slides')">📽️ Slides (${chSlides.length})</button>
+              <button type="button" class="slide-promo-btn flash" onclick="cbseSetOverviewSub('flashcards')">🃏 Flashcards (${chFlash.length})</button>
+              ${chComics.length ? `<button type="button" class="slide-promo-btn comic" onclick="openCbseComic('${esc(ch.id)}','${esc(chComics[0].id)}')">📖 Comic (${chComics[0].pagesCount || 5}p)</button>` : ''}
+            </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="slide-promo-btn" onclick="cbseSetTab('slides')">📽️ Slides (${chSlides.length})</button>
-            <button type="button" class="slide-promo-btn flash" onclick="cbseSetTab('flashcards')">🃏 Flashcards (${chFlash.length})</button>
-            ${chComics.length ? `<button type="button" class="slide-promo-btn comic" onclick="openCbseComic('${esc(ch.id)}','${esc(chComics[0].id)}')">📖 Comic (${chComics[0].pagesCount || 5}p)</button>` : ''}
-          </div>
-        </div>
-        <div class="sec-title"><span>${isSci ? 'Key Equations, Laws &amp; Concepts' : 'Key Formulas &amp; Concepts'}</span><span class="sec-sub">${ch.formulas.length} items</span></div>
-        <div class="formula-list">
-          ${ch.formulas.map(f => `
-            <div class="formula-card">
-              <div>
-                <div class="formula-title">${esc(f.title)}</div>
-                <div class="formula-expr">${esc(f.expr)}</div>
+          <div class="sec-title"><span>${isSci ? 'Key Equations, Laws &amp; Concepts' : 'Key Formulas &amp; Concepts'}</span><span class="sec-sub">${ch.formulas.length} items</span></div>
+          <div class="formula-list">
+            ${ch.formulas.map(f => `
+              <div class="formula-card">
+                <div>
+                  <div class="formula-title">${esc(f.title)}</div>
+                  <div class="formula-expr">${esc(f.expr)}</div>
+                </div>
+                <button type="button" class="act-btn listen" onclick="cbseListenFormula('${esc((f.title + '. ' + f.expr).replace(/'/g, "\\'"))}')">🔊</button>
               </div>
-              <button type="button" class="act-btn listen" onclick="cbseListenFormula('${esc((f.title + '. ' + f.expr).replace(/'/g, "\\'"))}')">🔊</button>
+            `).join('')}
+          </div>
+          ${ch.revisionTable && ch.revisionTable.length ? `
+            <div class="panel" style="margin-top:14px;">
+              <h3>⚡ Chapter ${ch.num} — Quick Revision Sheet</h3>
+              <div class="table-scroll">
+                <table class="cbse-table">
+                  <tr><th>Topic</th><th>What Students Must Remember</th></tr>
+                  ${ch.revisionTable.map(r => `<tr><td><strong>${esc(r.topic)}</strong></td><td>${esc(r.rule)}</td></tr>`).join('')}
+                </table>
+              </div>
             </div>
-          `).join('')}
+          ` : ''}
+          ${ch.practiceTargets && ch.practiceTargets.length ? `
+            <div class="panel">
+              <h3>🎯 Chapter ${ch.num} — Exam Practice Target</h3>
+              <div class="table-scroll">
+                <table class="cbse-table">
+                  <tr><th>Question Type</th><th>Recommended Practice Target</th></tr>
+                  ${ch.practiceTargets.map(p => `<tr><td><strong>${esc(p.type)}</strong></td><td>${esc(p.count)} questions</td></tr>`).join('')}
+                </table>
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      tabBody = `
+        <div class="part-intro-banner overview">
+          <div class="part-intro-title">1. Lesson Overview</div>
+          <div class="part-intro-desc">Explore visual concept slides, ${isSci ? 'key equations and laws' : 'key formulas'}${chComics.length ? ', interactive flashcards, and story comics' : ', and interactive flashcards'} to build a strong foundation before exam practice.</div>
         </div>
-        ${ch.revisionTable && ch.revisionTable.length ? `
-          <div class="panel" style="margin-top:14px;">
-            <h3>⚡ Chapter ${ch.num} — Quick Revision Sheet</h3>
-            <div class="table-scroll">
-              <table class="cbse-table">
-                <tr><th>Topic</th><th>What Students Must Remember</th></tr>
-                ${ch.revisionTable.map(r => `<tr><td><strong>${esc(r.topic)}</strong></td><td>${esc(r.rule)}</td></tr>`).join('')}
-              </table>
-            </div>
-          </div>
-        ` : ''}
-        ${ch.practiceTargets && ch.practiceTargets.length ? `
-          <div class="panel">
-            <h3>🎯 Chapter ${ch.num} — Exam Practice Target</h3>
-            <div class="table-scroll">
-              <table class="cbse-table">
-                <tr><th>Question Type</th><th>Recommended Practice Target</th></tr>
-                ${ch.practiceTargets.map(p => `<tr><td><strong>${esc(p.type)}</strong></td><td>${esc(p.count)} questions</td></tr>`).join('')}
-              </table>
-            </div>
-          </div>
-        ` : ''}
+        <div class="overview-sub-tabs">
+          <button type="button" class="sub-pill-btn ${activeOverviewSub === 'formulas' ? 'active' : ''}" onclick="cbseSetOverviewSub('formulas')">${isSci ? '⚗️ Equations &amp; Notes' : '📘 Formulas &amp; Notes'} (${ch.formulas.length})</button>
+          ${chSlides.length ? `<button type="button" class="sub-pill-btn ${activeOverviewSub === 'slides' ? 'active' : ''}" onclick="cbseSetOverviewSub('slides')">📽️ Slides (${chSlides.length})</button>` : ''}
+          ${chFlash.length ? `<button type="button" class="sub-pill-btn ${activeOverviewSub === 'flashcards' ? 'active' : ''}" onclick="cbseSetOverviewSub('flashcards')">🃏 Flashcards (${chFlash.length})</button>` : ''}
+          ${chComics.length ? `<button type="button" class="sub-pill-btn ${activeOverviewSub === 'comics' ? 'active' : ''}" onclick="cbseSetOverviewSub('comics')">📖 Comics (${chComics.length})</button>` : ''}
+        </div>
+        ${overviewBody}
+        <div class="part-next-bar">
+          <button type="button" class="part-next-btn" onclick="cbseSetTab('exam')">Continue to 2. Exam Preparation →</button>
+        </div>
       `;
-    } else if (activeTab === 'slides') {
-      tabBody = renderChapterSlidesTab(ch);
-    } else if (activeTab === 'flashcards') {
-      tabBody = renderChapterFlashcardsTab(ch);
-    } else if (activeTab === 'qa') {
+    } else if (activeTab === 'exam') {
       const allQs = (ch.questions || []);
       const bucketOf = (q) => {
         const pt = (q.part || '').toUpperCase();
@@ -2804,19 +2982,22 @@
         if (pt.includes('PART C') || q.marks === 3) return '3m';
         return '4m';
       };
-      const counts = { all: allQs.length, '1m': 0, '2m': 0, '3m': 0, '4m': 0, '5m': 0, hots: 0, ar: 0 };
+      const counts = { all: allQs.length, '1m': 0, '2m': 0, '3m': 0, '4m': 0, '5m': 0, hots: 0, ar: 0, visual: 0 };
       allQs.forEach(q => {
         counts[bucketOf(q)]++;
         if (isAssertionQ(q)) counts.ar++;
+        if (isVisualQ(q)) counts.visual++;
       });
       let qs = state.partFilter === 'all'
         ? allQs
-        : (state.partFilter === 'ar' ? allQs.filter(isAssertionQ) : allQs.filter(q => bucketOf(q) === state.partFilter));
+        : (state.partFilter === 'ar'
+          ? allQs.filter(isAssertionQ)
+          : (state.partFilter === 'visual' ? allQs.filter(isVisualQ) : allQs.filter(q => bucketOf(q) === state.partFilter)));
       if (!isSci && state.track === 'basic') {
         qs = qs.slice().sort((a, b) => (a.level === 'both' ? -1 : 1) - (b.level === 'both' ? -1 : 1));
       }
       let lastPart = null;
-      const useParts = (isSci || state.track !== 'basic') && state.partFilter !== 'ar' && qs.some(q => !!q.part);
+      const useParts = (isSci || state.track !== 'basic') && state.partFilter !== 'ar' && state.partFilter !== 'visual' && qs.some(q => !!q.part);
       const renderedQs = qs.map(q => {
         let header = '';
         if (useParts && q.part && q.part !== lastPart) {
@@ -2827,6 +3008,10 @@
       }).join('');
       const pfBtn = (key, label) => counts[key] ? `<button type="button" class="f-chip ${state.partFilter === key ? 'active' : ''}" onclick="cbseSetPartFilter('${key}')">${label} (${counts[key]})</button>` : '';
       tabBody = `
+        <div class="part-intro-banner exam">
+          <div class="part-intro-title">2. Exam Preparation</div>
+          <div class="part-intro-desc">Practice 1, 2, 3, 4, and 5-mark board-style questions and answers, HOTS, Assertion–Reason problems, and visual graphs &amp; diagrams.</div>
+        </div>
         ${isSci ? '' : `
         <div class="legend-bar">
           <span><strong>Basic &amp; Standard:</strong> Core NCERT for both Code 241 &amp; 041.</span>
@@ -2841,27 +3026,144 @@
           ${pfBtn('5m', '5 Marks')}
           ${pfBtn('hots', 'HOTS')}
           ${pfBtn('ar', 'Assertion–Reason')}
+          ${pfBtn('visual', 'Graphs &amp; Diagrams')}
         </div>
-        <div class="info-box">Every answer includes: <strong>1. Step-by-Step Solution</strong> • <strong>2. Teacher Explanation</strong> • <strong>3. Practice Same-Type Question</strong>. Tap <strong>👨‍🏫 Teach</strong> for Blackboard mode, <strong>🔊 Listen</strong> for audio, <strong>🤖 Ask AI</strong> for doubts, or <strong>📝 Evaluate</strong> to check your written/photo answer.</div>
+        <div class="info-box">Every answer includes: <strong>1. Step-by-Step Solution</strong> • <strong>2. Teacher Explanation</strong> • <strong>3. Practice Same-Type Question</strong>. Tap <strong>👨‍🏫 Teach</strong> for Blackboard mode, <strong>🔊 Listen</strong> for audio, <strong>🤖 Ask AI</strong> for doubts, or <strong>📝 Evaluate</strong> to check your written or photo answer.</div>
         ${renderedQs}
+        <div class="part-next-bar">
+          <button type="button" class="part-next-btn" onclick="cbseSetTab('progress')">Continue to 3. Student Progress →</button>
+        </div>
       `;
     } else {
-      const ansMap = state.quizAnswers[ch.id] || {};
+      const prog = analyzeChapterProgress(ch);
+      const ansMap = prog.ansMap;
       const answeredCount = Object.keys(ansMap).length;
       let correctCount = 0;
-      (ch.mcqs || []).forEach((m, i) => { if (ansMap[i] === m.ans) correctCount++; });
+      prog.mcqs.forEach((m, i) => { if (ansMap[i] === m.ans) correctCount++; });
+      const bookmarks = loadJSON(STORE.BOOKMARKS, []);
+      const chSavedCount = (ch.questions || []).filter(q => bookmarks.includes(q.id)).length;
+      const accDisplay = prog.overallAcc !== null ? `${prog.overallAcc}%` : '—';
+      const bestMockDisplay = prog.chMocks.length ? `${prog.bestMockPct}%` : '—';
+
+      const strengthItems = [];
+      if (prog.strongMcqs.length > 0) {
+        strengthItems.push(`<li><strong>Mastered Quiz Concepts:</strong> You answered <strong>${prog.strongMcqs.length} of ${prog.mcqs.length}</strong> chapter MCQs accurately.</li>`);
+      }
+      if (prog.flashMastered > 0) {
+        strengthItems.push(`<li><strong>Flashcard Recall:</strong> <strong>${prog.flashMastered} of ${prog.flashcards.length}</strong> flashcards marked as <em>Got It!</em></li>`);
+      }
+      if (prog.bestMockPct >= 75) {
+        strengthItems.push(`<li><strong>Strong Mock Test Score:</strong> Best chapter mock test accuracy is <strong>${prog.bestMockPct}%</strong>.</li>`);
+      }
+      if (isDone) {
+        strengthItems.push(`<li><strong>Chapter Completed:</strong> You have marked Chapter ${ch.num} as completed.</li>`);
+      }
+      prog.strongMcqs.slice(0, 3).forEach(it => {
+        const cleanQ = stripTagsPlain(it.m.q).replace(/^Q\d+\.\s*/i, '');
+        strengthItems.push(`<li>✓ <strong>Q${it.idx + 1}:</strong> ${esc(cleanQ.slice(0, 90))}${cleanQ.length > 90 ? '…' : ''}</li>`);
+      });
+
+      const weaknessItems = [];
+      if (prog.weakMcqs.length > 0) {
+        weaknessItems.push(`<li><strong>Questions Needing Revision (${prog.weakMcqs.length}):</strong> Practice these missed MCQs again to turn them into strengths.</li>`);
+      }
+      if (prog.flashReview > 0) {
+        weaknessItems.push(`<li><strong>Flashcards to Review (${prog.flashReview}):</strong> Marked as <em>Need Practice</em> in Lesson Overview.</li>`);
+      }
+      if (prog.unattemptedMcqs.length > 0) {
+        weaknessItems.push(`<li><strong>Unattempted Quiz Questions (${prog.unattemptedMcqs.length}):</strong> Try the remaining MCQs below or launch a Mock Test.</li>`);
+      }
+      prog.weakMcqs.slice(0, 3).forEach(it => {
+        const cleanQ = stripTagsPlain(it.m.q).replace(/^Q\d+\.\s*/i, '');
+        weaknessItems.push(`<li>↻ <strong>Q${it.idx + 1}:</strong> ${esc(cleanQ.slice(0, 90))}${cleanQ.length > 90 ? '…' : ''}</li>`);
+      });
+
       tabBody = `
+        <div class="part-intro-banner progress">
+          <div class="part-intro-title">3. Student Progress</div>
+          <div class="part-intro-desc">Take mock tests and chapter quizzes, track your performance, and review your strengths and weaknesses for focused revision.</div>
+        </div>
+
+        <div class="prog-kpi-grid">
+          <div class="prog-kpi-card">
+            <div class="prog-kpi-val">${correctCount}/${prog.mcqs.length}</div>
+            <div class="prog-kpi-lbl">Chapter Quiz</div>
+            <div class="prog-kpi-sub">${prog.bestRec ? `Best: ${prog.bestRec.best}/${prog.bestRec.total}` : `${answeredCount} answered`}</div>
+          </div>
+          <div class="prog-kpi-card good">
+            <div class="prog-kpi-val">${accDisplay}</div>
+            <div class="prog-kpi-lbl">Overall Accuracy</div>
+            <div class="prog-kpi-sub">${prog.totalAttempts} attempt${prog.totalAttempts === 1 ? '' : 's'}</div>
+          </div>
+          <div class="prog-kpi-card">
+            <div class="prog-kpi-val">${prog.flashMastered}/${prog.flashcards.length}</div>
+            <div class="prog-kpi-lbl">Flashcards Ready</div>
+            <div class="prog-kpi-sub">${prog.flashReview > 0 ? `${prog.flashReview} to review` : 'Keep practicing'}</div>
+          </div>
+          <div class="prog-kpi-card warn">
+            <div class="prog-kpi-val">${bestMockDisplay}</div>
+            <div class="prog-kpi-lbl">Best Mock Score</div>
+            <div class="prog-kpi-sub">${prog.chMocks.length} mock test${prog.chMocks.length === 1 ? '' : 's'} • ${chSavedCount} saved</div>
+          </div>
+        </div>
+
         <div class="quiz-summary">
           <div>
-            <strong>Score: ${correctCount} / ${ch.mcqs.length}</strong>
-            <span class="sec-sub"> • Answered: ${answeredCount}/${ch.mcqs.length}${bestRec ? ` • Best: ${bestRec.best}/${bestRec.total}` : ''}</span>
+            <strong>🏆 Chapter Mock Test &amp; Performance</strong>
+            <div class="sec-sub">Attempt timed competition or untimed practice mode for Chapter ${ch.num}, or fix weak questions directly.</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="act-btn mock-launch-btn" onclick="cbseOpenMockTest('${isSci ? 'science' : 'maths'}','${esc(ch.id)}')">🏆 Mock Test</button>
+            <button type="button" class="act-btn mock-launch-btn" onclick="cbseOpenMockTest('${isSci ? 'science' : 'maths'}','${esc(ch.id)}')">🏆 Start Mock Test</button>
+            ${prog.weakMcqs.length > 0 ? `<button type="button" class="act-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;" onclick="CbseMockTest.openWeak('${esc(ch.id)}')">🎯 Practice Weak (${prog.weakMcqs.length})</button>` : ''}
             <button type="button" class="act-btn" onclick="cbseResetQuiz('${esc(ch.id)}')">🔄 Restart Quiz</button>
           </div>
         </div>
-        ${(ch.mcqs || []).map((m, idx) => {
+
+        <div class="sw-grid">
+          <div class="sw-card strength">
+            <div class="sw-head">
+              <h4>💪 Strengths</h4>
+              <span class="sw-pill good">${prog.strongMcqs.length} Strong</span>
+            </div>
+            ${strengthItems.length
+              ? `<ul class="sw-list">${strengthItems.join('')}</ul>`
+              : `<div class="sw-empty">Complete a few quiz questions, flashcards, or a mock test to view your chapter strengths here.</div>`
+            }
+          </div>
+          <div class="sw-card weakness">
+            <div class="sw-head">
+              <h4>🎯 Weaknesses &amp; Focus Areas</h4>
+              <span class="sw-pill warn">${prog.weakMcqs.length + prog.flashReview} Focus</span>
+            </div>
+            ${weaknessItems.length
+              ? `<ul class="sw-list">${weaknessItems.join('')}</ul>`
+              : `<div class="sw-empty">Great work! No weak questions or pending review flashcards detected in this chapter right now.</div>`
+            }
+            ${(prog.weakMcqs.length > 0 || prog.flashReview > 0) ? `
+              <div class="sw-actions">
+                ${prog.weakMcqs.length > 0 ? `<button type="button" class="act-btn mock-launch-btn" onclick="CbseMockTest.openWeak('${esc(ch.id)}')">🎯 Fix ${prog.weakMcqs.length} Weak MCQ${prog.weakMcqs.length > 1 ? 's' : ''}</button>` : ''}
+                ${prog.flashReview > 0 ? `<button type="button" class="act-btn" onclick="cbseOpenFlashReview()">🃏 Review ${prog.flashReview} Flashcard${prog.flashReview > 1 ? 's' : ''}</button>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        ${prog.chMocks.length ? `
+          <div class="panel">
+            <h3>📈 Recent Mock Test Performance (Chapter ${ch.num})</h3>
+            <div class="mock-hist-list">
+              ${prog.chMocks.slice(0, 5).map(r => `
+                <div class="mock-hist-row">
+                  <span><strong>${esc(r.medal || '🏅')} ${r.mode === 'practice' ? 'Practice Mode' : 'Competition Mode'}</strong> • ${esc(r.date || '')}</span>
+                  <span><strong>${r.score}/${r.total} (${r.accuracy}%)</strong>${r.points ? ` • ${r.points} pts` : ''}${r.timeStr ? ` • ⏱ ${esc(r.timeStr)}` : ''}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="sec-title"><span>📝 Chapter Practice Quiz (MCQs)</span><span class="sec-sub">${answeredCount}/${prog.mcqs.length} answered</span></div>
+        ${prog.mcqs.map((m, idx) => {
           const picked = ansMap[idx];
           const isAnswered = picked !== undefined;
           const isArMcq = /assertion\s*\(a\)/i.test(m.q || '');
@@ -2903,12 +3205,19 @@
         </div>
       </div>
 
-      <div class="tabs">
-        <button type="button" class="tab-btn ${activeTab === 'concepts' ? 'active' : ''}" onclick="cbseSetTab('concepts')">${isSci ? '⚗️ Equations' : '📘 Formulas'} (${ch.formulas.length})</button>
-        <button type="button" class="tab-btn ${activeTab === 'slides' ? 'active' : ''}" onclick="cbseSetTab('slides')">📽️ Slides (${chSlides.length})</button>
-        <button type="button" class="tab-btn ${activeTab === 'flashcards' ? 'active' : ''}" onclick="cbseSetTab('flashcards')">🃏 Flashcards (${chFlash.length})</button>
-        <button type="button" class="tab-btn ${activeTab === 'qa' ? 'active' : ''}" onclick="cbseSetTab('qa')">📝 Q&amp;A (${(ch.questions || []).length})</button>
-        <button type="button" class="tab-btn ${activeTab === 'quiz' ? 'active' : ''}" onclick="cbseSetTab('quiz')">🎯 Quiz (${(ch.mcqs || []).length})</button>
+      <div class="tabs lesson-parts-tabs" role="tablist" aria-label="Lesson Sections">
+        <button type="button" role="tab" aria-selected="${activeTab === 'overview'}" class="tab-btn part-tab ${activeTab === 'overview' ? 'active' : ''}" onclick="cbseSetTab('overview')">
+          <span class="part-num">1</span>
+          <span class="part-txt"><strong>Lesson Overview</strong><small>Slides • Formulas • Flashcards${chComics.length ? ' • Comics' : ''}</small></span>
+        </button>
+        <button type="button" role="tab" aria-selected="${activeTab === 'exam'}" class="tab-btn part-tab ${activeTab === 'exam' ? 'active' : ''}" onclick="cbseSetTab('exam')">
+          <span class="part-num">2</span>
+          <span class="part-txt"><strong>Exam Preparation</strong><small>${(ch.questions || []).length} Q&amp;A • 1–5M &amp; Diagrams</small></span>
+        </button>
+        <button type="button" role="tab" aria-selected="${activeTab === 'progress'}" class="tab-btn part-tab ${activeTab === 'progress' ? 'active' : ''}" onclick="cbseSetTab('progress')">
+          <span class="part-num">3</span>
+          <span class="part-txt"><strong>Student Progress</strong><small>Mock Test • Strengths &amp; Weaknesses</small></span>
+        </button>
       </div>
 
       ${tabBody}
@@ -3199,17 +3508,17 @@
       } else if (state.bb.open) {
         e.preventDefault();
         window.bbStep(delta);
-      } else if (state.view === 'chapter' && state.chapterTab === 'slides') {
+      } else if (isOverviewSlidesOpen(state.chapterId)) {
         const ch = getChapter(state.chapterId);
         if (getChapterSlides(ch).length) {
           e.preventDefault();
           window.cbseSlideStep(delta);
         }
-      } else if (state.view === 'chapter' && state.chapterTab === 'flashcards') {
+      } else if (state.view === 'chapter' && state.chapterTab === 'overview' && state.overviewSub === 'flashcards') {
         e.preventDefault();
         window.cbseFlashStep(delta);
       }
-    } else if (e.key === ' ' && state.view === 'chapter' && state.chapterTab === 'flashcards') {
+    } else if (e.key === ' ' && state.view === 'chapter' && state.chapterTab === 'overview' && state.overviewSub === 'flashcards') {
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
       if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'BUTTON') {
         e.preventDefault();
@@ -3686,10 +3995,11 @@
       }
       const pool = [];
       selected.forEach(ch => {
-        (ch.mcqs || []).forEach(m => {
+        (ch.mcqs || []).forEach((m, qIdx) => {
           if (m && m.q && Array.isArray(m.options) && m.options.length === 4 && typeof m.ans === 'number' && m.ans >= 0 && m.ans <= 3) {
             pool.push({
               chId: ch.id,
+              qIdx,
               chNum: ch.num,
               chTitle: ch.title,
               unit: String(ch.unit || '').split(':')[0],
@@ -4080,12 +4390,64 @@
       `;
     },
 
+    openWeak(chId) {
+      const ch = getChapter(chId);
+      if (!ch) return;
+      const prog = analyzeChapterProgress(ch);
+      if (!prog.weakMcqs.length) return;
+      this.clearTimers();
+      this.subject = isScienceChapter(ch) ? 'science' : 'maths';
+      this.scopeType = 'chapter';
+      this.chapterId = ch.id;
+      this.mode = 'practice';
+      this.isOpen = true;
+      const modal = document.getElementById('cbseMockModal');
+      if (modal) modal.classList.add('open');
+
+      const subjLabel = this.subject === 'science' ? 'Science (086)' : (state.track === 'basic' ? 'Mathematics Basic (241)' : 'Mathematics Std (041)');
+      this.questions = prog.weakMcqs.map(it => ({
+        chId: ch.id,
+        qIdx: it.idx,
+        chNum: ch.num,
+        chTitle: ch.title,
+        unit: String(ch.unit || '').split(':')[0],
+        q: it.m.q,
+        options: it.m.options.slice(),
+        ans: it.m.ans,
+        exp: it.m.exp || ''
+      }));
+      this.activeScopeKey = `${this.subject}_weak_${ch.id}`;
+      this.activeSubjLabel = subjLabel;
+      this.activeScopeShort = `Chapter ${ch.num} • Weak Areas`;
+      this.activeTopicTitle = `${ch.title} (Weak Question Revision)`;
+      this.activeIsFullChapter = false;
+      this.activeChapterId = ch.id;
+      this.currentIdx = 0;
+      this.userAnswers = new Array(this.questions.length).fill(null);
+      this.score = 0;
+      this.basePoints = 0;
+      this.streak = 0;
+      this.maxStreak = 0;
+      this.streakPoints = 0;
+      this.speedBonus = 0;
+      this.speedTierName = '';
+      this.totalPoints = 0;
+      this.totalTimeElapsed = 0;
+      this.lastResult = null;
+      this.startMs = Date.now();
+      touchActivity();
+      this.renderQuestion();
+    },
+
     answer(optIdx) {
       if (this.userAnswers[this.currentIdx]) return;
       const q = this.questions[this.currentIdx];
       if (!q) return;
       const isCorrect = optIdx === q.ans;
       this.userAnswers[this.currentIdx] = { selectedIdx: optIdx, isCorrect };
+      if (q.chId && q.qIdx !== undefined) {
+        recordMcqAttempt(q.chId, q.qIdx, isCorrect);
+      }
 
       if (isCorrect) {
         this.score++;
@@ -4176,12 +4538,32 @@
           saveJSON(lKey, recs.slice(0, 10));
         }
 
+        // Record attempt in chapter/mock history (both Competition & Practice modes)
+        recordMockHistoryEntry({
+          scopeKey: this.activeScopeKey,
+          subject: this.subject,
+          chapterId: this.activeChapterId || '',
+          scopeShort: this.activeScopeShort,
+          topicTitle: this.activeTopicTitle,
+          mode: this.mode,
+          score: this.score,
+          total: totalQ,
+          accuracy,
+          points: this.totalPoints,
+          timeStr,
+          medal: medalEmoji,
+          date: todayDate,
+          ts: Date.now()
+        });
+
         // Sync chapter best score if full chapter test was taken
         if (this.activeIsFullChapter && this.activeChapterId) {
           const qs = loadJSON(STORE.QUIZ, {});
           const prev = qs[this.activeChapterId] || { best: 0, total: totalQ };
           qs[this.activeChapterId] = { best: Math.max(prev.best, this.score), total: totalQ, last: this.score };
           saveJSON(STORE.QUIZ, qs);
+        }
+        if (state.view === 'chapter' && state.chapterTab === 'progress') {
           render();
         }
         this.playSound('win');

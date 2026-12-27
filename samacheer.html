@@ -123,7 +123,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261215_v227';
+    const CURRENT_BUILD = '20261227_v262';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -329,6 +329,11 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Mukta Malar', 'Nirmala UI', sans-serif;
+  }
+
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   body {
@@ -962,6 +967,186 @@
     box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
   }
 
+  /* 3-Part Lesson Structure (Overview, Exam Preparation, Student Progress) */
+  .lesson-parts-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+    padding: 6px;
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .part-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    padding: 10px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    min-width: 0;
+    white-space: normal;
+    transition: all 0.18s ease;
+  }
+  .part-tab-btn:hover {
+    border-color: var(--primary);
+  }
+  .part-tab-btn.active {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+  .part-tab-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .part-tab-btn.active .part-tab-num {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+  .part-tab-txt {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+  }
+  .part-tab-txt strong {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .part-tab-txt small {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.78;
+    line-height: 1.25;
+  }
+  @media (max-width: 680px) {
+    .lesson-parts-tabs {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+  .part-intro-banner {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 12px 0;
+  }
+  .part-intro-banner.exam { border-left-color: #d97706; }
+  .part-intro-banner.progress { border-left-color: #16a34a; }
+  .part-intro-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 3px;
+  }
+  .part-intro-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .overview-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .overview-mini-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .overview-mini-card h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0;
+  }
+  .overview-mini-card p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin: 0;
+    flex: 1;
+  }
+  .sam-prog-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  @media (max-width: 640px) {
+    .sam-prog-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .sam-prog-kpi {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .sam-prog-kpi .val { font-size: 20px; font-weight: 800; color: var(--primary); line-height: 1.15; }
+  .sam-prog-kpi.good .val { color: #16a34a; }
+  .sam-prog-kpi.warn .val { color: #d97706; }
+  .sam-prog-kpi .lbl { font-size: 11.5px; font-weight: 800; color: var(--text-muted); margin-top: 4px; }
+  .sam-prog-kpi .sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .sam-sw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  @media (max-width: 640px) {
+    .sam-sw-grid { grid-template-columns: 1fr; }
+  }
+  .sam-sw-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .sam-sw-card.strength { border-top: 4px solid #16a34a; }
+  .sam-sw-card.weakness { border-top: 4px solid #f59e0b; }
+  .sam-sw-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin-top: 8px;
+  }
+  .sam-sw-list li {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+
   /* Equal-sized Filter Grid & Green & Golden Buttons */
   .filter-group-grid {
     display: grid;
@@ -1160,7 +1345,7 @@
   }
   .formula-guide-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 12px;
     padding: 14px;
   }
@@ -1202,8 +1387,10 @@
     border-radius: 10px;
     padding: 8px;
     text-align: center;
-    overflow-x: auto;
+    max-width: 100%;
+    overflow-x: hidden;
   }
+  .formula-svg-wrap svg { max-width: 100%; height: auto; }
   body.dark .formula-guide-wrap { border-color: #334155; }
   body.dark .formula-guide-header {
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
@@ -4451,15 +4638,15 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
       </div>
 
       <!-- Subject Tabs -->
-      <div class="pattern-tab-bar" style="display:flex; background:#f8fafc; border-bottom:1px solid #e2e8f0; overflow-x:auto; padding:10px 14px; gap:8px; flex-shrink:0;">
-        <button type="button" class="tab-btn" id="patTab_tamil" onclick="selectPatternTab('tamil')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px; white-space:nowrap;">📕 தமிழ் (100M)</button>
-        <button type="button" class="tab-btn" id="patTab_english" onclick="selectPatternTab('english')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px; white-space:nowrap;">📘 English (100M)</button>
-        <button type="button" class="tab-btn" id="patTab_maths_tm" onclick="selectPatternTab('maths_tm')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px; white-space:nowrap;">📐 கணிதம் TM (100M)</button>
-        <button type="button" class="tab-btn" id="patTab_maths_em" onclick="selectPatternTab('maths_em')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px; white-space:nowrap;">📏 Maths EM (100M)</button>
-        <button type="button" class="tab-btn" id="patTab_science_tm" onclick="selectPatternTab('science_tm')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px; white-space:nowrap;">🔬 அறிவியல் TM (75+25M)</button>
-        <button type="button" class="tab-btn" id="patTab_science_em" onclick="selectPatternTab('science_em')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px; white-space:nowrap;">🧪 Science EM (75+25M)</button>
-        <button type="button" class="tab-btn" id="patTab_social_tm" onclick="selectPatternTab('social_tm')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px; white-space:nowrap;">🌍 சமூக அறிவியல் TM (100M)</button>
-        <button type="button" class="tab-btn" id="patTab_social_em" onclick="selectPatternTab('social_em')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px; white-space:nowrap;">🌐 Social Science EM (100M)</button>
+      <div class="pattern-tab-bar" style="display:flex; flex-wrap:wrap; background:#f8fafc; border-bottom:1px solid #e2e8f0; padding:10px 14px; gap:8px; flex-shrink:0;">
+        <button type="button" class="tab-btn" id="patTab_tamil" onclick="selectPatternTab('tamil')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px;">📕 தமிழ் (100M)</button>
+        <button type="button" class="tab-btn" id="patTab_english" onclick="selectPatternTab('english')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px;">📘 English (100M)</button>
+        <button type="button" class="tab-btn" id="patTab_maths_tm" onclick="selectPatternTab('maths_tm')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px;">📐 கணிதம் TM (100M)</button>
+        <button type="button" class="tab-btn" id="patTab_maths_em" onclick="selectPatternTab('maths_em')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px;">📏 Maths EM (100M)</button>
+        <button type="button" class="tab-btn" id="patTab_science_tm" onclick="selectPatternTab('science_tm')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px;">🔬 அறிவியல் TM (75+25M)</button>
+        <button type="button" class="tab-btn" id="patTab_science_em" onclick="selectPatternTab('science_em')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px;">🧪 Science EM (75+25M)</button>
+        <button type="button" class="tab-btn" id="patTab_social_tm" onclick="selectPatternTab('social_tm')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px;">🌍 சமூக அறிவியல் TM (100M)</button>
+        <button type="button" class="tab-btn" id="patTab_social_em" onclick="selectPatternTab('social_em')" style="font-weight:800; font-size:13px; padding:8px 14px; border-radius:8px;">🌐 Social Science EM (100M)</button>
       </div>
 
       <!-- Modal Body (Dynamic Pattern Content) -->
@@ -7703,6 +7890,7 @@ function resumeLastVisitedLesson() {
           view: 'lesson',
           subId: currentSubject.id,
           lesId: currentLesson.id,
+          lessonPart: (typeof currentLessonPart !== 'undefined' ? currentLessonPart : 'overview'),
           page: (typeof currentLessonPage !== 'undefined' ? currentLessonPage : 1),
           filter: (typeof currentFilter !== 'undefined' ? currentFilter : 'all'),
           subSection: (typeof currentSubSection !== 'undefined' ? currentSubSection : 'all'),
@@ -7747,6 +7935,7 @@ function resumeLastVisitedLesson() {
       }
       if (st.view === 'lesson' && st.lesId && typeof selectLesson === 'function') {
         selectLesson(st.lesId, st.filter || 'all', { skipPushState: true });
+        if (st.lessonPart && typeof currentLessonPart !== 'undefined') currentLessonPart = st.lessonPart;
         if (typeof currentSubSection !== 'undefined') currentSubSection = st.subSection || 'all';
         if (typeof currentLessonPage !== 'undefined') currentLessonPage = st.page || 1;
         renderLessonGuide();
@@ -7795,7 +7984,7 @@ function resumeLastVisitedLesson() {
 
       <!-- Official Website Link Card (Half Size Compact Banner) -->
       <div class="official-web-link-bar" style="background:linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border:1.5px solid #7dd3fc; border-radius:10px; padding:6px 14px; margin:6px 0 8px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; box-shadow:0 2px 6px rgba(2,132,199,0.08);">
-        <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:220px;">
+        <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
           <span style="font-size:16px; background:#ffffff; width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,0.08); flex-shrink:0;">🌐</span>
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span style="font-size:10px; font-weight:800; background:#0284c7; color:#ffffff; padding:2px 7px; border-radius:5px; text-transform:uppercase;">அதிகாரப்பூர்வ தளம் (Official Website)</span>
@@ -8521,6 +8710,7 @@ function resumeLastVisitedLesson() {
     `;
   }
 
+  let currentLessonPart = 'overview'; // 'overview' | 'exam' | 'progress'
   let currentSubSection = 'all';
   let lessonSearchQuery = '';
   let contentFontSize = 16;
@@ -8799,7 +8989,7 @@ function resumeLastVisitedLesson() {
           <div style="font-size:13px; font-weight:800; color:var(--text-main); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
             <span>⚡ ${isEm ? 'Key Formulas and Rules:' : (isTm ? 'முக்கிய சூத்திரங்கள் & பண்புகள்:' : 'முக்கிய சூத்திரங்கள் & பண்புகள் (Key Formulas & Rules):')}</span>
           </div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:8px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:8px;">
             ${lesson.formulas.map(f => `
               <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:13px;">
                 <span style="font-weight:800; color:${accentColor};">${f.title}:</span>
@@ -8893,7 +9083,7 @@ function resumeLastVisitedLesson() {
     return `
       <div class="formula-guide-wrap" style="border-left-color:${accentColor};">
         <div class="formula-guide-header" onclick="toggleFormulaGuide()" style="${formulaGuideExpanded ? '' : 'border-bottom:none;'}">
-          <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:220px;">
+          <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
             <span style="font-size:22px; background:rgba(37,99,235,0.12); width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;">📐</span>
             <div>
               <div style="font-size:14px; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -8930,10 +9120,41 @@ function resumeLastVisitedLesson() {
     renderLessonGuide();
   }
 
+  function setLessonPart(part) {
+    if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
+    if (window.storyAudioPlayer) storyAudioPlayer.stop();
+    if (window.continuousAudioPlayer) continuousAudioPlayer.stop();
+    if (typeof stopStudentTipVoice === 'function') stopStudentTipVoice();
+    currentLessonPart = (part === 'exam' || part === 'progress') ? part : 'overview';
+    if (currentLessonPart !== 'overview') currentLessonViewMode = 'qa';
+    renderLessonGuide();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openLessonSectionInExam(secId) {
+    if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
+    if (window.storyAudioPlayer) storyAudioPlayer.stop();
+    currentLessonPart = 'exam';
+    currentLessonViewMode = 'qa';
+    currentSubSection = secId || 'all';
+    currentFilter = 'all';
+    currentLessonPage = 1;
+    renderLessonGuide();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openLessonFilterInExam(filterType) {
+    currentLessonPart = 'exam';
+    currentLessonViewMode = 'qa';
+    setFilter(filterType);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   function setLessonViewMode(mode) {
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
     if (window.storyAudioPlayer) storyAudioPlayer.stop();
     currentLessonViewMode = mode;
+    currentLessonPart = (mode === 'story') ? 'overview' : 'exam';
     renderLessonGuide();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -9712,11 +9933,12 @@ function resumeLastVisitedLesson() {
     }
     resolveLessonData(currentLesson);
     try { if (currentSubject && currentLesson) { saveLastVisitedLesson(subId, lesId, currentSubject.name, currentLesson.title || currentLesson.unit || ''); } } catch(e) {}
+    currentLessonPart = (defaultFilter && defaultFilter !== 'all') ? 'exam' : 'overview';
     currentSubSection = 'all';
     currentFilter = defaultFilter;
     lessonSearchQuery = '';
     currentLessonPage = 1;
-    currentLessonViewMode = 'qa'; formulaGuideExpanded = false;
+    currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
     if (currentLesson && currentLesson.stories && currentLesson.stories.length > 0) {
       currentStoryId = currentLesson.stories[0].id;
     }
@@ -9746,54 +9968,96 @@ function resumeLastVisitedLesson() {
     }
   }
 
+  function buildLessonPartsHeaderHtml(isEm, isTm, allQuestionsLen) {
+    const part1Sub = isEm ? 'Story • Formulas • Sections • Key Points' : 'கதை • சூத்திரங்கள் • பாடப் பகுதிகள் • முக்கியக் குறிப்புகள்';
+    const part2Sub = isEm ? `${allQuestionsLen} Q&As • 1–8M • Graph / Map` : `${allQuestionsLen} வினாக்கள் • 1–8M • வரைபடம்`;
+    const part3Sub = isEm ? 'Mock Test • Performance • Strengths & Weaknesses' : 'மாதிரித் தேர்வு • செயல்திறன் • பலம் & பலவீனம்';
+    return `
+      <div class="guide-header-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div style="min-width:0; flex:1;">
+            <span class="unit-badge">${currentLesson.unit}</span>
+            <h2 style="font-size:22px; font-weight:800; margin-top:6px; word-break:break-word;">${currentLesson.title}</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="tab-btn" onclick="selectSubject('${currentSubject.id}')" style="display:flex; align-items:center; gap:5px; background:var(--primary-light); color:var(--primary); font-weight:800;">
+              ⬅ ${isEm ? 'Units' : (isTm ? 'அலகுகள்' : 'அலகுகள் (Units)')}
+            </button>
+            <button class="tab-btn" onclick="goHome()" style="display:flex; align-items:center; gap:5px; font-weight:700;">
+              🏠 ${isEm ? 'Home' : (isTm ? 'முகப்பு' : 'முகப்பு (Home)')}
+            </button>
+          </div>
+        </div>
+
+        <div class="lesson-parts-tabs" role="tablist" aria-label="Lesson Sections">
+          <button type="button" role="tab" aria-selected="${currentLessonPart === 'overview'}" class="part-tab-btn ${currentLessonPart === 'overview' ? 'active' : ''}" onclick="setLessonPart('overview')">
+            <span class="part-tab-num">1</span>
+            <span class="part-tab-txt">
+              <strong>${isEm ? 'Lesson Overview' : 'பாடச் சுருக்கம் (Lesson Overview)'}</strong>
+              <small>${part1Sub}</small>
+            </span>
+          </button>
+          <button type="button" role="tab" aria-selected="${currentLessonPart === 'exam'}" class="part-tab-btn ${currentLessonPart === 'exam' ? 'active' : ''}" onclick="setLessonPart('exam')">
+            <span class="part-tab-num">2</span>
+            <span class="part-tab-txt">
+              <strong>${isEm ? 'Exam Preparation' : 'தேர்வுத் தயாரிப்பு (Exam Prep)'}</strong>
+              <small>${part2Sub}</small>
+            </span>
+          </button>
+          <button type="button" role="tab" aria-selected="${currentLessonPart === 'progress'}" class="part-tab-btn ${currentLessonPart === 'progress' ? 'active' : ''}" onclick="setLessonPart('progress')">
+            <span class="part-tab-num">3</span>
+            <span class="part-tab-txt">
+              <strong>${isEm ? 'Student Progress' : 'மாணவர் முன்னேற்றம் (Progress)'}</strong>
+              <small>${part3Sub}</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
   function renderLessonGuide() {
     var recBox = document.getElementById('emergencyRecoveryBox'); if (recBox) recBox.style.display = 'none';
     const container = document.getElementById('appContainer');
     if (!currentLesson) return;
     resolveLessonData(currentLesson);
     const allQuestions = currentLesson.questions || [];
-
-    // Check if this lesson has story data
     const hasStories = currentLesson.stories && currentLesson.stories.length > 0;
+    const isEm = Boolean(currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english'));
+    const isEnglish = Boolean(currentSubject && currentSubject.id === 'english');
+    const isMath = Boolean(currentSubject && (currentSubject.id.includes('maths') || currentSubject.id.includes('math')));
+    const isTm = Boolean(currentSubject && (currentSubject.id.endsWith('_tm') || currentSubject.id === 'tamil'));
+    const isScience = Boolean(currentSubject && currentSubject.id.startsWith('science'));
+    const isSocial = Boolean(currentSubject && (currentSubject.id.startsWith('social') || currentSubject.id === 'social_science'));
+    const partsHeaderHtml = buildLessonPartsHeaderHtml(isEm, isTm, allQuestions.length);
 
-    // IF in Story Mode and lesson has stories, render Story Reader View
-    if (currentLessonViewMode === 'story' && hasStories) {
+    // IF in Part 1 Overview + Story Mode and lesson has stories, render Story Reader View
+    if (currentLessonPart === 'overview' && currentLessonViewMode === 'story' && hasStories) {
       const activeStory = currentLesson.stories.find(s => s.id === currentStoryId) || currentLesson.stories[0];
       const hasAnyEnglish = activeStory.scenes && activeStory.scenes.some(sc => sc.englishContent || sc.audioNarrationEn);
 
       container.innerHTML = `
+        ${partsHeaderHtml}
         <div class="guide-header-card">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-            <div>
-              <span class="unit-badge">${currentLesson.unit}</span>
-              <h2 style="font-size:22px; font-weight:800; margin-top:6px;">${currentLesson.title}</h2>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              
-              <button class="tab-btn" onclick="selectSubject('${currentSubject.id}')" style="display:flex; align-items:center; gap:5px; background:var(--primary-light); color:var(--primary); font-weight:800;">
-                ⬅ அலகுகள் (Units)
-              </button>
-              <button class="tab-btn" onclick="goHome()" style="display:flex; align-items:center; gap:5px; font-weight:700;">
-                🏠 முகப்பு (Home)
-              </button>
-            </div>
+          <div class="part-intro-banner" style="margin-top:0;">
+            <div class="part-intro-title">1. ${isEm ? 'Lesson Overview — Interactive Story Mode' : 'பாடச் சுருக்கம் — கதை வழிக் கற்றல் (Story Mode)'}</div>
+            <div class="part-intro-desc">${isEm ? 'Read and listen to the complete bilingual story narrative before practicing exam questions.' : 'தேர்வு வினா-விடைகளுக்கு முன் பாடக் கதையை எளிய தமிழிலும் ஆங்கிலத்திலும் படித்து, குரல் வழி கேட்டுப் புரிந்து கொள்ளுங்கள்.'}</div>
           </div>
 
-          <!-- Mode Switcher -->
-          <div style="display:flex; align-items:center; gap:8px; margin:14px 0 6px 0; flex-wrap:wrap;">
-            <button class="tab-btn active" onclick="setLessonViewMode('story')" style="font-size:14px; font-weight:800; padding:10px 18px; border-radius:10px; display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg, #16a34a, #15803d); color:#fff; border-color:#15803d; box-shadow:0 4px 12px rgba(22,163,74,0.3);">
+          <div style="display:flex; align-items:center; gap:8px; margin:10px 0 6px 0; flex-wrap:wrap;">
+            <button class="tab-btn active" onclick="setLessonViewMode('story')" style="font-size:13.5px; font-weight:800; padding:9px 16px; border-radius:10px; display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #16a34a, #15803d); color:#fff; border-color:#15803d;">
               <span>📖 கதையைத் தமிழில் வாசிக்க (Story Mode)</span>
             </button>
-            <button class="tab-btn" onclick="setLessonViewMode('qa')" style="font-size:14px; font-weight:800; padding:10px 18px; border-radius:10px; display:inline-flex; align-items:center; gap:8px;">
-              <span>📝 தேர்வு வினா - விடைகள் (${allQuestions.length} Q&As)</span>
+            <button class="tab-btn" onclick="currentLessonViewMode='qa'; renderLessonGuide();" style="font-size:13.5px; font-weight:800; padding:9px 16px; border-radius:10px; display:inline-flex; align-items:center; gap:6px;">
+              <span>📋 ${isEm ? 'Overview Summary' : 'பாடச் சுருக்கம்'}</span>
             </button>
-            <button class="tab-btn" onclick="openMockTestModal()" style="font-size:14px; font-weight:800; padding:10px 18px; border-radius:10px; display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg, #f59e0b, #d97706); color:#fff; border:none; box-shadow:0 4px 12px rgba(245,158,11,0.35);" title="மாதிரித் தேர்வு மற்றும் மாணவர் அறிவுப் போட்டி">
-              <span>🏆 மாதிரித் தேர்வு & போட்டி</span>
+            <button class="tab-btn" onclick="setLessonPart('exam')" style="font-size:13.5px; font-weight:800; padding:9px 16px; border-radius:10px; display:inline-flex; align-items:center; gap:6px;">
+              <span>📝 2. ${isEm ? 'Exam Preparation' : 'தேர்வுத் தயாரிப்பு'} (${allQuestions.length})</span>
             </button>
           </div>
 
           <!-- Story Picker Pills (Arranged with flex-wrap: wrap, no horizontal scrolling) -->
-          <div style="margin-top:14px; background:var(--bg-page); padding:12px; border-radius:12px; border:1px solid var(--border);">
+          <div style="margin-top:12px; background:var(--bg-page); padding:12px; border-radius:12px; border:1px solid var(--border);">
             <div style="font-size:12.5px; font-weight:800; color:var(--text-main); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
               <span>📚 படிக்க விரும்பும் கதையைத் தேர்வு செய்க:</span>
             </div>
@@ -9874,7 +10138,7 @@ function resumeLastVisitedLesson() {
               <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
                 <span>🎭 கதையின் முதன்மைக் கதாபாத்திரங்கள் (Characters):</span>
               </div>
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:10px;">
                 ${activeStory.characters.map(ch => `
                   <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:10px 12px;">
                     <div style="font-weight:800; font-size:13.5px; color:var(--text-main);">${ch.name}</div>
@@ -9980,8 +10244,8 @@ function resumeLastVisitedLesson() {
               <div style="font-size:14px; font-weight:800; color:var(--text-main); margin-bottom:10px; display:flex; align-items:center; gap:6px;">
                 <span>🔤 பாடத்தின் முக்கிய ஆங்கிலச் சொற்களும் தமிழ் அர்த்தங்களும் (Key Vocabulary):</span>
               </div>
-              <div style="overflow-x:auto;">
-                <table style="width:100%; border-collapse:collapse; font-size:${contentFontSize - 2}px;">
+              <div style="width:100%; max-width:100%;">
+                <table style="width:100%; border-collapse:collapse; font-size:12.5px; word-break:break-word; overflow-wrap:anywhere;">
                   <tr style="background:#eff6ff; color:#1e40af;">
                     <th style="padding:8px 10px; border:1px solid #94a3b8; text-align:left;">English Word</th>
                     <th style="padding:8px 10px; border:1px solid #94a3b8; text-align:left;">வகை (Type)</th>
@@ -10024,16 +10288,9 @@ function resumeLastVisitedLesson() {
           </div>
         </div>
       `;
+      saveActiveWorkingState('lesson');
       return;
     }
-
-    // --- OTHERWISE: Render Q&A Bank ---
-    const isEm = Boolean(currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english'));
-    const isEnglish = Boolean(currentSubject && currentSubject.id === 'english');
-    const isMath = Boolean(currentSubject && (currentSubject.id.includes('maths') || currentSubject.id.includes('math')));
-    const isTm = Boolean(currentSubject && (currentSubject.id.endsWith('_tm') || currentSubject.id === 'tamil'));
-    const isScience = Boolean(currentSubject && currentSubject.id.startsWith('science'));
-    const isSocial = Boolean(currentSubject && (currentSubject.id.startsWith('social') || currentSubject.id === 'social_science'));
 
     const isGraphOrDiagramQuestion = (q) => {
       if (!q) return false;
@@ -10206,76 +10463,247 @@ function resumeLastVisitedLesson() {
       `;
     }
 
-    container.innerHTML = `
-      <div class="guide-header-card">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <div>
-            <span class="unit-badge">${currentLesson.unit}</span>
-            <h2 style="font-size:22px; font-weight:800; margin-top:6px;">${currentLesson.title}</h2>
+    if (currentLessonPart === 'overview') {
+      const formulasHtml = renderFormulaSection(currentLesson, currentSubject, isEm, isTm);
+      const caseStudyHtml = (typeof renderSamacheerCaseStudyBanner === 'function') ? renderSamacheerCaseStudyBanner(currentLesson, isEm) : '';
+      container.innerHTML = `
+        ${partsHeaderHtml}
+        <div class="guide-header-card">
+          <div class="part-intro-banner" style="margin-top:0;">
+            <div class="part-intro-title">1. ${isEm ? 'Lesson Overview' : 'பாடச் சுருக்கம் (Lesson Overview)'}</div>
+            <div class="part-intro-desc">${isEm
+              ? 'Explore key formulas, bilingual stories, chapter sections, visual diagrams, and memory checkpoints before practicing exam questions.'
+              : 'தேர்வு வினா-விடைகளுக்கு முன் முக்கிய சூத்திரங்கள், கதை விளக்கங்கள், பாடப் பகுதிகள், வரைபடங்கள் மற்றும் நினைவூட்டல் புள்ளிகளைப் பார்த்துத் தெளிவு பெறுங்கள்.'}</div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            
-            <button class="tab-btn" onclick="selectSubject('${currentSubject.id}')" style="display:flex; align-items:center; gap:5px; background:var(--primary-light); color:var(--primary); font-weight:800;">
-              ⬅ ${isEm ? 'Units' : (isTm ? 'அலகுகள்' : 'அலகுகள் (Units)')}
-            </button>
-            <button class="tab-btn" onclick="goHome()" style="display:flex; align-items:center; gap:5px; font-weight:700;">
-              🏠 ${isEm ? 'Home' : (isTm ? 'முகப்பு' : 'முகப்பு (Home)')}
+
+          ${formulasHtml}
+          ${caseStudyHtml}
+
+          <div class="overview-cards-grid">
+            ${hasStories ? `
+              <div class="overview-mini-card">
+                <h4>📖 ${isEm ? 'Interactive Story Mode' : 'கதை வழிக் கற்றல் (Story Mode)'}</h4>
+                <p>${isEm ? 'Read and listen to the complete lesson narrative in Tamil and English.' : 'பாடத்தின் முழுக் கதையையும் தமிழிலும் ஆங்கிலத்திலும் படித்து, குரல் வழி கேட்டு மகிழலாம்.'}</p>
+                <button type="button" class="tab-btn active" onclick="setLessonViewMode('story')" style="background:linear-gradient(135deg,#16a34a,#15803d); border-color:#15803d; justify-content:center;">
+                  📖 ${isEm ? 'Open Story Mode' : 'கதையை வாசிக்க'} ➔
+                </button>
+              </div>
+            ` : ''}
+
+            <div class="overview-mini-card">
+              <h4>📝 ${isEm ? 'Exam Q&A Bank' : 'தேர்வு வினா-விடைகள்'} (${allQuestions.length})</h4>
+              <p>${isEm ? '1, 2, 4, 5, 7 & 8-mark questions, step-by-step solutions, and audio answers.' : '1, 2, 4, 5, 7, 8 மதிப்பெண் வினா-விடைகள், படிநிலைத் தீர்வுகள் மற்றும் குரல் விளக்கம்.'}</p>
+              <button type="button" class="tab-btn active" onclick="setLessonPart('exam')" style="justify-content:center;">
+                📝 ${isEm ? 'Go to Exam Preparation' : 'தேர்வுத் தயாரிப்பைத் தொடங்கு'} ➔
+              </button>
+            </div>
+
+            ${countDiag > 0 || isSocial ? `
+              <div class="overview-mini-card">
+                <h4>🎨 ${isEm ? (isMath ? 'Graphs & Geometry' : (isSocial ? 'Maps & Visuals' : 'Labeled Diagrams')) : (isMath ? 'வரைபடம் & வடிவியல்' : (isSocial ? 'நிலவரைபடம் & படங்கள்' : 'அறிவியல் வரைபடங்கள்'))}</h4>
+                <p>${isEm ? 'Practice visual graphs, labeled diagrams, and map locations for full marks.' : 'முழு மதிப்பெண் பெற உதவும் வரைபடங்கள், படங்கள் மற்றும் நிலவரைபடப் பயிற்சி.'}</p>
+                ${isSocial ? `
+                  <button type="button" class="tab-btn" onclick="openSocialMapTutor('all')" style="justify-content:center; background:#eff6ff; color:#1d4ed8; border-color:#93c5fd;">
+                    🗺️ ${isEm ? 'Open Map Tutor' : 'வரைபடப் பயிற்சி'} ➔
+                  </button>
+                ` : `
+                  <button type="button" class="tab-btn" onclick="openLessonFilterInExam('diagram')" style="justify-content:center; background:#ecfdf5; color:#047857; border-color:#6ee7b7;">
+                    🎨 ${isEm ? `View ${countDiag} Visuals` : `${countDiag} படங்களைப் பார்க்க`} ➔
+                  </button>
+                `}
+              </div>
+            ` : ''}
+
+            ${countCheckpoints > 0 ? `
+              <div class="overview-mini-card">
+                <h4>🧠 ${isEm ? 'Memory Checkpoints' : 'நினைவூட்டல் புள்ளிகள்'} (${countCheckpoints})</h4>
+                <p>${isEm ? 'Quick 10-point concept checkpoints to lock key exam steps in memory.' : 'முக்கியத் தீர்வுகளை எளிதில் நினைவில் வைக்க உதவும் 10-புள்ளி நினைவூட்டல் வினாக்கள்.'}</p>
+                <button type="button" class="tab-btn" onclick="openAllLessonCheckpoints(true)" style="justify-content:center; background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;">
+                  ⚡ ${isEm ? 'All Checkpoints in 1 Click' : 'அனைத்தும் ஒரே கிளிக்கில்'} ➔
+                </button>
+              </div>
+            ` : ''}
+          </div>
+
+          ${currentLesson.subSections && currentLesson.subSections.length > 0 ? `
+            <div style="margin-top:12px; background:var(--bg-page); padding:12px; border-radius:12px; border:1px solid var(--border);">
+              <div style="font-size:12.5px; font-weight:800; color:var(--text-main); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                <span>📑 ${isEm ? 'Chapter Sections (Tap any section to practice in Exam Preparation):' : 'பாடப் பகுதிகள் (பயிற்சி செய்ய ஏதேனும் ஒரு பகுதியைத் தொடவும்):'}</span>
+              </div>
+              <div class="guide-tabs" style="margin-top:0;">
+                <button class="tab-btn" onclick="openLessonSectionInExam('all')">
+                  📌 ${isEm ? `All Sections (${allQuestions.length})` : `அனைத்துப் பகுதிகள் (${allQuestions.length})`}
+                </button>
+                ${currentLesson.subSections.map(s => `
+                  <button class="tab-btn" onclick="openLessonSectionInExam('${s.id}')">
+                    ${s.title.split('(')[0].trim()} (${s.questions.length})
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+            <button type="button" class="tab-btn active" onclick="setLessonPart('exam')" style="padding:10px 18px; font-size:13.5px; font-weight:800;">
+              ${isEm ? 'Continue to 2. Exam Preparation ➔' : '2. தேர்வுத் தயாரிப்பிற்குச் செல்லவும் ➔'}
             </button>
           </div>
         </div>
+      `;
+      saveActiveWorkingState('lesson');
+      return;
+    }
 
-        <!-- Mode Switcher: Story in Tamil vs Q&A Bank -->
-        ${hasStories ? `
-          <div style="display:flex; align-items:center; gap:8px; margin:14px 0 6px 0; flex-wrap:wrap;">
-            <button class="tab-btn" 
-                    onclick="setLessonViewMode('story')" 
-                    style="font-size:14px; font-weight:800; padding:10px 18px; border-radius:10px; display:inline-flex; align-items:center; gap:8px; background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;">
-              <span>📖 கதையைத் தமிழில் வாசிக்க (Story in Tamil)</span>
-            </button>
-            <button class="tab-btn active" 
-                    onclick="setLessonViewMode('qa')" 
-                    style="font-size:14px; font-weight:800; padding:10px 18px; border-radius:10px; display:inline-flex; align-items:center; gap:8px; background:var(--primary); color:#fff; box-shadow:0 4px 12px rgba(37,99,235,0.3);">
-              <span>📝 வினா - விடைகள் வங்கி (${allQuestions.length} Q&As)</span>
-            </button>
-            <button class="tab-btn" 
-                    onclick="openMockTestModal()" 
-                    style="font-size:14px; font-weight:800; padding:10px 18px; border-radius:10px; display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg, #f59e0b, #d97706); color:#fff; border:none; box-shadow:0 4px 12px rgba(245,158,11,0.35);" title="மாதிரித் தேர்வு மற்றும் மாணவர் அறிவுப் போட்டி">
-              <span>🏆 மாதிரித் தேர்வு & போட்டி</span>
-            </button>
+    if (currentLessonPart === 'progress') {
+      const hasMT = (typeof MasteryTracker !== 'undefined');
+      const lm = hasMT ? MasteryTracker.getLessonMastery(currentLesson, isEm) : { pct: 0, mastered: 0, weak: 0, attempted: 0, total: Math.max(allQuestions.length, 1), color: '#64748b', bg: 'rgba(100,116,139,0.12)', emoji: '⚪', label: '' };
+      const mtData = hasMT ? MasteryTracker.load() : { questions: {}, lessons: {} };
+      const lesRec = (mtData.lessons && mtData.lessons[currentLesson.id]) ? mtData.lessons[currentLesson.id] : null;
+      const weakEntries = hasMT ? MasteryTracker.getWeakQuestionEntries('lesson', currentLesson.id) : [];
+      let lbRecords = [];
+      try { lbRecords = JSON.parse(localStorage.getItem('vm_leaderboard_' + currentLesson.id) || '[]'); } catch(e) {}
+      const bestMockPct = (lesRec && lesRec.bestPct) ? lesRec.bestPct : (lbRecords[0] ? lbRecords[0].accuracy : null);
+      const mockAttempts = (lesRec && lesRec.attempts) ? lesRec.attempts : lbRecords.length;
+
+      const masteredList = [];
+      allQuestions.forEach(q => {
+        const rec = mtData.questions && mtData.questions[q.id];
+        if (rec && rec.mastered) masteredList.push(q);
+      });
+
+      const strengthItems = [];
+      if (lm.mastered > 0) {
+        strengthItems.push(`<li><strong>${isEm ? 'Mastered Questions:' : 'தேர்ச்சி பெற்ற வினாக்கள்:'}</strong> ${lm.mastered} / ${lm.total} (${lm.pct}%)</li>`);
+      }
+      if (bestMockPct !== null && bestMockPct >= 75) {
+        strengthItems.push(`<li><strong>${isEm ? 'Strong Mock Test Score:' : 'சிறந்த மாதிரித் தேர்வு மதிப்பெண்:'}</strong> ${bestMockPct}%</li>`);
+      }
+      masteredList.slice(0, 4).forEach(q => {
+        const plain = String(q.q || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        strengthItems.push(`<li>✔ ${plain.slice(0, 95)}${plain.length > 95 ? '…' : ''}</li>`);
+      });
+
+      const weaknessItems = [];
+      if (lm.weak > 0) {
+        weaknessItems.push(`<li><strong>${isEm ? 'Questions Needing Revision:' : 'மீண்டும் பயிற்சி செய்ய வேண்டிய வினாக்கள்:'}</strong> ${lm.weak}</li>`);
+      }
+      weakEntries.slice(0, 4).forEach(e => {
+        const plain = String((e.question && e.question.q) || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        weaknessItems.push(`<li>↻ ${plain.slice(0, 95)}${plain.length > 95 ? '…' : ''}</li>`);
+      });
+      const unattempted = Math.max(0, lm.total - lm.attempted);
+      if (unattempted > 0) {
+        weaknessItems.push(`<li><strong>${isEm ? 'Not Yet Attempted:' : 'இன்னும் முயற்சிக்காத வினாக்கள்:'}</strong> ${unattempted}</li>`);
+      }
+
+      container.innerHTML = `
+        ${partsHeaderHtml}
+        <div class="guide-header-card">
+          <div class="part-intro-banner progress" style="margin-top:0;">
+            <div class="part-intro-title">3. ${isEm ? 'Student Progress & Performance' : 'மாணவர் முன்னேற்றம் & செயல்திறன்'}</div>
+            <div class="part-intro-desc">${isEm
+              ? 'Take unit mock tests, track your mastery performance, and review your strengths and weaknesses for targeted revision.'
+              : 'மாதிரித் தேர்வு எழுதி உங்கள் செயல்திறன், தேர்ச்சி நிலை மற்றும் பலம் & பலவீனங்களைத் தெரிந்து கொண்டு பயிற்சி செய்யுங்கள்.'}</div>
           </div>
-        ` : ''}
 
-        <!-- Unit Mastery Progress Strip -->
-        ${(() => {
-          if (typeof MasteryTracker === 'undefined') return '';
-          const lm = MasteryTracker.getLessonMastery(currentLesson, isEm);
-          return `
-            <div class="mastery-lesson-strip">
-              <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:200px;">
-                <span style="font-size:20px;">📊</span>
-                <div style="flex:1;">
-                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-                    <span style="font-size:12.5px; font-weight:800; color:var(--text-main);">${isEm ? 'Unit Mastery:' : 'அலகு தேர்ச்சி:'} ${lm.pct}%</span>
-                    <span class="mastery-badge-pill" style="background:${lm.bg}; color:${lm.color};">${lm.emoji} ${lm.label} (${lm.mastered}/${lm.total})</span>
-                  </div>
-                  <div class="mastery-bar-track" style="max-width:280px;">
-                    <div class="mastery-bar-fill" style="width:${lm.pct}%; background:${lm.color};"></div>
-                  </div>
-                </div>
+          <div class="sam-prog-kpi-grid">
+            <div class="sam-prog-kpi good">
+              <div class="val">${lm.pct}%</div>
+              <div class="lbl">${isEm ? 'Unit Mastery' : 'அலகு தேர்ச்சி'}</div>
+              <div class="sub">${lm.emoji} ${lm.label}</div>
+            </div>
+            <div class="sam-prog-kpi good">
+              <div class="val">${lm.mastered}/${lm.total}</div>
+              <div class="lbl">${isEm ? 'Mastered Qs' : 'தேர்ச்சி வினாக்கள்'}</div>
+              <div class="sub">${lm.attempted} ${isEm ? 'attempted' : 'முயற்சி'}</div>
+            </div>
+            <div class="sam-prog-kpi warn">
+              <div class="val">${lm.weak}</div>
+              <div class="lbl">${isEm ? 'Needs Practice' : 'பயிற்சி தேவை'}</div>
+              <div class="sub">${isEm ? 'Weak areas' : 'தவறவிட்டவை'}</div>
+            </div>
+            <div class="sam-prog-kpi">
+              <div class="val">${bestMockPct !== null ? bestMockPct + '%' : '—'}</div>
+              <div class="lbl">${isEm ? 'Best Mock Score' : 'சிறந்த மதிப்பெண்'}</div>
+              <div class="sub">${mockAttempts} ${isEm ? 'attempt(s)' : 'முயற்சி'}</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:10px 0;">
+            <div>
+              <div style="font-size:14.5px; font-weight:800; color:var(--text-main);">🏆 ${isEm ? 'Unit Mock Test & Competition' : 'அலகு மாதிரித் தேர்வு & அறிவுப் போட்டி'}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${isEm ? 'Test your speed and accuracy with instant scoring and certificates.' : 'நேர வரம்புடன் கூடிய மாதிரித் தேர்வு எழுதிப் பதக்கமும் சான்றிதழும் பெறுங்கள்.'}</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="tab-btn active" onclick="openMockTestModal()" style="background:linear-gradient(135deg,#f59e0b,#d97706); border:none; color:#fff; font-weight:800; padding:10px 16px;">
+                🏆 ${isEm ? 'Start Mock Test' : 'மாதிரித் தேர்வு தொடங்கு'}
+              </button>
+              ${lm.weak > 0 ? `
+                <button type="button" class="tab-btn active" onclick="openWeakPracticeModal('lesson', '${currentLesson.id}')" style="background:linear-gradient(135deg,#ef4444,#dc2626); border:none; color:#fff; font-weight:800; padding:10px 16px;">
+                  🎯 ${isEm ? `Practice ${lm.weak} Weak Qns` : `${lm.weak} தவறவிட்ட வினா பயிற்சி`}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="sam-sw-grid">
+            <div class="sam-sw-card strength">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h4 style="margin:0; font-size:14.5px; font-weight:800;">💪 ${isEm ? 'Strengths' : 'பலம் (Strengths)'}</h4>
+                <span class="mastery-badge-pill" style="background:#dcfce7; color:#15803d;">${lm.mastered} ${isEm ? 'Strong' : 'சிறப்பு'}</span>
               </div>
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                ${lm.weak > 0 ? `
-                  <button type="button" class="tab-btn" onclick="openWeakPracticeModal('lesson', '${currentLesson.id}')" style="background:linear-gradient(135deg, #ef4444, #dc2626); color:#fff; border:none; font-size:12px; font-weight:800; padding:6px 12px; border-radius:8px; cursor:pointer;">
-                    🎯 ${isEm ? `Practice ${lm.weak} Weak Qns` : `தவறவிட்ட ${lm.weak} வினா பயிற்சி`}
+              ${strengthItems.length
+                ? `<ul class="sam-sw-list">${strengthItems.join('')}</ul>`
+                : `<p style="font-size:12.5px; color:var(--text-muted); margin-top:8px; line-height:1.5;">${isEm ? 'Complete a mock test or checkpoints in this unit to see your strengths.' : 'மாதிரித் தேர்வு அல்லது நினைவூட்டல் வினாக்களில் பங்கேற்றால் உங்கள் பலம் இங்கே காட்டப்படும்.'}</p>`
+              }
+            </div>
+            <div class="sam-sw-card weakness">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h4 style="margin:0; font-size:14.5px; font-weight:800;">🎯 ${isEm ? 'Weaknesses & Focus Areas' : 'பலவீனம் & பயிற்சி தேவை'}</h4>
+                <span class="mastery-badge-pill" style="background:#fef3c7; color:#92400e;">${lm.weak} ${isEm ? 'Focus' : 'கவனம்'}</span>
+              </div>
+              ${weaknessItems.length
+                ? `<ul class="sam-sw-list">${weaknessItems.join('')}</ul>`
+                : `<p style="font-size:12.5px; color:var(--text-muted); margin-top:8px; line-height:1.5;">${isEm ? 'Great job! No weak questions found in this unit right now.' : 'அருமை! இப்பாடத்தில் தவறவிட்ட வினாக்கள் எதுவும் இல்லை.'}</p>`
+              }
+              ${lm.weak > 0 ? `
+                <div style="margin-top:10px;">
+                  <button type="button" class="tab-btn active" onclick="openWeakPracticeModal('lesson', '${currentLesson.id}')" style="background:#dc2626; border-color:#dc2626; font-size:12px; padding:7px 12px;">
+                    🎯 ${isEm ? 'Fix Weak Questions Now' : 'தவறவிட்ட வினாக்களைத் திருத்து'}
                   </button>
-                ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          ${lbRecords.length > 0 ? `
+            <div style="margin-top:12px; background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:12px 14px;">
+              <div style="font-size:13.5px; font-weight:800; color:var(--text-main); margin-bottom:8px;">📈 ${isEm ? 'Saved Mock Test Performance' : 'சேமிக்கப்பட்ட மாதிரித் தேர்வு மதிப்பெண்கள்'}</div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                ${lbRecords.slice(0, 5).map(r => `
+                  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:var(--bg-card); border:1px solid var(--border); border-radius:9px; padding:8px 11px; font-size:12.5px;">
+                    <span><strong>${r.medal || '🏅'} ${r.name || 'Student'}</strong> • ${r.date || ''}</span>
+                    <span><strong>${r.score}/${r.total} (${r.accuracy}%)</strong> • ${r.points} pts • ⏱ ${r.timeStr || ''}</span>
+                  </div>
+                `).join('')}
               </div>
             </div>
-          `;
-        })()}
+          ` : ''}
+        </div>
+      `;
+      saveActiveWorkingState('lesson');
+      return;
+    }
 
-        <!-- Formula & Concepts Quick Card (Maths) -->
-        ${renderFormulaSection(currentLesson, currentSubject, isEm, isTm)}
+    container.innerHTML = `
+      ${partsHeaderHtml}
+      <div class="guide-header-card">
+        <div class="part-intro-banner exam" style="margin-top:0;">
+          <div class="part-intro-title">2. ${isEm ? 'Exam Preparation' : 'தேர்வுத் தயாரிப்பு (Exam Preparation)'}</div>
+          <div class="part-intro-desc">${isEm
+            ? 'Practice 1, 2, 4, 5, 7, and 8-mark questions and answers, graphs, maps, diagrams, previous public exam questions, and continuous audio.'
+            : '1, 2, 4, 5, 7, 8 மதிப்பெண் வினா-விடைகள், வரைபடங்கள் (Graph / Map), படங்கள், அரசுப் பொதுத்தேர்வு வினாக்கள் மற்றும் தொடர் ஒலிப் பயிற்சி.'}</div>
+        </div>
 
         <!-- In-Lesson Search Bar -->
         <div style="position:relative; margin:12px 0;">
@@ -10308,10 +10736,10 @@ function resumeLastVisitedLesson() {
         <!-- Dedicated 1-Click Lesson Memory Checkpoint Banner -->
         ${countCheckpoints > 0 ? `
           <div class="recall-banner-card" style="margin:14px 0 10px 0; background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border-radius:14px; padding:12px 18px; color:#ffffff; box-shadow:0 4px 14px rgba(2,132,199,0.25); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-            <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:240px;">
+            <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:min(240px, 100%);">
               <span style="font-size:26px; background:rgba(255,255,255,0.2); width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center;">🧠</span>
               <div>
-                <div style="font-size:15px; font-weight:800; display:flex; align-items:center; gap:8px;">
+                <div style="font-size:15px; font-weight:800; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                   <span>${isEm ? 'Lesson Memory Checkpoints' : 'அலகின் நினைவூட்டல் புள்ளிகள்'}</span>
                   <span style="background:#fde047; color:#854d0e; font-size:11px; font-weight:800; padding:2px 8px; border-radius:8px;">${countCheckpoints} ${isEm ? 'Questions' : 'முக்கிய வினாக்கள்'}</span>
                 </div>
@@ -10355,8 +10783,8 @@ function resumeLastVisitedLesson() {
             <button type="button" class="filter-eq-btn filter-eq-green ${currentFilter === '2m_audio' ? 'active' : ''}" onclick="openContinuous2MAudioTab()">
               <span>🎧 ${isEm ? '2M Audio' : '2M தொடர் ஒலி'} <span class="filter-count">(${count2M})</span></span>
             </button>
-            <button type="button" class="filter-eq-btn filter-eq-golden" onclick="openMockTestModal()" title="${isEm ? 'Take Mock Test & Student Competition' : 'மாதிரித் தேர்வு மற்றும் மாணவர் அறிவுப் போட்டி'}">
-              <span>🏆 ${isEm ? 'Mock Test' : 'மாதிரித் தேர்வு'}</span>
+            <button type="button" class="filter-eq-btn filter-eq-golden" onclick="setLessonPart('progress')" title="${isEm ? 'Open Student Progress & Mock Test' : 'மாணவர் முன்னேற்றம் & மாதிரித் தேர்வு'}">
+              <span>📊 ${isEm ? 'Progress & Mock' : 'முன்னேற்றம் & தேர்வு'}</span>
             </button>
           </div>
 
@@ -11180,6 +11608,12 @@ function resumeLastVisitedLesson() {
 
       ${buildBookPaginationBar('bottom')}
 
+      <div style="display:flex; justify-content:flex-end; margin:14px 0 6px;">
+        <button type="button" class="tab-btn active" onclick="setLessonPart('progress')" style="padding:10px 18px; font-size:13.5px; font-weight:800;">
+          ${isEm ? 'Continue to 3. Student Progress ➔' : '3. மாணவர் முன்னேற்றத்திற்குச் செல்லவும் ➔'}
+        </button>
+      </div>
+
       `;
     saveActiveWorkingState('lesson');
   }
@@ -11196,6 +11630,8 @@ function resumeLastVisitedLesson() {
       currentSubSection = 'all';
     }
     const _prevScrollY = window.scrollY;
+    currentLessonPart = 'exam';
+    currentLessonViewMode = 'qa';
     currentFilter = filterType;
     currentLessonPage = 1;
     renderLessonGuide();
@@ -11279,6 +11715,8 @@ function resumeLastVisitedLesson() {
 
   function openContinuous2MAudioTab() {
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop(false);
+    currentLessonPart = 'exam';
+    currentLessonViewMode = 'qa';
     currentSubSection = 'all';
     currentFilter = '2m_audio';
     currentLessonPage = 1;
@@ -11293,6 +11731,8 @@ function resumeLastVisitedLesson() {
   function setSubSection(secId) {
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
     const _prevScrollY = window.scrollY;
+    currentLessonPart = 'exam';
+    currentLessonViewMode = 'qa';
     currentSubSection = secId;
     currentLessonPage = 1;
     renderLessonGuide();
@@ -11302,11 +11742,13 @@ function resumeLastVisitedLesson() {
 
   function handleLessonSearch(val) {
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
+    currentLessonPart = 'exam';
+    currentLessonViewMode = 'qa';
     lessonSearchQuery = val;
     currentLessonPage = 1;
     renderLessonGuide();
     // Keep focus in input
-    const input = document.querySelector('.guide-header-card .search-input');
+    const input = document.querySelector('#appContainer .search-input');
     if (input) {
       input.focus();
       input.setSelectionRange(input.value.length, input.value.length);
@@ -11315,6 +11757,8 @@ function resumeLastVisitedLesson() {
 
   function goToLessonPage(page) {
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
+    currentLessonPart = 'exam';
+    currentLessonViewMode = 'qa';
     currentLessonPage = page;
     renderLessonGuide();
     const anchor = document.getElementById('lessonPageTopAnchor') || document.getElementById('appContainer');
@@ -16392,6 +16836,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
   window.openAllLessonCheckpoints = function(forceOpen) {
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
     if (window.continuousAudioPlayer) continuousAudioPlayer.stop();
+    currentLessonPart = 'exam';
+    currentLessonViewMode = 'qa';
     currentFilter = 'checkpoints';
     currentSubSection = 'all';
     currentLessonPage = 1;
@@ -16608,15 +17054,22 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           let scrollToCardId = null;
 
           if (target === 'story') {
+            currentLessonPart = 'overview';
             currentLessonViewMode = 'story';
+          } else if (target === 'mock' || target === 'progress') {
+            currentLessonPart = 'progress';
+            currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
           } else if (target === 'public' || target === '2025') {
-            currentLessonViewMode = 'qa'; formulaGuideExpanded = false;
+            currentLessonPart = 'exam';
+            currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
             currentFilter = 'public';
           } else if (target === 'checkpoints') {
-            currentLessonViewMode = 'qa'; formulaGuideExpanded = false;
+            currentLessonPart = 'exam';
+            currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
             currentFilter = 'checkpoints';
           } else if (target && target.startsWith('bb_')) {
-            currentLessonViewMode = 'qa'; formulaGuideExpanded = false;
+            currentLessonPart = 'exam';
+            currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
             currentFilter = 'all';
             let bbTarget = target.replace('bb_', '');
             let initialView = 'steps';
@@ -16633,7 +17086,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               }
             }, 300);
           } else if (target && target.startsWith('card_')) {
-            currentLessonViewMode = 'qa'; formulaGuideExpanded = false;
+            currentLessonPart = 'exam';
+            currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
             currentFilter = 'all';
             scrollToCardId = target;
             const targetQId = target.replace('card_', '');
@@ -16642,16 +17096,19 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
               currentLessonPage = Math.floor(targetIndex / QUESTIONS_PER_PAGE) + 1;
             }
           } else if (target) {
-            currentLessonViewMode = 'qa'; formulaGuideExpanded = false;
+            currentLessonPart = 'exam';
+            currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
             const isSci = subId && subId.startsWith("science"); if (isSci && target === "5m") { currentFilter = "7m"; } else { currentFilter = target; }
           } else {
-            currentLessonViewMode = 'qa'; formulaGuideExpanded = false;
+            currentLessonPart = 'overview';
+            currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
           }
 
           if (currentLesson.stories && currentLesson.stories.length > 0) {
             currentStoryId = currentLesson.stories[0].id;
           }
           if (parts[2] === 'story') {
+            currentLessonPart = 'overview';
             currentLessonViewMode = 'story';
             if (parts[3]) {
               currentStoryId = parts[3];
@@ -18581,7 +19038,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
           <div style="font-size:11.5px; font-weight:800; color:var(--text-muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">
             📚 ${isEm ? 'Select Subject:' : 'பாடத்தைத் தேர்ந்தெடுக்க:'}
           </div>
-          <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px; padding-bottom:4px; flex-wrap:wrap;">
             ${allSubjectsList.map(function(s) {
               var isActive = s.id === currentSubId;
               var btnBg = isActive ? 'linear-gradient(135deg, #2563eb, #1d4ed8)' : '#f8fafc';

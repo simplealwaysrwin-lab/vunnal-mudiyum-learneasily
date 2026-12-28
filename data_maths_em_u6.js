@@ -7,6 +7,14 @@ const MATHS_EM_UNIT_6_DATA = {
   subject: "Mathematics (English Medium)",
   syllabus: "Tamil Nadu State Board Samacheer Kalvi Class 10 Mathematics",
 
+  // Lesson Overview Video Masterclass (Zero-Level Start)
+  overviewVideo: {
+    url: "https://youtu.be/XeABmRIaXrM",
+    title: "10th Maths Trigonometry — Learn Easily From Zero (Score 100%)",
+    duration: "12m 25s",
+    desc: "Watch this visual zero-level masterclass first! Covers right-angled triangles, Opposite & Adjacent side swapping, SOH-CAH-TOA, angle table trick, and Samacheer Class 10 solved problems."
+  },
+
   // Key Formulas
   formulas: [
     { title: "Pythagorean Identity 1", rule: "sin²θ + cos²θ = 1 ➔ sin²θ = 1 - cos²θ; cos²θ = 1 - sin²θ" },

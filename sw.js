@@ -4,7 +4,7 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261228_v269';
+const CACHE_NAME = 'vm-offline-v20261228_v270';
 
 // Core essential assets for instant offline app shell and subject question banks
 const LAUNCHER_ASSETS = [

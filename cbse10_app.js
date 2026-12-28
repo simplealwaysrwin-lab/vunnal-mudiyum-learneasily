@@ -22,7 +22,7 @@
     MOCK_HISTORY: 'vm_cbse10_mock_history_v1'
   };
 
-  const APP_BUILD_VER = '20261227_v262';
+  const APP_BUILD_VER = '20261227_v263';
   const CBSE_APP_URL = 'https://simplealwaysrwin-lab.github.io/vunnal-mudiyum-learneasily/';
   const CBSE_MATHS_CLOSING_TEXT = 'Students, learn your 10th Standard Public Exam portions well and score 100% marks! Download the Vunnal Mudiyum – Learn Easily app and help your classmates score good marks by sharing this app.';
   const CBSE_MATHS_CLOSING_SPEECH = 'Closing message. Students, learn your 10th Standard Public Exam portions well and score 100 percent marks! Download the Vunnal Mudiyum, Learn Easily app and help your classmates score good marks by sharing this app.';
@@ -528,11 +528,86 @@
   /* --------------------------------------------------------------------------
      TTS Speech Cleaner (English — Fixed hyphen-as-minus & rich math reading)
      -------------------------------------------------------------------------- */
+  const MATH_SLASH_TOKENS = new Set([
+    'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'cosec', 'log', 'ln', 'exp',
+    'theta', 'alpha', 'beta', 'pi', 'rho', 'lambda', 'sigma', 'omega',
+    'squared', 'cubed', 'inverse', 'bar',
+    'opposite', 'adjacent', 'hypotenuse', 'opp', 'adj', 'hyp',
+    'numerator', 'denominator', 'favorable', 'favourable', 'outcomes',
+    'sine', 'cosine', 'tangent'
+  ]);
+  const NON_GEOM_2CAP = new Set([
+    'AC', 'DC', 'AM', 'PM', 'PH', 'ON', 'IN', 'NO', 'OR', 'SO',
+    'IF', 'AT', 'BY', 'TO', 'OF', 'AS', 'IS', 'HE', 'IT', 'WE',
+    'US', 'ME', 'MY', 'UP', 'GO', 'DO', 'SA', 'LA'
+  ]);
+  const SLASH_RATE_RULES = [
+    [/(?<![a-zA-Z])km\s*\/\s*(?:hr|h)\b/gi, ' kilometres per hour '],
+    [/(?<![a-zA-Z])m\s*\/\s*s\s+squared\b/gi, ' metres per second squared '],
+    [/(?<![a-zA-Z])m\s*\/\s*s\b/gi, ' metres per second '],
+    [/(?<![a-zA-Z])cm\s*\/\s*s\b/gi, ' centimetres per second '],
+    [/(?<![a-zA-Z])kWh\s*\/\s*day\b/gi, ' kilowatt hours per day '],
+    [/(?<![a-zA-Z])kJ\s*\/\s*(?:sec|s)\b/gi, ' kilojoules per second '],
+    [/(?<![a-zA-Z])J\s*\/\s*(?:sec|s)\b/g, ' joules per second '],
+    [/(?<![a-zA-Z])C\s*\/\s*(?:sec|s)\b/g, ' coulombs per second '],
+    [/(?<![a-zA-Z])V\s*\/\s*A\b/g, ' volts per ampere '],
+    [/(?<![a-zA-Z])g\s*\/\s*cm\s+cubed\b/gi, ' grams per centimetre cubed '],
+    [/(?<![a-zA-Z])kg\s*\/\s*m\s+cubed\b/gi, ' kilograms per metre cubed '],
+    [/degrees\s*\/\s*(?:min|hr|h)\b/gi, m => (/min/i.test(m) ? ' degrees per minute ' : ' degrees per hour ')],
+    [/\bmin\s*\/\s*round\b/gi, ' minutes per round '],
+    [/\b(reversals|times|cycles|beats)\s*\/\s*(?:sec|s)\b/gi, ' $1 per second '],
+    [/\b(days|hours|mins|minutes|students|books|items|units|rupees)\s*\/\s*(day|hour|hr|week|month|year|book|item|unit|student|person)\b/gi, ' $1 per $2 ']
+  ];
+
+  function normalizeSlashesForSpeech(text) {
+    if (!text || text.indexOf('/') === -1) return text;
+    // Preserve calendar dates like 28/12/2026 while converting math & unit slashes.
+    const savedDates = [];
+    text = text.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/g, m => {
+      savedDates.push(m);
+      return `__CB_DATE_${savedDates.length - 1}__`;
+    });
+
+    text = text
+      .replace(/\(\s*(?:\+|plus)\s*\/\s*(?:[-\u2212]|minus)\s*\)/gi, ' plus or minus ')
+      .replace(/\bv\s*\/\s*s\b/gi, ' versus ')
+      .replace(/\band\s*\/\s*or\b/gi, ' and or ');
+
+    for (const [re, rep] of SLASH_RATE_RULES) {
+      text = text.replace(re, rep);
+    }
+
+    text = text.replace(/\b(distance|displacement|work|charge|force|mass|rise|height)\s*\/\s*(time|area|volume|charge|run|shadow)\b/gi, ' $1 divided by $2 ');
+
+    // Geometry line-segment ratios like AD/DB or AB/PQ (strictly 2 uppercase letters each)
+    text = text.replace(/(?<![a-zA-Z])([A-Z]{2})\s*\/\s*([A-Z]{2})(?![a-zA-Z])/g, (m, a, b) => {
+      if (NON_GEOM_2CAP.has(a) || NON_GEOM_2CAP.has(b)) return `${a} or ${b}`;
+      return ` ${a[0]} ${a[1]} divided by ${b[0]} ${b[1]} `;
+    });
+
+    // Distinguish trig/math token slashes from prose word alternatives (HOTS/COMPETENCY, acid/base)
+    text = text.replace(/\b([a-zA-Z]+)\s*\/\s*([a-zA-Z]+)\b/g, (m, a, b) => {
+      if (MATH_SLASH_TOKENS.has(a.toLowerCase()) || MATH_SLASH_TOKENS.has(b.toLowerCase())) {
+        return ` ${a} divided by ${b} `;
+      }
+      if (a.length >= 2 && b.length >= 2) return ` ${a} or ${b} `;
+      return ` ${a} divided by ${b} `;
+    });
+
+    // Remaining expressions (300/x, 300/(x + 5), a 1/a 2, 1.5/3, (-10)/(-30), 22/7, etc.)
+    text = text.replace(/\s*\/\s*/g, ' divided by ');
+
+    if (savedDates.length) {
+      text = text.replace(/__CB_DATE_(\d+)__/g, (_, i) => savedDates[Number(i)]);
+    }
+    return text;
+  }
+
   function formatMathForSpeech(rawHtml) {
     if (!rawHtml) return '';
     let text = String(rawHtml)
       .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
-      .replace(/<span\s+class=["']frac["']>\s*<span\s+class=["']num["']>([\s\S]*?)<\/span>\s*<span\s+class=["']den["']>([\s\S]*?)<\/span>\s*<\/span>/gi, ' $1 by $2 ')
+      .replace(/<span\s+class=["']frac["']>\s*<span\s+class=["']num["']>([\s\S]*?)<\/span>\s*<span\s+class=["']den["']>([\s\S]*?)<\/span>\s*<\/span>/gi, ' $1 divided by $2 ')
       .replace(/<\/td>\s*<td[^>]*>/gi, ', ')
       .replace(/<\/th>\s*<th[^>]*>/gi, ', ')
       .replace(/<\/tr>/gi, '. ')
@@ -616,18 +691,17 @@
       .replace(/=/g, ' equals ')
       .replace(/\+/g, ' plus ');
 
+    // Strip digit-grouping commas (1,500 -> 1500) without touching ordered pairs like (2,3), then expand ₹
+    text = text
+      .replace(/(\d),(?=(?:\d{2},)*\d{3}\b)/g, '$1')
+      .replace(/₹\s*(\d+(?:\.\d+)?)/g, ' rupees $1 ')
+      .replace(/₹/g, ' rupees ');
+
     // Function notation (before squared/minus expansion so p(x² + x) stays multiplication)
     text = text.replace(/(^|[^a-zA-Z0-9_])([fghqP])\s*\(([^()]{1,28})\)/g, '$1$2 of $3');
     text = text.replace(/(^|[^a-zA-Z0-9_])p\s*\(\s*([-\u2212]?\s*[a-zA-Z0-9]+(?:\s*\/\s*\d+)?)\s*\)/g, '$1p of $2');
 
-    // Expand v/s before letter/letter fraction rule turns it into "v by s"
-    text = text.replace(/\bv\s*\/\s*s\b/gi, ' versus ');
-
-    // Fractions like 22/7, 1/2 (skip dates)
-    text = text.replace(/(\d+)\s*\/\s*(\d+)/g, ' $1 by $2 ');
-    text = text.replace(/\b([a-zA-Z])\s*\/\s*([a-zA-Z])\b/g, ' $1 by $2 ');
-
-    // Ordered pairs like (-5, 7)
+    // Ordered pairs like (-5, 7) and (0.5, -1.5) before minus/decimal expansion
     text = text.replace(/\(\s*([-\u2212]?\d+(?:\.\d+)?)\s*,\s*([-\u2212]?\d+(?:\.\d+)?)\s*\)/g, (m, a, b) => {
       const ca = a.replace(/^[-\u2212]/, 'minus ');
       const cb = b.replace(/^[-\u2212]/, 'minus ');
@@ -661,7 +735,17 @@
     // Strip Unicode emojis, ZWJ & variation selectors so TTS never reads emoji names
     // (e.g. "clipboard" for 📋, "man teacher" for 👨‍🏫, "pencil" for ✏️)
     text = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u200D\u20E3\uFE00-\uFE0F]/gu, ' ');
-    text = text.replace(/(\d+)\.(\d+)/g, '$1 point $2');
+
+    // Expand decimals digit-by-digit after point (0.05 -> 0 point 0 5) BEFORE slash & zero passes
+    text = text.replace(/(\d*)\.(\d+)/g, (_, a, b) => (a ? `${a} ` : '') + 'point ' + b.split('').join(' '));
+
+    // Convert all division/ratio/unit/alternative slashes after minus & decimal expansion
+    text = normalizeSlashesForSpeech(text);
+
+    // Speak standalone 0 as "zero" so Google en-IN does not read bare 0 (like = 0, p(0), 0.05) as "o"
+    text = text
+      .replace(/(?<![:\d])\b0(?=[a-zA-Z])(?!(?:th|st|nd|rd)\b)/g, 'zero ')
+      .replace(/(?<![:\d])\b0\b(?!\s*:\d|\d)/g, 'zero');
     // Expand ampersands, spoken abbreviations, and Roman numerals for clear voice narration
     text = text.replace(/(\s)&(\s)/g, '$1and$2');
     text = text
@@ -782,13 +866,13 @@
   };
 
   /* --------------------------------------------------------------------------
-     In-App YouTube Video Solution Modal
+     In-App Video Solution Modal (YouTube + Direct MP4 fallback)
      -------------------------------------------------------------------------- */
   window.openCbseVideo = function (qId) {
     stopSpeech();
     const found = findQuestion(qId);
-    if (!found || !found.question.videoUrl) return;
-    const url = found.question.videoUrl;
+    const vidSrc = found && found.question ? (found.question.videoUrl || found.question.videoFile) : '';
+    if (!vidSrc) return;
     const modal = document.getElementById('cbseVideoModal');
     const wrap = document.getElementById('cbseVideoFrameWrap');
     const titleEl = document.getElementById('cbseVideoTitle');
@@ -796,11 +880,21 @@
     if (!modal || !wrap) return;
     const plainQ = String(found.question.q || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     if (titleEl) titleEl.textContent = `Video Solution — ${plainQ.slice(0, 72)}`;
-    if (extEl) extEl.href = url;
-    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
+    const m = vidSrc.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
     if (m && m[1]) {
-      wrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&controls=1&playsinline=1" title="Video Solution" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
+      if (extEl) {
+        extEl.href = vidSrc;
+        extEl.style.display = 'inline-flex';
+      }
+      wrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&controls=1&playsinline=1" title="Video Solution" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
+    } else if (/\.mp4(?:[?#].*)?$/i.test(vidSrc)) {
+      if (extEl) extEl.style.display = 'none';
+      wrap.innerHTML = `<video controls autoplay playsinline controlslist="nodownload" style="position:absolute;inset:0;width:100%;height:100%;background:#000;"><source src="${esc(vidSrc)}" type="video/mp4">Your browser cannot play this video.</video>`;
     } else {
+      if (extEl) {
+        extEl.href = vidSrc;
+        extEl.style.display = 'inline-flex';
+      }
       wrap.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e2e8f0;font-size:14px;padding:16px;text-align:center;">Tap <strong>Open on YouTube</strong> below to watch this video solution.</div>`;
     }
     modal.classList.add('open');
@@ -809,7 +903,11 @@
   window.closeCbseVideo = function () {
     const modal = document.getElementById('cbseVideoModal');
     const wrap = document.getElementById('cbseVideoFrameWrap');
-    if (wrap) wrap.innerHTML = '';
+    if (wrap) {
+      const vid = wrap.querySelector('video');
+      if (vid) { try { vid.pause(); } catch (e) {} }
+      wrap.innerHTML = '';
+    }
     if (modal) modal.classList.remove('open');
   };
 
@@ -1008,8 +1106,8 @@
   }
 
   function getActiveZoomDeck(ch) {
-    if (state.slideZoom && state.slideZoom.comicMeta) {
-      return Array.isArray(state.slideZoom.customDeck) ? state.slideZoom.customDeck : [];
+    if (state.slideZoom && Array.isArray(state.slideZoom.customDeck)) {
+      return state.slideZoom.customDeck;
     }
     return getChapterSlides(ch);
   }
@@ -1222,6 +1320,8 @@
     if (countEl) {
       if (isComic && ch) {
         countEl.textContent = `Ch ${ch.num}: ${state.slideZoom.customTitle || comicMeta.title} • Page ${state.slideZoom.idx + 1} of ${slides.length}`;
+      } else if (isDeck && state.slideZoom.customTitle) {
+        countEl.textContent = `${state.slideZoom.customTitle} • Slide ${state.slideZoom.idx + 1} of ${slides.length}`;
       } else {
         countEl.textContent = isDeck
           ? `Ch ${ch.num}: ${ch.title} • Slide ${state.slideZoom.idx + 1} of ${slides.length}`
@@ -1334,6 +1434,26 @@
     if (modal) modal.classList.add('open');
   };
 
+  window.openCbseQuestionSlideShow = function (chId, qId, startIdx) {
+    stopSpeech();
+    const ch = getChapter(chId);
+    const q = findQuestion(qId)?.question;
+    const qSlides = getQuestionSlides(ch, q);
+    if (!ch || !qSlides.length) return;
+    const qNumMatch = String(q && q.q || '').match(/^Q\d+/i);
+    const safeIdx = Math.max(0, Math.min(qSlides.length - 1, Number(startIdx) || 0));
+    state.slideZoom = Object.assign(resetSlideZoomState(), {
+      open: true,
+      chId,
+      idx: safeIdx,
+      customDeck: qSlides,
+      customTitle: `Ch ${ch.num}${qNumMatch ? ' • ' + qNumMatch[0] : ''}: Visual Slide Show`
+    });
+    renderSlideZoomModal();
+    const modal = document.getElementById('cbseSlideZoomModal');
+    if (modal) modal.classList.add('open');
+  };
+
   window.closeCbseSlideZoom = function () {
     const modal = document.getElementById('cbseSlideZoomModal');
     if (modal) modal.classList.remove('open');
@@ -1344,16 +1464,16 @@
   window.cbseZoomSlideStep = function (delta) {
     if (!state.slideZoom.open || state.slideZoom.singleSlide) return;
     const ch = getChapter(state.slideZoom.chId);
-    const isComic = !!state.slideZoom.comicMeta;
+    const isCustom = Array.isArray(state.slideZoom.customDeck);
     const slides = getActiveZoomDeck(ch);
     if (!slides.length) return;
     const nextIdx = Math.max(0, Math.min(slides.length - 1, state.slideZoom.idx + delta));
     state.slideZoom.idx = nextIdx;
-    if (!isComic) state.slideIdx = nextIdx;
+    if (!isCustom) state.slideIdx = nextIdx;
     const wasPlaying = state.slidePlaying;
     stopSpeech();
     renderSlideZoomModal();
-    if (!isComic && isOverviewSlidesOpen(ch.id)) {
+    if (!isCustom && isOverviewSlidesOpen(ch.id)) {
       updateSlideStageInPlace(ch);
     }
     if (wasPlaying) {
@@ -1361,7 +1481,7 @@
       renderSlideZoomModal();
       cbseSpeakCurrentSlide(ch);
     }
-    if (!isComic) saveUiState();
+    if (!isCustom) saveUiState();
   };
 
   window.cbseZoomSlideTogglePlay = function () {
@@ -1535,16 +1655,19 @@
       }
     }
 
-    const matchedSlides = getQuestionSlides(ch, q);
-    matchedSlides.forEach((sl, sIdx) => {
-      steps.push({
-        badge: `🖼️ Visual Concept Slide${matchedSlides.length > 1 ? ` (${sIdx + 1}/${matchedSlides.length})` : ''}: ${sl.title}`,
-        html: buildBbSlideHtml(ch, sl),
-        note: sl.summary || '',
-        speech: sl.speech || sl.summary || sl.title,
-        kind: 'slide'
+    const hasInlineSlides = hasRichSteps && q.steps.some(s => s && /bb-slide-img/i.test(String(s.html || '')));
+    if (!hasInlineSlides) {
+      const matchedSlides = getQuestionSlides(ch, q);
+      matchedSlides.forEach((sl, sIdx) => {
+        steps.push({
+          badge: `🖼️ Visual Concept Slide${matchedSlides.length > 1 ? ` (${sIdx + 1}/${matchedSlides.length})` : ''}: ${sl.title}`,
+          html: buildBbSlideHtml(ch, sl),
+          note: sl.summary || '',
+          speech: sl.speech || sl.summary || sl.title,
+          kind: 'slide'
+        });
       });
-    });
+    }
 
     const matchedComics = getQuestionComics(ch, q);
     matchedComics.forEach((cm) => {
@@ -1991,7 +2114,7 @@
   }
 
   function cbseSpeakCurrentSlide(ch) {
-    const inCustomZoom = (state.slideZoom.open && !!state.slideZoom.comicMeta && state.slideZoom.chId === ch.id);
+    const inCustomZoom = (state.slideZoom.open && Array.isArray(state.slideZoom.customDeck) && state.slideZoom.chId === ch.id);
     const slides = inCustomZoom ? getActiveZoomDeck(ch) : getChapterSlides(ch);
     if (!slides.length || !state.slidePlaying) return;
     const myIdx = state.slideZoom.open && !state.slideZoom.singleSlide ? state.slideZoom.idx : state.slideIdx;
@@ -2010,7 +2133,7 @@
       onDone: () => {
         if (mySeq !== speechSeq || !state.slidePlaying) return;
         const stillInSlides = (!inCustomZoom && isOverviewSlidesOpen(ch.id));
-        const stillInZoom = (state.slideZoom.open && !state.slideZoom.singleSlide && state.slideZoom.chId === ch.id && (!!state.slideZoom.comicMeta === inCustomZoom));
+        const stillInZoom = (state.slideZoom.open && !state.slideZoom.singleSlide && state.slideZoom.chId === ch.id && (Array.isArray(state.slideZoom.customDeck) === inCustomZoom));
         if (!stillInSlides && !stillInZoom) {
           state.slidePlaying = false;
           return;
@@ -2566,7 +2689,8 @@
             ${qComics.length ? `<span class="q-tag comic-tag" title="${qComics[0].pagesCount || 5}-page visual story comic (loads on demand)">📖 Comic</span>` : ''}
           </div>
           <div class="q-actions">
-            ${q.videoUrl ? `<button type="button" class="act-btn video" onclick="openCbseVideo('${esc(q.id)}')" title="Watch Video Solution">🎬 Video</button>` : ''}
+            ${(q.videoUrl || q.videoFile) ? `<button type="button" class="act-btn video" onclick="openCbseVideo('${esc(q.id)}')" title="Watch Video Solution">🎬 Video</button>` : ''}
+            ${qSlides.length > 1 ? `<button type="button" class="act-btn slide" onclick="openCbseQuestionSlideShow('${esc(ch.id)}','${esc(q.id)}',0)" title="Open ${qSlides.length}-slide interactive visual slideshow with Voice">🖼️ Slides (${qSlides.length})</button>` : ''}
             ${qComics.length ? `<button type="button" class="act-btn comic" onclick="openCbseComic('${esc(ch.id)}','${esc(qComics[0].id)}')" title="Read ${qComics[0].pagesCount || 5}-page visual story comic">📖 Comic (${qComics[0].pagesCount || 5}p)</button>` : ''}
             <button type="button" class="act-btn listen ${isPlaying ? 'playing' : ''}" data-listen-id="${esc(q.id)}" onclick="cbseListenQuestion('${esc(q.id)}')">
               ${isPlaying ? '⏹ Stop' : '🔊 Listen'}
@@ -2607,17 +2731,19 @@
                 <div class="q-slide-wrap">
                   <div class="q-slide-head">
                     <span>🖼️ Visual Concept Slide${qSlides.length > 1 ? `s (${qSlides.length})` : ''}</span>
-                    <button type="button" class="q-slide-deck-btn" onclick="cbseOpenChapterSlides('${esc(ch.id)}', ${Math.max(0, chSlides.findIndex(s => s.id === qSlides[0].id))})">📽️ Open Lesson Slideshow (${chSlides.length})</button>
+                    ${qSlides.length > 1
+                      ? `<button type="button" class="q-slide-deck-btn" onclick="openCbseQuestionSlideShow('${esc(ch.id)}','${esc(q.id)}',0)">📽️ Play Slide Show (${qSlides.length})</button>`
+                      : `<button type="button" class="q-slide-deck-btn" onclick="cbseOpenChapterSlides('${esc(ch.id)}', ${Math.max(0, chSlides.findIndex(s => s.id === qSlides[0].id))})">📽️ Open Lesson Slideshow (${chSlides.length})</button>`}
                   </div>
                   <div class="q-slide-grid${qSlides.length > 2 ? ' compact' : ''}">
-                    ${qSlides.map(sl => `
+                    ${qSlides.map((sl, slIdx) => `
                       <div class="q-slide-card">
-                        <button type="button" class="q-slide-img-btn" onclick="openCbseSlideZoomById('${esc(ch.id)}','${esc(sl.id)}')" title="Tap to zoom fullscreen">
+                        <button type="button" class="q-slide-img-btn" onclick="${qSlides.length > 1 ? `openCbseQuestionSlideShow('${esc(ch.id)}','${esc(q.id)}',${slIdx})` : `openCbseSlideZoomById('${esc(ch.id)}','${esc(sl.id)}')`}" title="Tap to view slideshow fullscreen">
                           <img src="${esc(sl.img)}" alt="${esc(sl.title)}" class="q-slide-img" loading="lazy">
                         </button>
                         <div class="q-slide-cap">
                           <strong>${esc(sl.title)}</strong>
-                          <button type="button" class="q-slide-zoom-btn" onclick="openCbseSlideZoomById('${esc(ch.id)}','${esc(sl.id)}')">🔍 Zoom</button>
+                          <button type="button" class="q-slide-zoom-btn" onclick="${qSlides.length > 1 ? `openCbseQuestionSlideShow('${esc(ch.id)}','${esc(q.id)}',${slIdx})` : `openCbseSlideZoomById('${esc(ch.id)}','${esc(sl.id)}')`}">🔍 View</button>
                         </div>
                       </div>
                     `).join('')}

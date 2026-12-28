@@ -123,7 +123,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261227_v262';
+    const CURRENT_BUILD = '20261227_v263';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -173,7 +173,7 @@
 <script src="data_maths_tm_u3.js?v=20261202_v167"></script>
 <script src="data_maths_tm_u4.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u5.js?v=20261204_v177"></script>
-<script src="data_maths_tm_u6.js?v=20261126_v135"></script>
+<script src="data_maths_tm_u6.js?v=20261228_v265"></script>
 <script src="data_maths_tm_u7.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u8.js?v=20261126_v135"></script>
   <script src="data_maths_em_u1.js?v=20261201_v154"></script>
@@ -181,7 +181,7 @@
 <script src="data_maths_em_u3.js?v=20261202_v167"></script>
 <script src="data_maths_em_u4.js?v=20261126_v135"></script>
 <script src="data_maths_em_u5.js?v=20261204_v177"></script>
-<script src="data_maths_em_u6.js?v=20261126_v135"></script>
+<script src="data_maths_em_u6.js?v=20261228_v264"></script>
 <script src="data_maths_em_u7.js?v=20261126_v135"></script>
 <script src="data_maths_em_u8.js?v=20261126_v135"></script>
 <script src="data_maths_formulas_and_bb_upgrade.js?v=20261220_v244"></script>
@@ -1092,6 +1092,88 @@
     line-height: 1.45;
     margin: 0;
     flex: 1;
+  }
+  .overview-video-card {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    background: var(--bg-card);
+    border: 1.5px solid rgba(220, 38, 38, 0.35);
+    border-left: 5px solid #dc2626;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.08);
+    flex-wrap: wrap;
+  }
+  .overview-video-thumb {
+    position: relative;
+    flex: 0 0 220px;
+    width: 220px;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .overview-video-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .overview-video-play-badge {
+    position: relative;
+    z-index: 2;
+    width: 48px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(220, 38, 38, 0.94);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease;
+  }
+  .overview-video-thumb:hover .overview-video-play-badge {
+    transform: scale(1.08);
+  }
+  .overview-video-body {
+    flex: 1;
+    min-width: min(240px, 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+  .overview-video-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  body.dark .overview-video-badge {
+    background: rgba(248, 113, 113, 0.16);
+    color: #fca5a5;
+  }
+  @media (max-width: 600px) {
+    .overview-video-thumb {
+      flex: 1 1 100%;
+      width: 100%;
+    }
   }
   .sam-prog-kpi-grid {
     display: grid;
@@ -4966,9 +5048,12 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
       <div id="videoModalContainer" style="position: relative; width: 100%; padding-top: 56.25%; background: #000000;">
         <!-- Injected dynamically: either <iframe ...> for YouTube or <video ...> for self-hosted MP4 -->
       </div>
-      <div style="padding: 10px 16px; background: #0f172a; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #94a3b8;">
+      <div style="padding: 10px 16px; background: #0f172a; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #94a3b8;">
         <span id="videoModalSub">🔒 விளம்பரங்கள் / அடுத்த வீடியோக்கள் அற்ற நேரடி இயக்கம்</span>
-        <button type="button" onclick="closeInAppVideoModal()" style="background: #334155; color: #ffffff; border: none; padding: 5px 14px; border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 700;">மூடுக (Close)</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <a id="videoModalExtLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none; background:#dc2626; color:#ffffff; text-decoration:none; padding:5px 12px; border-radius:12px; font-size:12px; font-weight:700;">Open on YouTube ↗</a>
+          <button type="button" onclick="closeInAppVideoModal()" style="background: #334155; color: #ffffff; border: none; padding: 5px 14px; border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 700;">மூடுக (Close)</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5679,7 +5764,8 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
             qCount: (typeof MATHS_TM_UNIT_6_DATA !== 'undefined' && MATHS_TM_UNIT_6_DATA.subSections) ? MATHS_TM_UNIT_6_DATA.subSections.reduce((s, x) => s + x.questions.length, 0) : 6,
             subSections: (typeof MATHS_TM_UNIT_6_DATA !== 'undefined') ? MATHS_TM_UNIT_6_DATA.subSections : [],
             questions: (typeof MATHS_TM_UNIT_6_DATA !== 'undefined' && MATHS_TM_UNIT_6_DATA.subSections) ? MATHS_TM_UNIT_6_DATA.subSections.flatMap(s => s.questions.map(q => ({ ...q, sectionTitle: s.title, author: s.author }))) : [],
-            formulas: (typeof MATHS_TM_UNIT_6_DATA !== 'undefined') ? MATHS_TM_UNIT_6_DATA.formulas : []
+            formulas: (typeof MATHS_TM_UNIT_6_DATA !== 'undefined') ? MATHS_TM_UNIT_6_DATA.formulas : [],
+            overviewVideo: (typeof MATHS_TM_UNIT_6_DATA !== 'undefined' && MATHS_TM_UNIT_6_DATA.overviewVideo) ? MATHS_TM_UNIT_6_DATA.overviewVideo : null
           },
           {
             id: 'math_tm_u7',
@@ -5762,7 +5848,8 @@ window.IMG_PLANT_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA
             qCount: (typeof MATHS_EM_UNIT_6_DATA !== 'undefined' && MATHS_EM_UNIT_6_DATA.subSections) ? MATHS_EM_UNIT_6_DATA.subSections.reduce((s, x) => s + x.questions.length, 0) : 6,
             subSections: (typeof MATHS_EM_UNIT_6_DATA !== 'undefined') ? MATHS_EM_UNIT_6_DATA.subSections : [],
             questions: (typeof MATHS_EM_UNIT_6_DATA !== 'undefined' && MATHS_EM_UNIT_6_DATA.subSections) ? MATHS_EM_UNIT_6_DATA.subSections.flatMap(s => s.questions.map(q => ({ ...q, sectionTitle: s.title, author: s.author }))) : [],
-            formulas: (typeof MATHS_EM_UNIT_6_DATA !== 'undefined') ? MATHS_EM_UNIT_6_DATA.formulas : []
+            formulas: (typeof MATHS_EM_UNIT_6_DATA !== 'undefined') ? MATHS_EM_UNIT_6_DATA.formulas : [],
+            overviewVideo: (typeof MATHS_EM_UNIT_6_DATA !== 'undefined' && MATHS_EM_UNIT_6_DATA.overviewVideo) ? MATHS_EM_UNIT_6_DATA.overviewVideo : null
           },
           {
             id: 'math_em_u7',
@@ -9818,6 +9905,7 @@ function resumeLastVisitedLesson() {
       lesson.subSections = MATHS_TM_UNIT_6_DATA.subSections;
       lesson.questions = MATHS_TM_UNIT_6_DATA.subSections.flatMap(s => s.questions.map(q => ({ ...q, subSectionId: q.subSectionId || s.id, sectionTitle: s.title, author: s.author })));
       lesson.formulas = MATHS_TM_UNIT_6_DATA.formulas || [];
+      lesson.overviewVideo = MATHS_TM_UNIT_6_DATA.overviewVideo || null;
       lesson.qCount = lesson.questions.length;
     } else if (lesId === 'math_em_u5' && typeof MATHS_EM_UNIT_5_DATA !== 'undefined' && MATHS_EM_UNIT_5_DATA.subSections) {
       lesson.subSections = MATHS_EM_UNIT_5_DATA.subSections;
@@ -9828,6 +9916,7 @@ function resumeLastVisitedLesson() {
       lesson.subSections = MATHS_EM_UNIT_6_DATA.subSections;
       lesson.questions = MATHS_EM_UNIT_6_DATA.subSections.flatMap(s => s.questions.map(q => ({ ...q, subSectionId: q.subSectionId || s.id, sectionTitle: s.title, author: s.author })));
       lesson.formulas = MATHS_EM_UNIT_6_DATA.formulas || [];
+      lesson.overviewVideo = MATHS_EM_UNIT_6_DATA.overviewVideo || null;
       lesson.qCount = lesson.questions.length;
     } else if (lesId === 'tam_u7' && typeof TAMIL_UNIT_7_DATA !== 'undefined' && TAMIL_UNIT_7_DATA.subSections) {
       lesson.subSections = TAMIL_UNIT_7_DATA.subSections;
@@ -9966,6 +10055,41 @@ function resumeLastVisitedLesson() {
         }
       }, 80);
     }
+  }
+
+  function renderLessonOverviewVideoCard(lesson, isEm) {
+    if (!lesson || !lesson.overviewVideo || !lesson.overviewVideo.url) return '';
+    const v = lesson.overviewVideo;
+    const rawUrl = String(v.url || '').trim();
+    if (!rawUrl) return '';
+    const escAttr = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escText = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const ytMatch = rawUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
+    const ytId = ytMatch ? ytMatch[1] : '';
+    const title = v.title || (isEm ? `${lesson.title} — Lesson Overview Video` : `${lesson.title} — பாடச் சுருக்க வீடியோ`);
+    const duration = v.duration ? ` • ${v.duration}` : '';
+    const badgeTxt = isEm ? `🎬 Video Lesson Overview${duration}` : `🎬 பாடச் சுருக்க வீடியோ${duration}`;
+    const btnTxt = isEm ? 'Watch Lesson Video (In-App)' : 'பாட வீடியோவைப் பார்க்க (In-App)';
+    const thumbImg = ytId ? `<img src="https://i.ytimg.com/vi/${ytId}/hqdefault.jpg" alt="${escAttr(title)}" onerror="this.style.display='none'">` : '';
+    return `
+      <div class="overview-video-card">
+        <div class="overview-video-thumb" data-videourl="${escAttr(rawUrl)}" data-videotitle="${escAttr(title)}" onclick="openInAppVideoModal(this.dataset.videourl, this.dataset.videotitle)" title="${escAttr(btnTxt)}">
+          ${thumbImg}
+          <div class="overview-video-play-badge">▶</div>
+        </div>
+        <div class="overview-video-body">
+          <span class="overview-video-badge">${escText(badgeTxt)}</span>
+          <h3 style="font-size:15.5px; font-weight:800; color:var(--text-main); margin:0; line-height:1.35;">${escText(title)}</h3>
+          ${v.desc ? `<p style="font-size:12.5px; color:var(--text-muted); margin:0; line-height:1.5;">${escText(v.desc)}</p>` : ''}
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <button type="button" class="videolink-btn" data-videourl="${escAttr(rawUrl)}" data-videotitle="${escAttr(title)}" onclick="openInAppVideoModal(this.dataset.videourl, this.dataset.videotitle)" style="padding:7px 16px; font-size:13px;">
+              <span>▶</span>
+              <span>${escText(btnTxt)}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   function buildLessonPartsHeaderHtml(isEm, isTm, allQuestionsLen) {
@@ -10464,6 +10588,7 @@ function resumeLastVisitedLesson() {
     }
 
     if (currentLessonPart === 'overview') {
+      const overviewVideoHtml = (typeof renderLessonOverviewVideoCard === 'function') ? renderLessonOverviewVideoCard(currentLesson, isEm) : '';
       const formulasHtml = renderFormulaSection(currentLesson, currentSubject, isEm, isTm);
       const caseStudyHtml = (typeof renderSamacheerCaseStudyBanner === 'function') ? renderSamacheerCaseStudyBanner(currentLesson, isEm) : '';
       container.innerHTML = `
@@ -10476,6 +10601,7 @@ function resumeLastVisitedLesson() {
               : 'தேர்வு வினா-விடைகளுக்கு முன் முக்கிய சூத்திரங்கள், கதை விளக்கங்கள், பாடப் பகுதிகள், வரைபடங்கள் மற்றும் நினைவூட்டல் புள்ளிகளைப் பார்த்துத் தெளிவு பெறுங்கள்.'}</div>
           </div>
 
+          ${overviewVideoHtml}
           ${formulasHtml}
           ${caseStudyHtml}
 
@@ -12564,21 +12690,29 @@ function resumeLastVisitedLesson() {
     if (window.blackboardPlayer) blackboardPlayer.stop();
     if (window.continuousAudioPlayer) continuousAudioPlayer.stop();
 
+    const extEl = document.getElementById('videoModalExtLink');
     // Check if YouTube link (handles youtu.be, youtube.com/watch, embed, shorts)
     const ytMatch = videoSource.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
     if (ytMatch && ytMatch[1]) {
       const videoId = ytMatch[1];
+      if (extEl) {
+        extEl.href = videoSource;
+        extEl.textContent = isEm ? 'Open on YouTube ↗' : 'YouTube-ல் திறக்க ↗';
+        extEl.style.display = 'inline-flex';
+      }
       container.innerHTML = `
         <iframe 
           src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&controls=1&playsinline=1" 
           title="Video Player" 
           frameborder="0" 
+          referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
           allowfullscreen 
           style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;">
         </iframe>
       `;
     } else {
+      if (extEl) extEl.style.display = 'none';
       container.innerHTML = `
         <video 
           controls 

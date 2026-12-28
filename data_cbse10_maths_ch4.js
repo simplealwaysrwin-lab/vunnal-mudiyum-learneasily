@@ -384,11 +384,43 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c4_q43", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
+        videoUrl: "https://youtu.be/DMBAqIjc1Pg",
         q: "Q43. A student spends ₹300 on books. If he had bought 5 more books for the same amount, each book would cost ₹10 less. Find how many books he originally bought.",
         ans: "<div class='step-line'>300/x - 300/(x + 5) = 10 ⇒ divide by 10: 30/x - 30/(x + 5) = 1.<br>150 = x² + 5x ⇒ x² + 5x - 150 = 0 ⇒ (x + 15)(x - 10) = 0 ⇒ <b>x = 10 books</b>.</div><span class='ans-box'>10 books (at ₹30 each)</span>",
         teacherNote: "Check: 10 books at ₹30 = ₹300; 15 books at ₹20 = ₹300 (₹10 less!) ✓.",
         practice: { q: "Find the cost per book before and after.", ans: "Before: <b>₹30</b>; After: <b>₹20</b>." },
-        steps: [{ badge: "Divide by 10", html: "x² + 5x - 150 = 0" }, { badge: "Solve", html: "<b>10 books</b>" }]
+        steps: [
+          {
+            badge: "Step 1: Define x & Two Scenarios",
+            html: "<div class='bb-factor-box'>Total Budget = <b>₹300</b><br>Scenario 1 (Original): Books = <b>x</b> ⇒ Price/book = <b>300 / x</b><br>Scenario 2 (What If): Books = <b>x + 5</b> ⇒ Price/book = <b>300 / (x + 5)</b></div>",
+            note: "Price per book = Total Budget ÷ Quantity. Buying more books reduces each book's price!",
+            speech: "Step 1: Let x be the original number of books bought. In Scenario 1, price per book equals 300 divided by x. If he buys 5 more books for the same 300 rupees, the new price equals 300 divided by x plus 5."
+          },
+          {
+            badge: "Step 2: Translate Clue 3 Into Equation",
+            html: "<div class='bb-factor-box'>Original Price − New Price = ₹10<br><b>300/x − 300/(x + 5) = 10</b></div>",
+            note: "Always subtract the LOWER new price from the HIGHER original price so the difference is +10.",
+            speech: "Step 2: Since the new price is 10 rupees less, subtract the lower new price from the higher original price: 300 divided by x, minus 300 divided by x plus 5, equals 10."
+          },
+          {
+            badge: "Step 3: Clear Fractions & Form Quadratic",
+            html: "<div class='bb-factor-box'>Divide by 10: 30/x − 30/(x + 5) = 1<br>Multiply by x(x + 5): 30(x + 5) − 30x = x(x + 5)<br>30x + 150 − 30x = x² + 5x ⇒ <span class='bb-ans-pill'>x² + 5x − 150 = 0</span></div>",
+            note: "Dividing by 10 first shrinks 300 down to 30 immediately, making algebra effortless!",
+            speech: "Step 3: Divide all terms by 10 to get 30 divided by x minus 30 divided by x plus 5 equals 1. Multiply through by x into x plus 5. The 30 x terms cancel out, leaving x squared plus 5 x minus 150 equals zero."
+          },
+          {
+            badge: "Step 4: Split Middle Term (+15 & −10)",
+            html: "<div class='bb-factor-box'>Product = −150 • Sum = +5 ⇒ Split as <b>+15x − 10x</b><br>x(x + 15) − 10(x + 15) = 0<br><b>(x − 10)(x + 15) = 0</b> ⇒ x = 10 or x = −15</div>",
+            note: "Set each bracket to zero: x = 10 or x = −15.",
+            speech: "Step 4: Split plus 5 x into plus 15 x minus 10 x, because 15 times minus 10 is minus 150. Factorising gives x minus 10 times x plus 15 equals zero, so x equals 10 or x equals minus 15."
+          },
+          {
+            badge: "Step 5: Reality Check & Final Verdict",
+            html: "<div class='bb-factor-box'>Reject x = −15 (you cannot buy negative books!)<br>Valid Solution: <span class='bb-ans-pill'>x = 10 books</span></div><div class='bb-sub-ans'>Check: ₹300 ÷ 10 = ₹30/book • ₹300 ÷ 15 = ₹20/book (₹10 less ✓)</div>",
+            note: "Always verify your answer back against the story before boxing it in the exam!",
+            speech: "Step 5: Reject x equals minus 15 because the number of books cannot be negative. Therefore, he originally bought 10 books. Quick check: 300 divided by 10 is 30 rupees, and 300 divided by 15 is 20 rupees, an exact 10 rupee difference!"
+          }
+        ]
       },
       {
         id: "c4_q44", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",

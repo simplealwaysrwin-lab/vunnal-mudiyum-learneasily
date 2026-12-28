@@ -4,7 +4,7 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261228_v264';
+const CACHE_NAME = 'vm-offline-v20261228_v268';
 
 // Core essential assets for instant offline app shell and subject question banks
 const LAUNCHER_ASSETS = [
@@ -60,120 +60,61 @@ const CBSE10_ASSETS = [
 
 const SAMACHEER_ASSETS = [
   './samacheer.html',
-  'samacheer.html',
   './data_samacheer_case_studies.js',
-  'data_samacheer_case_studies.js',
   './dashboard_ui.css',
-  'dashboard_ui.css',
   './dashboard_ui.js',
-  'dashboard_ui.js',
   './usage_meter.js',
-  'usage_meter.js',
   './payment_config.json',
-  'payment_config.json',
   './data_maths_10stage_coach.js',
-  'data_maths_10stage_coach.js',
   './data_maths_formulas_and_bb_upgrade.js',
-  'data_maths_formulas_and_bb_upgrade.js',
-  './images_b64.js',
-  'images_b64.js',
   './',
   './index.html',
-  '/',
-  '/index.html',
-  'index.html',
   './data_science_diagram_tips.js',
-  'data_science_diagram_tips.js',
   './data_public_exam_papers.js',
-  'data_public_exam_papers.js',
   './data_public_exam_papers_2026.js',
-  'data_public_exam_papers_2026.js',
   './data_public_exam_papers_2025.js',
-  'data_public_exam_papers_2025.js',
   './data_public_exam_repeated.js',
-  'data_public_exam_repeated.js',
   './images/pub_soc_25_q42_world.jpg',
-  'images/pub_soc_25_q42_world.jpg',
   './images/pub_soc_25_q44_blank.png',
-  'images/pub_soc_25_q44_blank.png',
   './images/sci_neuron_diagram.jpg',
-  'images/sci_neuron_diagram.jpg',
   './images/sci_brain_diagram_tm.jpg',
-  'images/sci_brain_diagram_tm.jpg',
   './images/sci_plant_hormones_diagram_tm.png',
-  'images/sci_plant_hormones_diagram_tm.png',
   './images/sci_plant_hormones_diagram_tm.jpg',
-  'images/sci_plant_hormones_diagram_tm.jpg',
   './images/maths_two_dice_board_part1_tm.jpg',
-  'images/maths_two_dice_board_part1_tm.jpg',
   './images/maths_two_dice_board_part2_tm.jpg',
-  'images/maths_two_dice_board_part2_tm.jpg',
   './images/sci_brain_diagram.jpg',
-  'images/sci_brain_diagram.jpg',
   './images/sci_plant_hormones_diagram.png',
-  'images/sci_plant_hormones_diagram.png',
   './images/maths_two_dice_board_part1.jpg',
-  'images/maths_two_dice_board_part1.jpg',
   './images/maths_two_dice_board_part2.jpg',
-  'images/maths_two_dice_board_part2.jpg',
-  './map_practice_evaluator.js?v=20261115_v79',
   './map_practice_evaluator.js',
-  'map_practice_evaluator.js',
   './images/official_world_blank_map.png',
-  'images/official_world_blank_map.png',
   './images/official_india_blank_map.jpg',
-  'images/official_india_blank_map.jpg',
-  './map_data_and_engine.js?v=20261115_v79',
   './map_data_and_engine.js',
-  'map_data_and_engine.js',
   './map.js',
-  'map.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './app_logo.png',
   './favicon.png',
-  'icon-192.png',
-  'icon-512.png',
-  'app_logo.png',
-  'favicon.png',
-  './images/icon-192.png',
-  './images/icon-512.png',
-  './images/app_logo.png',
   './images/og_banner.jpg',
   './images/qr_code.png',
   './images/upi_qr.jpg',
-  'images/upi_qr.jpg',
   './images/upi_qr_phonepe.jpg',
-  'images/upi_qr_phonepe.jpg',
   './images/math_bb_ex1_1.jpg',
   './images/math_bb_ex1_4.png',
   './images/math_bb_ex1_4_en.png',
   './images/math_bb_ch3_linear_eqn.jpg',
-  './math_bb_ch3_linear_eqn.jpg',
-  './images/math_ch4_5m_q1_bpt.jpg',
   './math_ch4_5m_q1_bpt.jpg',
-  './images/math_ch4_5m_q1_bpt_bb.jpg',
   './math_ch4_5m_q1_bpt_bb.jpg',
-  './images/math_bb_ch4_all10.jpg',
   './math_bb_ch4_all10.jpg',
-  './images/math_ch4_5m_q2_pythagoras.jpg',
   './math_ch4_5m_q2_pythagoras.jpg',
-  './images/math_ch4_5m_q3_abt.jpg',
   './math_ch4_5m_q3_abt.jpg',
-  './images/math_ch4_5m_q4_medians.jpg',
   './math_ch4_5m_q4_medians.jpg',
-  './images/math_ch4_5m_q5_rt_triangle.jpg',
   './math_ch4_5m_q5_rt_triangle.jpg',
-  './images/math_ch4_5m_q6_circle_tangent.jpg',
   './math_ch4_5m_q6_circle_tangent.jpg',
-  './images/math_ch4_5m_q7_midpoint_pythag.jpg',
   './math_ch4_5m_q7_midpoint_pythag.jpg',
-  './images/math_ch4_5m_q8_alternate_segment.jpg',
   './math_ch4_5m_q8_alternate_segment.jpg',
-  './images/math_ch4_5m_q9_radius_perpendicular.jpg',
   './math_ch4_5m_q9_radius_perpendicular.jpg',
-  './images/math_ch4_5m_q10_lamp_post.jpg',
   './math_ch4_5m_q10_lamp_post.jpg',
   './images/sci_bb_mass_weight.jpg',
   './images/sci_bb_rocket_propulsion.jpg',
@@ -182,29 +123,17 @@ const SAMACHEER_ASSETS = [
   './images/sci_bb_hypermetropia.jpg',
   './images/sci_bb_myopia.jpg',
   './images/soc_ww1_map.jpg',
-  './soc_ww1_map.jpg',
   './images/soc_rivers_map.jpg',
-  './soc_rivers_map.jpg',
   './images/soc_constitution_map.jpg',
-  './soc_constitution_map.jpg',
   './images/soc_industry_map.jpg',
-  './soc_industry_map.jpg',
   './images/soc_interwar_map.jpg',
-  './soc_interwar_map.jpg',
   './images/soc_climate_map.jpg',
-  './soc_climate_map.jpg',
   './images/soc_union_map.jpg',
-  './soc_union_map.jpg',
   './images/soc_ports_map.jpg',
-  './soc_ports_map.jpg',
   './images/soc_ww2_map.jpg',
-  './soc_ww2_map.jpg',
   './images/soc_soils_map.jpg',
-  './soc_soils_map.jpg',
   './images/soc_stategov_map.jpg',
-  './soc_stategov_map.jpg',
   './images/soc_food_map.jpg',
-  './soc_food_map.jpg',
   // All 32 Subject Data Banks (Units 1-4 across all subjects)
   './data_tamil_u1.js',
   './data_tamil_u2.js',
@@ -221,12 +150,8 @@ const SAMACHEER_ASSETS = [
   './data_english_u7.js',
   './data_english_writing.js',
   './data_english_grammar.js',
-  'data_english_grammar.js',
   './english_grammar_ui.js',
-  'english_grammar_ui.js',
   './data_tamil_writing.js',
-  './data_tamil_writing.js?v=20261117_v87',
-  'data_tamil_writing.js',
   './data_tamil_u7.js',
   './data_tamil_u8.js',
   './data_tamil_u9.js',
@@ -350,13 +275,20 @@ const SAMACHEER_ASSETS = [
 
 async function cacheUrlList(list) {
   const cache = await caches.open(CACHE_NAME);
-  await Promise.allSettled(
-    list.map((url) =>
-      fetch(url, { cache: 'no-cache' })
-        .then((resp) => { if (resp && resp.ok) return cache.put(url, resp); })
-        .catch(() => {})
-    )
-  );
+  const queue = list.slice();
+  const workers = Array.from({ length: 6 }, async () => {
+    while (queue.length > 0) {
+      const url = queue.shift();
+      if (!url) continue;
+      try {
+        const existing = await cache.match(url);
+        if (existing) continue;
+        const resp = await fetch(url, { cache: 'no-cache' });
+        if (resp && resp.ok) await cache.put(url, resp);
+      } catch (_) {}
+    }
+  });
+  await Promise.allSettled(workers);
 }
 
 // Install Event: Only pre-cache tiny Board Launcher + shared icons (saves mobile data!)
@@ -411,6 +343,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  // Let the browser handle byte-range / MP4 video streaming natively without SW 206 cache issues
+  if (req.headers.has('range') || /\.mp4(?:$|\?)/i.test(url.pathname)) return;
 
   // 0. Redirect old Cloudflare Worker visitors directly to official GitHub Pages
   if (url.hostname.includes('workers.dev') && req.mode === 'navigate') {
@@ -472,27 +406,47 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Subject Data Files (data_*.js)
-  // Network-First so updates on Cloudflare are fetched IMMEDIATELY! Offline seamlessly served from cache.
+  // 3. Subject Data & App UI Scripts (data_*.js, dashboard_ui.*, cbse10_*)
+  // Versioned URLs (?v=...) are immutable per build -> serve instantly from cache (0ms mobile startup!)
+  // and fetch fresh immediately on any new ?v= cache miss; unversioned/UI scripts stale-while-revalidate.
   if (url.origin === self.location.origin && (url.pathname.includes('data_') || url.pathname.includes('comics_') || url.pathname.includes('map_') || url.pathname.includes('english_grammar_ui.js') || url.pathname.includes('dashboard_ui.js') || url.pathname.includes('dashboard_ui.css') || url.pathname.includes('usage_meter.js') || url.pathname.includes('payment_config.json') || url.pathname.includes('cbse10_app.js') || url.pathname.includes('cbse10_ai.js') || url.pathname.includes('cbse10.css'))) {
+    const isCoreUiOrUnversioned = !url.search || url.pathname.includes('dashboard_ui.') || url.pathname.includes('cbse10_') || url.pathname.includes('cbse10.css') || url.pathname.includes('english_grammar_ui.js') || url.pathname.includes('usage_meter.js') || url.pathname.includes('payment_config.json');
     event.respondWith(
-      fetchFresh(req)
-        .then((fresh) => {
-          if (fresh && fresh.ok) {
-            const copy = fresh.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              const bareCopy = url.search ? copy.clone() : null;
-              cache.put(req, copy).catch(() => {});
-              if (bareCopy) cache.put(url.origin + url.pathname, bareCopy).catch(() => {});
-            }).catch(() => {});
+      caches.match(req).then((cached) => {
+        if (cached) {
+          if (isCoreUiOrUnversioned) {
+            fetch(req, { credentials: 'same-origin', redirect: 'follow' })
+              .then((fresh) => {
+                if (fresh && fresh.ok) {
+                  caches.open(CACHE_NAME).then((cache) => {
+                    const bareCopy = url.search ? fresh.clone() : null;
+                    cache.put(req, fresh).catch(() => {});
+                    if (bareCopy) cache.put(url.origin + url.pathname, bareCopy).catch(() => {});
+                  }).catch(() => {});
+                }
+              })
+              .catch(() => {});
           }
-          return fresh;
-        })
-        .catch(async () => {
-          const cached = await caches.match(req) || await caches.match(req, { ignoreSearch: true });
-          if (cached) return cached;
-          return new Response('', { status: 404 });
-        })
+          return cached;
+        }
+        return fetchFresh(req)
+          .then((fresh) => {
+            if (fresh && fresh.ok) {
+              const copy = fresh.clone();
+              caches.open(CACHE_NAME).then((cache) => {
+                const bareCopy = url.search ? copy.clone() : null;
+                cache.put(req, copy).catch(() => {});
+                if (bareCopy) cache.put(url.origin + url.pathname, bareCopy).catch(() => {});
+              }).catch(() => {});
+            }
+            return fresh;
+          })
+          .catch(async () => {
+            const fallback = await caches.match(req, { ignoreSearch: true });
+            if (fallback) return fallback;
+            return new Response('', { status: 404 });
+          });
+      })
     );
     return;
   }

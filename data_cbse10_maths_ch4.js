@@ -298,7 +298,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>360/x - 360/(x + 5) = 1 ⇒ 1800 = x² + 5x ⇒ x² + 5x - 1800 = 0.<br>(x + 45)(x - 40) = 0 ⇒ <b>x = 40 km/h</b>.</div><span class='ans-box'>40 km/h</span>",
         teacherNote: "Check: 360/40 = 9 hrs, 360/45 = 8 hrs → 1 hour less ✓!",
         practice: { q: "If a train covers 480 km and 8 km/h slower takes 3 hrs more, find speed.", ans: "480/(x-8) - 480/x = 3 ⇒ x² - 8x - 1280 = 0 ⇒ <b>40 km/h</b>." },
-        steps: [{ badge: "Equation", html: "x² + 5x - 1800 = 0" }, { badge: "Solve", html: "<b>40 km/h</b>" }]
+        steps: [
+          {
+            badge: "Decoding the Problem",
+            html: "<div style='margin-bottom:8px;'><svg viewBox='0 0 440 76' style='width:100%;max-width:440px;height:auto;display:block;border-radius:8px;background:rgba(15,23,42,0.7);border:1px solid rgba(148,163,184,0.35);' xmlns='http://www.w3.org/2000/svg'><line x1='34' y1='46' x2='406' y2='46' stroke='#64748b' stroke-width='2.5'/><circle cx='34' cy='46' r='5' fill='#38bdf8'/><circle cx='406' cy='46' r='5' fill='#34d399'/><text x='34' y='64' fill='#cbd5e1' font-size='11' font-weight='700' text-anchor='middle' font-family='system-ui,sans-serif'>A</text><text x='406' y='64' fill='#cbd5e1' font-size='11' font-weight='700' text-anchor='middle' font-family='system-ui,sans-serif'>B</text><rect x='96' y='22' width='120' height='20' rx='5' fill='#1e3a8a' stroke='#60a5fa' stroke-width='1.5'/><polygon points='216,22 234,30 234,42 216,42' fill='#2563eb' stroke='#60a5fa' stroke-width='1.5'/><circle cx='116' cy='44' r='4' fill='#fde047'/><circle cx='196' cy='44' r='4' fill='#fde047'/><line x1='244' y1='32' x2='288' y2='32' stroke='#34d399' stroke-width='2' stroke-dasharray='4 3'/><polygon points='288,28 296,32 288,36' fill='#34d399'/><text x='156' y='36' fill='#eff6ff' font-size='10.5' font-weight='800' text-anchor='middle' font-family='system-ui,sans-serif'>TRAIN</text><text x='220' y='65' fill='#fde047' font-size='11.5' font-weight='800' text-anchor='middle' font-family='system-ui,sans-serif'>Total Distance (D) = 360 km</text></svg></div><div class='bb-factor-box'>• <b>Distance (D):</b> 360 km<br>• <b>Normal Speed:</b> Uniform speed = <b>x km/h</b><br>• <b>What If Faster:</b> <b>+5 km/h more</b> → Takes <b>1 hour less</b></div>",
+            note: "Spot the three facts right away: Distance = 360 km, Speed increase = +5 km/h, and Time difference = 1 hour less.",
+            speech: "Let us decode the problem first. A train covers a distance of 360 kilometres at a uniform speed. If the speed had been 5 kilometres per hour more, the journey would take 1 hour less. We need to find the uniform speed of the train."
+          },
+          {
+            badge: "Translating English to Algebra",
+            html: "<div class='bb-eq-strip'>Master Formula: <b>Time (T) = Distance (D) ÷ Speed (S)</b></div><table class='bb-table'><thead><tr><th>Comparison Matrix</th><th>Scenario 1: Normal</th><th>Scenario 2: Faster</th></tr></thead><tbody><tr><td><b>Distance (D)</b></td><td>360 km</td><td>360 km</td></tr><tr><td><b>Speed (S)</b></td><td><b>x</b> km/h</td><td><b>(x + 5)</b> km/h</td></tr><tr><td><b>Time (T = D / S)</b></td><td><span class='bb-ans-pill'>360 / x</span></td><td><span class='bb-ans-pill'>360 / (x + 5)</span></td></tr></tbody></table>",
+            note: "Use Time = Distance ÷ Speed for both scenarios cleanly before connecting them.",
+            speech: "Now let us translate English into algebra using the formula Time equals Distance divided by Speed. Let the normal speed be x. In Scenario 1, distance is 360 and speed is x, so Time equals 360 divided by x. In Scenario 2, the increased speed is x plus 5, so Time equals 360 divided by x plus 5."
+          },
+          {
+            badge: "Building the Equation",
+            html: "<div class='bb-factor-box'>[Time 1: Slower Journey] − [Time 2: Faster Journey] = [Time Difference]<br><span class='bb-ans-pill'>360/x − 360/(x + 5) = 1</span></div><div class='bb-tip-box'>Slower speed <b>x</b> takes <b>MORE time</b>, so <b>360/x</b> always comes FIRST!</div>",
+            note: "Subtract the shorter faster-journey time from the longer normal-journey time to match the +1 hour difference.",
+            speech: "The normal journey takes longer than the faster journey. Subtracting the faster time from the slower time gives the 1 hour difference. So our equation is: 360 divided by x, minus 360 divided by x plus 5, equals 1."
+          },
+          {
+            badge: "Simplifying to Standard Form",
+            html: "<div class='bb-factor-box'>Multiply the entire equation by <b>x(x + 5)</b>:<br>360(x + 5) − 360x = x(x + 5)<br>360x + 1800 − 360x = x² + 5x<br>Cancel +360x and −360x: 1800 = x² + 5x<br>Standard Form: <span class='bb-ans-pill'>x² + 5x − 1800 = 0</span></div>",
+            note: "Distribute 360 carefully, cancel +360x with −360x, and move 1800 over to set standard form = 0.",
+            speech: "To simplify into standard form, multiply the whole equation by x times x plus 5. That gives 360 times x plus 5, minus 360 x, equals x times x plus 5. Expand both sides to get 360 x plus 1800 minus 360 x equals x squared plus 5 x. Cancel out plus 360 x and minus 360 x on the left, leaving 1800 equals x squared plus 5 x. Moving 1800 to the right gives standard form: x squared plus 5 x minus 1800 equals zero."
+          },
+          {
+            badge: "Splitting the Middle Term",
+            html: "<div class='bb-factor-box'>• Target: Multiply to <b>−1800</b> (a × c) &nbsp;•&nbsp; Add to <b>+5</b> (b)<br>• Pair: <b>+45 × (−40) = −1800</b> &amp; <b>45 − 40 = +5</b><br>x² + 45x − 40x − 1800 = 0<br>x(x + 45) − 40(x + 45) = 0<br>Factored Form: <span class='bb-ans-pill'>(x + 45)(x − 40) = 0</span></div>",
+            note: "Spot 45 and −40 quickly from 45 × 40 = 1800; factor by grouping into two matching brackets.",
+            speech: "Now split the middle term. We want two numbers that multiply to minus 1800 and add to plus 5. The right pair is 45 and minus 40, since 45 times minus 40 is minus 1800 and 45 minus 40 is 5. Rewrite the equation as x squared plus 45 x minus 40 x minus 1800 equals zero. Group the terms: x times x plus 45, minus 40 times x plus 45, equals zero. This factors to x plus 45 times x minus 40 equals zero."
+          },
+          {
+            badge: "Final Answer & Check",
+            html: "<div class='bb-factor-box'>• Path A: x + 45 = 0 ⇒ <b>x = −45</b> (Rejected ❌ Speed cannot be negative)<br>• Path B: x − 40 = 0 ⇒ <b>x = 40</b> (Valid ✓)<br><span class='bb-ans-pill'>Uniform speed of train = 40 km/h</span></div><div class='bb-sub-ans'>Verify: 360 ÷ 40 = 9 hr • 360 ÷ 45 = 8 hr → 1 hour less ✓</div>",
+            note: "Always reject negative speed in real-world motion problems and verify the 1-hour difference!",
+            speech: "Setting each factor to zero gives two paths. Path A gives x equals minus 45, which we reject because speed cannot be negative. Path B gives x equals 40, which is valid. Therefore, the uniform speed of the train is 40 kilometres per hour. Quick check: 360 divided by 40 is 9 hours, and at 45 kilometres per hour it takes 8 hours, which is 1 hour less."
+          }
+        ]
       },
       {
         id: "c4_q33", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "standard",
@@ -314,7 +351,56 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>4x - 4y = 24 ⇒ x - y = 6 ⇒ x = y + 6.<br>y² + (y + 6)² = 468 ⇒ 2y² + 12y - 432 = 0 ⇒ y² + 6y - 216 = 0.<br>(y + 18)(y - 12) = 0 ⇒ <b>y = 12 m</b>, <b>x = 18 m</b>.</div><span class='ans-box'>18 m and 12 m</span>",
         teacherNote: "Check: 18² + 12² = 324 + 144 = 468 ✓ and 72 - 48 = 24 ✓!",
         practice: { q: "If sum of areas is 244 m² and difference of perimeters is 8 m, find sides.", ans: "x = y + 2 ⇒ y² + 2y - 120 = 0 ⇒ <b>12 m and 10 m</b>." },
-        steps: [{ badge: "Use Perimeter", html: "x = y + 6" }, { badge: "Area Equation", html: "y² + 6y - 216 = 0 ⇒ <b>12 m, 18 m</b>" }]
+        steps: [
+          {
+            badge: "The Challenge: Two Squares",
+            html: "<div style='margin-bottom:8px;'><svg viewBox='0 0 360 112' style='width:100%;max-width:360px;height:auto;display:block;border-radius:8px;background:rgba(15,23,42,0.7);border:1px solid rgba(148,163,184,0.35);' xmlns='http://www.w3.org/2000/svg'><rect x='36' y='14' width='78' height='78' fill='rgba(37,99,235,0.28)' stroke='#60a5fa' stroke-width='2.5'/><text x='75' y='57' fill='#bfdbfe' font-size='14' font-weight='800' text-anchor='middle' font-family='system-ui,sans-serif'>x²</text><text x='75' y='106' fill='#93c5fd' font-size='11.5' font-weight='800' text-anchor='middle' font-family='system-ui,sans-serif'>Large: side x</text><text x='154' y='58' fill='#fde047' font-size='18' font-weight='900' text-anchor='middle' font-family='system-ui,sans-serif'>+</text><rect x='194' y='34' width='56' height='56' fill='rgba(249,115,22,0.28)' stroke='#fb923c' stroke-width='2.5'/><text x='222' y='66' fill='#fed7aa' font-size='13' font-weight='800' text-anchor='middle' font-family='system-ui,sans-serif'>y²</text><text x='222' y='106' fill='#fdba74' font-size='11.5' font-weight='800' text-anchor='middle' font-family='system-ui,sans-serif'>Small: side y</text><text x='304' y='56' fill='#34d399' font-size='13.5' font-weight='800' text-anchor='middle' font-family='system-ui,sans-serif'>= 468 m²</text></svg></div><div class='bb-factor-box'>• Let large square side = <b>x m</b> &amp; small square side = <b>y m</b><br>• Sum of areas = <b>468 m²</b><br>• Difference of perimeters = <b>24 m</b></div>",
+            note: "Name the larger square side x and the smaller square side y right at the start.",
+            speech: "Let us look at the two squares first. Let the side of the larger square be x metres, and the side of the smaller square be y metres. We are told that the sum of their areas is 468 square metres, and the difference of their perimeters is 24 metres. We need to find both sides."
+          },
+          {
+            badge: "Translating Perimeters",
+            html: "<div class='bb-eq-strip'>Square has 4 equal sides ⇒ <b>Perimeter = 4 × side</b></div><div class='bb-factor-box'>Large perimeter = <b>4x</b> &nbsp;•&nbsp; Small perimeter = <b>4y</b><br>4x − 4y = 24<br>Divide by 4: x − y = 6 ⇒ <span class='bb-ans-pill'>x = y + 6</span></div>",
+            note: "Dividing 4x − 4y = 24 by 4 gives x = y + 6 cleanly.",
+            speech: "A square has four equal sides, so its perimeter is 4 times its side. The large square has perimeter 4 x, and the small square has perimeter 4 y. Their difference is 24, so write 4 x minus 4 y equals 24. Divide every term by 4 to get x minus y equals 6, which gives x equals y plus 6."
+          },
+          {
+            badge: "Translating Areas",
+            html: "<div class='bb-eq-strip'>Area of a square = <b>side × side</b></div><div class='bb-factor-box'>Large square area = <b>x²</b> &nbsp;•&nbsp; Small square area = <b>y²</b><br>[Large Square Area] + [Small Square Area] = 468<br><span class='bb-ans-pill'>x² + y² = 468</span></div>",
+            note: "We now have two clean equations connecting x and y.",
+            speech: "Now translate the areas into algebra. Area of a square is side times side, so the large square has area x squared and the small square has area y squared. Since their areas add up to 468, write: x squared plus y squared equals 468."
+          },
+          {
+            badge: "The Expansion Toolkit: (a + b)²",
+            html: "<div class='bb-eq-strip'>Master Identity: <b>(a + b)² = a² + 2ab + b²</b></div><div class='bb-factor-box'>Mapping for <b>(y + 6)²</b>: set <b>a → y</b> and <b>b → 6</b><br>(y + 6)² = y² + 2(y)(6) + 6² = <span class='bb-ans-pill'>y² + 12y + 36</span></div><div class='bb-tip-box'>Don't drop the middle term <b>2ab = 12y</b> when squaring a sum!</div>",
+            note: "Recall the identity (a + b)² = a² + 2ab + b² before substituting into x² + y² = 468.",
+            speech: "Here is the identity toolkit we need next: a plus b whole squared equals a squared plus 2 a b plus b squared. We will use this to expand y plus 6 whole squared, where a is y and b is 6, giving y squared plus 12 y plus 36."
+          },
+          {
+            badge: "Substitution & Standard Form",
+            html: "<div class='bb-factor-box'>Recall <b>x = y + 6</b>; substitute into x² + y² = 468:<br><b>(y + 6)² + y² = 468</b><br>(y² + 12y + 36) + y² = 468<br>2y² + 12y − 432 = 0 &nbsp;<i>(36 − 468 = −432)</i><br>Divide by 2: <span class='bb-ans-pill'>y² + 6y − 216 = 0</span></div>",
+            note: "Combine y² + y² = 2y², bring 468 to the left, and divide all terms by 2 to keep numbers small.",
+            speech: "Now substitute x equals y plus 6 into x squared plus y squared equals 468. That gives y plus 6 whole squared plus y squared equals 468. Using our identity, expand the first part to y squared plus 12 y plus 36, then add y squared equals 468. Combine terms to get 2 y squared plus 12 y minus 432 equals zero. Divide the whole equation by 2 to get y squared plus 6 y minus 216 equals zero."
+          },
+          {
+            badge: "Solving by Factorisation",
+            html: "<div class='bb-factor-box'>• Target: Multiply to <b>−216</b> &nbsp;•&nbsp; Add to <b>+6</b><br>• Winning Pair: <b>18 × (−12) = −216</b> &amp; <b>18 − 12 = +6</b><br>y² + 18y − 12y − 216 = 0<br>y(y + 18) − 12(y + 18) = 0<br><b>(y + 18)(y − 12) = 0</b> ⇒ y = −18 or <b>y = 12</b></div>",
+            note: "Check factor pairs of 216 carefully: 18 and −12 differ by +6 cleanly.",
+            speech: "Now factorise y squared plus 6 y minus 216 equals zero. We need two numbers that multiply to minus 216 and add to plus 6. That winning pair is 18 and minus 12. Split plus 6 y into plus 18 y minus 12 y. Factorise by grouping to get y times y plus 18, minus 12 times y plus 18, equals zero. That gives y plus 18 times y minus 12 equals zero, so y equals minus 18 or y equals 12."
+          },
+          {
+            badge: "Reality Check on Roots",
+            html: "<div class='bb-factor-box'>• <b>y = −18</b> → <b>Rejected ❌</b> (A physical square cannot have a negative side!)<br>• <b>y = 12</b> → <b>Valid ✓</b><br><span class='bb-ans-pill'>Smaller square side y = 12 m</span></div>",
+            note: "Reject negative lengths explicitly so you earn full marks.",
+            speech: "Let us do a reality check on the roots. Reject y equals minus 18 because a physical square cannot have a negative side length. Therefore, 12 metres is the valid side length for the smaller square."
+          },
+          {
+            badge: "Find Larger Side & Verification",
+            html: "<div class='bb-factor-box'>Plug y = 12 into <b>x = y + 6</b>:<br>x = 12 + 6 = <b>18 m</b><br><span class='bb-ans-pill'>Sides: 18 m and 12 m</span></div><div class='bb-sub-ans'>Verify: Areas 18² + 12² = 324 + 144 = 468 m² ✓ • Perimeters (4×18) − (4×12) = 72 − 48 = 24 m ✓</div>",
+            note: "Always verify both the sum of areas and difference of perimeters at the end!",
+            speech: "Now find the larger square using x equals y plus 6. Putting y equals 12 gives x equals 12 plus 6, which is 18 metres. So the final dimensions are 12 metres and 18 metres. Quick check: 18 squared plus 12 squared is 324 plus 144 equals 468 square metres, and their perimeters 72 minus 48 equal 24 metres. Everything matches!"
+          }
+        ]
       },
       {
         id: "c4_q35", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",

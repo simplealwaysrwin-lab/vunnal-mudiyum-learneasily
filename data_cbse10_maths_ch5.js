@@ -388,7 +388,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>Sum before x = Sₓ₋₁; Sum after x = S₄₉ - Sₓ.</div><div class='step-line'>(x - 1)x / 2 = (49 × 50 / 2) - x(x + 1) / 2.<br>Multiply by 2: x² - x = 2450 - x² - x ⇒ 2x² = 2450 ⇒ x² = 1225 ⇒ <b>x = 35</b>.</div><span class='ans-box'>x = 35</span>",
         teacherNote: "NCERT Optional Exercise classic! Watch how both '-x' terms cancel completely, leaving 2x² = 2450 → x = √1225 = 35!",
         practice: { q: "Check both sums for x = 35.", ans: "1..34: 34×35/2 = <b>595</b>; 36..49: 14×85/2 = <b>595 ✓</b>." },
-        steps: [{ badge: "Equate Sums", html: "x² - x = 2450 - x² - x" }, { badge: "Solve", html: "x² = 1225 ⇒ <b>x = 35</b>" }]
+        steps: [
+          {
+            badge: "Understand the Houses Row (1 to 49)",
+            html: "<div class='bb-factor-box'>Houses on the street: <b>1, 2, ..., (x − 1)</b> | <b>[House x]</b> | <b>(x + 1), ..., 49</b><br>We want: <b>Sum before house x = Sum after house x</b></div>",
+            note: "House x itself is left out of both sums — only houses 1 to x−1 go on the left, and x+1 to 49 go on the right.",
+            speech: "Let us understand the house numbers problem. Houses are numbered 1 to 49 in order. We want to find a balancing house number x, such that the sum of house numbers before x equals the sum of house numbers after x."
+          },
+          {
+            badge: "Formula Needed: Sum of First n Natural Numbers",
+            html: "<div class='bb-factor-box'>Key Identity: <span class='bb-ans-pill'>Sₙ = n(n + 1) / 2</span><br>Total of all 49 houses: S₄₉ = (49 × 50) / 2 = 49 × 25 = <b>1225</b></div>",
+            note: "Because the house numbers start at 1 and go up by 1, the natural-number sum formula Sₙ = n(n+1)/2 makes it super fast!",
+            speech: "First keep our formula ready: the sum of the first n natural numbers is n into n plus 1, divided by 2. So the sum of all 49 houses is 49 times 50, divided by 2, which equals 1225."
+          },
+          {
+            badge: "Write Left Sum & Right Sum in Terms of x",
+            html: "<div class='bb-factor-box'>• Sum before x (1 to x − 1): <b>Sₓ₋₁ = (x − 1)x / 2</b><br>• Sum up to x (1 to x): <b>Sₓ = x(x + 1) / 2</b><br>• Sum after x (x + 1 to 49): <b>S₄₉ − Sₓ = 1225 − x(x + 1) / 2</b></div>",
+            note: "Subtracting Sₓ from S₄₉ leaves every house from x+1 through 49 cleanly!",
+            speech: "Now set up both sides. The sum of houses before x is x minus 1 times x, divided by 2. And the sum after x equals the total 1225 minus the sum up to x, which is x times x plus 1, divided by 2."
+          },
+          {
+            badge: "Equate Both Sides & Clear Fractions",
+            html: "<div class='bb-factor-box'>(x − 1)x / 2 = 1225 − x(x + 1) / 2<br>Move −Sₓ left: <b>(x² − x)/2 + (x² + x)/2 = 1225</b><br>(2x²) / 2 = 1225 ⇒ <span class='bb-ans-pill'>x² = 1225</span></div>",
+            note: "Watch −x and +x cancel out completely — no messy middle term to factor!",
+            speech: "Set both sums equal and bring the x term from the right side to the left. Expanding gives x squared minus x divided by 2, plus x squared plus x divided by 2, equals 1225. Both x terms cancel out, leaving 2 x squared divided by 2 equals 1225, so x squared equals 1225."
+          },
+          {
+            badge: "Solve x² = 1225 & Reality Check",
+            html: "<div class='bb-factor-box'>x = ±√1225 = <b>±35</b><br>Reject x = −35 (house numbers are positive, 1 to 49)<br>Balancing House Number: <span class='bb-ans-pill'>x = 35</span></div>",
+            note: "Shortcut for √1225: numbers ending in 25 come from (k5)² = k(k+1)25; since 3 × 4 = 12, √1225 = 35 instantly!",
+            speech: "Taking the square root gives x equals plus or minus 35. Since house numbers run from 1 to 49, reject minus 35. Therefore, the balancing house number is x equals 35."
+          },
+          {
+            badge: "Final Verification (Before 35 = After 35)",
+            html: "<div class='bb-factor-box'>• Before 35 (1 to 34): (34 × 35) / 2 = <b>595</b><br>• After 35 (36 to 49): 1225 − (35 × 36) / 2 = 1225 − 630 = <b>595 ✓</b></div><div class='bb-sub-ans'>Both sides equal 595! Final Answer: <b>x = 35</b></div>",
+            note: "Always verify both sums in HOTS questions — seeing 595 = 595 proves your answer is 100% right!",
+            speech: "Let us verify our answer. The sum of houses 1 to 34 is 34 times 35 divided by 2, equals 595. The sum of houses 36 to 49 is 1225 minus 630, which also equals 595. Both sides match!"
+          }
+        ]
       },
       {
         id: "c5_q44", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
@@ -396,7 +433,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>a = 121, d = -4. For a negative term, set <b>aₙ &lt; 0</b>.</div><div class='step-line'>121 + (n - 1)(-4) &lt; 0 ⇒ 125 - 4n &lt; 0 ⇒ n &gt; 125/4 = 31.25.</div><div class='step-line'>The smallest integer greater than 31.25 is <b>n = 32</b>.</div><span class='ans-box'>32nd term (value = -3)</span>",
         teacherNote: "Check: a₃₁ = 121 - 30(4) = +1 (still positive!); a₃₂ = 121 - 31(4) = <b>-3</b> (first negative ✓!).",
         practice: { q: "Find the first negative term of 20, 19¼, 18½, 17¾, ...", ans: "20.75 - 0.75n &lt; 0 ⇒ n &gt; 27.67 ⇒ <b>28th term (-¼)</b>." },
-        steps: [{ badge: "aₙ < 0", html: "n > 31.25" }, { badge: "Next Integer", html: "<b>32nd term (-3)</b>" }]
+        steps: [
+          {
+            badge: "Identify First Term a & Common Difference d",
+            html: "<div class='bb-factor-box'>Given AP: <b>121, 117, 113, ...</b><br>• First term: <b>a = 121</b><br>• Common difference: <b>d = 117 − 121 = −4</b></div>",
+            note: "Because d = −4 is negative, the terms step down by 4 every time until they cross below zero.",
+            speech: "Look at the given A P: 121, 117, 113, and so on. Here the first term a equals 121, and the common difference d equals 117 minus 121, which is minus 4. Since d is negative, the sequence keeps decreasing and will eventually go below zero."
+          },
+          {
+            badge: "Write the nth Term Formula aₙ",
+            html: "<div class='bb-factor-box'>aₙ = a + (n − 1)d<br>aₙ = 121 + (n − 1)(−4) = 121 − 4n + 4<br><span class='bb-ans-pill'>aₙ = 125 − 4n</span></div>",
+            note: "Be careful multiplying (n − 1) by (−4): (−1) × (−4) = +4, so 121 + 4 = 125!",
+            speech: "Next, write the nth term formula: a n equals a plus n minus 1 times d. Substituting a equals 121 and d equals minus 4 gives 121 minus 4 n plus 4, which simplifies to a n equals 125 minus 4 n."
+          },
+          {
+            badge: "Set Up Inequality aₙ < 0",
+            html: "<div class='bb-factor-box'>First negative term means <b>aₙ &lt; 0</b><br>125 − 4n &lt; 0 ⇒ 125 &lt; 4n<br>n &gt; 125 / 4 ⇒ <span class='bb-ans-pill'>n &gt; 31.25</span></div>",
+            note: "Move −4n to the right side so it becomes +4n — no inequality sign-flip mistakes!",
+            speech: "For a term to be negative, it must be less than zero. So set 125 minus 4 n less than zero. Adding 4 n to both sides gives 125 less than 4 n, so n is greater than 125 divided by 4, which is 31 point 25."
+          },
+          {
+            badge: "Pick the Next Whole Number n",
+            html: "<div class='bb-factor-box'>Since term position <b>n</b> must be a whole number:<br>Smallest integer greater than 31.25 is <span class='bb-ans-pill'>n = 32</span></div>",
+            note: "Do NOT round 31.25 down to 31! The condition is n > 31.25, so step UP to 32.",
+            speech: "Because the term position n must be a whole number greater than 31 point 25, we take the very next integer, which is n equals 32. So the 32nd term is the first negative term."
+          },
+          {
+            badge: "Verify a₃₁ (Positive) vs a₃₂ (Negative)",
+            html: "<div class='bb-factor-box'>• a₃₁ = 125 − 4(31) = 125 − 124 = <b>+1</b> (last positive)<br>• a₃₂ = 125 − 4(32) = 125 − 128 = <span class='bb-ans-pill'>−3</span> (first negative ✓)</div>",
+            note: "Checking both n = 31 (+1) and n = 32 (−3) confirms the exact crossing point across zero!",
+            speech: "Let us verify near the end of the sequence. At n equals 31, a 31 equals 125 minus 124, which is plus 1, still positive. At n equals 32, a 32 equals 125 minus 128, which is minus 3, the first negative term."
+          },
+          {
+            badge: "Final Exam Statement",
+            html: "<div class='bb-factor-box'>Therefore, the <span class='bb-ans-pill'>32nd term</span> is the first negative term, and its value is <b>−3</b>.</div><div class='bb-sub-ans'>End of AP: ..., 5, 1, −3, −7, ... ✓</div>",
+            note: "Always write both the term position (32nd term) and check whether the question asks for its value (-3) too!",
+            speech: "So the final answer is the 32nd term, whose value is minus 3. Always write the nth term less than zero, solve for n, and step up to the next whole number!"
+          }
+        ]
       },
       {
         id: "c5_q45", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 4, type: "HOTS (Assertion–Reason)", level: "standard",

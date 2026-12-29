@@ -687,14 +687,18 @@
           searchWrap.innerHTML = `
             <span class="vm-header-search-icon" onclick="focusHomeSearch()">🔍</span>
             <input type="text" id="homeSearchInput" class="vm-header-search-input"
-              placeholder="Search subjects, units, questions..."
+              placeholder="Search topic (e.g. maths em trigonometry, important qns)..."
               oninput="window.DashboardUI.onHeaderSearchInput(this.value)"
-              onkeydown="if(event.key==='Enter'){window.DashboardUI.onHeaderSearchInput(this.value); document.activeElement.blur();}"
+              onkeydown="if(event.key==='Enter'){window.DashboardUI.submitSearch(this.value); document.activeElement.blur();}"
               autocomplete="off">
             <div class="vm-header-search-actions">
               <button id="homeSearchClearBtn" type="button" onclick="window.DashboardUI.clearSearch()"
-                style="display:none; background:rgba(0,0,0,0.1); border:none; border-radius:50%; width:22px; height:22px; align-items:center; justify-content:center; cursor:pointer; font-weight:800; color:var(--vm-ink); font-size:11px;"
+                style="display:none; background:rgba(0,0,0,0.1); border:none; border-radius:50%; width:24px; height:24px; align-items:center; justify-content:center; cursor:pointer; font-weight:800; color:var(--vm-ink); font-size:11px;"
                 title="Clear">✕</button>
+              <button id="homeVoiceSearchBtn" type="button" class="vm-header-voice-btn" onclick="window.DashboardUI.startVoiceSearch()"
+                title="Voice Search (தமிழ் / English)" aria-label="Voice Search">🎙️</button>
+              <button id="homeSearchGoBtn" type="button" class="vm-header-go-btn" onclick="window.DashboardUI.submitSearch()"
+                title="Open Best Match">Go</button>
             </div>
           `;
           hc.insertBefore(searchWrap, actions);
@@ -841,6 +845,73 @@
         window.__vmSetSearchQueryRaw('');
       }
       this.updateHomeContent();
+    },
+
+    submitSearch(explicitVal) {
+      const inp = document.getElementById('homeSearchInput');
+      const val = ((typeof explicitVal === 'string' ? explicitVal : (inp ? inp.value : '')) || '').trim();
+      if (!val) {
+        if (inp) inp.focus();
+        return;
+      }
+      if (inp && inp.value !== val) inp.value = val;
+      if (typeof window.vmSubmitHomeSearch !== 'function') {
+        this.onHeaderSearchInput(val);
+      }
+      if (typeof window.vmSubmitHomeSearch === 'function') {
+        window.vmSubmitHomeSearch(val);
+      } else {
+        this.onHeaderSearchInput(val);
+      }
+    },
+
+    startVoiceSearch() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        if (typeof showToast === 'function') {
+          showToast('🎙️ Voice search works in Chrome / Edge mobile browser — type your topic here!');
+        } else {
+          alert('Voice search is supported on Chrome / Edge / Android browsers. Please type your topic.');
+        }
+        focusHomeSearch();
+        return;
+      }
+      const btn = document.getElementById('homeVoiceSearchBtn');
+      const inp = document.getElementById('homeSearchInput');
+      try {
+        if (window.__vmVoiceRec) {
+          try { window.__vmVoiceRec.stop(); } catch (e) {}
+          window.__vmVoiceRec = null;
+          if (btn) btn.classList.remove('listening');
+          return;
+        }
+        const rec = new SpeechRec();
+        const med = this.getMediumFilter();
+        rec.lang = med === 'tm' ? 'ta-IN' : 'en-IN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 2;
+        window.__vmVoiceRec = rec;
+        if (btn) btn.classList.add('listening');
+        if (inp) inp.placeholder = 'Listening... Speak topic (e.g. Maths EM Trigonometry)';
+        rec.onresult = (e) => {
+          const text = (e && e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript) ? e.results[0][0].transcript.trim() : '';
+          if (text) this.submitSearch(text);
+        };
+        rec.onerror = () => {
+          if (btn) btn.classList.remove('listening');
+          if (inp) inp.placeholder = 'Search topic (e.g. maths em trigonometry, important qns)...';
+          window.__vmVoiceRec = null;
+          if (typeof showToast === 'function') showToast('🎙️ Could not hear clearly — try speaking again or type.');
+        };
+        rec.onend = () => {
+          if (btn) btn.classList.remove('listening');
+          if (inp) inp.placeholder = 'Search topic (e.g. maths em trigonometry, important qns)...';
+          window.__vmVoiceRec = null;
+        };
+        rec.start();
+      } catch (e) {
+        if (btn) btn.classList.remove('listening');
+      }
     },
 
     navigate(sectionId, opts) {
@@ -1274,8 +1345,8 @@
                 <div class="vm-subj-sub">${esc(c.sub)}${sm.pct > 0 ? ` · ${sm.pct}%` : ''}</div>
                 ${c.dual ? `
                   <div class="vm-subj-track-chips" onclick="event.stopPropagation()">
-                    <button type="button" class="vm-mini-pill" onclick="selectSubject('${c.tmId}')">TM</button>
-                    <button type="button" class="vm-mini-pill" onclick="selectSubject('${c.emId}')">EM</button>
+                    <button type="button" class="vm-med-choice-btn tm" onclick="selectSubject('${c.tmId}')">📕 தமிழ் (TM)</button>
+                    <button type="button" class="vm-med-choice-btn em" onclick="selectSubject('${c.emId}')">📘 English (EM)</button>
                   </div>` : '<span class="vm-subj-arrow">➔</span>'}
               </div>`;
           }).join('')}

@@ -166,7 +166,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261228_v268';
+    const CURRENT_BUILD = '20261229_v273';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -192,7 +192,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta+Malar:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta+Malar:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="dashboard_ui.css?v=20261221_v246">
+<link rel="stylesheet" href="dashboard_ui.css?v=20261229_v273">
 <style>
   :root {
     --primary: #2563eb;
@@ -8495,80 +8495,220 @@ function resumeLastVisitedLesson() {
       return;
     }
 
-    // IF SEARCH QUERY PRESENT: Search across subjects, lessons, and questions!
-    const qLower = query.toLowerCase();
-    const isSearchingTm = qLower.includes('தமிழ்') || qLower.includes('tamil medium') || qLower === 'tm';
-    const isSearchingEm = qLower.includes('english') || qLower.includes('em');
+    // IF SEARCH QUERY PRESENT: Smart Typo-Tolerant Search + Direct Open + Repeated Qs Fallback
+    function vmNormalizeSearchQuery(raw) {
+      let s = String(raw || '').toLowerCase().trim();
+      s = s.replace(/\b(trignomentry|trignometry|trigonmetry|trigonametry|trig)\b/g, 'trigonometry')
+           .replace(/\b(qudratic|quadratics)\b/g, 'quadratic')
+           .replace(/\b(co[\s-]?ordinte|coordinat)\b/g, 'coordinate')
+           .replace(/\b(mensuraton|mensuration)\b/g, 'mensuration')
+           .replace(/\b(probablity|probablitiy)\b/g, 'probability')
+           .replace(/\b(stats|statistic)\b/g, 'statistics')
+           .replace(/\b(grammer|gramar)\b/g, 'grammar')
+           .replace(/\b(algebric|algebr)\b/g, 'algebra')
+           .replace(/\b(geomentry|geomtry)\b/g, 'geometry')
+           .replace(/\b(qn|qns|qs|quest|ques)\b/g, 'questions')
+           .replace(/\b(impt|imp)\b/g, 'important');
+      return s;
+    }
 
-    // 1. Matching Subjects
-    const matchingSubjects = APP_DATA.subjects.filter(s => {
-      if (isSearchingTm && isSubjectTamilMedium(s)) return true;
-      if (isSearchingEm && isSubjectEnglishMedium(s)) return true;
-      return (s.name && s.name.toLowerCase().includes(qLower)) ||
-             (s.engName && s.engName.toLowerCase().includes(qLower)) ||
-             (s.badge && s.badge.toLowerCase().includes(qLower));
-    });
+    function vmAnalyzeSearchIntent(raw) {
+      const norm = vmNormalizeSearchQuery(raw);
+      const isTm = /\b(tm|tamil\s*medium|tamil\s*way)\b/.test(norm) || norm.includes('தமிழ் வழி') || norm.includes('தமிழ்வழி');
+      const isEm = /\b(em|english\s*medium)\b/.test(norm);
+      const prefMed = isTm ? 'tm' : (isEm ? 'em' : (homeMediumFilter === 'tm' || homeMediumFilter === 'em' ? homeMediumFilter : null));
 
-    // 2. Matching Lessons
-    const matchingLessons = [];
-    APP_DATA.subjects.forEach(s => {
-      if (s.lessons) {
+      let subKey = null;
+      if (/\b(maths?|mathematics)\b/.test(norm) || norm.includes('கணிதம்') || norm.includes('கணக்கு')) subKey = 'maths';
+      else if (/\b(science|sci|physics|chemistry|biology)\b/.test(norm) || norm.includes('அறிவியல்')) subKey = 'science';
+      else if (/\b(social|soc|history|geography|civics|economics)\b/.test(norm) || norm.includes('சமூக')) subKey = 'social';
+      else if (/\b(english|eng|grammar|prose|poem)\b/.test(norm)) subKey = 'english';
+      else if (/\b(tamil)\b/.test(norm) || (norm.includes('தமிழ்') && !norm.includes('தமிழ் வழி') && !subKey)) subKey = 'tamil';
+
+      const wantsImportant = /\b(important|repeated|repeatedly|expected|frequent|frequently|public\s+exam|most\s+asked|hot)\b/.test(norm)
+        || norm.includes('முக்கிய') || norm.includes('அடிக்கடி') || norm.includes('பொதுத்தேர்வு');
+
+      const stopTokens = new Set(['tm', 'em', 'tamil', 'english', 'medium', 'maths', 'math', 'mathematics', 'science', 'sci', 'social', 'soc', 'important', 'questions', 'question', 'repeated', 'repeatedly', 'expected', 'frequent', 'page', 'open', 'show', 'please', 'plz', 'sir', 'chapter', 'topic', 'class', '10', '10th', 'standard', 'std', 'கணிதம்', 'அறிவியல்', 'சமூக', 'தமிழ்', 'வழி', 'வினாக்கள்', 'முக்கிய']);
+      const topicTokens = norm.split(/[\s,./?]+/).filter(t => t.length >= 2 && !stopTokens.has(t));
+
+      let pubSubId = 'maths_tm';
+      if (subKey === 'tamil') pubSubId = 'tamil';
+      else if (subKey === 'english') pubSubId = 'english';
+      else if (subKey) pubSubId = subKey + '_' + (prefMed || 'tm');
+      else if (prefMed === 'em') pubSubId = 'maths_em';
+
+      return { raw, norm, isTm, isEm, prefMed, subKey, wantsImportant, topicTokens, pubSubId };
+    }
+
+    function vmFindSmartMatches(raw) {
+      const intent = vmAnalyzeSearchIntent(raw);
+      const qLower = intent.norm;
+
+      // Grammar direct check
+      const wantsGrammar = /\bgrammar\b/.test(qLower) && window.EnglishGrammarUI;
+
+      // 1. Score Subjects
+      const scoredSubs = [];
+      APP_DATA.subjects.forEach(s => {
+        const sTm = isSubjectTamilMedium(s);
+        const sEm = isSubjectEnglishMedium(s);
+        let score = 0;
+        if (intent.subKey && (s.id === intent.subKey || s.id.startsWith(intent.subKey + '_'))) score += 50;
+        if (intent.isTm && sTm) score += 35;
+        if (intent.isEm && sEm) score += 35;
+        const hay = `${s.name || ''} ${s.engName || ''} ${s.badge || ''} ${s.id || ''}`.toLowerCase();
+        if (hay.includes(qLower)) score += 60;
+        intent.topicTokens.forEach(tok => { if (hay.includes(tok)) score += 20; });
+        if (score > 0) scoredSubs.push({ s, score });
+      });
+      scoredSubs.sort((a, b) => b.score - a.score);
+      const matchingSubjects = scoredSubs.map(x => x.s);
+
+      // 2. Score Lessons (tokenized + medium/subject aware so "maths em trignomentry" picks math_em_u6!)
+      const scoredLessons = [];
+      APP_DATA.subjects.forEach(s => {
+        if (!s.lessons) return;
+        const sTm = isSubjectTamilMedium(s);
+        const sEm = isSubjectEnglishMedium(s);
+        if (intent.isTm && !intent.isEm && !sTm) return;
+        if (intent.isEm && !intent.isTm && !sEm) return;
+        if (intent.subKey && !(s.id === intent.subKey || s.id.startsWith(intent.subKey + '_'))) return;
+
         s.lessons.forEach(l => {
           resolveLessonData(l);
-          const matchTitle = (l.title && l.title.toLowerCase().includes(qLower)) ||
-                             (l.unit && l.unit.toLowerCase().includes(qLower));
-          const matchSub = isSearchingTm ? isSubjectTamilMedium(s) : (isSearchingEm ? isSubjectEnglishMedium(s) : false);
-          if (matchTitle || matchSub) {
-            matchingLessons.push({ subject: s, lesson: l });
+          const lText = `${l.unit || ''} ${l.title || ''} ${l.id || ''}`.toLowerCase();
+          const fullHay = `${lText} ${s.name || ''} ${s.engName || ''}`.toLowerCase();
+          let score = 0;
+          if (lText.includes(qLower)) score += 90;
+          if (intent.topicTokens.length > 0) {
+            let hits = 0;
+            intent.topicTokens.forEach(tok => {
+              if (lText.includes(tok)) { hits++; score += 45; }
+              else if (fullHay.includes(tok)) { hits++; score += 18; }
+            });
+            if (hits === 0) return;
+            if (hits === intent.topicTokens.length) score += 35;
+          } else {
+            if (!intent.isTm && !intent.isEm && !intent.subKey) return;
+            score += 20;
           }
+          if (intent.isEm && sEm) score += 30;
+          if (intent.isTm && sTm) score += 30;
+          if (intent.prefMed === 'em' && sEm) score += 12;
+          if (intent.prefMed === 'tm' && sTm) score += 12;
+          scoredLessons.push({ subject: s, lesson: l, score });
         });
-      }
-    });
+      });
+      scoredLessons.sort((a, b) => b.score - a.score);
+      const matchingLessons = scoredLessons.map(x => ({ subject: x.subject, lesson: x.lesson }));
 
-    // 3. Matching Questions (search across all loaded lessons)
-    const matchingQuestions = [];
-    APP_DATA.subjects.forEach(s => {
-      if (s.lessons) {
+      // 3. Matching Questions
+      const matchingQuestions = [];
+      const searchTokens = intent.topicTokens.length > 0 ? intent.topicTokens : [qLower];
+      APP_DATA.subjects.forEach(s => {
+        if (!s.lessons) return;
+        const sTm = isSubjectTamilMedium(s);
+        const sEm = isSubjectEnglishMedium(s);
+        if (intent.isTm && !intent.isEm && !sTm) return;
+        if (intent.isEm && !intent.isTm && !sEm) return;
+        if (intent.subKey && !(s.id === intent.subKey || s.id.startsWith(intent.subKey + '_'))) return;
+
         s.lessons.forEach(l => {
           resolveLessonData(l);
           if (l.questions && l.questions.length > 0) {
             l.questions.forEach((qItem, qIdx) => {
-              if (matchingQuestions.length >= 30) return; // Cap at 30 top relevant questions for performance
-              const qText = (qItem.q || '').toLowerCase();
-              const ansText = (qItem.ans || '').toLowerCase();
-              const qTam = (qItem.qTamil || '').toLowerCase();
-              const ansTam = (qItem.ansTamil || '').toLowerCase();
-              const sec = (qItem.sectionTitle || '').toLowerCase();
-              const qId = (qItem.id || '').toLowerCase();
+              if (matchingQuestions.length >= 30) return;
+              const hay = `${qItem.q || ''} ${qItem.ans || ''} ${qItem.qTamil || ''} ${qItem.ansTamil || ''} ${qItem.sectionTitle || ''} ${qItem.id || ''}`.toLowerCase();
               const numMatch = qLower.replace(/[^\d]/g, '');
-
-              const isMatch = qText.includes(qLower) ||
-                              ansText.includes(qLower) ||
-                              qTam.includes(qLower) ||
-                              ansTam.includes(qLower) ||
-                              sec.includes(qLower) ||
-                              (numMatch && (qId.endsWith('_' + numMatch) || qId === numMatch || qItem.q.includes(numMatch)));
-
-              if (isMatch) {
-                matchingQuestions.push({
-                  subject: s,
-                  lesson: l,
-                  question: qItem,
-                  masterIndex: qIdx + 1
-                });
+              const directMatch = hay.includes(qLower) || (numMatch && intent.topicTokens.length <= 1 && ((qItem.id || '').toLowerCase().endsWith('_' + numMatch) || (qItem.q || '').includes(numMatch)));
+              const tokenMatch = searchTokens.length > 0 && searchTokens.every(tok => hay.includes(tok));
+              if (directMatch || tokenMatch) {
+                matchingQuestions.push({ subject: s, lesson: l, question: qItem, masterIndex: qIdx + 1 });
               }
             });
           }
         });
-      }
-    });
+      });
 
-    // Render Search Results UI
+      // Determine Best Direct Target (e.g. "maths em trignomentry" -> math_em_u6; "important qns" -> repeated exam hub)
+      let bestDirect = null;
+      if (wantsGrammar && matchingLessons.length === 0) {
+        bestDirect = { kind: 'grammar', label: '🔤 English Grammar & Writing Coach', action: `window.DashboardUI ? window.DashboardUI.navigate('grammar') : (window.location.hash='english_grammar')` };
+      } else if (scoredLessons.length > 0 && intent.topicTokens.length > 0 && !intent.wantsImportant) {
+        const top = scoredLessons[0];
+        bestDirect = {
+          kind: 'lesson',
+          subject: top.subject,
+          lesson: top.lesson,
+          label: `${top.subject.name}${isSubjectEnglishMedium(top.subject) ? ' (EM)' : (isSubjectTamilMedium(top.subject) ? ' (TM)' : '')} • ${top.lesson.unit}: ${top.lesson.title.split('|')[0].trim()}`,
+          hash: `${top.subject.id}/${top.lesson.id}`
+        };
+      } else if (intent.wantsImportant || (scoredLessons.length === 0 && matchingQuestions.length === 0 && intent.topicTokens.length > 0)) {
+        bestDirect = {
+          kind: 'repeated',
+          pubSubId: intent.pubSubId,
+          label: `🔥 Repeatedly Asked Public Exam Questions (2022–2026)`,
+          hash: `${intent.pubSubId}/public_exam_bank/repeated`
+        };
+      } else if (scoredLessons.length === 0 && matchingSubjects.length === 1) {
+        bestDirect = {
+          kind: 'subject',
+          subject: matchingSubjects[0],
+          label: `${matchingSubjects[0].name} (${isSubjectEnglishMedium(matchingSubjects[0]) ? 'English Medium' : 'தமிழ் வழி'})`,
+          hash: `${matchingSubjects[0].id}`
+        };
+      }
+
+      // Collect top repeatedly asked fallback cards when needed
+      let repeatedItems = [];
+      if (intent.wantsImportant || (matchingLessons.length === 0 && matchingQuestions.length === 0)) {
+        const rawRep = window.PUBLIC_EXAM_REPEATED_RAW || {};
+        const targetKeys = intent.subKey
+          ? [intent.pubSubId].filter(k => Array.isArray(rawRep[k]))
+          : (intent.prefMed === 'em' ? ['maths_em', 'science_em', 'social_em', 'english'] : ['maths_tm', 'science_tm', 'social_tm', 'tamil']);
+        targetKeys.forEach(k => {
+          (rawRep[k] || []).slice(0, 4).forEach(it => {
+            repeatedItems.push({ subId: k, item: it });
+          });
+        });
+      }
+
+      return { intent, matchingSubjects, matchingLessons, matchingQuestions, bestDirect, repeatedItems };
+    }
+
+    window.vmSubmitHomeSearch = function(rawVal) {
+      const val = (rawVal || homeSearchQuery || '').trim();
+      if (!val) return;
+      const res = vmFindSmartMatches(val);
+      if (res.bestDirect) {
+        if (res.bestDirect.kind === 'grammar') {
+          if (window.DashboardUI) window.DashboardUI.navigate('grammar');
+          else window.location.hash = 'english_grammar';
+          return;
+        }
+        if (res.bestDirect.kind === 'lesson') {
+          selectLesson(res.bestDirect.lesson.id);
+          return;
+        }
+        if (res.bestDirect.kind === 'repeated') {
+          openSubjectPublicExamHub(res.bestDirect.pubSubId, 'repeated');
+          return;
+        }
+        if (res.bestDirect.kind === 'subject') {
+          selectSubject(res.bestDirect.subject.id);
+          return;
+        }
+      }
+      handleHomeSearch(val);
+    };
+
+    const res = vmFindSmartMatches(query);
+    const { matchingSubjects, matchingLessons, matchingQuestions, bestDirect, repeatedItems, intent } = res;
     const totalResults = matchingSubjects.length + matchingLessons.length + matchingQuestions.length;
 
     contentArea.innerHTML = `
       <div class="search-results-section" style="margin-top:16px;">
-        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:14px 18px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; box-shadow:0 3px 10px rgba(0,0,0,0.04);">
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:14px 18px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; box-shadow:0 3px 10px rgba(0,0,0,0.04);">
           <div>
             <div style="font-size:17px; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:8px;">
               <span>🔍 "${query}" குறித்த தேடல் முடிவுகள்</span>
@@ -8577,23 +8717,76 @@ function resumeLastVisitedLesson() {
               ${matchingSubjects.length} பாடங்கள் • ${matchingLessons.length} அலகுகள் • ${matchingQuestions.length} வினாக்கள் கண்டறியப்பட்டன
             </div>
           </div>
-          <button type="button" class="tab-btn" onclick="clearHomeSearch()" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; font-weight:800; padding:8px 14px; border-radius:8px;">
-            ✕ தேடலை அழிக்க (Clear)
-          </button>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${bestDirect ? `
+              <button type="button" class="tab-btn" onclick="window.vmSubmitHomeSearch('${query.replace(/'/g, "\\'")}')"
+                style="background:linear-gradient(135deg,#059669,#047857); color:#fff; border:none; font-weight:800; padding:8px 14px; border-radius:8px; cursor:pointer;">
+                🚀 Open Match Now ➔
+              </button>
+            ` : ''}
+            <button type="button" class="tab-btn" onclick="clearHomeSearch()" style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; font-weight:800; padding:8px 14px; border-radius:8px;">
+              ✕ தேடலை அழிக்க (Clear)
+            </button>
+          </div>
         </div>
 
-        ${totalResults === 0 ? `
-          <div class="empty-state" style="padding:40px 20px; text-align:center; background:var(--bg-card); border-radius:16px; border:1px dashed var(--border);">
-            <div style="font-size:48px; margin-bottom:12px;">🔍</div>
-            <h3 style="font-size:18px; font-weight:800; color:var(--text-main);">முடிவுகள் எதுவும் கிடைக்கவில்லை</h3>
-            <p style="font-size:13.5px; color:var(--text-muted); margin-top:6px;">"${query}" என்ற சொல்லுக்குப் பொருத்தமான பாடங்கள் அல்லது வினாக்கள் இல்லை.</p>
-            <div style="margin-top:18px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:12.5px; font-weight:700; color:var(--text-muted);">விரைவுத் தேடல்:</span>
+        ${bestDirect ? `
+          <div onclick="window.vmSubmitHomeSearch('${query.replace(/'/g, "\\'")}')"
+               style="background:linear-gradient(135deg, #ecfdf5 0%, #dbeafe 100%); border:2px solid #10b981; border-radius:14px; padding:14px 18px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; cursor:pointer;">
+            <div>
+              <div style="font-size:11.5px; font-weight:800; color:#047857; text-transform:uppercase;">
+                ${bestDirect.kind === 'repeated' ? (intent.wantsImportant ? '🔥 Important / Repeated Public Exam Questions' : '💡 Topic not found verbatim — showing Repeatedly Asked Questions instead') : '🎯 Best Direct Match'}
+              </div>
+              <div style="font-size:16px; font-weight:800; color:#0f172a; margin-top:2px;">${bestDirect.label}</div>
+            </div>
+            <span style="background:#059669; color:#fff; font-weight:800; padding:8px 14px; border-radius:10px; font-size:13px;">Open Page ➔</span>
+          </div>
+        ` : ''}
+
+        ${repeatedItems.length > 0 ? `
+          <div style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border:1.5px solid #f59e0b; border-radius:14px; padding:16px 18px; margin-bottom:18px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <div>
+                <div style="font-size:16px; font-weight:900; color:#92400e;">🔥 அடிக்கடி கேட்ட பொதுத்தேர்வு வினாக்கள் (Repeatedly Asked Important Qns • 2022–2026)</div>
+                <div style="font-size:12.5px; color:#b45309; margin-top:2px;">"${query}" — முக்கிய வினாக்களுக்குப் பொதுத்தேர்வில் அடிக்கடி கேட்ட வினாத்தொகுப்பைப் பாருங்கள்:</div>
+              </div>
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('${intent.pubSubId}', 'repeated')"
+                style="background:linear-gradient(135deg,#f59e0b,#ea580c); color:#fff; border:none; font-weight:800; padding:8px 14px; border-radius:9px; cursor:pointer;">
+                🔥 Open Full Repeated Bank ➔
+              </button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('maths_tm', 'repeated')" style="font-size:12px; background:#fff; color:#b45309; border:1px solid #fbbf24; font-weight:800;">📐 Maths (TM) Repeated</button>
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('maths_em', 'repeated')" style="font-size:12px; background:#fff; color:#0e7490; border:1px solid #67e8f9; font-weight:800;">📐 Maths (EM) Repeated</button>
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('science_tm', 'repeated')" style="font-size:12px; background:#fff; color:#15803d; border:1px solid #86efac; font-weight:800;">🔬 Science (TM) Repeated</button>
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('science_em', 'repeated')" style="font-size:12px; background:#fff; color:#0369a1; border:1px solid #7dd3fc; font-weight:800;">🔬 Science (EM) Repeated</button>
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('social_tm', 'repeated')" style="font-size:12px; background:#fff; color:#9a3412; border:1px solid #fdba74; font-weight:800;">🌍 Social (TM) Repeated</button>
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('social_em', 'repeated')" style="font-size:12px; background:#fff; color:#334155; border:1px solid #cbd5e1; font-weight:800;">🌍 Social (EM) Repeated</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${repeatedItems.slice(0, 6).map(r => `
+                <div onclick="openSubjectPublicExamHub('${r.subId}', 'repeated')" style="background:#ffffff; border:1px solid #fde68a; border-radius:10px; padding:10px 12px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                  <div>
+                    <div style="font-size:12px; font-weight:800; color:#b45309;">${r.subId.toUpperCase().replace('_',' ')} • ${r.item.mark || r.item.type || ''}</div>
+                    <div style="font-size:13.5px; font-weight:800; color:#0f172a;">${r.item.topic || r.item.q || ''}</div>
+                  </div>
+                  <span style="font-size:12px; font-weight:800; color:#d97706; white-space:nowrap;">Open ➔</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${totalResults === 0 && repeatedItems.length === 0 ? `
+          <div class="empty-state" style="padding:36px 20px; text-align:center; background:var(--bg-card); border-radius:16px; border:1px dashed var(--border);">
+            <div style="font-size:44px; margin-bottom:10px;">🔍</div>
+            <h3 style="font-size:18px; font-weight:800; color:var(--text-main);">நேரடிப் பொருத்தம் இல்லை — பொதுத்தேர்வு முக்கிய வினாக்களைப் பார்க்கலாம்</h3>
+            <p style="font-size:13.5px; color:var(--text-muted); margin-top:6px;">"${query}" என்ற தலைப்பிற்குப் பதிலாக அடிக்கடி கேட்ட பொதுத்தேர்வு வினாக்கள் அல்லது விரைவுத் தேடலைத் தேர்ந்தெடுக்கவும்.</p>
+            <div style="margin-top:16px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub('maths_em', 'repeated')" style="font-size:12.5px; background:linear-gradient(135deg,#f59e0b,#ea580c); color:#fff; font-weight:800;">🔥 Repeated / Important Qns</button>
+              <button type="button" class="tab-btn" onclick="quickSearch('maths em trigonometry')" style="font-size:12px; background:#ecfeff; color:#0e7490; font-weight:800;">📐 Maths EM Trigonometry</button>
               <button type="button" class="tab-btn" onclick="quickSearch('தமிழ் வழி')" style="font-size:12px; background:#fef2f2; color:#b91c1c; font-weight:800;">📕 தமிழ் வழி</button>
-              <button type="button" class="tab-btn" onclick="quickSearch('அன்னை மொழியே')" style="font-size:12px; background:#eff6ff; color:#1d4ed8; font-weight:700;">அன்னை மொழியே</button>
-              <button type="button" class="tab-btn" onclick="quickSearch('உறவுகளும்')" style="font-size:12px; background:#fefce8; color:#a16207; font-weight:700;">உறவுகளும் சார்புகளும்</button>
-              <button type="button" class="tab-btn" onclick="quickSearch('இயக்க விதிகள்')" style="font-size:12px; background:#f0fdf4; color:#15803d; font-weight:700;">இயக்க விதிகள்</button>
-              <button type="button" class="tab-btn" onclick="quickSearch('முதல் உலகப்போர்')" style="font-size:12px; background:#fdf4ff; color:#9333ea; font-weight:700;">முதல் உலகப்போர்</button>
+              <button type="button" class="tab-btn" onclick="quickSearch('இயக்க விதிகள்')" style="font-size:12px; background:#f0fdf4; color:#15803d; font-weight:700;">🔬 இயக்க விதிகள்</button>
             </div>
           </div>
         ` : `
@@ -17125,6 +17318,19 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       window.location.href = './admin_stats';
       return;
     }
+    if (rawHash.startsWith('go=')) {
+      const qGo = decodeURIComponent(rawHash.slice(3));
+      currentSubject = null;
+      currentLesson = null;
+      renderHome();
+      handleHomeSearch(qGo);
+      const inp = document.getElementById('homeSearchInput');
+      if (inp) inp.value = qGo;
+      if (typeof window.vmSubmitHomeSearch === 'function') {
+        window.vmSubmitHomeSearch(qGo);
+      }
+      return;
+    }
     if (rawHash.startsWith('search=')) {
       currentSubject = null;
       currentLesson = null;
@@ -25230,7 +25436,7 @@ Important:
 </div>
 
 <script src="english_grammar_ui.js?v=20261217_v235"></script>
-<script src="dashboard_ui.js?v=20261218_v240"></script>
+<script src="dashboard_ui.js?v=20261229_v273"></script>
 <script src="usage_meter.js?v=20261221_v246"></script>
 </body>
 </html>

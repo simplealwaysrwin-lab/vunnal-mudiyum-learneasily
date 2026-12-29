@@ -1330,6 +1330,7 @@
     }
     if (sl.img) {
       if (imgEl) {
+        delete imgEl.dataset.fbStep;
         imgEl.style.display = 'block';
         imgEl.src = sl.img;
         imgEl.alt = sl.title || (isComic ? 'Story Comic Page' : 'Visual Concept Slide');
@@ -2679,7 +2680,7 @@
     const chSlides = getChapterSlides(ch);
     const qComics = getQuestionComics(ch, q);
     return `
-      <div class="q-card">
+      <div class="q-card" id="qcard_${esc(q.id)}">
         <div class="q-head">
           <div class="q-badges">
             ${showChLabel ? `<span class="q-tag">${isScienceChapter(ch) ? 'Sci' : 'Maths'} Ch ${ch.num}: ${esc(ch.title)}</span>` : ''}
@@ -4006,21 +4007,73 @@
     }
   } catch (e) {}
 
+  function applyCbseHashRoute() {
+    const raw = (window.location.hash || '').replace(/^[#/]+/, '').trim();
+    if (!raw) return null;
+    const parts = raw.split('/');
+    const head = (parts[0] || '').toLowerCase();
+    if (head === 'maths' || head === 'science' || head === 'formulas' || head === 'blueprint' || head === 'papers' || head === 'bookmarks') {
+      state.view = head;
+      return { view: head };
+    }
+    if (head === 'chapter' && parts[1] && getChapter(parts[1])) {
+      const ch = getChapter(parts[1]);
+      state.view = 'chapter';
+      state.chapterId = ch.id;
+      const isSci = isScienceChapter(ch);
+      state.chapterTab = parts[2] === 'overview' ? 'overview' : 'exam';
+      if (parts[2] === 'q' && parts[3]) {
+        const found = findQuestion(parts[3]);
+        if (found && found.question) {
+          if (!isSci && found.question.level === 'standard') state.track = 'standard';
+          state.chapterTab = 'exam';
+          state.partFilter = 'all';
+          state.openSolIds[found.question.id] = true;
+          return { scrollQId: found.question.id };
+        }
+      }
+      return { view: 'chapter' };
+    }
+    return null;
+  }
+
+  window.addEventListener('hashchange', () => {
+    const r = applyCbseHashRoute();
+    if (r) {
+      render();
+      if (r.scrollQId) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById('qcard_' + r.scrollQId);
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    }
+  });
+
   renderFooterQR();
   const restoredUi = restoreUiState();
+  const hashRouteRes = applyCbseHashRoute();
   restoringUi = true;
   render();
-  if (restoredUi.bbQId) {
-    window.openBlackboard(restoredUi.bbQId);
-    if (restoredUi.bbIdx > 0) window.bbGo(restoredUi.bbIdx);
-  }
-  if (restoredUi.scrollY > 0) {
+  if (hashRouteRes && hashRouteRes.scrollQId) {
     requestAnimationFrame(() => {
-      window.scrollTo(0, restoredUi.scrollY);
+      const el = document.getElementById('qcard_' + hashRouteRes.scrollQId);
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       restoringUi = false;
     });
   } else {
-    restoringUi = false;
+    if (!hashRouteRes && restoredUi.bbQId) {
+      window.openBlackboard(restoredUi.bbQId);
+      if (restoredUi.bbIdx > 0) window.bbGo(restoredUi.bbIdx);
+    }
+    if (!hashRouteRes && restoredUi.scrollY > 0) {
+      requestAnimationFrame(() => {
+        window.scrollTo(0, restoredUi.scrollY);
+        restoringUi = false;
+      });
+    } else {
+      restoringUi = false;
+    }
   }
   /* --------------------------------------------------------------------------
      CBSE Mock Test & Competition Engine (Maths 14 Ch & Science 13 Ch)
@@ -4915,6 +4968,27 @@
   window.cbseOpenMockTest = function (subject, chapterId) { CbseMockTest.open(subject, chapterId); };
   window.cbseCloseMockModal = function () { CbseMockTest.close(); };
   window.cbseMockToggleSound = function () { CbseMockTest.toggleSound(); };
+
+  // Auto-fallback for slide / diagram images if uploaded to root or images/ flat folder
+  window.addEventListener('error', function (e) {
+    const im = e && e.target;
+    if (!im || im.tagName !== 'IMG') return;
+    const src = im.getAttribute('src') || '';
+    if (!src || src.startsWith('data:')) return;
+    const step = Number(im.dataset.fbStep || '0');
+    const file = src.split('?')[0].split('/').pop();
+    if (!file) return;
+    if (step === 0 && src.indexOf('cbse_') !== -1) {
+      im.dataset.fbStep = '1';
+      im.src = file;
+    } else if (step <= 1 && src.indexOf('images/') !== -1) {
+      im.dataset.fbStep = '2';
+      im.src = file;
+    } else if (step <= 2 && src.indexOf('images/') === -1) {
+      im.dataset.fbStep = '3';
+      im.src = 'images/' + file;
+    }
+  }, true);
 
   // Export helpers for AI module & automated testing
   window.CBSE10_TTS_FORMAT = formatMathForSpeech;

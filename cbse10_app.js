@@ -1592,13 +1592,16 @@
     let steps = [];
     if (hasRichSteps) {
       steps = [{ badge: '📋 Question Statement', html: q.q, kind: 'q' }].concat(
-        q.steps.map((st, idx) => ({
-          badge: `Step ${idx + 1}: ${st.badge}`,
-          html: st.html,
-          note: st.note || '',
-          speech: st.speech || '',
-          kind: 'step'
-        }))
+        q.steps.map((st, idx) => {
+          const cleanBadge = String(st.badge || '').replace(/^Step\s+\d+\s*:\s*/i, '');
+          return {
+            badge: `Step ${idx + 1}: ${cleanBadge}`,
+            html: st.html,
+            note: st.note || '',
+            speech: st.speech || '',
+            kind: 'step'
+          };
+        })
       );
       if (q.visualHtml && !q.steps.some(s => /<svg|cs-stack-board|diagram-box/i.test(String(s.html || '')))) {
         const darkVisual = String(q.visualHtml).replace(/class=['"]cs-stack-board['"]/i, "class='cs-stack-board dark-bb'");

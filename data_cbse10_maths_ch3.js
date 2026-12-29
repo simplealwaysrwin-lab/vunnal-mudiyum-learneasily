@@ -290,7 +290,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>x + y = 9; 9(10x + y) = 2(10y + x) ⇒ 88x = 11y ⇒ y = 8x.<br>x + 8x = 9 ⇒ x = 1, y = 8 ⇒ <b>18</b>.</div><span class='ans-box'>18</span>",
         teacherNote: "Check: 9 × 18 = 162 = 2 × 81 ✓.",
         practice: { q: "Sum of digits of a 2-digit number is 8; adding 18 reverses digits. Find it.", ans: "<b>35</b>." },
-        steps: [{ badge: "Equations", html: "x + y = 9, y = 8x" }, { badge: "Number", html: "<b>18</b>" }]
+        steps: [
+          {
+            badge: "Step 1: Place-Value Form of a 2-Digit Number",
+            html: "<div class='bb-factor-box'>Let tens digit = <b>x</b>, units digit = <b>y</b><br>Example (36 = 3×10 + 6×1):<br>• Original number = <b>10x + y</b><br>• Reversed number = <b>10y + x</b></div>",
+            note: "Just as 36 equals 3 × 10 + 6 × 1, always expand digits by place value (10 × tens + units).",
+            speech: "Let the tens digit be x and the units digit be y. Think of place value like 36 equals 3 times 10 plus 6. So the original two-digit number is 10 x plus y, and the reversed number is 10 y plus x."
+          },
+          {
+            badge: "Step 2: Frame Equation (1) from Sum of Digits",
+            html: "<div class='bb-factor-box'>Sum of the digits = 9<br><span class='bb-ans-pill'>x + y = 9 &nbsp;...(1)</span></div>",
+            note: "Keep the digit-sum equation x + y = 9 ready as Equation (1).",
+            speech: "The first condition says the sum of the digits is 9. So Equation 1 is simply x plus y equals 9."
+          },
+          {
+            badge: "Step 3: Frame Condition 2 (9 × Original = 2 × Reversed)",
+            html: "<div class='bb-factor-box'>9(10x + y) = 2(10y + x)<br>Expand both sides: <b>90x + 9y = 20y + 2x</b></div>",
+            note: "Multiply 9 carefully into BOTH 10x and y, and 2 into BOTH 10y and x.",
+            speech: "The second condition says 9 times the original number equals twice the reversed number. Write 9 into 10 x plus y equals 2 into 10 y plus x, giving 90 x plus 9 y equals 20 y plus 2 x."
+          },
+          {
+            badge: "Step 4: Simplify to Equation (2) (y = 8x)",
+            html: "<div class='bb-factor-box'>90x − 2x + 9y − 20y = 0<br>88x − 11y = 0 ⇒ divide by 11:<br><b>8x − y = 0 &nbsp;...(2)</b> ⇒ <span class='bb-ans-pill'>y = 8x</span></div>",
+            note: "Dividing 88x − 11y = 0 by 11 simplifies immediately to 8x − y = 0, so y = 8x!",
+            speech: "Bring all terms to the left: 90 x minus 2 x plus 9 y minus 20 y equals zero, giving 88 x minus 11 y equals zero. Divide through by 11 to get Equation 2: 8 x minus y equals zero, which means y equals 8 x."
+          },
+          {
+            badge: "Step 5: Substitute y = 8x into Eq (1) to Find x & y",
+            html: "<div class='bb-factor-box'>x + y = 9 ⇒ x + 8x = 9<br>9x = 9 ⇒ <span class='bb-ans-pill'>x = 1</span><br>y = 8x = 8(1) ⇒ <span class='bb-ans-pill'>y = 8</span></div>",
+            note: "One-line substitution finds x = 1 first, then y = 8 immediately!",
+            speech: "Now substitute y equals 8 x into Equation 1. That gives x plus 8 x equals 9, so 9 x equals 9 and x equals 1. Then y equals 8 times 1, which is 8."
+          },
+          {
+            badge: "Step 6: Assemble Original Number & Check",
+            html: "<div class='bb-factor-box'>Original number = 10x + y = 10(1) + 8 = <span class='bb-ans-pill'>18</span></div><div class='bb-sub-ans'>Check: 1 + 8 = 9 ✓ and 9 × 18 = 162 = 2 × 81 ✓</div>",
+            note: "Always assemble 10x + y to get 18 (don't swap the digits to 81!).",
+            speech: "Finally, put x equals 1 and y equals 8 into 10 x plus y to get 18. Check: 9 times 18 is 162, which equals 2 times 81. So the required number is 18."
+          }
+        ]
       },
       {
         id: "c3_q32", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks (Case Study)", level: "both",
@@ -299,7 +336,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>x + 10y = 105 ... (1)<br>x + 15y = 155 ... (2)<br>Subtract: 5y = 50 ⇒ <b>y = ₹10/km</b>; x = 105 - 100 = <b>₹5 fixed</b>.</div><div class='step-line'><b>(ii)</b> For 25 km: 5 + 25(10) = <b>₹255</b>.</div><span class='ans-box'>Fixed ₹5 • ₹10/km • 25 km = ₹255</span>",
         teacherNote: "Fixed + variable charge models are CBSE's favourite Case Study (taxi, hostel mess, library fine!).",
         practice: { q: "A lending library charges fixed fee for 3 days + daily fine thereafter. Saritha paid ₹27 for 7 days; Susy paid ₹21 for 5 days. Find fixed fee &amp; daily charge.", ans: "x + 4y = 27, x + 2y = 21 ⇒ <b>Fixed ₹15, ₹3/day</b>." },
-        steps: [{ badge: "Subtract", html: "5y = 50 ⇒ y = ₹10, x = ₹5" }, { badge: "25 km", html: "5 + 250 = <b>₹255</b>" }]
+        steps: [
+          {
+            badge: "Step 1: Define Fixed & Per-km Charges",
+            html: "<div class='bb-factor-box'>When hiring a taxi, the meter starts with a fixed charge plus a per-km rate.<br>• Fixed charges = <b>₹x</b><br>• Charge per km = <b>₹y</b></div>",
+            note: "Fixed charge ₹x is paid once in every ride regardless of distance covered.",
+            speech: "Let us understand how taxi fares work. When you hire a taxi, there is a fixed charge paid once, plus an extra charge for every kilometre travelled. So let fixed charges be x rupees and charge per kilometre be y rupees."
+          },
+          {
+            badge: "Step 2: Equation (1) for 10 km Journey (₹105)",
+            html: "<div class='bb-factor-box'>Fixed charge + (10 km × ₹y) = ₹105<br><span class='bb-ans-pill'>x + 10y = 105 &nbsp;...(1)</span></div>",
+            note: "Fixed x stays unmultiplied; only the 10 km variable distance multiplies by y.",
+            speech: "For the first journey of 10 kilometres, the total charge paid is 105 rupees. Adding fixed charge x and 10 times y gives Equation 1: x plus 10 y equals 105."
+          },
+          {
+            badge: "Step 3: Equation (2) for 15 km Journey (₹155)",
+            html: "<div class='bb-factor-box'>Fixed charge + (15 km × ₹y) = ₹155<br><span class='bb-ans-pill'>x + 15y = 155 &nbsp;...(2)</span></div>",
+            note: "Both equations have coefficient 1 on x — perfect for elimination!",
+            speech: "For the second journey of 15 kilometres, the charge paid is 155 rupees. So Equation 2 is x plus 15 y equals 155."
+          },
+          {
+            badge: "Step 4: Eliminate x by Direct Subtraction",
+            html: "<div class='bb-factor-box'>&nbsp;&nbsp;x + 10y = 105 &nbsp;...(1)<br>−(x + 15y = 155) ...(2)<br>───────────────────<br>−5y = −50 ⇒ y = 50 / 5 = <span class='bb-ans-pill'>₹10 per km</span></div>",
+            note: "Flip all signs of the bottom row (−, −, −) so x cancels cleanly, leaving −5y = −50!",
+            speech: "Solve using the elimination method by subtracting Equation 2 directly from Equation 1. Changing the signs cancels x, leaving minus 5 y equals minus 50. Dividing gives y equals 10 rupees per kilometre."
+          },
+          {
+            badge: "Step 5: Put y = 10 in Eq (1) to Find Fixed Charge",
+            html: "<div class='bb-factor-box'>x + 10(10) = 105<br>x = 105 − 100 ⇒ <span class='bb-ans-pill'>x = ₹5</span></div><div class='bb-sub-ans'>Fixed charges = ₹5 • Charge per km = ₹10</div>",
+            note: "Quick check for 15 km: ₹5 + 15 × ₹10 = ₹155 ✓!",
+            speech: "Put y equals 10 back into Equation 1: x plus 10 times 10 equals 105, so x equals 105 minus 100, which gives fixed charge x equals 5 rupees."
+          },
+          {
+            badge: "Step 6: Calculate Fare for 25 km",
+            html: "<div class='bb-factor-box'>Charge for 25 km = x + 25y<br>= 5 + 25 × 10 = 5 + 250 = <span class='bb-ans-pill'>₹255</span></div><div class='bb-sub-ans'>Answer: Fixed ₹5 • Rate ₹10/km • 25 km Fare = ₹255 ✓</div>",
+            note: "Do not forget the second sub-question asking for the 25 km fare!",
+            speech: "Finally, calculate the fare for 25 kilometres: x plus 25 y equals 5 plus 25 times 10, which is 5 plus 250, equals 255 rupees."
+          }
+        ]
       },
       {
         id: "c3_q33", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
@@ -308,7 +382,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>x + y = 25 ... (1)<br>50x + 100y = 2000 ⇒ divide by 50: x + 2y = 40 ... (2)<br>Subtract (1) from (2): <b>y = 15</b> (₹100 notes); x = 25 - 15 = <b>10</b> (₹50 notes).</div><span class='ans-box'>10 notes of ₹50 • 15 notes of ₹100</span>",
         teacherNote: "Divide money equation by 50 immediately! Check: 10×50 + 15×100 = 500 + 1500 = ₹2000 ✓.",
         practice: { q: "A purse has 20 coins of ₹2 and ₹5 worth ₹64. Find count of each.", ans: "x + y = 20, 2x + 5y = 64 ⇒ <b>12 coins of ₹2, 8 coins of ₹5</b>." },
-        steps: [{ badge: "Divide by 50", html: "x + 2y = 40" }, { badge: "Subtract", html: "y = 15, x = 10" }]
+        steps: [
+          {
+            badge: "Step 1: Assign Variables for Both Note Types",
+            html: "<div class='bb-factor-box'>Let Meena receive:<br>• Number of ₹50 notes = <b>x</b><br>• Number of ₹100 notes = <b>y</b></div>",
+            note: "Let x and y represent the COUNTS of each denomination, not their rupee value.",
+            speech: "Let the number of 50 rupee notes Meena received be x, and the number of 100 rupee notes be y."
+          },
+          {
+            badge: "Step 2: Frame Count & Amount Equations (ATQ)",
+            html: "<div class='bb-factor-box'>(1) Total notes = 25 ⇒ <b>x + y = 25</b><br>(2) Total money = ₹2000 ⇒ <b>50x + 100y = 2000</b></div>",
+            note: "Equation (1) tracks total note count (25); Equation (2) tracks total rupee amount (₹2000).",
+            speech: "According to the question, she got 25 notes in all, so x plus y equals 25. The total amount is 2000 rupees, so Equation 2 is 50 x plus 100 y equals 2000."
+          },
+          {
+            badge: "Step 3: Multiply Eq (1) by 50 to Match x-Coefficients",
+            html: "<div class='bb-factor-box'>Multiply 50(x + y = 25):<br><span class='bb-ans-pill'>50x + 50y = 1250</span></div>",
+            note: "Multiplying Equation (1) by 50 makes both equations start with 50x (or you may divide Eq 2 by 50!).",
+            speech: "To eliminate x, multiply Equation 1 by 50. That gives 50 x plus 50 y equals 1250."
+          },
+          {
+            badge: "Step 4: Subtract to Find y (₹100 Notes)",
+            html: "<div class='bb-factor-box'>&nbsp;&nbsp;50x + 50y &nbsp;= 1250<br>−(50x + 100y = 2000)<br>───────────────────<br>−50y = −750 ⇒ <span class='bb-ans-pill'>y = 15</span></div>",
+            note: "750 ÷ 50 = 15 gives the exact count of ₹100 notes.",
+            speech: "Subtract 50 x plus 100 y equals 2000 from 50 x plus 50 y equals 1250. The 50 x terms cancel, leaving minus 50 y equals minus 750, so y equals 15."
+          },
+          {
+            badge: "Step 5: Put y = 15 in x + y = 25 to Find x",
+            html: "<div class='bb-factor-box'>x + 15 = 25<br>x = 25 − 15 ⇒ <span class='bb-ans-pill'>x = 10</span></div>",
+            note: "Quick mental arithmetic: 25 − 15 = 10 notes of ₹50!",
+            speech: "Substitute y equals 15 back into x plus y equals 25. We get x equals 25 minus 15, so x equals 10."
+          },
+          {
+            badge: "Step 6: Final Statement & Bank Cash Check",
+            html: "<div class='bb-factor-box'>Meena received <span class='bb-ans-pill'>10 notes of ₹50</span> and <span class='bb-ans-pill'>15 notes of ₹100</span></div><div class='bb-sub-ans'>Check: 10(₹50) + 15(₹100) = ₹500 + ₹1500 = ₹2000 ✓</div>",
+            note: "10 + 15 = 25 notes totalling ₹2000 — 100% verified!",
+            speech: "Therefore, Meena received 10 notes of 50 rupees and 15 notes of 100 rupees. Checking gives 500 plus 1500 equals 2000 rupees."
+          }
+        ]
       },
       {
         id: "c3_q34", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
@@ -317,16 +428,90 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>3x - y = 40 ... (1)<br>4x - 2y = 50 ⇒ 2x - y = 25 ... (2)<br>Subtract (2) from (1): <b>x = 15</b> (right); y = 45 - 40 = <b>5</b> (wrong).<br>Total questions = 15 + 5 = <b>20</b>.</div><span class='ans-box'>20 questions</span>",
         teacherNote: "Don't stop at x = 15! Add right + wrong = <b>20 total questions</b>!",
         practice: { q: "Verify Yash's score under the second rule for x = 15, y = 5.", ans: "4(15) - 2(5) = 60 - 10 = <b>50 ✓</b>." },
-        steps: [{ badge: "Simplify Eq 2", html: "2x - y = 25" }, { badge: "Solve & Add", html: "x=15, y=5 ⇒ <b>20 Qs</b>" }]
+        steps: [
+          {
+            badge: "Step 1: Define Right (x) & Wrong (y) Questions",
+            html: "<div class='bb-factor-box'>• Right answers = <b>x</b><br>• Wrong answers = <b>y</b><br>Total questions in test = <b>x + y</b></div>",
+            note: "Keep our final goal visible right away: Total questions = x + y!",
+            speech: "Assume Yash answered x questions correctly and y questions incorrectly. Then the total number of questions in the test equals x plus y."
+          },
+          {
+            badge: "Step 2: Case 1 (+3 Right, −1 Wrong = 40 Marks)",
+            html: "<div class='bb-factor-box'>x × 3 + y × (−1) = 40<br><span class='bb-ans-pill'>3x − y = 40 &nbsp;...(1)</span></div>",
+            note: "Subtracting 1 mark per wrong answer gives y × (−1) = −y.",
+            speech: "In the first case, he gets 3 marks for each right answer and loses 1 mark for each wrong answer, scoring 40 marks. So x times 3 plus y times minus 1 equals 40, giving Equation 1: 3 x minus y equals 40."
+          },
+          {
+            badge: "Step 3: Case 2 (+4 Right, −2 Wrong = 50 Marks)",
+            html: "<div class='bb-factor-box'>x × 4 + y × (−2) = 50 ⇒ 4x − 2y = 50<br>Factor 2: 2(2x − y) = 50 ⇒ <span class='bb-ans-pill'>2x − y = 25 &nbsp;...(2)</span></div>",
+            note: "Divide 4x − 2y = 50 by 2 immediately so both equations contain −y!",
+            speech: "In the second case, 4 marks for each right answer minus 2 marks for each wrong answer gives 50 marks, so 4 x minus 2 y equals 50. Dividing both sides by 2 simplifies it to Equation 2: 2 x minus y equals 25."
+          },
+          {
+            badge: "Step 4: Eliminate y by Subtracting Equations",
+            html: "<div class='bb-factor-box'>&nbsp;&nbsp;2x − y = 25 &nbsp;...(2)<br>−(3x − y = 40) ...(1)<br>───────────────────<br>−x = −15 ⇒ <span class='bb-ans-pill'>x = 15</span></div>",
+            note: "Subtracting flips signs to (−, +, −), cancelling −y and +y instantly!",
+            speech: "Write Equation 2 and Equation 1 together and subtract. Changing signs cancels y and gives minus x equals minus 15, so x equals 15 right answers."
+          },
+          {
+            badge: "Step 5: Substitute x = 15 to Find Wrong Answers (y)",
+            html: "<div class='bb-factor-box'>3(15) − y = 40 ⇒ 45 − y = 40<br>45 − 40 = y ⇒ <span class='bb-ans-pill'>y = 5</span></div>",
+            note: "Check Case 2: 4(15) − 2(5) = 60 − 10 = 50 ✓!",
+            speech: "Put x equals 15 into Equation 1: 45 minus y equals 40, so y equals 45 minus 40, which is 5 incorrect answers."
+          },
+          {
+            badge: "Step 6: Total Questions (x + y) & Check",
+            html: "<div class='bb-factor-box'>Total Questions = x + y = 15 + 5 = <span class='bb-ans-pill'>20 questions</span></div><div class='bb-sub-ans'>Check: 3(15) − 5 = 40 ✓ • 4(15) − 2(5) = 50 ✓</div>",
+            note: "Never stop at x = 15 — add x + y = 20 total questions!",
+            speech: "Therefore, total questions in the test equals x plus y, which is 15 plus 5, equals 20 questions."
+          }
+        ]
       },
       {
         id: "c3_q35", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "standard",
         videoUrl: "https://youtu.be/Ozl2PuubnAc?si=ZAMuLav0bn_hFI1i",
         q: "Q35. Places A and B are 100 km apart on a highway. One car starts from A and another from B at the same time. If they travel in the same direction, they meet in 5 hours; if towards each other, they meet in 1 hour. Find their speeds.",
-        ans: "<div class='step-line'>Same direction (relative speed x - y): 5(x - y) = 100 ⇒ x - y = 20 ... (1)<br>Opposite direction (relative speed x + y): 1(x + y) = 100 ⇒ x + y = 100 ... (2)<br>Add: 2x = 120 ⇒ <b>x = 60 km/h</b>; <b>y = 40 km/h</b>.</div><span class='ans-box'>60 km/h and 40 km/h</span>",
-        teacherNote: "<b>Relative speed rule:</b> same direction → <b>subtract</b> speeds; opposite direction → <b>add</b> speeds!",
+        ans: "<div class='step-line'>Same direction: AC − BC = AB ⇒ 5x − 5y = 100 ⇒ x − y = 20 ... (1)<br>Opposite direction: AC + BC = AB ⇒ x + y = 100 ... (2)<br>Add: 2x = 120 ⇒ <b>x = 60 km/h</b>; <b>y = 40 km/h</b>.</div><span class='ans-box'>60 km/h and 40 km/h</span>",
+        teacherNote: "Draw the two line-segment diagrams (`AC − BC = AB` for same direction in 5 hr, and `AC + BC = AB` for opposite direction in 1 hr) with Distance = Speed × Time!",
         practice: { q: "If A and B are 120 km apart and cars meet in 6 hrs (same dir) or 1 hr (opposite dir), find speeds.", ans: "x - y = 20, x + y = 120 ⇒ <b>70 km/h and 50 km/h</b>." },
-        steps: [{ badge: "Relative Speeds", html: "x - y = 20, x + y = 100" }, { badge: "Solve", html: "<b>60 km/h &amp; 40 km/h</b>" }]
+        steps: [
+          {
+            badge: "Step 1: Assign Speeds of Cars from A and B",
+            html: "<div class='bb-factor-box'>Distance AB = <b>100 km</b><br>• Speed of car starting from A = <b>x km/hr</b><br>• Speed of car starting from B = <b>y km/hr</b></div>",
+            note: "Use Distance = Speed × Time (D = S × T) for both meeting cases.",
+            speech: "Let the speed of the car starting from place A be x kilometres per hour, and the speed of the car starting from place B be y kilometres per hour, where A and B are 100 kilometres apart."
+          },
+          {
+            badge: "Step 2: Case I — Same Direction (Meet at C in 5 hrs)",
+            html: "<div class='bb-factor-box'>Line: A ──100 km──▶ B ────▶ C &nbsp;(5 hours)<br>D = S × T ⇒ AC = <b>5x</b>, &nbsp;BC = <b>5y</b><br>From diagram: <b>AC − BC = AB</b> ⇒ 5x − 5y = 100<br>Divide by 5: <span class='bb-ans-pill'>x − y = 20 &nbsp;...(1)</span></div>",
+            note: "Because car A catches up to car B at point C beyond B, AC minus BC equals AB (100 km)!",
+            speech: "In Case 1, both cars travel in the same direction and meet beyond B at point C after 5 hours. Distance A C is 5 x and B C is 5 y. From the line diagram, A C minus B C equals A B, so 5 x minus 5 y equals 100. Dividing both sides by 5 gives Equation 1: x minus y equals 20."
+          },
+          {
+            badge: "Step 3: Case II — Towards Each Other (Meet at C in 1 hr)",
+            html: "<div class='bb-factor-box'>Line: A ──▶ C ◀── B &nbsp;(1 hour)<br>D = S × T ⇒ AC = <b>1x</b>, &nbsp;BC = <b>1y</b><br>From diagram: <b>AC + BC = AB</b> ⇒ <span class='bb-ans-pill'>x + y = 100 &nbsp;...(2)</span></div>",
+            note: "Travelling towards each other, they meet between A and B so AC + BC = AB!",
+            speech: "In Case 2, they travel towards each other and meet between A and B at C after 1 hour. Here A C is 1 x and B C is 1 y. From the diagram, A C plus B C equals A B, giving Equation 2: x plus y equals 100."
+          },
+          {
+            badge: "Step 4: Add Equations (1) & (2) to Find x",
+            html: "<div class='bb-factor-box'>&nbsp;&nbsp;x − y = 20 &nbsp;...(1)<br>+ x + y = 100 ...(2)<br>───────────────<br>2x = 120 ⇒ x = 120 / 2 = <span class='bb-ans-pill'>60 km/hr</span></div>",
+            note: "−y and +y cancel out immediately on addition!",
+            speech: "Add Equation 1 and Equation 2. Minus y and plus y cancel cleanly, giving 2 x equals 120, so x equals 60 kilometres per hour."
+          },
+          {
+            badge: "Step 5: Substitute x = 60 into Eq (1) to Find y",
+            html: "<div class='bb-factor-box'>60 − y = 20 ⇒ 60 − 20 = y<br><span class='bb-ans-pill'>y = 40 km/hr</span></div>",
+            note: "Check in Eq (2): 60 + 40 = 100 ✓!",
+            speech: "Substitute x equals 60 into Equation 1: 60 minus y equals 20, so y equals 60 minus 20, which gives 40 kilometres per hour."
+          },
+          {
+            badge: "Step 6: Final Answer Statement",
+            html: "<div class='bb-factor-box'>• Speed of car from place A = <span class='bb-ans-pill'>60 km/hr</span><br>• Speed of car from place B = <span class='bb-ans-pill'>40 km/hr</span></div><div class='bb-sub-ans'>Check: 5(60) − 5(40) = 300 − 200 = 100 km ✓</div>",
+            note: "In 5 hrs car A goes 300 km and car B goes 200 km (difference = 100 km)!",
+            speech: "Therefore, the speed of the car from place A is 60 kilometres per hour, and from place B is 40 kilometres per hour."
+          }
+        ]
       },
       {
         id: "c3_q36", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
@@ -335,7 +520,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>Opposite angles of a cyclic quadrilateral sum to 180°:<br>∠A + ∠C = 180° ⇒ 2x + 2y + 14 = 180 ⇒ x + y = 83 ... (1)<br>∠B + ∠D = 180° ⇒ 4x + y - 2 = 180 ⇒ 4x + y = 182 ... (2)<br>Subtract: 3x = 99 ⇒ <b>x = 33</b>; y = 83 - 33 = <b>50</b>.</div><span class='ans-box'>∠A=70°, ∠B=53°, ∠C=110°, ∠D=127°</span>",
         teacherNote: "Double-check sums: 70° + 110° = 180° ✓ and 53° + 127° = 180° ✓! (In the video, the quadrilateral is labelled PQRS instead of ABCD — exact same equations &amp; answers.)",
         practice: { q: "In ΔABC, ∠C = 3∠B = 2(∠A + ∠B). Find ∠A, ∠B, ∠C.", ans: "∠C + ∠A + ∠B = 180 ⇒ ∠C = 120°, ∠B = 40°, ∠A = <b>20°</b>." },
-        steps: [{ badge: "Opposite = 180°", html: "x + y = 83, 4x + y = 182" }, { badge: "Angles", html: "70°, 53°, 110°, 127°" }]
+        steps: [
+          {
+            badge: "Step 1: Key Concept — Opposite Angles Sum to 180°",
+            html: "<div class='bb-factor-box'>Sum of opposite angles of a cyclic quadrilateral = <b>180°</b><br>• <b>∠A + ∠C = 180°</b> &nbsp;(video labels cyclic quad PQRS: ∠P + ∠R = 180°)<br>• <b>∠B + ∠D = 180°</b> &nbsp;(∠Q + ∠S = 180°)</div>",
+            note: "Draw the circle with inscribed quadrilateral first — opposite pairs are (A, C) and (B, D).",
+            speech: "Recall the key property of a cyclic quadrilateral: opposite angles add up to 180 degrees. Whether labelled A B C D or P Q R S as in the video, angle A plus angle C equals 180 degrees, and angle B plus angle D equals 180 degrees."
+          },
+          {
+            badge: "Step 2: Equation (1) from ∠A + ∠C = 180°",
+            html: "<div class='bb-factor-box'>(2x + 4)° + (2y + 10)° = 180°<br>2x + 2y = 180 − 14 = 166<br>Divide by 2: <span class='bb-ans-pill'>x + y = 83 &nbsp;...(i)</span></div>",
+            note: "Combine 4 + 10 = 14, subtract from 180 to get 166, then divide by 2 cleanly!",
+            speech: "Substitute angles A and C: 2 x plus 4 plus 2 y plus 10 equals 180. That gives 2 x plus 2 y equals 180 minus 14, which is 166. Dividing by 2 gives Equation 1: x plus y equals 83."
+          },
+          {
+            badge: "Step 3: Equation (2) from ∠B + ∠D = 180°",
+            html: "<div class='bb-factor-box'>(y + 3)° + (4x − 5)° = 180°<br>4x + y − 2 = 180 ⇒ 4x + y = 180 + 2<br><span class='bb-ans-pill'>4x + y = 182 &nbsp;...(ii)</span></div>",
+            note: "+3 and −5 combine to −2; moving −2 to the right gives 182.",
+            speech: "Next add angles B and D: y plus 3 plus 4 x minus 5 equals 180. Combining 3 minus 5 gives minus 2, and moving it to the right gives Equation 2: 4 x plus y equals 182."
+          },
+          {
+            badge: "Step 4: Eliminate y (Subtract Eq (i) from Eq (ii))",
+            html: "<div class='bb-factor-box'>(4x + y) − (x + y) = 182 − 83<br>3x = 99 ⇒ x = 99 / 3 = <span class='bb-ans-pill'>33</span></div>",
+            note: "Both equations have +y, so subtracting immediately leaves 3x = 99!",
+            speech: "Subtract Equation 1 from Equation 2. The y terms cancel, leaving 3 x equals 99, so x equals 99 divided by 3, which is 33."
+          },
+          {
+            badge: "Step 5: Substitute x = 33 in Eq (i) to Find y",
+            html: "<div class='bb-factor-box'>33 + y = 83 ⇒ y = 83 − 33 = <span class='bb-ans-pill'>50</span></div>",
+            note: "Check in Eq (ii): 4(33) + 50 = 132 + 50 = 182 ✓!",
+            speech: "Substitute x equals 33 back into Equation 1: 33 plus y equals 83, giving y equals 50."
+          },
+          {
+            badge: "Step 6: Compute All 4 Angles & Verify Opposite Sums",
+            html: "<div class='bb-factor-box'>• ∠A = 2(33) + 4 = <span class='bb-ans-pill'>70°</span><br>• ∠B = 50 + 3 = <span class='bb-ans-pill'>53°</span><br>• ∠C = 2(50) + 10 = <span class='bb-ans-pill'>110°</span><br>• ∠D = 4(33) − 5 = <span class='bb-ans-pill'>127°</span></div><div class='bb-sub-ans'>Verify: 70° + 110° = 180° ✓ • 53° + 127° = 180° ✓</div>",
+            note: "Don't stop at x = 33, y = 50 — always compute all four angles and check both 180° sums!",
+            speech: "Finally, calculate all four angles: angle A is 70 degrees, angle B is 53 degrees, angle C is 110 degrees, and angle D is 127 degrees. Both opposite pairs add up to 180 degrees."
+          }
+        ]
       },
       {
         id: "c3_q37", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "standard",
@@ -344,7 +566,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>(x - 5)(y + 3) = xy - 9 ⇒ 3x - 5y = 6 ... (1)<br>(x + 3)(y + 2) = xy + 67 ⇒ 2x + 3y = 61 ... (2)<br>Multiply (1)×2 and (2)×3: 6x - 10y = 12; 6x + 9y = 183.<br>Subtract: 19y = 171 ⇒ <b>y = 9</b>; 3x = 51 ⇒ <b>x = 17</b>.</div><span class='ans-box'>Length = 17 units, Breadth = 9 units</span>",
         teacherNote: "The <b>xy term cancels out</b> from both sides immediately, leaving clean linear equations!",
         practice: { q: "Verify area change for 17 × 9 = 153 when L→12, B→12.", ans: "12 × 12 = 144 = 153 - 9 ✓!" },
-        steps: [{ badge: "Simplify Both", html: "3x - 5y = 6, 2x + 3y = 61" }, { badge: "Solve", html: "<b>17 × 9 units</b>" }]
+        steps: [
+          {
+            badge: "Step 1: Reference Anchor — Original Rectangle Area",
+            html: "<div class='bb-factor-box'>Let Length = <b>x</b>, Breadth = <b>y</b><br>Area = length × breadth ⇒ <span class='bb-ans-pill'>Original Area = xy</span></div>",
+            note: "Both scenarios compare their new area back to the reference anchor xy.",
+            speech: "Let the original length of the rectangle be x and breadth be y. Then our reference anchor is the original area, which equals x y."
+          },
+          {
+            badge: "Step 2: Scenario 1 — Length (x − 5), Breadth (y + 3)",
+            html: "<div class='bb-factor-box'>(x − 5)(y + 3) = xy − 9<br>Cancel xy: 3x − 5y − 15 = −9 ⇒ 3x − 5y = 15 − 9<br><span class='bb-ans-pill'>3x − 5y = 6 &nbsp;(Equation 1)</span></div>",
+            note: "Because xy appears on both sides, −xy cancels it completely!",
+            speech: "In scenario 1, new length is x minus 5 and new breadth is y plus 3, reducing area by 9. Expanding gives x y plus 3 x minus 5 y minus 15 equals x y minus 9. Cancel x y from both sides to get Equation 1: 3 x minus 5 y equals 6."
+          },
+          {
+            badge: "Step 3: Scenario 2 — Length (x + 3), Breadth (y + 2)",
+            html: "<div class='bb-factor-box'>(x + 3)(y + 2) = xy + 67<br>FOIL: xy + 2x + 3y + 6 = xy + 67<br><span class='bb-ans-pill'>2x + 3y = 61 &nbsp;(Equation 2)</span></div>",
+            note: "Cancel xy and move +6 to the right (67 − 6 = 61) cleanly.",
+            speech: "In scenario 2, both dimensions increase: x plus 3 into y plus 2 equals x y plus 67. Expanding by FOIL gives x y plus 2 x plus 3 y plus 6 equals x y plus 67. Cancelling x y gives Equation 2: 2 x plus 3 y equals 61."
+          },
+          {
+            badge: "Step 4: Equalize x-Coefficients via LCM(3, 2) = 6",
+            html: "<div class='bb-factor-box'>• Eq(1) × 2: <b>6x − 10y = 12</b><br>• Eq(2) × 3: <b>6x + 9y = 183</b></div>",
+            note: "Watch out: multiply the right-hand constants (6×2 = 12 and 61×3 = 183) too!",
+            speech: "Next match the x coefficients using LCM of 3 and 2, which is 6. Multiply Equation 1 by 2 to get 6 x minus 10 y equals 12, and Equation 2 by 3 to get 6 x plus 9 y equals 183. Remember to multiply the right-hand constants as well."
+          },
+          {
+            badge: "Step 5: Solve Linear System for y & Back-Substitute x",
+            html: "<div class='bb-factor-box'>(6x + 9y) − (6x − 10y) = 183 − 12<br>19y = 171 ⇒ <span class='bb-ans-pill'>y = 9</span><br>Put y = 9 in 3x − 5y = 6: 3x = 51 ⇒ x = 51 / 3 = <span class='bb-ans-pill'>17</span></div>",
+            note: "9y − (−10y) = 19y, and 171 ÷ 19 = 9 exact!",
+            speech: "Subtracting eliminates 6 x and gives 19 y equals 171, so y equals 9. Substitute y equals 9 back into Equation 1: 3 x minus 45 equals 6, so 3 x equals 51 and x equals 17."
+          },
+          {
+            badge: "Step 6: Final Dimensions & Area Check",
+            html: "<div class='bb-factor-box'>Length (x) = <span class='bb-ans-pill'>17 units</span> • Breadth (y) = <span class='bb-ans-pill'>9 units</span></div><div class='bb-sub-ans'>Area = 17 × 9 = 153 • New areas: 12×12 = 144 (153−9 ✓) &amp; 20×11 = 220 (153+67 ✓)</div>",
+            note: "Both area checks match 144 = 153 − 9 and 220 = 153 + 67!",
+            speech: "Therefore, Length equals 17 units and Breadth equals 9 units, giving an original area of 153 square units."
+          }
+        ]
       },
       {
         id: "c3_q38", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks (Case Study)", level: "both",
@@ -353,7 +612,44 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'><b>(i)</b> l + b = 36, l - b = 4.<br><b>(ii)</b> l = 20 m, b = 16 m.<br><b>(iii)</b> Area = 20 × 16 = <b>320 m²</b>.</div><span class='ans-box'>20 m × 16 m • Area = 320 m²</span>",
         teacherNote: "Three quick sub-parts — typical Section E Case Study format!",
         practice: { q: "If perimeter of fencing costs ₹50/m, find fencing cost of this park.", ans: "72 × 50 = <b>₹3600</b>." },
-        steps: [{ badge: "Dimensions", html: "20 m, 16 m" }, { badge: "Area", html: "<b>320 m²</b>" }]
+        steps: [
+          {
+            badge: "Step 1: Define Length (x) & Width (y)",
+            html: "<div class='bb-factor-box'>Let length of rectangular garden/park = <b>x</b> (or l)<br>Let width / breadth = <b>y</b> (or b)<br>Perimeter = <b>2(x + y)</b></div>",
+            note: "You can name the variables (x, y) for graphing or (l, b) — both represent length & breadth!",
+            speech: "Let the length of the rectangular park be x and the width be y, so the perimeter equals 2 into x plus y."
+          },
+          {
+            badge: "Step 2: (i) Frame Both Linear Equations",
+            html: "<div class='bb-factor-box'>• Length is 4 m more than width: <b>x = y + 4</b> &nbsp;(or x − y = 4)<br>• Half perimeter = 36 m: ½ × 2(x + y) = 36 ⇒ <span class='bb-ans-pill'>x + y = 36</span></div>",
+            note: "Notice ½ × 2 cancels immediately in the half-perimeter condition!",
+            speech: "First, since length is 4 metres more than width, Equation 1 is x equals y plus 4. Second, half the perimeter equals 36, so half into 2 into x plus y equals 36, simplifying to Equation 2: x plus y equals 36."
+          },
+          {
+            badge: "Step 3: Points Table for Line 1 (x = y + 4)",
+            html: "<div class='bb-factor-box'>• Put y = 0 ⇒ x = 4 → <b>(4, 0)</b><br>• Put y = 4 ⇒ x = 8 → <b>(8, 4)</b><br>• Put y = 16 ⇒ x = 20 → <b>(20, 16)</b></div>",
+            note: "Pick easy multiples of 4 so the points plot cleanly on a 4-unit graph scale!",
+            speech: "To plot Equation 1, x equals y plus 4: putting y equal to zero gives x equal to 4; putting y equal to 4 gives x equal to 8; and y equal to 16 gives x equal to 20."
+          },
+          {
+            badge: "Step 4: Points Table for Line 2 (x + y = 36)",
+            html: "<div class='bb-factor-box'>• Put x = 0 ⇒ 0 + y = 36 → <b>(0, 36)</b><br>• Put x = 36 ⇒ 36 + y = 36 ⇒ y = 0 → <b>(36, 0)</b></div>",
+            note: "Setting x = 0 and y = 0 gives the two axis intercepts (0, 36) and (36, 0) instantly!",
+            speech: "For Equation 2, x plus y equals 36: putting x equal to zero gives y equals 36, and putting x equal to 36 gives y equal to zero."
+          },
+          {
+            badge: "Step 5: (ii) Plot Lines / Eliminate to Find Dimensions",
+            html: "<div class='bb-factor-box'>Plot both lines (scale 4 units): they intersect at <b>(20, 16)</b><br>(Or add x + y = 36 &amp; x − y = 4 ⇒ 2x = 40 ⇒ <b>x = 20 m, y = 16 m</b>)</div><div class='bb-final-row'><span class='bb-ans-pill'>Length = 20 m • Breadth = 16 m</span></div>",
+            note: "Use graph intersection (20, 16) as shown in the video — or quick elimination if graphical plotting isn't required!",
+            speech: "Plotting both lines on graph paper shows they intersect at point 20 comma 16. Thus, length equals 20 metres and breadth equals 16 metres."
+          },
+          {
+            badge: "Step 6: (iii) Calculate Area of Park",
+            html: "<div class='bb-factor-box'>Area = Length × Breadth<br>= 20 × 16 = <span class='bb-ans-pill'>320 m²</span></div><div class='bb-sub-ans'>Check: 20 − 16 = 4 m ✓ and Half perimeter = 20 + 16 = 36 m ✓</div>",
+            note: "Don't forget part (iii) asking for Area = 320 m²!",
+            speech: "Finally, compute the area of the park: length times breadth equals 20 times 16, which is 320 square metres."
+          }
+        ]
       },
       {
         id: "c3_q39", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
@@ -362,16 +658,90 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         ans: "<div class='step-line'>x + 20y = 1000; x + 26y = 1180.<br>Subtract: 6y = 180 ⇒ <b>y = ₹30/day</b>.<br>x = 1000 - 600 = <b>₹400 fixed</b>.</div><span class='ans-box'>Fixed ₹400 • Food ₹30/day</span>",
         teacherNote: "Check B: 400 + 26(30) = 400 + 780 = ₹1180 ✓.",
         practice: { q: "Find how much Student C pays for 30 days.", ans: "400 + 30(30) = <b>₹1300</b>." },
-        steps: [{ badge: "Subtract", html: "6y = 180 ⇒ y = ₹30, x = ₹400" }]
+        steps: [
+          {
+            badge: "Step 1: Define Fixed Hostel & Daily Food Charges",
+            html: "<div class='bb-factor-box'>• Let fixed monthly charges = <b>₹x</b><br>• Let cost of food per day = <b>₹y</b></div>",
+            note: "Every student pays the fixed ₹x once per month, plus ₹y for each day they take food.",
+            speech: "Let the fixed monthly hostel charges be x rupees, and the cost of food per day be y rupees."
+          },
+          {
+            badge: "Step 2: Equation (1) for Student A (20 Days = ₹1000)",
+            html: "<div class='bb-factor-box'>Fixed charges + (20 days × ₹y) = ₹1000<br><span class='bb-ans-pill'>x + 20y = 1000 &nbsp;...(1)</span></div>",
+            note: "Only the 20 food days multiply by y; fixed charge x is added once.",
+            speech: "Student A takes food for 20 days and pays 1000 rupees. So Equation 1 is x plus 20 y equals 1000."
+          },
+          {
+            badge: "Step 3: Equation (2) for Student B (26 Days = ₹1180)",
+            html: "<div class='bb-factor-box'>Fixed charges + (26 days × ₹y) = ₹1180<br><span class='bb-ans-pill'>x + 26y = 1180 &nbsp;...(2)</span></div>",
+            note: "Since x has coefficient 1 in both equations, elimination is direct!",
+            speech: "Student B takes food for 26 days and pays 1180 rupees. So Equation 2 is x plus 26 y equals 1180."
+          },
+          {
+            badge: "Step 4: Subtract Eq (2) from Eq (1) to Eliminate x",
+            html: "<div class='bb-factor-box'>&nbsp;&nbsp;x + 20y = 1000 &nbsp;...(1)<br>−(x + 26y = 1180) ...(2)<br>───────────────────<br><b>−6y = −180</b></div>",
+            note: "Flipping the bottom signs (−, −, −) cancels x immediately, leaving −6y = −180.",
+            speech: "Use the elimination method and subtract Equation 2 from Equation 1. Changing signs cancels x, and 20 y minus 26 y equals 1000 minus 1180, leaving minus 6 y equals minus 180."
+          },
+          {
+            badge: "Step 5: Solve for Daily Food Cost (y)",
+            html: "<div class='bb-factor-box'>Cancel minus on both sides: 6y = 180<br>y = 180 / 6 = <span class='bb-ans-pill'>₹30 per day</span></div>",
+            note: "That means each day of mess food costs ₹30!",
+            speech: "Cancelling the minus signs gives 6 y equals 180, so y equals 180 divided by 6, which is 30 rupees per day."
+          },
+          {
+            badge: "Step 6: Put y = 30 in Eq (1) for Fixed Charge & Check",
+            html: "<div class='bb-factor-box'>x + 20 × 30 = 1000<br>x = 1000 − 600 ⇒ <span class='bb-ans-pill'>x = ₹400 fixed</span></div><div class='bb-sub-ans'>Check Student B: ₹400 + 26(₹30) = ₹400 + ₹780 = ₹1180 ✓</div>",
+            note: "Fixed charges = ₹400; Cost of food per day = ₹30!",
+            speech: "Putting y equals 30 into Equation 1: x plus 20 times 30 equals 1000, so x equals 1000 minus 600, which gives fixed charges equal to 400 rupees."
+          }
+        ]
       },
       {
         id: "c3_q40", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "standard",
         videoUrl: "https://youtube.com/shorts/WYwdXj66tpc?si=1N0y_6kYnKwxy_ta",
         q: "Q40. The vertices of a triangle formed by lines x - y + 1 = 0, 3x + 2y - 12 = 0, and the x-axis are to be found. Find all three vertices and the triangle's area.",
-        ans: "<div class='step-line'>On x-axis (y = 0): x - 0 + 1 = 0 ⇒ <b>A(-1, 0)</b>; 3x - 12 = 0 ⇒ <b>B(4, 0)</b>.<br>Intersection of the two lines: y = x + 1 ⇒ 3x + 2(x + 1) = 12 ⇒ 5x = 10 ⇒ x = 2, y = 3 ⇒ <b>C(2, 3)</b>.<br>Base AB = 4 - (-1) = 5; height = 3 ⇒ Area = ½ × 5 × 3 = <b>7.5 sq. units</b>.</div><span class='ans-box'>(-1,0), (4,0), (2,3) • Area = 7.5 sq. units</span>",
+        ans: "<div class='step-line'>On x-axis (y = 0): x - 0 + 1 = 0 ⇒ <b>A(-1, 0)</b>; 3x - 12 = 0 ⇒ <b>B(4, 0)</b>.<br>From Eq(1), x = y - 1; substitute in Eq(2): 3(y - 1) + 2y = 12 ⇒ 5y = 15 ⇒ y = 3, x = 2 ⇒ <b>C(2, 3)</b>.<br>Base AB = 4 - (-1) = 5; height = 3 ⇒ Area = ½ × 5 × 3 = <b>7.5 sq. units</b>.</div><span class='ans-box'>(-1,0), (4,0), (2,3) • Area = 7.5 sq. units</span>",
         teacherNote: "Base on x-axis = difference of x-intercepts; height = y-coordinate of top vertex C!",
         practice: { q: "Find the area bounded by y = x, x = 6, and the x-axis.", ans: "½ × 6 × 6 = <b>18 sq. units</b>." },
-        steps: [{ badge: "3 Vertices", html: "(-1, 0), (4, 0), (2, 3)" }, { badge: "Area", html: "½ × 5 × 3 = <b>7.5 sq. units</b>" }]
+        steps: [
+          {
+            badge: "Step 1: Visualize the 3 Boundary Lines",
+            html: "<div class='bb-factor-box'>Triangle bounded by:<br>Line 1: <b>x − y + 1 = 0</b> ... (1)<br>Line 2: <b>3x + 2y − 12 = 0</b> ... (2)<br>Base: the <b>x-axis (y = 0)</b></div>",
+            note: "Two vertices sit directly on the x-axis (where y = 0), and the third vertex is where Lines 1 & 2 intersect!",
+            speech: "Let us find the triangle formed by the lines x minus y plus 1 equals zero, 3 x plus 2 y minus 12 equals zero, and the x-axis. First remember that everywhere on the x-axis, y equals zero."
+          },
+          {
+            badge: "Step 2: Intersection with x-axis (Put y = 0)",
+            html: "<div class='bb-factor-box'>• Line 1 (y = 0): x − 0 + 1 = 0 ⇒ <b>x = −1</b> → <span class='bb-ans-pill'>A(−1, 0)</span><br>• Line 2 (y = 0): 3x + 2(0) − 12 = 0 ⇒ 3x = 12 ⇒ <b>x = 4</b> → <span class='bb-ans-pill'>B(4, 0)</span></div>",
+            note: "That immediately gives the two base vertices (−1, 0) and (4, 0) on the x-axis!",
+            speech: "Putting y equal to zero in Equation 1 gives x equals minus 1, so the first vertex is minus 1 comma zero. Putting y equal to zero in Equation 2 gives 3 x equals 12, so x equals 4, giving the second vertex 4 comma zero."
+          },
+          {
+            badge: "Step 3: Express x from Eq (1) & Substitute in Eq (2)",
+            html: "<div class='bb-factor-box'>From (1): <b>x = y − 1</b><br>Substitute in 3x + 2y = 12:<br><b>3(y − 1) + 2y = 12</b> ⇒ 3y − 3 + 2y = 12</div>",
+            note: "Notice how isolating x = y − 1 makes substitution quick and clean!",
+            speech: "Now find where the two lines intersect. From Equation 1, express x equals y minus 1. Substitute that into Equation 2: 3 times y minus 1, plus 2 y equals 12, which expands to 3 y minus 3 plus 2 y equals 12."
+          },
+          {
+            badge: "Step 4: Solve for y and Back-Substitute for x",
+            html: "<div class='bb-factor-box'>5y − 3 = 12 ⇒ 5y = 15 ⇒ <span class='bb-ans-pill'>y = 3</span><br>x = y − 1 = 3 − 1 = <span class='bb-ans-pill'>2</span> → <span class='bb-ans-pill'>C(2, 3)</span></div>",
+            note: "Verify (2, 3): 2 − 3 + 1 = 0 ✓ and 3(2) + 2(3) − 12 = 0 ✓!",
+            speech: "Combine like terms: 5 y minus 3 equals 12, so 5 y equals 15 and y equals 3. Then x equals 3 minus 1, which is 2, giving the top vertex 2 comma 3."
+          },
+          {
+            badge: "Step 5: Summarize All 3 Triangle Vertices",
+            html: "<div class='bb-factor-box'>Vertices of the triangle:<br><span class='bb-ans-pill'>(−1, 0)</span>, <span class='bb-ans-pill'>(4, 0)</span>, and <span class='bb-ans-pill'>(2, 3)</span></div>",
+            note: "Plot and shade the triangle cleanly between (−1, 0), (4, 0), and (2, 3).",
+            speech: "So the three vertices of the triangle are minus 1 comma zero, 4 comma zero, and 2 comma 3."
+          },
+          {
+            badge: "Step 6: Compute Area of the Triangle",
+            html: "<div class='bb-factor-box'>Base AB = 4 − (−1) = <b>5 units</b><br>Height = y-coordinate of (2, 3) = <b>3 units</b><br>Area = ½ × 5 × 3 = <span class='bb-ans-pill'>7.5 sq. units</span></div>",
+            note: "Base length from x = −1 to x = +4 is 4 − (−1) = 5 units (not 4 − 1 = 3)!",
+            speech: "Finally compute the area. Base A B goes from minus 1 to 4, so its length is 5 units. Height is the y-coordinate 3 units. Area equals half times 5 times 3, which is 7 point 5 square units."
+          }
+        ]
       },
 
       /* ==================== PART E – HOTS / COMPETENCY (5) ==================== */
@@ -427,68 +797,91 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         practice: { q: "For x + y = 5 and x - y = 1, classify consistency, solve for (x, y), and find the area of the triangle formed with the x-axis.", ans: "1/1 ≠ 1/(-1) ⇒ <b>Consistent (intersecting)</b>; solution <b>(3, 2)</b>; x-intercepts (5, 0) &amp; (1, 0) ⇒ base = 4, height = 2 ⇒ <b>Area = 4 sq. units</b>." },
         steps: [
           {
-            badge: "Step 1: Compare Ratios",
-            html: "<div class='bb-factor-box'>2x + y - 6 = 0 &nbsp;and&nbsp; 2x - y - 2 = 0<br>a₁/a₂ = 2/2 = <b>1</b> • b₁/b₂ = 1/(-1) = <b>-1</b><br><b>a₁/a₂ ≠ b₁/b₂</b></div><div class='bb-sub-ans'>Consistent • Intersecting lines • Unique solution</div>",
-            note: "Because the first two ratios already differ (1 ≠ -1), a unique solution is guaranteed immediately.",
-            speech: "First students, rewrite both equations with all terms on the left side. The ratio a 1 by a 2 is 2 by 2, which is 1. The ratio b 1 by b 2 is 1 by minus 1, which is minus 1. Since they are unequal, the pair is consistent and the lines intersect at exactly one point."
+            badge: "Part (i) [1a] — Standard Form (ax + by + c = 0)",
+            html: "<div class='bb-factor-box'>Eq(1): 2x + y = 6 ⇒ <b>2x + y - 6 = 0</b><br>Eq(2): 2x - y = 2 ⇒ <b>2x - y - 2 = 0</b><br>Coefficients:<br>a₁ = 2, b₁ = 1, c₁ = -6<br>a₂ = 2, b₂ = -1, c₂ = -2</div>",
+            note: "Video Step 1(a): Rewrite both equations in ax + by + c = 0 form first so every coefficient sign (especially b₂ = -1, c₁ = -6, c₂ = -2) is read accurately.",
+            speech: "Step 1 a, rewrite both equations in standard a x plus b y plus c equal to zero form. First equation becomes 2 x plus y minus 6 equal to zero, so a 1 is 2, b 1 is 1, c 1 is minus 6. Second equation becomes 2 x minus y minus 2 equal to zero, so a 2 is 2, b 2 is minus 1, and c 2 is minus 2."
           },
           {
-            badge: "Step 2: Solve by Elimination",
-            html: "<div class='bb-factor-box'>&nbsp;&nbsp;2x + y = 6<br>+ 2x - y = 2<br>───────────<br>&nbsp;&nbsp;4x &nbsp;&nbsp;&nbsp;= 8 ⇒ <b>x = 2</b><br>Substitute in Eq(1): 4 + y = 6 ⇒ <b>y = 2</b></div><div class='bb-final-row'><span class='bb-ans-pill'>Solution: (2, 2)</span></div>",
-            note: "Adding eliminates +y and -y instantly! Check in Eq(2): 2(2) - 2 = 2 ✓.",
-            speech: "Now add both equations to eliminate y. Plus y and minus y cancel out, leaving 4 x equals 8, so x equals 2. Put x equal to 2 into the first equation: 4 plus y equals 6, giving y equals 2. So the unique solution is 2 comma 2."
+            badge: "Part (i) [1b] — Compare Ratios a₁/a₂, b₁/b₂, c₁/c₂",
+            html: "<div class='bb-factor-box'>a₁/a₂ = 2/2 = <b>1</b><br>b₁/b₂ = 1/(-1) = <b>-1</b><br>c₁/c₂ = (-6)/(-2) = <b>3</b><br>Since <b>a₁/a₂ ≠ b₁/b₂</b> (1 ≠ -1):</div><div class='bb-sub-ans'>Consistent • Intersecting Lines • Unique Solution</div>",
+            note: "Video Step 1(b): Compute all three ratios as asked in part (i); a₁/a₂ ≠ b₁/b₂ confirms intersecting lines and a unique solution.",
+            speech: "Step 1 b, compare the three ratios. a 1 divided by a 2 is 2 by 2 equals 1. b 1 divided by b 2 is 1 by minus 1 equals minus 1. c 1 divided by c 2 is minus 6 by minus 2 equals 3. Since a 1 by a 2 is not equal to b 1 by b 2, the pair is consistent and the lines intersect at a unique solution."
           },
           {
-            badge: "Step 3: Find x-axis Intercepts",
-            html: "<div class='bb-factor-box'>On the x-axis, <b>y = 0</b>:<br>• Line 1: 2x + 0 = 6 ⇒ x = 3 ⇒ <b>A(3, 0)</b><br>• Line 2: 2x - 0 = 2 ⇒ x = 1 ⇒ <b>B(1, 0)</b><br>• Intersection point: <b>C(2, 2)</b></div>",
-            note: "Always set y = 0 for x-axis intercepts and x = 0 for y-axis intercepts.",
-            speech: "To find where each line meets the x-axis, put y equal to zero. Line 1 gives 2 x equals 6, so point A is 3 comma 0. Line 2 gives 2 x equals 2, so point B is 1 comma 0. Together with the intersection vertex C at 2 comma 2, we get triangle A B C."
+            badge: "Part (ii) [2a] — Solve for x by Elimination",
+            html: "<div class='bb-factor-box'>&nbsp;&nbsp;2x + y = 6 &nbsp;(Eq 1)<br>+ 2x - y = 2 &nbsp;(Eq 2)<br>───────────<br>&nbsp;&nbsp;4x &nbsp;&nbsp;&nbsp;= 8 ⇒ <b>x = 8/4 = 2</b></div>",
+            note: "Video Step 2(a): Notice +y and -y have opposite signs with equal coefficient 1, so adding Eq(1) and Eq(2) eliminates y directly.",
+            speech: "Step 2 a, solve by elimination. Adding equation 1, 2 x plus y equals 6, and equation 2, 2 x minus y equals 2, plus y and minus y cancel out. We get 4 x equals 8, so x equals 2."
           },
           {
-            badge: "Step 4: Area of ΔABC & Final Answer",
-            html: "<div class='bb-factor-box'>Base AB = 3 - 1 = <b>2 units</b><br>Height (y-coordinate of C) = <b>2 units</b><br>Area = ½ × 2 × 2 = <span class='bb-ans-pill'>2 sq. units</span></div><div class='bb-sub-ans'>Final: Consistent/Intersecting • (2, 2) • Area = 2 sq. units</div>",
-            note: "Never forget to write 'sq. units' for triangle area in coordinate/linear-graph problems!",
-            speech: "The base A B along the x-axis has length 3 minus 1, equals 2 units. The perpendicular height is the y-coordinate of vertex C, which is also 2 units. Area equals half times 2 times 2, equals 2 square units."
+            badge: "Part (ii) [2b] — Find y & Verify by Substitution",
+            html: "<div class='bb-factor-box'>Put x = 2 in Eq(1): 2(2) + y = 6 ⇒ <b>y = 2</b><br><b>Verify by Substitution:</b><br>From Eq(2): <b>y = 2x - 2</b><br>Substitute in Eq(1): 2x + (2x - 2) = 6 ⇒ 4x = 8 ⇒ <b>x = 2</b><br>Then y = 2(2) - 2 = <b>2</b> ✓</div><div class='bb-sub-ans'>Intersection Solution: C(2, 2)</div>",
+            note: "Video Step 2(b): Express y = 2x - 2 from Eq(2) and substitute into Eq(1) to explicitly verify (2, 2) by the substitution method.",
+            speech: "Step 2 b, substitute x equals 2 into equation 1: 4 plus y equals 6, giving y equals 2. Now verify by substitution: from equation 2, y equals 2 x minus 2. Putting this into equation 1 gives 2 x plus 2 x minus 2 equals 6, so 4 x equals 8, x equals 2, and y equals 2 times 2 minus 2, equals 2."
+          },
+          {
+            badge: "Part (iii) [3a] — Find x-axis Intercepts (Set y = 0)",
+            html: "<div class='bb-factor-box'>On the x-axis, <b>y = 0</b>:<br>• Line 1 (2x + y = 6): 2x + 0 = 6 ⇒ x = 3 ⇒ <b>A(3, 0)</b><br>• Line 2 (2x - y = 2): 2x - 0 = 2 ⇒ x = 1 ⇒ <b>B(1, 0)</b><br>• Intersection Vertex: <b>C(2, 2)</b></div>",
+            note: "Video Step 3(a): Always substitute y = 0 to find where each line cuts the x-axis, then list all three vertices A, B, and C of ΔABC.",
+            speech: "Step 3 a, find where each line cuts the x-axis by setting y equal to zero. Line 1 gives 2 x equals 6, so x equals 3, point A is 3 comma zero. Line 2 gives 2 x equals 2, so x equals 1, point B is 1 comma zero. Together with vertex C at 2 comma 2, these form triangle A B C."
+          },
+          {
+            badge: "Part (iii) [3c] — Base, Height & Area of ΔABC",
+            html: "<div class='bb-factor-box'>Base AB = 3 - 1 = <b>2 units</b><br>Height = y-coordinate of C(2, 2) = <b>2 units</b><br>Area(ΔABC) = ½ × Base × Height<br>= ½ × 2 × 2 = <span class='bb-ans-pill'>2 sq. units</span></div><div class='bb-sub-ans'>Consistent / Intersecting • (2, 2) • A(3,0), B(1,0) • Area = 2 sq. units</div>",
+            note: "Video Step 3(c): Because base AB lies on the x-axis, base = 3 - 1 = 2 and perpendicular height = y-coordinate of C = 2; remember 'sq. units'!",
+            speech: "Step 3 c, compute the triangle area. Base A B on the x-axis has length 3 minus 1, equals 2 units. Perpendicular height is the y-coordinate of C, which is 2 units. Area of triangle A B C equals half times 2 times 2, equals 2 square units."
           }
         ]
       },
       {
         id: "c3_q47", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
-        videoUrl: "https://youtu.be/a8BY3DvJpYo",
+        videoUrl: "https://youtu.be/qo1x5oPxvbE",
         q: "Q47. A city library charges a fixed fee for the first 3 days and an additional charge for each extra day thereafter. Aarav paid ₹36 for keeping a book for 8 days, while Diya paid ₹24 for keeping a book for 5 days.<br>(i) Taking fixed charge as ₹x and extra daily charge as ₹y, frame the pair of linear equations.<br>(ii) Solve using elimination to find the fixed charge and charge per extra day.<br>(iii) How much will Kabir pay for keeping a book for 12 days?<br>(iv) If Maya paid ₹60, for how many total days did she keep the book?",
         ans: "<div class='step-line'><b>(i) Frame the Equations:</b><br>First 3 days cost ₹x (fixed).<br>Aarav (8 days = 3 + <b>5 extra days</b>): <b>x + 5y = 36</b> ... (1)<br>Diya (5 days = 3 + <b>2 extra days</b>): <b>x + 2y = 24</b> ... (2)</div><div class='step-line'><b>(ii) Solve by Elimination:</b><br>Subtract (2) from (1): (x + 5y) - (x + 2y) = 36 - 24 ⇒ 3y = 12 ⇒ <b>y = ₹4 per extra day</b>.<br>Substitute y = 4 in (2): x + 2(4) = 24 ⇒ x + 8 = 24 ⇒ <b>x = ₹16 fixed charge</b>.<br><i>Check in (1):</i> 16 + 5(4) = 16 + 20 = ₹36 ✓.</div><div class='step-line'><b>(iii) Cost for Kabir (12 days):</b><br>Extra days = 12 - 3 = 9 days.<br>Total cost = 16 + 9(4) = 16 + 36 = <b>₹52</b>.</div><div class='step-line'><b>(iv) Days for Maya (paid ₹60):</b><br>Let total days = d ⇒ extra days = (d - 3).<br>16 + 4(d - 3) = 60 ⇒ 4(d - 3) = 44 ⇒ d - 3 = 11 ⇒ <b>d = 14 days</b>.<br><i>Check:</i> 16 + 11(4) = ₹60 ✓.</div><span class='ans-box'>(ii) Fixed ₹16, Extra ₹4/day • (iii) ₹52 • (iv) 14 days</span>",
         teacherNote: "Classic board trap: students write x + 8y = 36 instead of <b>x + 5y = 36</b>! Because the first 3 days are ALREADY covered by ₹x, always subtract 3 first (8 - 3 = 5, 5 - 3 = 2, 12 - 3 = 9, and add 3 back in part iv!).",
         practice: { q: "A parking lot charges a fixed fee for the first 2 hours plus an hourly rate thereafter. Ravi paid ₹50 for 5 hours and Neha paid ₹80 for 8 hours. Find the fixed fee, hourly rate, and charge for 10 hours.", ans: "x + 3y = 50 and x + 6y = 80 ⇒ 3y = 30 ⇒ <b>y = ₹10/hr, x = ₹20 fixed</b>.<br>For 10 hours (8 extra): 20 + 8(10) = <b>₹100</b>." },
         steps: [
           {
-            badge: "Step 1: Count Extra Days & Frame Equations",
-            html: "<div class='bb-factor-box'>Fixed fee covers the <b>first 3 days</b> = ₹x<br>• Aarav (8 days): 8 - 3 = <b>5 extra days</b> ⇒ <b>x + 5y = 36</b><br>• Diya (5 days): 5 - 3 = <b>2 extra days</b> ⇒ <b>x + 2y = 24</b></div>",
-            note: "Always subtract the included 3 days from total days before multiplying by y!",
-            speech: "Read carefully students! The fixed fee x covers the first 3 days. So Aarav keeping the book for 8 days pays for 5 extra days: x plus 5 y equals 36. Diya keeping it for 5 days pays for 2 extra days: x plus 2 y equals 24."
+            badge: "Part (i) [1a] — Subtract the Fixed 3 Days First",
+            html: "<div class='bb-factor-box'>Days 1, 2, 3 = <b>₹x (Fixed)</b><br>Aarav (8 days): 8 - 3 = <b>5 extra days</b> (+₹y each)<br>Diya (5 days): 5 - 3 = <b>2 extra days</b> (+₹y each)</div><div class='bb-sub-ans'>Never write x + 8y = 36 — first 3 days already cost ₹x!</div>",
+            note: "Video Step 1(a): Always split total days into [First 3 Fixed Days] + [Remaining Extra Days] before multiplying by y.",
+            speech: "Step 1 a, subtract the fixed 3 days first! Since days 1, 2, and 3 cost a fixed x rupees, Aarav keeping the book for 8 days only has 8 minus 3, equals 5 extra days. Most common mistake is writing x plus 8 y; remember the first 3 days already cost x rupees."
           },
           {
-            badge: "Step 2: Eliminate x to Find x & y",
-            html: "<div class='bb-factor-box'>(x + 5y) - (x + 2y) = 36 - 24<br>3y = 12 ⇒ <span class='bb-ans-pill'>y = ₹4/day</span><br>x + 2(4) = 24 ⇒ x = 24 - 8 = <span class='bb-ans-pill'>x = ₹16</span></div><div class='bb-sub-ans'>Check Aarav: 16 + 5(4) = ₹36 ✓</div>",
-            note: "Both equations already have coefficient 1 on x, so simply subtracting removes x immediately.",
-            speech: "Subtract equation 2 from equation 1. The x terms cancel, giving 3 y equals 12, so y equals 4 rupees per extra day. Substitute y equal to 4 into equation 2: x plus 8 equals 24, giving fixed charge x equals 16 rupees."
+            badge: "Part (i) [1b] — Frame Eq (1) & Eq (2)",
+            html: "<div class='bb-factor-box'>• Aarav: x + (8 - 3)y = 36 ⇒ <b>x + 5y = 36</b> &nbsp;(Eq 1)<br>• Diya: x + (5 - 3)y = 24 ⇒ <b>x + 2y = 24</b> &nbsp;(Eq 2)</div>",
+            note: "Video Step 1(b): Notice that in both equations, the coefficient of x is already 1!",
+            speech: "Step 1 b, frame the two linear equations. For Aarav, x plus 8 minus 3 times y equals 36, giving equation 1: x plus 5 y equals 36. For Diya, x plus 5 minus 3 times y equals 24, giving equation 2: x plus 2 y equals 24. Notice both equations have coefficient 1 on x."
           },
           {
-            badge: "Step 3: Kabir's Cost for 12 Days",
-            html: "<div class='bb-factor-box'>Extra days = 12 - 3 = <b>9 days</b><br>Total = 16 + 9 × 4 = 16 + 36 = <span class='bb-ans-pill'>₹52</span></div>",
-            note: "Don't multiply 12 × 4 — remember the first 3 days only cost the fixed ₹16!",
-            speech: "For Kabir's 12 days, subtract the 3 fixed days to get 9 extra days. Total cost equals 16 plus 9 times 4, which is 16 plus 36, equals 52 rupees."
+            badge: "Part (ii) [2a] — Eliminate x by Flipping Signs",
+            html: "<div class='bb-factor-box'>&nbsp;&nbsp;x + 5y = 36 &nbsp;(Eq 1)<br>- x - 2y = -24 &nbsp;(Flip signs of Eq 2)<br>───────────────<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>3y = 12</b> &nbsp;(x cancels cleanly!)</div>",
+            note: "Video Step 2(a): Subtracting Eq(2) from Eq(1) flips every sign of Eq(2) so x - x = 0.",
+            speech: "Step 2 a, eliminate x by subtracting equation 2 from equation 1. Flip all signs of equation 2 to get minus x minus 2 y equals minus 24. Subtracting gives x minus x equals zero, and 5 y minus 2 y equals 3 y, equal to 36 minus 24, which is 12."
           },
           {
-            badge: "Step 4: Maya's Total Days & Final Answer",
-            html: "<div class='bb-factor-box'>16 + 4(d - 3) = 60<br>4(d - 3) = 44 ⇒ d - 3 = 11<br>d = 11 + 3 = <span class='bb-ans-pill'>14 days</span></div><div class='bb-sub-ans'>Final: Fixed ₹16 • ₹4/extra day • Kabir ₹52 • Maya 14 days</div>",
-            note: "Most students stop at 11 extra days! Adding back the 3 fixed days gives the true total: 14 days.",
-            speech: "For Maya, set 16 plus 4 times d minus 3 equal to 60. Subtract 16 to get 44, divide by 4 to get 11 extra days, and add back the first 3 days to get 14 total days."
+            badge: "Part (ii) [2b] — Find Extra (y) & Fixed (x) Charges",
+            html: "<div class='bb-factor-box'>3y = 12 ⇒ y = 12/3 ⇒ <span class='bb-ans-pill'>Extra y = ₹4 / day</span><br>Put y = 4 in Eq(2): x + 2(4) = 24<br>x = 24 - 8 ⇒ <span class='bb-ans-pill'>Fixed x = ₹16</span></div><div class='bb-sub-ans'>Check Aarav: 16 + 5(4) = 16 + 20 = ₹36 ✓</div>",
+            note: "Video Step 2(b): Always cross-verify both values in Eq(1) (Aarav: 16 + 20 = 36) before moving to parts (iii) and (iv).",
+            speech: "Step 2 b, solve for y and x. 3 y equals 12 gives y equals 12 divided by 3, equals 4 rupees extra per day. Put y equal to 4 into equation 2: x plus 2 times 4 equals 24, so x equals 24 minus 8, equals 16 rupees fixed charge. Quick check for Aarav: 16 plus 5 times 4 equals 36 rupees."
+          },
+          {
+            badge: "Part (iii) — Kabir's Total Cost for 12 Days",
+            html: "<div class='bb-factor-box'>Extra days = 12 - 3 = <b>9 days</b><br>Total Cost = ₹16 (first 3 days) + 9 × ₹4<br>= 16 + 36 = <span class='bb-ans-pill'>₹52</span></div>",
+            note: "Video Step 3(iii): Always subtract 3 days first: 9 extra days × ₹4 = ₹36, plus ₹16 fixed = ₹52!",
+            speech: "Step 3 part three, Kabir's cost for 12 days. Subtract the first 3 fixed days to get 12 minus 3, equals 9 extra days. Total cost equals 16 plus 9 times 4, which is 16 plus 36, equals 52 rupees."
+          },
+          {
+            badge: "Part (iv) — Maya Paid ₹60 → Add Back 3 Days",
+            html: "<div class='bb-factor-box'>Let total days = <b>d</b> ⇒ extra days = <b>(d - 3)</b><br>16 + 4(d - 3) = 60 ⇒ 4(d - 3) = 44<br>d - 3 = 44/4 = <b>11 extra days</b><br>Total days (d) = 11 + 3 = <span class='bb-ans-pill'>14 Days</span></div><div class='bb-sub-ans'>Check: ₹16 + 11(₹4) = ₹60 ✓ • Fixed ₹16, Extra ₹4/day, Kabir ₹52, Maya 14 days</div>",
+            note: "Video Trap Warning: 11 is ONLY the extra days — do NOT stop there! Add back the 3 fixed days to get 14 days.",
+            speech: "Step 3 part four, Maya paid 60 rupees. Let total days be d, so extra days equal d minus 3. 16 plus 4 times d minus 3 equals 60. Subtract 16 to get 4 times d minus 3 equals 44, divide by 4 to get 11 extra days. Trap warning: 11 is only the extra days, so add back the 3 fixed days to get 14 total days."
           }
         ]
       },
       {
         id: "c3_q48", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "standard",
-        videoUrl: "https://youtu.be/qo1x5oPxvbE",
         q: "Q48. The sum of the digits of a two-digit number is 11. If the digits are reversed, the new number is 27 more than the original number.<br>(i) Taking tens digit = x and units digit = y, frame the pair of linear equations.<br>(ii) Solve to find the original number.<br>(iii) Verify both given conditions numerically.<br>(iv) Prove algebraically that for ANY two-digit number, the difference between it and its reversal is divisible by 9, and their sum is divisible by 11.",
         ans: "<div class='step-line'><b>(i) Frame the Equations:</b><br>Original number = <b>10x + y</b>; Reversed number = <b>10y + x</b>.<br>Sum of digits: <b>x + y = 11</b> ... (1)<br>Reversed = Original + 27: (10y + x) - (10x + y) = 27<br>⇒ 9y - 9x = 27 ⇒ divide by 9: <b>-x + y = 3</b> ... (2)</div><div class='step-line'><b>(ii) Solve by Elimination:</b><br>Add (1) and (2): (x + y) + (-x + y) = 11 + 3 ⇒ 2y = 14 ⇒ <b>y = 7</b>.<br>Substitute y = 7 in (1): x + 7 = 11 ⇒ <b>x = 4</b>.<br>Original number = 10(4) + 7 = <b>47</b>.</div><div class='step-line'><b>(iii) Verification:</b><br>• Sum of digits: 4 + 7 = <b>11</b> ✓<br>• Reversed number = 74; Difference: 74 - 47 = <b>27</b> ✓</div><div class='step-line'><b>(iv) General Algebraic Proof:</b><br>• Difference: |(10x + y) - (10y + x)| = |9x - 9y| = <b>9|x - y|</b> (always a multiple of <b>9</b>!).<br>• Sum: (10x + y) + (10y + x) = 11x + 11y = <b>11(x + y)</b> (always a multiple of <b>11</b>!).</div><span class='ans-box'>(ii) Original number = 47 • (iii) Verified • (iv) 9|x - y| &amp; 11(x + y)</span>",
         teacherNote: "Standard 041 exam gem! Dividing 9y - 9x = 27 by 9 immediately gives y - x = 3. Never write a two-digit number as 'xy' (which means x × y) — always write <b>10x + y</b>!",

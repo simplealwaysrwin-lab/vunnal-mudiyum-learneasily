@@ -4,7 +4,7 @@
 // Zero-Downtime Architecture - Auto-Update on Deploy Engine
 // =======================================================================
 
-const CACHE_NAME = 'vm-offline-v20261228_v270';
+const CACHE_NAME = 'vm-offline-v20261229_v272';
 
 // Core essential assets for instant offline app shell and subject question banks
 const LAUNCHER_ASSETS = [
@@ -14,7 +14,6 @@ const LAUNCHER_ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './favicon.png',
-  './app_logo.png',
   'index.html',
   'manifest.json',
   'icon-192.png',
@@ -90,20 +89,16 @@ const SAMACHEER_ASSETS = [
   './images/official_world_blank_map.png',
   './images/official_india_blank_map.jpg',
   './map_data_and_engine.js',
-  './map.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './app_logo.png',
   './favicon.png',
   './images/og_banner.jpg',
-  './images/qr_code.png',
   './images/upi_qr.jpg',
   './images/upi_qr_phonepe.jpg',
   './images/math_bb_ex1_1.jpg',
   './images/math_bb_ex1_4.png',
   './images/math_bb_ex1_4_en.png',
-  './images/math_bb_ch3_linear_eqn.jpg',
   './math_ch4_5m_q1_bpt.jpg',
   './math_ch4_5m_q1_bpt_bb.jpg',
   './math_bb_ch4_all10.jpg',

@@ -35,134 +35,6 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       { type: "PART E – HOTS / Competency", count: "5 (All Included ✓)" },
       { type: "PART F – 5 Marks (Long Answer)", count: "3 (All Included ✓)" }
     ],
-    slides: [
-      {
-        id: "c4_q32_s1",
-        title: "Q32 • Slide 1: Decoding the Problem",
-        tag: "Q32 Train Speed (1/6)",
-        img: "images/cbse_maths_ch4/q32_slide_01.webp",
-        qIds: ["c4_q32"],
-        summary: "Train covers 360 km; going 5 km/h faster saves 1 hour. Spot Distance (D), Speed (S), and Time (T).",
-        speech: "Let us decode the train problem first. A train travels 360 kilometres at a uniform speed. If the speed had been 5 kilometres per hour more, it would take 1 hour less. We need to find the speed of the train."
-      },
-      {
-        id: "c4_q32_s2",
-        title: "Q32 • Slide 2: Translating English to Algebra",
-        tag: "Q32 Train Speed (2/6)",
-        img: "images/cbse_maths_ch4/q32_slide_02.webp",
-        qIds: ["c4_q32"],
-        summary: "Using Time = Distance ÷ Speed: normal time = 360/x and faster time = 360/(x + 5).",
-        speech: "Now translate English into algebra using the formula Time equals Distance divided by Speed. Let normal speed be x. In Scenario 1, the normal journey time is 360 divided by x. In Scenario 2, speed increases to x plus 5, so time is 360 divided by x plus 5."
-      },
-      {
-        id: "c4_q32_s3",
-        title: "Q32 • Slide 3: Building the Equation",
-        tag: "Q32 Train Speed (3/6)",
-        img: "images/cbse_maths_ch4/q32_slide_03.webp",
-        qIds: ["c4_q32"],
-        summary: "Normal slower time minus faster time equals the 1-hour difference: 360/x − 360/(x + 5) = 1.",
-        speech: "The normal journey takes longer than the faster journey. Subtracting the faster time from the slower time gives the 1 hour difference. So write: 360 divided by x, minus 360 divided by x plus 5, equals 1."
-      },
-      {
-        id: "c4_q32_s4",
-        title: "Q32 • Slide 4: Simplifying to Standard Form",
-        tag: "Q32 Train Speed (4/6)",
-        img: "images/cbse_maths_ch4/q32_slide_04.webp",
-        qIds: ["c4_q32"],
-        summary: "Multiply by x(x + 5), cancel +360x and −360x, leaving standard form x² + 5x − 1800 = 0.",
-        speech: "Multiply the entire equation by x times x plus 5. Distributing gives 360 x plus 1800 minus 360 x equals x squared plus 5 x. Cancel plus 360 x and minus 360 x, leaving 1800 equals x squared plus 5 x. Move 1800 over to get standard form: x squared plus 5 x minus 1800 equals zero."
-      },
-      {
-        id: "c4_q32_s5",
-        title: "Q32 • Slide 5: Splitting the Middle Term",
-        tag: "Q32 Train Speed (5/6)",
-        img: "images/cbse_maths_ch4/q32_slide_05.webp",
-        qIds: ["c4_q32"],
-        summary: "Target pair +45 and −40 multiplies to −1800 and adds to +5 → (x + 45)(x − 40) = 0.",
-        speech: "Now split the middle term. Find two numbers that multiply to minus 1800 and add to plus 5. That pair is 45 and minus 40. Rewrite the equation as x squared plus 45 x minus 40 x minus 1800 equals zero. Factoring by grouping gives x plus 45 times x minus 40 equals zero."
-      },
-      {
-        id: "c4_q32_s6",
-        title: "Q32 • Slide 6: The Final Answer",
-        tag: "Q32 Train Speed (6/6)",
-        img: "images/cbse_maths_ch4/q32_slide_06.webp",
-        qIds: ["c4_q32"],
-        summary: "Reject negative speed x = −45; valid solution is x = 40 km/h.",
-        speech: "Setting each bracket to zero gives x equals minus 45 or x equals 40. Reject minus 45 because train speed cannot be negative. Therefore, the uniform speed of the train is 40 kilometres per hour."
-      },
-      {
-        id: "c4_q34_s1",
-        title: "Q34 • Slide 1: The Challenge (Two Squares)",
-        tag: "Q34 Two Squares (1/8)",
-        img: "images/cbse_maths_ch4/q34_slide_01.webp",
-        qIds: ["c4_q34"],
-        summary: "Two squares have sum of areas 468 m² and difference of perimeters 24 m. Find their sides.",
-        speech: "Let us decode the challenge of the two squares. The sum of their areas is 468 square metres, and the difference of their perimeters is 24 metres. We need to find the side length of both squares."
-      },
-      {
-        id: "c4_q34_s2",
-        title: "Q34 • Slide 2: Translating Perimeters",
-        tag: "Q34 Two Squares (2/8)",
-        img: "images/cbse_maths_ch4/q34_slide_02.webp",
-        qIds: ["c4_q34"],
-        summary: "Large side = x, small side = y. Difference of perimeters: 4x − 4y = 24 ⇒ x − y = 6 ⇒ x = y + 6.",
-        speech: "A square has four equal sides, so perimeter equals 4 times the side. Let the larger square have side x and the smaller square have side y. Their perimeter difference is 4 x minus 4 y equals 24. Dividing by 4 gives x minus y equals 6, so x equals y plus 6."
-      },
-      {
-        id: "c4_q34_s3",
-        title: "Q34 • Slide 3: Translating Areas",
-        tag: "Q34 Two Squares (3/8)",
-        img: "images/cbse_maths_ch4/q34_slide_03.webp",
-        qIds: ["c4_q34"],
-        summary: "Square areas are x² and y²; summing them gives x² + y² = 468.",
-        speech: "Next, translate the areas into algebra. Area of a square is side times side, so the large square area is x squared and the small square area is y squared. Adding them gives x squared plus y squared equals 468."
-      },
-      {
-        id: "c4_q34_s4",
-        title: "Q34 • Slide 4: The Expansion Identity",
-        tag: "Q34 Two Squares (4/8)",
-        img: "images/cbse_maths_ch4/q34_slide_04.webp",
-        qIds: ["c4_q34"],
-        summary: "Toolkit formula (a + b)² = a² + 2ab + b² prepares us to expand (y + 6)².",
-        speech: "Before solving, keep our toolkit formula ready: a plus b whole squared equals a squared plus 2 a b plus b squared. We will use this exact pattern with a equal to y and b equal to 6 to expand y plus 6 whole squared."
-      },
-      {
-        id: "c4_q34_s5",
-        title: "Q34 • Slide 5: Substitution & Expansion",
-        tag: "Q34 Two Squares (5/8)",
-        img: "images/cbse_maths_ch4/q34_slide_05.webp",
-        qIds: ["c4_q34"],
-        summary: "Substitute x = y + 6 into x² + y² = 468, expand, combine, and divide by 2 → y² + 6y − 216 = 0.",
-        speech: "Now substitute x equals y plus 6 into x squared plus y squared equals 468, giving y plus 6 whole squared plus y squared equals 468. Expand to y squared plus 12 y plus 36 plus y squared equals 468. Combine like terms to get 2 y squared plus 12 y minus 432 equals zero, then divide by 2 to get y squared plus 6 y minus 216 equals zero."
-      },
-      {
-        id: "c4_q34_s6",
-        title: "Q34 • Slide 6: Solving by Factorisation",
-        tag: "Q34 Two Squares (6/8)",
-        img: "images/cbse_maths_ch4/q34_slide_06.webp",
-        qIds: ["c4_q34"],
-        summary: "Factor pair 18 and −12 gives (y + 18)(y − 12) = 0, so y = −18 or y = 12.",
-        speech: "Factorise y squared plus 6 y minus 216 equals zero. Two numbers multiplying to minus 216 and adding to plus 6 are 18 and minus 12. Splitting the middle term and grouping gives y plus 18 times y minus 12 equals zero, so y equals minus 18 or y equals 12."
-      },
-      {
-        id: "c4_q34_s7",
-        title: "Q34 • Slide 7: Reality Check on Roots",
-        tag: "Q34 Two Squares (7/8)",
-        img: "images/cbse_maths_ch4/q34_slide_07.webp",
-        qIds: ["c4_q34"],
-        summary: "Reject negative length y = −18; accept valid side y = 12 m for the smaller square.",
-        speech: "Let us do a reality check on the two roots. Reject y equals minus 18 because a physical square cannot have a negative side length. Therefore, 12 metres is the valid side for the smaller square."
-      },
-      {
-        id: "c4_q34_s8",
-        title: "Q34 • Slide 8: Final Answer & Verification",
-        tag: "Q34 Two Squares (8/8)",
-        img: "images/cbse_maths_ch4/q34_slide_08.webp",
-        qIds: ["c4_q34"],
-        summary: "x = 12 + 6 = 18 m. Check: 18² + 12² = 468 m² and 72 − 48 = 24 m.",
-        speech: "Finally, find the larger side using x equals y plus 6, which gives 12 plus 6 equals 18 metres. So the two squares have sides 12 metres and 18 metres. Quick check: 18 squared plus 12 squared equals 468 square metres, and perimeter difference 72 minus 48 equals 24 metres. Problem solved!"
-      }
-    ],
     questions: [
       /* ==================== PART A – 1 MARK QUESTIONS (10) ==================== */
       {
@@ -422,6 +294,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c4_q32", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
+        videoUrl: "https://youtu.be/RR4KZqCvCJY",
         q: "Q32. A train travels 360 km at a uniform speed. If the speed had been 5 km/h more, it would take 1 hour less. Find the speed of the train.",
         ans: "<div class='step-line'>360/x - 360/(x + 5) = 1 ⇒ 1800 = x² + 5x ⇒ x² + 5x - 1800 = 0.<br>(x + 45)(x - 40) = 0 ⇒ <b>x = 40 km/h</b>.</div><span class='ans-box'>40 km/h</span>",
         teacherNote: "Check: 360/40 = 9 hrs, 360/45 = 8 hrs → 1 hour less ✓!",
@@ -429,37 +302,37 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         steps: [
           {
             badge: "Decoding the Problem",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',0)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q32_slide_01.webp' alt='Q32 Slide 1: Decoding the Problem' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',0)\">📽️ Open Q32 Slide Show (1/6)</button></div></div><div class='bb-eq-strip'>Distance = <b>360 km</b> • +5 km/h more → <b>1 hour less</b></div>",
-            note: "Spot the three key values from Slide 1: Distance = 360 km, Speed increase = +5 km/h, and Time saved = 1 hour.",
+            html: "<div class='bb-factor-box'>Distance = <b>360 km</b> (constant)<br>Scenario 1: Uniform Speed = <b>x km/h</b><br>Scenario 2: Faster Speed = <b>(x + 5) km/h</b> ⇒ Takes <b>1 hour less</b></div>",
+            note: "Spot the three key values first: Distance = 360 km, Speed increase = +5 km/h, and Time saved = 1 hour.",
             speech: "Let us decode the train problem first. A train travels 360 kilometres at a uniform speed. If the speed had been 5 kilometres per hour more, it would take 1 hour less. We need to find the uniform speed of the train."
           },
           {
             badge: "Translating English to Algebra",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',1)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q32_slide_02.webp' alt='Q32 Slide 2: Translating English to Algebra' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',1)\">📽️ Open Q32 Slide Show (2/6)</button></div></div><div class='bb-eq-strip'>Time = Distance ÷ Speed → Normal: <b>360/x</b> • Faster: <b>360/(x + 5)</b></div>",
-            note: "Use Time = Distance ÷ Speed to build both rows in the comparison table cleanly.",
+            html: "<div class='bb-factor-box'>Formula: <b>Time = Distance ÷ Speed</b><br>Normal Time = <b>360 / x</b> hr<br>Faster Time = <b>360 / (x + 5)</b> hr</div>",
+            note: "Use Time = Distance ÷ Speed to express both journey times cleanly in terms of x.",
             speech: "Now translate English into algebra using Time equals Distance divided by Speed. Let the normal speed be x. In Scenario 1, the normal journey time is 360 divided by x. In Scenario 2, the increased speed is x plus 5, so the time taken is 360 divided by x plus 5."
           },
           {
             badge: "Building the Equation",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',2)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q32_slide_03.webp' alt='Q32 Slide 3: Building the Equation' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',2)\">📽️ Open Q32 Slide Show (3/6)</button></div></div><div class='bb-eq-strip'>Equation: <span class='bb-ans-pill'>360/x − 360/(x + 5) = 1</span></div>",
+            html: "<div class='bb-factor-box'>Slower Normal Time − Faster Time = 1 hour<br><span class='bb-ans-pill'>360/x − 360/(x + 5) = 1</span></div>",
             note: "The slower normal trip takes MORE time, so put 360/x first and subtract 360/(x + 5).",
             speech: "The normal journey takes longer than the faster journey. Subtracting the faster time from the slower time gives the 1 hour difference. So write: 360 divided by x, minus 360 divided by x plus 5, equals 1."
           },
           {
             badge: "Simplifying to Standard Form",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',3)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q32_slide_04.webp' alt='Q32 Slide 4: Simplifying to Standard Form' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',3)\">📽️ Open Q32 Slide Show (4/6)</button></div></div><div class='bb-eq-strip'>Standard Form: <span class='bb-ans-pill'>x² + 5x − 1800 = 0</span></div>",
+            html: "<div class='bb-factor-box'>Multiply by x(x + 5): 360(x + 5) − 360x = x(x + 5)<br>360x + 1800 − 360x = x² + 5x<br>1800 = x² + 5x ⇒ <span class='bb-ans-pill'>x² + 5x − 1800 = 0</span></div>",
             note: "Multiply both sides by x(x + 5); +360x and −360x cancel out cleanly!",
             speech: "To reach standard form, multiply the whole equation by x times x plus 5. That gives 360 x plus 1800 minus 360 x equals x squared plus 5 x. Cancel plus 360 x and minus 360 x on the left, leaving 1800 equals x squared plus 5 x. Move 1800 to the right to get standard form: x squared plus 5 x minus 1800 equals zero."
           },
           {
             badge: "Splitting the Middle Term",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',4)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q32_slide_05.webp' alt='Q32 Slide 5: Splitting the Middle Term' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',4)\">📽️ Open Q32 Slide Show (5/6)</button></div></div><div class='bb-eq-strip'>Pair +45 &amp; −40 → Factored Form: <span class='bb-ans-pill'>(x + 45)(x − 40) = 0</span></div>",
-            note: "Target diagram: 45 × (−40) = −1800 and 45 − 40 = +5.",
+            html: "<div class='bb-factor-box'>Product = −1800 • Sum = +5 ⇒ Pair: <b>+45 &amp; −40</b><br>x² + 45x − 40x − 1800 = 0<br>x(x + 45) − 40(x + 45) = 0 ⇒ <span class='bb-ans-pill'>(x + 45)(x − 40) = 0</span></div>",
+            note: "45 × (−40) = −1800 and 45 − 40 = +5.",
             speech: "Now split the middle term. Find two numbers that multiply to minus 1800 and add to plus 5. That pair is 45 and minus 40. Rewrite the equation as x squared plus 45 x minus 40 x minus 1800 equals zero. Factoring by grouping gives x plus 45 times x minus 40 equals zero."
           },
           {
             badge: "The Final Answer",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',5)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q32_slide_06.webp' alt='Q32 Slide 6: The Final Answer' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q32',5)\">📽️ Open Q32 Slide Show (6/6)</button></div></div><div class='bb-sub-ans'>Reject x = −45 • Valid Speed: <b>x = 40 km/h</b> (360÷40 = 9 hr vs 360÷45 = 8 hr ✓)</div>",
+            html: "<div class='bb-factor-box'>x = −45 or x = 40<br>Reject x = −45 (speed cannot be negative)<br>Valid Speed: <span class='bb-ans-pill'>x = 40 km/h</span></div><div class='bb-sub-ans'>Check: 360 ÷ 40 = 9 hr • 360 ÷ 45 = 8 hr (1 hour saved ✓)</div>",
             note: "Always reject negative speed and verify the 1-hour difference!",
             speech: "Setting each bracket to zero gives x equals minus 45 or x equals 40. Reject minus 45 because train speed cannot be negative. Therefore, the uniform speed of the train is 40 kilometres per hour."
           }
@@ -475,6 +348,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c4_q34", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
+        videoUrl: "https://youtu.be/AGiQ2d-XTSM",
         q: "Q34. Sum of the areas of two squares is 468 m². If the difference of their perimeters is 24 m, find the sides of the two squares.",
         ans: "<div class='step-line'>4x - 4y = 24 ⇒ x - y = 6 ⇒ x = y + 6.<br>y² + (y + 6)² = 468 ⇒ 2y² + 12y - 432 = 0 ⇒ y² + 6y - 216 = 0.<br>(y + 18)(y - 12) = 0 ⇒ <b>y = 12 m</b>, <b>x = 18 m</b>.</div><span class='ans-box'>18 m and 12 m</span>",
         teacherNote: "Check: 18² + 12² = 324 + 144 = 468 ✓ and 72 - 48 = 24 ✓!",
@@ -482,49 +356,49 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         steps: [
           {
             badge: "The Challenge: Two Squares",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',0)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q34_slide_01.webp' alt='Q34 Slide 1: The Challenge of Two Squares' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',0)\">📽️ Open Q34 Slide Show (1/8)</button></div></div><div class='bb-eq-strip'>Sum of areas = <b>468 m²</b> • Difference of perimeters = <b>24 m</b></div>",
-            note: "Assign clear letters from Slide 1: x for the larger square's side and y for the smaller square's side.",
+            html: "<div class='bb-factor-box'>Larger square side = <b>x m</b> • Smaller square side = <b>y m</b><br>Sum of areas = <b>468 m²</b><br>Difference of perimeters = <b>24 m</b></div>",
+            note: "Assign clear letters first: x for the larger square's side and y for the smaller square's side.",
             speech: "Let us decode the challenge of the two squares. We have a bigger square and a smaller square. The sum of their areas is 468 square metres, and the difference of their perimeters is 24 metres. We need to find the side length of both squares."
           },
           {
             badge: "Translating Perimeters",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',1)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q34_slide_02.webp' alt='Q34 Slide 2: Translating Perimeters' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',1)\">📽️ Open Q34 Slide Show (2/8)</button></div></div><div class='bb-eq-strip'>4x − 4y = 24 → Divide by 4: <span class='bb-ans-pill'>x = y + 6</span></div>",
+            html: "<div class='bb-factor-box'>Perimeter of square = 4 × side<br>4x − 4y = 24 ⇒ Divide by 4: x − y = 6<br><span class='bb-ans-pill'>x = y + 6</span></div>",
             note: "A square has 4 equal sides, so perimeter = 4 × side. Dividing by 4 gives x = y + 6 cleanly.",
             speech: "A square has four equal sides, so perimeter equals 4 times its side. The large square has perimeter 4 x, and the small square has perimeter 4 y. Their difference is 4 x minus 4 y equals 24. Divide every term by 4 to get x minus y equals 6, which gives x equals y plus 6."
           },
           {
             badge: "Translating Areas",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',2)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q34_slide_03.webp' alt='Q34 Slide 3: Translating Areas' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',2)\">📽️ Open Q34 Slide Show (3/8)</button></div></div><div class='bb-eq-strip'>Area Equation: <span class='bb-ans-pill'>x² + y² = 468</span></div>",
+            html: "<div class='bb-factor-box'>Area of square = side²<br>Area Eq: <span class='bb-ans-pill'>x² + y² = 468</span></div>",
             note: "Area of each square = side × side, giving x² + y² = 468.",
             speech: "Next, translate the areas into algebra. Area of a square is side times side, so the large square has area x squared and the small square has area y squared. Adding them gives x squared plus y squared equals 468."
           },
           {
             badge: "The Math Toolkit: Expansion Identity",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',3)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q34_slide_04.webp' alt='Q34 Slide 4: Expansion Identity Toolkit' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',3)\">📽️ Open Q34 Slide Show (4/8)</button></div></div><div class='bb-eq-strip'><b>(a + b)² = a² + 2ab + b²</b> → (y + 6)² = <b>y² + 12y + 36</b></div>",
+            html: "<div class='bb-factor-box'>Identity: <b>(a + b)² = a² + 2ab + b²</b><br>(y + 6)² = y² + 2(y)(6) + 6² = <b>y² + 12y + 36</b></div>",
             note: "Match a → y and b → 6 carefully so you never miss the middle 12y term.",
             speech: "Before solving, keep our expansion identity ready: a plus b whole squared equals a squared plus 2 a b plus b squared. We will use this pattern with a equal to y and b equal to 6 to expand y plus 6 whole squared into y squared plus 12 y plus 36."
           },
           {
             badge: "Substitution & Expansion",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',4)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q34_slide_05.webp' alt='Q34 Slide 5: Substitution and Expansion' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',4)\">📽️ Open Q34 Slide Show (5/8)</button></div></div><div class='bb-eq-strip'>(y + 6)² + y² = 468 → 2y² + 12y − 432 = 0 → <span class='bb-ans-pill'>y² + 6y − 216 = 0</span></div>",
+            html: "<div class='bb-factor-box'>Substitute x = y + 6: (y + 6)² + y² = 468<br>y² + 12y + 36 + y² = 468 ⇒ 2y² + 12y − 432 = 0<br>Divide by 2: <span class='bb-ans-pill'>y² + 6y − 216 = 0</span></div>",
             note: "Substitute x = y + 6, combine y² + y² = 2y², bring 468 over, and divide all terms by 2.",
             speech: "Now substitute x equals y plus 6 into x squared plus y squared equals 468. That gives y plus 6 whole squared plus y squared equals 468. Expand to y squared plus 12 y plus 36 plus y squared equals 468. Combine terms to get 2 y squared plus 12 y minus 432 equals zero, then divide by 2 to reach y squared plus 6 y minus 216 equals zero."
           },
           {
             badge: "Solving the Quadratic: Factorisation",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',5)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q34_slide_06.webp' alt='Q34 Slide 6: Solving by Factorisation' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',5)\">📽️ Open Q34 Slide Show (6/8)</button></div></div><div class='bb-eq-strip'>Winning pair 18 &amp; −12 → <span class='bb-ans-pill'>(y + 18)(y − 12) = 0</span> ⇒ y = −18 or <b>12</b></div>",
+            html: "<div class='bb-factor-box'>Product = −216 • Sum = +6 ⇒ Pair: <b>18 &amp; −12</b><br>y² + 18y − 12y − 216 = 0<br><span class='bb-ans-pill'>(y + 18)(y − 12) = 0</span> ⇒ y = −18 or <b>12</b></div>",
             note: "18 × (−12) = −216 and 18 + (−12) = +6; factor into (y + 18)(y − 12) = 0.",
             speech: "Now factorise y squared plus 6 y minus 216 equals zero. Find two numbers that multiply to minus 216 and add to plus 6. That winning pair is 18 and minus 12. Splitting the middle term and grouping gives y plus 18 times y minus 12 equals zero, so y equals minus 18 or y equals 12."
           },
           {
             badge: "Interpreting Roots: Reality Check",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',6)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q34_slide_07.webp' alt='Q34 Slide 7: Reality Check on Roots' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',6)\">📽️ Open Q34 Slide Show (7/8)</button></div></div><div class='bb-eq-strip'>Reject y = −18 ❌ • Smaller square side: <span class='bb-ans-pill'>y = 12 m</span></div>",
+            html: "<div class='bb-factor-box'>Reject y = −18 ❌ (side length cannot be negative)<br>Smaller square side: <span class='bb-ans-pill'>y = 12 m</span></div>",
             note: "A physical square cannot have negative side length, so only y = 12 m is valid.",
             speech: "Let us do a reality check on the two roots. Reject y equals minus 18 because a physical square cannot have a negative side length. Therefore, 12 metres is the valid side for the smaller square."
           },
           {
             badge: "Final Answer & Verification",
-            html: "<div class='bb-slide-box'><button type='button' class='bb-slide-img-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',7)\" title='Tap to zoom slide fullscreen'><img src='images/cbse_maths_ch4/q34_slide_08.webp' alt='Q34 Slide 8: Final Answer and Verification' class='bb-slide-img' loading='lazy'><span class='bb-slide-zoom-hint'>🔍 Tap slide to view fullscreen slideshow</span></button><div class='bb-slide-foot'><button type='button' class='bb-closing-qr-btn' onclick=\"openCbseQuestionSlideShow('m10_ch4','c4_q34',7)\">📽️ Open Q34 Slide Show (8/8)</button></div></div><div class='bb-sub-ans'>x = 12 + 6 = <b>18 m</b> • Sides: <b>12 m and 18 m</b> (18² + 12² = 468 m² ✓ • 72 − 48 = 24 m ✓)</div>",
+            html: "<div class='bb-factor-box'>x = y + 6 = 12 + 6 = <span class='bb-ans-pill'>18 m</span><br>Two square sides: <b>12 m and 18 m</b></div><div class='bb-sub-ans'>Check: 18² + 12² = 324 + 144 = 468 m² ✓ • 4(18) − 4(12) = 72 − 48 = 24 m ✓</div>",
             note: "Verify both clues at the end: sum of areas = 468 m² and difference of perimeters = 24 m!",
             speech: "Finally, find the larger side using x equals y plus 6, which gives 12 plus 6 equals 18 metres. So the sides of the two squares are 12 metres and 18 metres. Quick check: 18 squared plus 12 squared equals 468 square metres, and their perimeters 72 minus 48 give 24 metres. Problem solved!"
           }

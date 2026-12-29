@@ -192,7 +192,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta+Malar:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta+Malar:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="dashboard_ui.css?v=20261229_v273">
+<link rel="stylesheet" href="dashboard_ui.css?v=20261229_v274">
 <style>
   :root {
     --primary: #2563eb;
@@ -230,7 +230,7 @@
 
   html, body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -2935,7 +2935,7 @@
 
   @media (max-width: 600px) {
     body, html {
-      overflow-x: hidden !important;
+      overflow-x: clip !important;
       width: 100% !important;
       max-width: 100vw !important;
     }
@@ -7993,6 +7993,9 @@ function resumeLastVisitedLesson() {
   window.resumeLastVisitedLesson = resumeLastVisitedLesson;
 
 
+  if ('scrollRestoration' in history) {
+    try { history.scrollRestoration = 'manual'; } catch(e) {}
+  }
   let __vmRestoringState = false;
   function saveActiveWorkingState(explicitView, overrideScrollY) {
     if (__vmRestoringState) return;
@@ -8029,7 +8032,7 @@ function resumeLastVisitedLesson() {
       if (payload) {
         const s = JSON.stringify(payload);
         try { sessionStorage.setItem('vm_active_view_v1', s); } catch(e) {}
-        try { localStorage.setItem('vm_active_view_v1', s); } catch(e) {}
+        try { localStorage.removeItem('vm_active_view_v1'); } catch(e) {}
       }
     } catch(e) {}
   }
@@ -8037,7 +8040,8 @@ function resumeLastVisitedLesson() {
 
   function readSavedWorkingState() {
     try {
-      const raw = sessionStorage.getItem('vm_active_view_v1') || localStorage.getItem('vm_active_view_v1');
+      try { localStorage.removeItem('vm_active_view_v1'); } catch(e) {}
+      const raw = sessionStorage.getItem('vm_active_view_v1');
       if (!raw) return null;
       const st = JSON.parse(raw);
       if (!st || !st.view || st.view === 'home') return null;
@@ -8495,25 +8499,75 @@ function resumeLastVisitedLesson() {
       return;
     }
 
-    // IF SEARCH QUERY PRESENT: Smart Typo-Tolerant Search + Direct Open + Repeated Qs Fallback
+    // IF SEARCH QUERY PRESENT: Smart Typo-Tolerant Search + Cross-Board CBSE Routing + Direct Open + Repeated Qs Fallback
     function vmNormalizeSearchQuery(raw) {
       let s = String(raw || '').toLowerCase().trim();
       s = s.replace(/\b(trignomentry|trignometry|trigonmetry|trigonametry|trig)\b/g, 'trigonometry')
+           .replace(/\b(tringle|tringles|triangl|triangles)\b/g, 'triangle')
+           .replace(/\b(circles)\b/g, 'circle')
+           .replace(/\b(polynomials)\b/g, 'polynomial')
+           .replace(/\b(equations|eqn|eqns)\b/g, 'equation')
+           .replace(/\b(arithemetic|arithmatic)\b/g, 'arithmetic')
+           .replace(/\b(progressions|progession)\b/g, 'progression')
            .replace(/\b(qudratic|quadratics)\b/g, 'quadratic')
-           .replace(/\b(co[\s-]?ordinte|coordinat)\b/g, 'coordinate')
+           .replace(/\b(co[\s-]?ordinte|coordinat|coordinates)\b/g, 'coordinate')
            .replace(/\b(mensuraton|mensuration)\b/g, 'mensuration')
            .replace(/\b(probablity|probablitiy)\b/g, 'probability')
-           .replace(/\b(stats|statistic)\b/g, 'statistics')
+           .replace(/\b(statistics|stat)\b/g, 'statistics')
+           .replace(/\b(elecricity|electricty)\b/g, 'electricity')
+           .replace(/\b(reactions)\b/g, 'reaction')
+           .replace(/\b(acids)\b/g, 'acid')
            .replace(/\b(grammer|gramar)\b/g, 'grammar')
            .replace(/\b(algebric|algebr)\b/g, 'algebra')
            .replace(/\b(geomentry|geomtry)\b/g, 'geometry')
            .replace(/\b(qn|qns|qs|quest|ques)\b/g, 'questions')
+           .replace(/\b(chapter|chp|ch)\s*(\d+)\b/g, 'ch$2')
+           .replace(/\bq(?:uestion)?\s*(\d+)\b/g, 'q$1')
            .replace(/\b(impt|imp)\b/g, 'important');
       return s;
     }
 
+    const VM_CBSE_CROSS_INDEX = [
+      { title: '🔬 CBSE Class 10 Science • All 13 NCERT Chapters', sub: 'science', isHub: true, keys: 'cbse ncert science physics chemistry biology environment', href: './cbse10.html#science' },
+      { title: '📐 CBSE Class 10 Mathematics • All 14 NCERT Chapters', sub: 'maths', isHub: true, keys: 'cbse ncert maths mathematics standard 041 basic 241', href: './cbse10.html#maths' },
+      { title: '🧪 CBSE Science Equations & Laws (13 Ch)', sub: 'science', keys: 'cbse science formula formulas equation equations law laws', href: './cbse10.html#formulas/science' },
+      { title: '🧮 CBSE Maths Formula Sheet (14 Ch)', sub: 'maths', keys: 'cbse maths formula formulas theorem revision', href: './cbse10.html#formulas' },
+      { title: '📄 CBSE Sample Papers (80 Marks)', keys: 'cbse sample paper papers mock test 80 marks', href: './cbse10.html#papers' },
+      { title: '📊 CBSE Marks Blueprint (80+20)', keys: 'cbse blueprint weightage pattern syllabus', href: './cbse10.html#blueprint' },
+      { title: 'CBSE Ch 5 Q43 • House Numbers AP Sum', sub: 'maths', keys: 'cbse maths ch5 q43 house number 1 to 49 arithmetic progression ap', href: './cbse10.html#chapter/m10_ch5/q/c5_q43' },
+      { title: 'CBSE Ch 5 Q44 • First Negative Term of AP', sub: 'maths', keys: 'cbse maths ch5 q44 first negative term 121 117 113 arithmetic progression ap', href: './cbse10.html#chapter/m10_ch5/q/c5_q44' },
+      { title: 'CBSE Maths Ch 1 • Real Numbers', sub: 'maths', keys: 'cbse maths ch1 real number hcf lcm irrational', href: './cbse10.html#chapter/m10_ch1' },
+      { title: 'CBSE Maths Ch 2 • Polynomials', sub: 'maths', keys: 'cbse maths ch2 polynomial zeroes quadratic alpha beta', href: './cbse10.html#chapter/m10_ch2' },
+      { title: 'CBSE Maths Ch 3 • Pair of Linear Equations', sub: 'maths', keys: 'cbse maths ch3 linear equation substitution elimination', href: './cbse10.html#chapter/m10_ch3' },
+      { title: 'CBSE Maths Ch 4 • Quadratic Equations (Q32, Q34)', sub: 'maths', keys: 'cbse maths ch4 quadratic equation discriminant root q32 q34', href: './cbse10.html#chapter/m10_ch4' },
+      { title: 'CBSE Maths Ch 5 • Arithmetic Progressions', sub: 'maths', keys: 'cbse maths ch5 arithmetic progression ap nth term sum sn', href: './cbse10.html#chapter/m10_ch5' },
+      { title: 'CBSE Maths Ch 6 • Triangles (BPT & Similarity)', sub: 'maths', keys: 'cbse maths ch6 triangle similar similarity bpt thales geometry', href: './cbse10.html#chapter/m10_ch6' },
+      { title: 'CBSE Maths Ch 7 • Coordinate Geometry', sub: 'maths', keys: 'cbse maths ch7 coordinate geometry distance section midpoint', href: './cbse10.html#chapter/m10_ch7' },
+      { title: 'CBSE Maths Ch 8 • Introduction to Trigonometry', sub: 'maths', keys: 'cbse maths ch8 trigonometry ratio identity sin cos tan', href: './cbse10.html#chapter/m10_ch8' },
+      { title: 'CBSE Maths Ch 9 • Applications of Trigonometry', sub: 'maths', keys: 'cbse maths ch9 trigonometry application height distance elevation', href: './cbse10.html#chapter/m10_ch9' },
+      { title: 'CBSE Maths Ch 10 • Circles', sub: 'maths', keys: 'cbse maths ch10 circle tangent secant point of contact', href: './cbse10.html#chapter/m10_ch10' },
+      { title: 'CBSE Maths Ch 11 • Areas Related to Circles', sub: 'maths', keys: 'cbse maths ch11 area circle sector segment arc', href: './cbse10.html#chapter/m10_ch11' },
+      { title: 'CBSE Maths Ch 12 • Surface Areas & Volumes', sub: 'maths', keys: 'cbse maths ch12 surface area volume mensuration cylinder cone sphere', href: './cbse10.html#chapter/m10_ch12' },
+      { title: 'CBSE Maths Ch 13 • Statistics', sub: 'maths', keys: 'cbse maths ch13 statistics mean median mode', href: './cbse10.html#chapter/m10_ch13' },
+      { title: 'CBSE Maths Ch 14 • Probability', sub: 'maths', keys: 'cbse maths ch14 probability dice coin card', href: './cbse10.html#chapter/m10_ch14' },
+      { title: 'CBSE Science Ch 1 • Chemical Reactions & Equations', sub: 'science', keys: 'cbse science chemistry ch1 chemical reaction equation balanced redox', href: './cbse10.html#chapter/s10_ch1' },
+      { title: 'CBSE Science Ch 2 • Acids, Bases & Salts', sub: 'science', keys: 'cbse science chemistry ch2 acid base salt indicator ph baking washing soda', href: './cbse10.html#chapter/s10_ch2' },
+      { title: 'CBSE Science Ch 3 • Metals & Non-metals', sub: 'science', keys: 'cbse science chemistry ch3 metal nonmetal reactivity ionic metallurgy', href: './cbse10.html#chapter/s10_ch3' },
+      { title: 'CBSE Science Ch 4 • Carbon & its Compounds', sub: 'science', keys: 'cbse science chemistry ch4 carbon compound covalent iupac ethanol ethanoic soap', href: './cbse10.html#chapter/s10_ch4' },
+      { title: 'CBSE Science Ch 5 • Life Processes', sub: 'science', keys: 'cbse science biology ch5 life process nutrition photosynthesis respiration heart excretion nephron', href: './cbse10.html#chapter/s10_ch5' },
+      { title: 'CBSE Science Ch 6 • Control & Coordination', sub: 'science', keys: 'cbse science biology ch6 control coordination neuron reflex brain hormone', href: './cbse10.html#chapter/s10_ch6' },
+      { title: 'CBSE Science Ch 7 • How do Organisms Reproduce?', sub: 'science', keys: 'cbse science biology ch7 organism reproduction dna fission pollination', href: './cbse10.html#chapter/s10_ch7' },
+      { title: 'CBSE Science Ch 8 • Heredity', sub: 'science', keys: 'cbse science biology ch8 heredity mendel monohybrid dihybrid sex determination', href: './cbse10.html#chapter/s10_ch8' },
+      { title: 'CBSE Science Ch 9 • Light – Reflection & Refraction', sub: 'science', keys: 'cbse science physics ch9 light reflection refraction mirror lens concave convex snell', href: './cbse10.html#chapter/s10_ch9' },
+      { title: 'CBSE Science Ch 10 • Human Eye & Colourful World', sub: 'science', keys: 'cbse science physics ch10 human eye myopia hypermetropia prism dispersion scattering', href: './cbse10.html#chapter/s10_ch10' },
+      { title: 'CBSE Science Ch 11 • Electricity', sub: 'science', keys: 'cbse science physics ch11 electricity current ohm resistance series parallel power', href: './cbse10.html#chapter/s10_ch11' },
+      { title: 'CBSE Science Ch 12 • Magnetic Effects of Electric Current', sub: 'science', keys: 'cbse science physics ch12 magnetic effect electric current solenoid fleming fuse', href: './cbse10.html#chapter/s10_ch12' },
+      { title: 'CBSE Science Ch 13 • Our Environment', sub: 'science', keys: 'cbse science biology ch13 environment ecosystem food chain ozone', href: './cbse10.html#chapter/s10_ch13' }
+    ];
+
     function vmAnalyzeSearchIntent(raw) {
       const norm = vmNormalizeSearchQuery(raw);
+      const isCbse = /\b(cbse|ncert)\b/.test(norm);
       const isTm = /\b(tm|tamil\s*medium|tamil\s*way)\b/.test(norm) || norm.includes('தமிழ் வழி') || norm.includes('தமிழ்வழி');
       const isEm = /\b(em|english\s*medium)\b/.test(norm);
       const prefMed = isTm ? 'tm' : (isEm ? 'em' : (homeMediumFilter === 'tm' || homeMediumFilter === 'em' ? homeMediumFilter : null));
@@ -8528,7 +8582,7 @@ function resumeLastVisitedLesson() {
       const wantsImportant = /\b(important|repeated|repeatedly|expected|frequent|frequently|public\s+exam|most\s+asked|hot)\b/.test(norm)
         || norm.includes('முக்கிய') || norm.includes('அடிக்கடி') || norm.includes('பொதுத்தேர்வு');
 
-      const stopTokens = new Set(['tm', 'em', 'tamil', 'english', 'medium', 'maths', 'math', 'mathematics', 'science', 'sci', 'social', 'soc', 'important', 'questions', 'question', 'repeated', 'repeatedly', 'expected', 'frequent', 'page', 'open', 'show', 'please', 'plz', 'sir', 'chapter', 'topic', 'class', '10', '10th', 'standard', 'std', 'கணிதம்', 'அறிவியல்', 'சமூக', 'தமிழ்', 'வழி', 'வினாக்கள்', 'முக்கிய']);
+      const stopTokens = new Set(['cbse', 'ncert', 'tm', 'em', 'tamil', 'english', 'medium', 'maths', 'math', 'mathematics', 'science', 'sci', 'social', 'soc', 'important', 'questions', 'question', 'repeated', 'repeatedly', 'expected', 'frequent', 'page', 'open', 'show', 'please', 'plz', 'sir', 'chapter', 'topic', 'class', '10', '10th', 'standard', 'std', 'கணிதம்', 'அறிவியல்', 'சமூக', 'தமிழ்', 'வழி', 'வினாக்கள்', 'முக்கிய']);
       const topicTokens = norm.split(/[\s,./?]+/).filter(t => t.length >= 2 && !stopTokens.has(t));
 
       let pubSubId = 'maths_tm';
@@ -8537,12 +8591,59 @@ function resumeLastVisitedLesson() {
       else if (subKey) pubSubId = subKey + '_' + (prefMed || 'tm');
       else if (prefMed === 'em') pubSubId = 'maths_em';
 
-      return { raw, norm, isTm, isEm, prefMed, subKey, wantsImportant, topicTokens, pubSubId };
+      return { raw, norm, isCbse, isTm, isEm, prefMed, subKey, wantsImportant, topicTokens, pubSubId };
     }
 
     function vmFindSmartMatches(raw) {
       const intent = vmAnalyzeSearchIntent(raw);
       const qLower = intent.norm;
+
+      // Cross-board CBSE query (e.g. "cbse science", "cbse triangle", "cbse ch5 q43")
+      if (intent.isCbse) {
+        const chM = qLower.match(/\bch(\d{1,2})\b(?:\s+q(\d{1,3}))?/);
+        if (chM) {
+          const chInt = parseInt(chM[1], 10);
+          const qNum = chM[2];
+          if (intent.subKey === 'science' && chInt >= 1 && chInt <= 13) {
+            const qPad = qNum ? (`/q/sc${chInt}_q${parseInt(qNum, 10) < 10 ? '0' + parseInt(qNum, 10) : parseInt(qNum, 10)}`) : '';
+            return {
+              intent, matchingSubjects: [], matchingLessons: [], matchingQuestions: [], repeatedItems: [],
+              bestDirect: { kind: 'cbse', label: `🔬 CBSE Science Ch ${chInt}${qNum ? ` • Question ${qNum}` : ''}`, href: `./cbse10.html#chapter/s10_ch${chInt}${qPad}` }
+            };
+          }
+          if (chInt >= 1 && chInt <= 14) {
+            return {
+              intent, matchingSubjects: [], matchingLessons: [], matchingQuestions: [], repeatedItems: [],
+              bestDirect: { kind: 'cbse', label: `📐 CBSE Maths Ch ${chInt}${qNum ? ` • Question ${qNum}` : ''}`, href: `./cbse10.html#chapter/m10_ch${chInt}${qNum ? `/q/c${chInt}_q${qNum}` : ''}` }
+            };
+          }
+        }
+
+        const cbseScored = [];
+        VM_CBSE_CROSS_INDEX.forEach(it => {
+          const hay = (it.title + ' ' + it.keys).toLowerCase();
+          let topicHits = 0;
+          let sc = 0;
+          if (intent.topicTokens.length > 0) {
+            intent.topicTokens.forEach(tok => {
+              if (it.title.toLowerCase().includes(tok)) { topicHits++; sc += 20; }
+              else if (hay.includes(tok)) { topicHits++; sc += 10; }
+            });
+            if (topicHits === 0) return;
+            if (topicHits === intent.topicTokens.length) sc += 15;
+          } else {
+            if (intent.subKey && it.sub === intent.subKey) sc += (it.isHub ? 35 : 15);
+            else if (!intent.subKey && it.isHub) sc += 12;
+          }
+          if (intent.subKey && it.sub === intent.subKey) sc += 10;
+          if (sc > 0) cbseScored.push({ it, sc });
+        });
+        cbseScored.sort((a, b) => b.sc - a.sc);
+        const topCbse = cbseScored.length > 0
+          ? { kind: 'cbse', label: cbseScored[0].it.title, href: cbseScored[0].it.href }
+          : { kind: 'cbse', label: `🔍 Search CBSE Class 10 for "${String(raw || '').trim()}"`, href: `./cbse10.html#search=${encodeURIComponent(String(raw || '').trim())}` };
+        return { intent, matchingSubjects: [], matchingLessons: [], matchingQuestions: [], repeatedItems: [], bestDirect: topCbse };
+      }
 
       // Grammar direct check
       const wantsGrammar = /\bgrammar\b/.test(qLower) && window.EnglishGrammarUI;
@@ -8681,6 +8782,11 @@ function resumeLastVisitedLesson() {
       if (!val) return;
       const res = vmFindSmartMatches(val);
       if (res.bestDirect) {
+        if (res.bestDirect.kind === 'cbse') {
+          try { localStorage.setItem('vm_board', 'cbse10'); } catch (e) {}
+          window.location.href = res.bestDirect.href;
+          return;
+        }
         if (res.bestDirect.kind === 'grammar') {
           if (window.DashboardUI) window.DashboardUI.navigate('grammar');
           else window.location.hash = 'english_grammar';
@@ -8714,7 +8820,9 @@ function resumeLastVisitedLesson() {
               <span>🔍 "${query}" குறித்த தேடல் முடிவுகள்</span>
             </div>
             <div style="font-size:13px; color:var(--text-muted); margin-top:3px;">
-              ${matchingSubjects.length} பாடங்கள் • ${matchingLessons.length} அலகுகள் • ${matchingQuestions.length} வினாக்கள் கண்டறியப்பட்டன
+              ${(bestDirect && bestDirect.kind === 'cbse')
+                ? '📘 CBSE Class 10 NCERT • Direct Match Ready'
+                : `${matchingSubjects.length} பாடங்கள் • ${matchingLessons.length} அலகுகள் • ${matchingQuestions.length} வினாக்கள் கண்டறியப்பட்டன`}
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -8777,7 +8885,7 @@ function resumeLastVisitedLesson() {
           </div>
         ` : ''}
 
-        ${totalResults === 0 && repeatedItems.length === 0 ? `
+        ${totalResults === 0 && repeatedItems.length === 0 && !bestDirect ? `
           <div class="empty-state" style="padding:36px 20px; text-align:center; background:var(--bg-card); border-radius:16px; border:1px dashed var(--border);">
             <div style="font-size:44px; margin-bottom:10px;">🔍</div>
             <h3 style="font-size:18px; font-weight:800; color:var(--text-main);">நேரடிப் பொருத்தம் இல்லை — பொதுத்தேர்வு முக்கிய வினாக்களைப் பார்க்கலாம்</h3>
@@ -8903,19 +9011,124 @@ function resumeLastVisitedLesson() {
     return `<span class="ub-name" style="font-size:${fSize};">${str}</span>`;
   }
 
-  function renderSubjectLessons() {
+  let subjectSearchQuery = '';
+  window.handleSubjectSearchInput = function(val) {
+    subjectSearchQuery = val || '';
+    renderSubjectLessons(true);
+  };
+  window.clearSubjectSearch = function() {
+    subjectSearchQuery = '';
+    renderSubjectLessons(true);
+    const inp = document.getElementById('subjectSearchInput');
+    if (inp) inp.focus();
+  };
+  window.submitSubjectSearch = function(explicitVal) {
+    const inp = document.getElementById('subjectSearchInput');
+    const raw = (typeof explicitVal === 'string' ? explicitVal : (inp ? inp.value : subjectSearchQuery)) || '';
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      if (inp) inp.focus();
+      return;
+    }
+    subjectSearchQuery = trimmed;
+    const intent = typeof vmAnalyzeSearchIntent === 'function' ? vmAnalyzeSearchIntent(trimmed) : { isCbse: false, subKey: null };
+    if (intent.isCbse) {
+      if (typeof window.vmSubmitHomeSearch === 'function') window.vmSubmitHomeSearch(trimmed);
+      return;
+    }
+    if (currentSubject) {
+      const qNorm = typeof vmNormalizeSearchQuery === 'function' ? vmNormalizeSearchQuery(trimmed) : trimmed.toLowerCase();
+      const matchedLes = (currentSubject.lessons || []).filter(l => {
+        const hay = `${l.unit || ''} ${l.title || ''} ${l.id || ''}`.toLowerCase();
+        return qNorm.split(/\s+/).filter(t => t.length >= 2).every(tok => hay.includes(tok));
+      });
+      if (matchedLes.length === 1) {
+        selectLesson(matchedLes[0].id);
+        return;
+      }
+      if (matchedLes.length > 0) {
+        renderSubjectLessons(true);
+        return;
+      }
+    }
+    if (typeof window.vmSubmitHomeSearch === 'function') {
+      window.vmSubmitHomeSearch(trimmed);
+    }
+  };
+  window.startSubjectVoiceSearch = function() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      if (typeof showToast === 'function') showToast('🎙️ Voice search works in Chrome / Edge mobile browser — type your topic above!');
+      const inp = document.getElementById('subjectSearchInput');
+      if (inp) inp.focus();
+      return;
+    }
+    const inp = document.getElementById('subjectSearchInput');
+    try {
+      const rec = new SpeechRec();
+      const isEm = currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english');
+      rec.lang = isEm ? 'en-IN' : 'ta-IN';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      if (inp) inp.placeholder = isEm ? 'Listening... Speak unit or question' : 'கேட்கிறது... பாடம் அல்லது வினாவைப் பேசுங்கள்';
+      rec.onresult = (e) => {
+        const text = (e && e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript) ? e.results[0][0].transcript.trim() : '';
+        if (text) window.submitSubjectSearch(text);
+      };
+      rec.onerror = () => {
+        if (inp) inp.placeholder = isEm ? `Search ${currentSubject ? currentSubject.name : ''} units, formulas, questions...` : `${currentSubject ? currentSubject.name : ''} அலகுகள், வினா-விடைகள் தேடுக...`;
+      };
+      rec.start();
+    } catch (e) {}
+  };
+
+  function renderSubjectLessons(preserveSearch) {
     var recBox = document.getElementById('emergencyRecoveryBox'); if (recBox) recBox.style.display = 'none';
     if (!currentSubject) { renderHome(); return; }
+    if (!preserveSearch) subjectSearchQuery = '';
     const isEm = currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english');
     const isTm = currentSubject && (currentSubject.id.endsWith('_tm') || currentSubject.id === 'tamil');
     const isSocial = currentSubject && (currentSubject.id.startsWith('social') || currentSubject.id === 'social_science');
+    const subEsc = (currentSubject.name || '').replace(/</g, '&lt;');
+
+    const prevInp = document.activeElement && document.activeElement.id === 'subjectSearchInput' ? document.activeElement : null;
+    const prevSel = prevInp ? prevInp.selectionStart : null;
+
+    const rawQ = (subjectSearchQuery || '').trim();
+    const normQ = rawQ ? (typeof vmNormalizeSearchQuery === 'function' ? vmNormalizeSearchQuery(rawQ) : rawQ.toLowerCase()) : '';
+    const qToks = normQ ? normQ.split(/[\s,./?]+/).filter(t => t.length >= 2) : [];
+
+    let visibleLessons = currentSubject.lessons || [];
+    let matchingSubQs = [];
+    let cbseJumpHint = null;
+    if (normQ) {
+      if (/\b(cbse|ncert)\b/.test(normQ) && typeof vmFindSmartMatches === 'function') {
+        const cb = vmFindSmartMatches(rawQ);
+        if (cb && cb.bestDirect) cbseJumpHint = cb.bestDirect;
+      }
+      visibleLessons = (currentSubject.lessons || []).filter(l => {
+        resolveLessonData(l);
+        const hay = `${l.unit || ''} ${l.title || ''} ${l.id || ''}`.toLowerCase();
+        return qToks.length ? qToks.every(t => hay.includes(t)) : hay.includes(normQ);
+      });
+      (currentSubject.lessons || []).forEach(l => {
+        resolveLessonData(l);
+        (l.questions || []).forEach((qItem, idx) => {
+          if (matchingSubQs.length >= 16) return;
+          const hay = `${qItem.q || ''} ${qItem.ans || ''} ${qItem.qTamil || ''} ${qItem.id || ''}`.toLowerCase();
+          const ok = qToks.length ? qToks.every(t => hay.includes(t)) : hay.includes(normQ);
+          if (ok) matchingSubQs.push({ lesson: l, question: qItem, idx: idx + 1 });
+        });
+      });
+    }
+
     const container = document.getElementById('appContainer');
     container.innerHTML = `
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
         <div style="display:flex; align-items:center; gap:12px;">
           <span style="font-size:36px;">${currentSubject.icon}</span>
           <div>
-            <h2 style="font-size:24px; font-weight:800;">${isEm ? currentSubject.name : (isTm ? `${currentSubject.name} (${currentSubject.engName})` : `${currentSubject.name} (${currentSubject.engName})`)}</h2>
+            <h2 style="font-size:24px; font-weight:800;">${isEm ? currentSubject.name : `${currentSubject.name} (${currentSubject.engName})`}</h2>
             <p style="color:var(--text-muted); font-size:14px;">${isEm ? 'Select a unit to study questions and step-by-step solutions' : 'பாட அலகைத் தேர்ந்தெடுத்து வினா-விடைகளைப் படிக்கவும்'}</p>
           </div>
         </div>
@@ -8924,6 +9137,41 @@ function resumeLastVisitedLesson() {
         </button>
       </div>
 
+      <!-- Subject Home Smart Search Bar -->
+      <div class="vm-header-search-wrap" style="max-width:100%; margin:0 0 16px 0;">
+        <span class="vm-header-search-icon" style="pointer-events:none;">🔍</span>
+        <input type="text" id="subjectSearchInput" class="vm-header-search-input"
+          placeholder="${isEm ? `Search ${subEsc} units, questions, or any topic...` : `${subEsc} அலகுகள், வினாக்கள் அல்லது தலைப்பைத் தேடுக...`}"
+          value="${(subjectSearchQuery || '').replace(/"/g, '&quot;')}"
+          oninput="window.handleSubjectSearchInput(this.value)"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();window.submitSubjectSearch(this.value);}"
+          autocomplete="off">
+        <div class="vm-header-search-actions">
+          ${rawQ ? `<button type="button" onclick="window.clearSubjectSearch()" style="background:rgba(0,0,0,0.1); border:none; border-radius:50%; width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-weight:800; color:var(--text-main); font-size:11px;" title="Clear">✕</button>` : ''}
+          <button type="button" class="vm-header-voice-btn" onclick="window.startSubjectVoiceSearch()" title="Voice Search">🎙️</button>
+          <button type="button" class="vm-header-go-btn" onclick="window.submitSubjectSearch()">Go</button>
+        </div>
+      </div>
+
+      ${cbseJumpHint ? `
+        <div onclick="window.vmSubmitHomeSearch('${rawQ.replace(/'/g, "\\'")}')" style="background:linear-gradient(135deg,#ecfdf5,#dbeafe); border:2px solid #10b981; border-radius:14px; padding:12px 16px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:11px; font-weight:800; color:#047857; text-transform:uppercase;">🎯 CBSE Direct Match</div>
+            <div style="font-size:15px; font-weight:800; color:#0f172a;">${cbseJumpHint.label}</div>
+          </div>
+          <span style="background:#059669; color:#fff; font-weight:800; padding:7px 14px; border-radius:9px; font-size:12.5px;">Open in CBSE ➔</span>
+        </div>
+      ` : ''}
+
+      ${rawQ ? `
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div style="font-size:14px; font-weight:800; color:var(--text-main);">🔍 "${rawQ.replace(/</g,'&lt;')}" — ${visibleLessons.length} ${isEm ? 'units' : 'அலகுகள்'}, ${matchingSubQs.length} ${isEm ? 'questions in this subject' : 'வினாக்கள்'}</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="tab-btn" onclick="window.vmSubmitHomeSearch('${rawQ.replace(/'/g, "\\'")}')" style="font-size:12px; background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd; font-weight:800;">🌐 ${isEm ? 'Search All Subjects & CBSE' : 'அனைத்துப் பாடங்களிலும் தேடு'}</button>
+            <button type="button" class="tab-btn" onclick="window.clearSubjectSearch()" style="font-size:12px; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; font-weight:800;">✕ ${isEm ? 'Reset' : 'அழி'}</button>
+          </div>
+        </div>
+      ` : `
       <!-- Question Paper Pattern Banner for Current Subject -->
       <div style="background:linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border:1.5px solid #86efac; border-radius:14px; padding:14px 18px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; box-shadow:0 4px 12px rgba(22,163,74,0.1);">
         <div style="display:flex; align-items:center; gap:12px;">
@@ -8957,8 +9205,6 @@ function resumeLastVisitedLesson() {
           <button type="button" class="tab-btn" onclick="openSubjectPublicExamHub(currentSubject ? currentSubject.id : '', '2026')" style="background:linear-gradient(135deg, #2563eb, #1d4ed8); color:#fff; font-weight:800; font-size:13px; padding:9px 16px; border-radius:10px; border:none; cursor:pointer; box-shadow:0 3px 8px rgba(37,99,235,0.28);">📄 ${isEm ? '5-Year Papers' : '5 ஆண்டு வினாத்தாள்கள்'}</button>
         </div>
       </div>
-
-      
 
       ${(currentSubject && currentSubject.id === 'english') ? `
         <div style="background:linear-gradient(135deg, #1e3a8a, #2563eb 60%, #059669); border:1.5px solid #60a5fa; border-radius:14px; padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; box-shadow:0 8px 24px rgba(37,99,235,0.25);">
@@ -9004,7 +9250,10 @@ function resumeLastVisitedLesson() {
           </button>
         </div>
       ` : ''}
-        ${currentSubject.lessons.map(l => {
+      `}
+
+      <div class="lesson-list">
+        ${visibleLessons.map(l => {
           resolveLessonData(l);
           const cpCount = (l.questions || []).filter(q => q.checkpoints && q.checkpoints.length > 0).length;
           const lm = (typeof MasteryTracker !== 'undefined') ? MasteryTracker.getLessonMastery(l, isEm) : { pct: 0, weak: 0, emoji: '⚪', label: '', color: '#64748b', bg: 'rgba(100,116,139,0.12)' };
@@ -9028,7 +9277,30 @@ function resumeLastVisitedLesson() {
           </div>
         `;}).join('')}
       </div>
+
+      ${matchingSubQs.length > 0 ? `
+        <div style="font-size:15.5px; font-weight:800; color:var(--text-main); margin:18px 0 10px 0;">📝 ${isEm ? 'Matching Questions in ' + subEsc : subEsc + ' வினாக்கள்'} (${matchingSubQs.length})</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${matchingSubQs.map(m => `
+            <div class="qa-card" style="margin-bottom:0; cursor:pointer;" onclick="jumpToQuestion('${currentSubject.id}', '${m.lesson.id}', '${m.question.id}')">
+              <div style="font-size:11.5px; font-weight:800; color:var(--primary); margin-bottom:4px;">${m.lesson.unit} • ${m.lesson.title.split('|')[0]}</div>
+              <div style="font-size:14.5px; font-weight:800; color:var(--text-main);">Q${m.idx}. ${m.question.q}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
     `;
+
+    if (prevInp) {
+      const inp = document.getElementById('subjectSearchInput');
+      if (inp) {
+        inp.focus();
+        if (prevSel !== null) try { inp.setSelectionRange(prevSel, prevSel); } catch (e) {}
+      }
+    }
+    if (!preserveSearch) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }
 
   let currentLessonPart = 'overview'; // 'overview' | 'exam' | 'progress'
@@ -10288,6 +10560,8 @@ function resumeLastVisitedLesson() {
           targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }, 80);
+    } else if (!__vmRestoringState && !(opts && opts.preserveScroll)) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }
 
@@ -12158,6 +12432,7 @@ function resumeLastVisitedLesson() {
       currentLesson = null;
       renderHome();
     }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   function updateBreadcrumb(items) {
@@ -17312,6 +17587,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       currentSubject = null;
       currentLesson = null;
       renderHome();
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
     if (rawHash === 'admin' || rawHash === 'admin_stats') {
@@ -17329,6 +17605,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       if (typeof window.vmSubmitHomeSearch === 'function') {
         window.vmSubmitHomeSearch(qGo);
       }
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
     if (rawHash.startsWith('search=')) {
@@ -17339,6 +17616,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       handleHomeSearch(queryVal);
       const inp = document.getElementById('homeSearchInput');
       if (inp) inp.value = queryVal;
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
     if (rawHash === 'tamil_medium' || rawHash === 'tm') {
@@ -17346,6 +17624,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       currentLesson = null;
       homeMediumFilter = 'tm';
       renderHome();
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
     if (rawHash === 'english_medium' || rawHash === 'em') {
@@ -17353,6 +17632,7 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       currentLesson = null;
       homeMediumFilter = 'em';
       renderHome();
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
     if (rawHash === 'share') {
@@ -17536,6 +17816,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
                 }, 5000);
               }
             }, 300);
+          } else if (target !== 'checkpoints' && !__vmRestoringState) {
+            window.scrollTo({ top: 0, behavior: 'auto' });
           }
           return;
         }
@@ -19559,10 +19841,17 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     });
   } catch(e) {}
 
-  // Initialize (restore active working view if app was minimized, discarded, or reloaded)
+  // Initialize (restore active working view only on same-tab reload / back navigation; fresh opens start at Home top)
+  let __vmNavType = 'navigate';
+  try {
+    const navEntries = performance && typeof performance.getEntriesByType === 'function' ? performance.getEntriesByType('navigation') : [];
+    if (navEntries && navEntries[0] && navEntries[0].type) __vmNavType = navEntries[0].type;
+  } catch (e) {}
+  const __vmAllowRestore = (__vmNavType === 'reload' || __vmNavType === 'back_forward');
+
   if (window.location.hash) {
-    const savedSt = readSavedWorkingState();
-    __vmRestoringState = true;
+    const savedSt = __vmAllowRestore ? readSavedWorkingState() : null;
+    __vmRestoringState = Boolean(savedSt);
     if (window.handleHashNavigation) window.handleHashNavigation();
     try {
       let restoredSubView = false;
@@ -19588,8 +19877,10 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
         saveActiveWorkingState();
       }
     } catch(e) { __vmRestoringState = false; }
-  } else if (!restoreActiveWorkingState()) {
+  } else if (!(__vmAllowRestore && restoreActiveWorkingState())) {
+    try { localStorage.removeItem('vm_active_view_v1'); } catch (e) {}
     renderHome();
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
   if (typeof window.dismissAppSplash === 'function') window.dismissAppSplash();
 
@@ -25436,7 +25727,7 @@ Important:
 </div>
 
 <script src="english_grammar_ui.js?v=20261217_v235"></script>
-<script src="dashboard_ui.js?v=20261229_v273"></script>
+<script src="dashboard_ui.js?v=20261229_v274"></script>
 <script src="usage_meter.js?v=20261221_v246"></script>
 </body>
 </html>

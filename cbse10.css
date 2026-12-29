@@ -44,7 +44,7 @@ body.dark {
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { min-height: 100%; max-width: 100%; overflow-x: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+html, body { min-height: 100%; max-width: 100%; overflow-x: clip; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
 button, input { font-family: inherit; }
 
 /* Header */
@@ -201,13 +201,138 @@ button, input { font-family: inherit; }
   color: var(--text);
   border: 1.5px solid var(--border);
   border-radius: 14px;
-  padding: 12px 14px 12px 40px;
+  padding: 12px 118px 12px 40px;
   font-size: 14px;
   outline: none;
   box-shadow: var(--shadow);
 }
-.search-input:focus { border-color: var(--primary); }
-.search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: 0.7; }
+.search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: 0.7; pointer-events: none; }
+.cbse-search-actions {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cbse-search-clear {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cbse-search-clear:hover { color: var(--text); background: var(--border); }
+.cbse-search-voice {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cbse-search-voice.listening {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #b91c1c;
+}
+.cbse-search-go {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cbse-direct-match {
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 2px solid #10b981;
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+body.dark .cbse-direct-match {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(37, 99, 235, 0.18));
+  border-color: #34d399;
+}
+.cbse-direct-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--success);
+}
+.cbse-direct-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2px;
+}
+.cbse-direct-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.cbse-direct-btn {
+  background: #059669;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cbse-search-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.cbse-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -6px 0 14px;
+}
+.cbse-search-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.cbse-search-chip:hover { border-color: var(--primary); color: var(--primary); }
 
 /* Quick actions */
 .quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }

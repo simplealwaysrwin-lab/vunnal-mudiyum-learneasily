@@ -820,14 +820,17 @@
         window.__vmSetSearchQueryRaw(q);
       }
 
-      if (this.activeNav !== 'dashboard' || document.querySelector('.lesson-list, .qa-card, .pub-exam-hub-container')) {
+      const wasElsewhere = this.activeNav !== 'dashboard' || Boolean(document.querySelector('.lesson-list, .qa-card, .pub-exam-hub-container'));
+      if (wasElsewhere) {
         this.activeNav = 'dashboard';
         if (window.location.hash && window.location.hash !== '#') {
           try { history.replaceState(null, '', '#'); } catch (e) {}
         }
         this.renderHome(true);
+        window.scrollTo({ top: 0, behavior: 'auto' });
       } else {
         this.updateHomeContent();
+        if ((window.scrollY || 0) > 140) window.scrollTo({ top: 0, behavior: 'auto' });
       }
       const inp = document.getElementById('homeSearchInput');
       if (inp && inp.value !== q) inp.value = q;
@@ -1012,6 +1015,9 @@
       if (!container) return;
       container.innerHTML = '<div id="homeContentArea"></div>';
       this.updateHomeContent();
+      if (!preserveInput) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     },
 
     refreshIfHome() {
@@ -1625,6 +1631,18 @@
           <div class="vm-medium-bar">
             <button type="button" class="vm-medium-btn ${this.learnTab === 'subjects' ? 'active' : ''}" onclick="window.DashboardUI.learnTab='subjects'; window.DashboardUI.navigate('learn')">📚 All Subjects</button>
             <button type="button" class="vm-medium-btn ${this.learnTab === 'bookmarks' ? 'active' : ''}" onclick="window.DashboardUI.learnTab='bookmarks'; window.DashboardUI.navigate('learn')">⭐ Saved (${bmIds.length})</button>
+          </div>
+        </div>
+        <div class="vm-header-search-wrap" style="max-width:100%; margin:0 0 14px 0;">
+          <span class="vm-header-search-icon" onclick="focusHomeSearch()">🔍</span>
+          <input type="text" id="learnSearchInput" class="vm-header-search-input"
+            placeholder="Search any Samacheer unit, CBSE chapter, or important questions..."
+            oninput="window.DashboardUI.onHeaderSearchInput(this.value)"
+            onkeydown="if(event.key==='Enter'){window.DashboardUI.submitSearch(this.value); document.activeElement.blur();}"
+            autocomplete="off">
+          <div class="vm-header-search-actions">
+            <button type="button" class="vm-header-voice-btn" onclick="window.DashboardUI.startVoiceSearch()" title="Voice Search">🎙️</button>
+            <button type="button" class="vm-header-go-btn" onclick="window.DashboardUI.submitSearch(document.getElementById('learnSearchInput').value)">Go</button>
           </div>
         </div>
         ${this.learnTab === 'bookmarks' ? savedRowsHtml : `

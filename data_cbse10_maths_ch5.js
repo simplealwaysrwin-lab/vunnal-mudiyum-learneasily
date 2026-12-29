@@ -384,6 +384,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c5_q43", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 4, type: "HOTS (4M)", level: "standard",
+        videoUrl: "https://youtu.be/06vej0Fyr5w",
         q: "Q43. The houses of a row are numbered consecutively from 1 to 49. Show that there is a value of x such that the sum of numbers of houses preceding x equals the sum of numbers of houses following x. Find x.",
         ans: "<div class='step-line'>Sum before x = Sₓ₋₁; Sum after x = S₄₉ - Sₓ.</div><div class='step-line'>(x - 1)x / 2 = (49 × 50 / 2) - x(x + 1) / 2.<br>Multiply by 2: x² - x = 2450 - x² - x ⇒ 2x² = 2450 ⇒ x² = 1225 ⇒ <b>x = 35</b>.</div><span class='ans-box'>x = 35</span>",
         teacherNote: "NCERT Optional Exercise classic! Watch how both '-x' terms cancel completely, leaving 2x² = 2450 → x = √1225 = 35!",
@@ -429,6 +430,7 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c5_q44", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
+        videoUrl: "https://youtu.be/ajz0NNWR4ss",
         q: "Q44. Which term of the AP: 121, 117, 113, ... is its first negative term?",
         ans: "<div class='step-line'>a = 121, d = -4. For a negative term, set <b>aₙ &lt; 0</b>.</div><div class='step-line'>121 + (n - 1)(-4) &lt; 0 ⇒ 125 - 4n &lt; 0 ⇒ n &gt; 125/4 = 31.25.</div><div class='step-line'>The smallest integer greater than 31.25 is <b>n = 32</b>.</div><span class='ans-box'>32nd term (value = -3)</span>",
         teacherNote: "Check: a₃₁ = 121 - 30(4) = +1 (still positive!); a₃₂ = 121 - 31(4) = <b>-3</b> (first negative ✓!).",

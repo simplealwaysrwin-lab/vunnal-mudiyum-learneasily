@@ -695,11 +695,15 @@
   </div>
 
   <script>
+    if ('scrollRestoration' in history) {
+      try { history.scrollRestoration = 'manual'; } catch (e) {}
+    }
+
     function selectBoard(board) {
       try {
         localStorage.setItem('vm_board', board);
       } catch (e) {}
-      var target = (board === 'cbse10') ? './cbse10.html' : './samacheer.html';
+      var target = (board === 'cbse10') ? './cbse10.html#home' : './samacheer.html#home';
       window.location.href = target;
     }
 
@@ -720,42 +724,113 @@
     }
 
     var VM_LAUNCHER_CATALOG = [
-      { title: '10th Maths (EM) • Unit 6: Trigonometry', meta: 'Samacheer • sin, cos, tan, Heights & Distances', keys: 'maths em unit 6 trigonometry trig sin cos tan identities heights distances', board: 'samacheer', med: 'em', href: './samacheer.html#maths_em/math_em_u6' },
-      { title: '10th Maths (TM) • அலகு 6: முக்கோணவியல்', meta: 'Samacheer TM • முக்கோணவியல் Trigonometry', keys: 'maths tm unit 6 trigonometry முக்கோணவியல்', board: 'samacheer', med: 'tm', href: './samacheer.html#maths_tm/math_tm_u6' },
-      { title: '10th Maths (EM) • Unit 1: Relations & Functions', meta: 'Samacheer • Sets, Cartesian Product, Functions', keys: 'maths em unit 1 relations functions sets cartesian', board: 'samacheer', med: 'em', href: './samacheer.html#maths_em/math_em_u1' },
-      { title: '10th Maths (EM) • Unit 2: Numbers & Sequences', meta: 'Samacheer • Euclid, AP, GP, Series', keys: 'maths em unit 2 numbers sequences euclid arithmetic geometric', board: 'samacheer', med: 'em', href: './samacheer.html#maths_em/math_em_u2' },
-      { title: '10th Maths (EM) • Unit 3: Algebra', meta: 'Samacheer • Linear, Quadratic, Matrices, GCD, LCM', keys: 'maths em unit 3 algebra matrices quadratic linear gcd lcm', board: 'samacheer', med: 'em', href: './samacheer.html#maths_em/math_em_u3' },
-      { title: '10th Maths (EM) • Unit 4: Geometry', meta: 'Samacheer • Similarity, Thales BPT, Pythagoras, Tangents', keys: 'maths em unit 4 geometry thales bpt pythagoras similarity tangents', board: 'samacheer', med: 'em', href: './samacheer.html#maths_em/math_em_u4' },
-      { title: '10th Maths (EM) • Unit 5: Coordinate Geometry', meta: 'Samacheer • Area of Triangle, Slope, Straight Line', keys: 'maths em unit 5 coordinate geometry slope straight line', board: 'samacheer', med: 'em', href: './samacheer.html#maths_em/math_em_u5' },
-      { title: '10th Maths (EM) • Unit 7: Mensuration', meta: 'Samacheer • Cylinder, Cone, Sphere, Frustum, Volume', keys: 'maths em unit 7 mensuration cylinder cone sphere frustum volume surface area', board: 'samacheer', med: 'em', href: './samacheer.html#maths_em/math_em_u7' },
-      { title: '10th Maths (EM) • Unit 8: Statistics & Probability', meta: 'Samacheer • Standard Deviation, Variance, Probability', keys: 'maths em unit 8 statistics probability standard deviation variance', board: 'samacheer', med: 'em', href: './samacheer.html#maths_em/math_em_u8' },
-      { title: '10th Maths (TM) • தமிழ் வழி அனைத்து அலகுகள்', meta: 'Samacheer Tamil Medium • Maths 1 to 8 Units', keys: 'maths tm tamil medium கணிதம்', board: 'samacheer', med: 'tm', href: './samacheer.html#maths_tm/math_tm_u1' },
-      { title: '🔥 Repeatedly Asked Important Questions (2022–2026)', meta: 'Public Exam Bank • Frequently Asked Important Qns', keys: 'important questions repeated most asked pyq public exam bank', board: 'samacheer', href: './samacheer.html#maths_em/public_exam_bank/repeated' },
-      { title: 'CBSE Ch 5 Q43 • House Numbers AP Sum', meta: 'CBSE Class 10 Maths • Arithmetic Progressions Q43', keys: 'cbse ch5 ch 5 q43 q 43 arithmetic progressions ap houses 1 to 49', board: 'cbse10', href: './cbse10.html#chapter/m10_ch5/q/c5_q43' },
-      { title: 'CBSE Ch 5 Q44 • First Negative Term of AP', meta: 'CBSE Class 10 Maths • Arithmetic Progressions Q44', keys: 'cbse ch5 ch 5 q44 q 44 arithmetic progressions first negative term 121 117 113', board: 'cbse10', href: './cbse10.html#chapter/m10_ch5/q/c5_q44' },
-      { title: 'CBSE Ch 4 • Quadratic Equations (incl. Q32, Q34, Q43)', meta: 'CBSE Class 10 Maths • Video & Blackboard Solutions', keys: 'cbse ch4 ch 4 quadratic equations q32 q34 q43', board: 'cbse10', href: './cbse10.html#chapter/m10_ch4' },
-      { title: 'CBSE Ch 8 & 9 • Trigonometry & Applications', meta: 'CBSE Class 10 Maths • NCERT Identities & Heights', keys: 'cbse ch8 ch9 trigonometry heights distances', board: 'cbse10', href: './cbse10.html#chapter/m10_ch8' },
-      { title: 'CBSE Class 10 • All Chapters & AI Teacher', meta: 'CBSE 2026-27 • Maths & Science Interactive Guide', keys: 'cbse science maths formulas sample papers', board: 'cbse10', href: './cbse10.html' },
-      { title: 'Samacheer • Tamil, English, Science & Social', meta: 'Full Syllabus • Search in Samacheer Hub', keys: 'samacheer science physics chemistry biology social history geography civics economics tamil english grammar', board: 'samacheer', href: './samacheer.html' }
+      // Samacheer Quick Hubs & Units
+      { title: '10th Maths (EM) • Unit 6: Trigonometry', meta: 'Samacheer • sin, cos, tan, Heights & Distances', keys: 'samacheer maths em unit 6 trigonometry trig sin cos tan identity height distance', board: 'samacheer', sub: 'maths', med: 'em', href: './samacheer.html#maths_em/math_em_u6' },
+      { title: '10th Maths (TM) • அலகு 6: முக்கோணவியல்', meta: 'Samacheer TM • முக்கோணவியல் Trigonometry', keys: 'samacheer maths tm unit 6 trigonometry முக்கோணவியல்', board: 'samacheer', sub: 'maths', med: 'tm', href: './samacheer.html#maths_tm/math_tm_u6' },
+      { title: '10th Maths (EM) • Unit 1: Relations & Functions', meta: 'Samacheer • Sets, Cartesian Product, Functions', keys: 'samacheer maths em unit 1 relation function set cartesian', board: 'samacheer', sub: 'maths', med: 'em', href: './samacheer.html#maths_em/math_em_u1' },
+      { title: '10th Maths (EM) • Unit 2: Numbers & Sequences', meta: 'Samacheer • Euclid, AP, GP, Series', keys: 'samacheer maths em unit 2 number sequence euclid arithmetic geometric', board: 'samacheer', sub: 'maths', med: 'em', href: './samacheer.html#maths_em/math_em_u2' },
+      { title: '10th Maths (EM) • Unit 3: Algebra', meta: 'Samacheer • Linear, Quadratic, Matrices, GCD, LCM', keys: 'samacheer maths em unit 3 algebra matrix quadratic linear gcd lcm', board: 'samacheer', sub: 'maths', med: 'em', href: './samacheer.html#maths_em/math_em_u3' },
+      { title: '10th Maths (EM) • Unit 4: Geometry', meta: 'Samacheer • Similarity, Thales BPT, Pythagoras, Tangents', keys: 'samacheer maths em unit 4 geometry thales bpt pythagoras similarity tangent', board: 'samacheer', sub: 'maths', med: 'em', href: './samacheer.html#maths_em/math_em_u4' },
+      { title: '10th Maths (EM) • Unit 5: Coordinate Geometry', meta: 'Samacheer • Area of Triangle, Slope, Straight Line', keys: 'samacheer maths em unit 5 coordinate geometry area triangle slope straight line', board: 'samacheer', sub: 'maths', med: 'em', href: './samacheer.html#maths_em/math_em_u5' },
+      { title: '10th Maths (EM) • Unit 7: Mensuration', meta: 'Samacheer • Cylinder, Cone, Sphere, Frustum, Volume', keys: 'samacheer maths em unit 7 mensuration cylinder cone sphere frustum volume surface area', board: 'samacheer', sub: 'maths', med: 'em', href: './samacheer.html#maths_em/math_em_u7' },
+      { title: '10th Maths (EM) • Unit 8: Statistics & Probability', meta: 'Samacheer • Standard Deviation, Variance, Probability', keys: 'samacheer maths em unit 8 statistic probability standard deviation variance', board: 'samacheer', sub: 'maths', med: 'em', href: './samacheer.html#maths_em/math_em_u8' },
+      { title: '10th Maths (TM) • தமிழ் வழி அனைத்து அலகுகள்', meta: 'Samacheer Tamil Medium • Maths 1 to 8 Units', keys: 'samacheer maths tm tamil medium கணிதம்', board: 'samacheer', sub: 'maths', med: 'tm', href: './samacheer.html#maths_tm/math_tm_u1' },
+      { title: '10th Science (EM) • All 23 Units', meta: 'Samacheer • Physics, Chemistry & Biology', keys: 'samacheer science em physics chemistry biology', board: 'samacheer', sub: 'science', med: 'em', href: './samacheer.html#science_em' },
+      { title: '10th Science (TM) • அறிவியல் அனைத்து அலகுகள்', meta: 'Samacheer TM • இயற்பியல், வேதியியல், உயிரியல்', keys: 'samacheer science tm அறிவியல் physics chemistry biology', board: 'samacheer', sub: 'science', med: 'tm', href: './samacheer.html#science_tm' },
+      { title: '10th Social Science (EM) • History, Geo, Civics, Eco', meta: 'Samacheer EM • Maps & All 27 Units', keys: 'samacheer social em history geography civics economics map', board: 'samacheer', sub: 'social', med: 'em', href: './samacheer.html#social_em' },
+      { title: '10th Social Science (TM) • சமூக அறிவியல்', meta: 'Samacheer TM • வரலாறு, புவியியல், குடிமையியல்', keys: 'samacheer social tm சமூக அறிவியல் map', board: 'samacheer', sub: 'social', med: 'tm', href: './samacheer.html#social_tm' },
+      { title: '10th English Grammar & Writing Hub', meta: 'Samacheer • Parts of Speech, Tenses & Quizzes', keys: 'samacheer english grammar writing tense parts of speech prose poem', board: 'samacheer', sub: 'english', href: './samacheer.html#english_grammar' },
+      { title: '10th Tamil (தமிழ்) • அனைத்து இயல்கள்', meta: 'Samacheer • உரைநடை, செய்யுள், இலக்கணம்', keys: 'samacheer tamil இயல் தமிழ் இலக்கணம்', board: 'samacheer', sub: 'tamil', med: 'tm', href: './samacheer.html#tamil' },
+      { title: '🔥 Repeatedly Asked Important Questions (2022–2026)', meta: 'Public Exam Bank • Frequently Asked Important Qns', keys: 'samacheer important question repeated most asked pyq public exam bank', board: 'samacheer', href: './samacheer.html#maths_em/public_exam_bank/repeated' },
+
+      // CBSE Class 10 Subject Hubs & Tools
+      { title: '🔬 CBSE Class 10 Science • All 13 NCERT Chapters', meta: 'CBSE Code 086 • Physics, Chemistry, Biology & Environment', keys: 'cbse ncert science code 086 physics chemistry biology environment', board: 'cbse10', sub: 'science', isHub: true, href: './cbse10.html#science' },
+      { title: '📐 CBSE Class 10 Mathematics • All 14 NCERT Chapters', meta: 'CBSE Standard (041) & Basic (241) • Full Syllabus', keys: 'cbse ncert maths mathematics standard 041 basic 241', board: 'cbse10', sub: 'maths', isHub: true, href: './cbse10.html#maths' },
+      { title: '🧪 CBSE Science Equations & Laws (All 13 Chapters)', meta: 'CBSE Class 10 Science • Chemical Reactions, Lens & Ohm Law', keys: 'cbse science formula formulas equation equations law laws physics chemistry', board: 'cbse10', sub: 'science', href: './cbse10.html#formulas/science' },
+      { title: '🧮 CBSE Maths Formulas Sheet (All 14 Chapters)', meta: 'CBSE Class 10 Maths • Quick Exam Revision Sheet', keys: 'cbse maths formula formulas theorem identity identities revision', board: 'cbse10', sub: 'maths', href: './cbse10.html#formulas' },
+      { title: '📄 CBSE Class 10 Sample Papers (80 Marks)', meta: 'CBSE 2026–27 • Maths Standard, Basic & Science Papers', keys: 'cbse sample paper papers model mock test 80 marks pyq', board: 'cbse10', href: './cbse10.html#papers' },
+      { title: '📊 CBSE Class 10 Marks Blueprint (80 + 20)', meta: 'CBSE 2026–27 • Chapter-Wise Weightage & Sections', keys: 'cbse blueprint marks weightage pattern section', board: 'cbse10', href: './cbse10.html#blueprint' },
+      { title: '🌍 CBSE Social Science • Syllabus & Planned Chapters', meta: 'CBSE Code 087 • History, Geography, Pol Sci, Economics', keys: 'cbse social history geography political science civics economics', board: 'cbse10', sub: 'social', href: './cbse10.html#preview/social' },
+
+      // CBSE Class 10 Maths Key Qs & All 14 Chapters
+      { title: 'CBSE Ch 5 Q43 • House Numbers AP Sum (1 to 49)', meta: 'CBSE Class 10 Maths • Arithmetic Progressions Q43 + Video', keys: 'cbse maths ch5 ch 5 q43 q 43 house number 1 to 49 arithmetic progression ap sum', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch5/q/c5_q43' },
+      { title: 'CBSE Ch 5 Q44 • First Negative Term of AP', meta: 'CBSE Class 10 Maths • Arithmetic Progressions Q44 + Video', keys: 'cbse maths ch5 ch 5 q44 q 44 first negative term 121 117 113 arithmetic progression ap', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch5/q/c5_q44' },
+      { title: 'CBSE Maths Ch 1 • Real Numbers', meta: 'CBSE NCERT Class 10 Maths • HCF, LCM, Irrational Proofs', keys: 'cbse maths ch1 ch 1 real number hcf lcm prime factor irrational root 2', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch1' },
+      { title: 'CBSE Maths Ch 2 • Polynomials', meta: 'CBSE NCERT Class 10 Maths • Zeroes & Coefficients', keys: 'cbse maths ch2 ch 2 polynomial zeroes quadratic alpha beta coefficient', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch2' },
+      { title: 'CBSE Maths Ch 3 • Pair of Linear Equations in Two Variables', meta: 'CBSE NCERT Class 10 Maths • Substitution, Elimination, Consistency', keys: 'cbse maths ch3 ch 3 linear equation pair variable substitution elimination consistent parallel', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch3' },
+      { title: 'CBSE Maths Ch 4 • Quadratic Equations (incl. Q32, Q34)', meta: 'CBSE NCERT Class 10 Maths • Discriminant, Roots & Video Solutions', keys: 'cbse maths ch4 ch 4 quadratic equation discriminant root nature q32 q34 train speed', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch4' },
+      { title: 'CBSE Maths Ch 5 • Arithmetic Progressions (AP)', meta: 'CBSE NCERT Class 10 Maths • nth Term & Sum of n Terms', keys: 'cbse maths ch5 ch 5 arithmetic progression ap nth term sum sn common difference', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch5' },
+      { title: 'CBSE Maths Ch 6 • Triangles', meta: 'CBSE NCERT Class 10 Maths • BPT / Thales Theorem & Similarity Criteria', keys: 'cbse maths ch6 ch 6 triangle similar similarity bpt basic proportionality thales theorem aaa sas sss geometry', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch6' },
+      { title: 'CBSE Maths Ch 7 • Coordinate Geometry', meta: 'CBSE NCERT Class 10 Maths • Distance & Section Formula', keys: 'cbse maths ch7 ch 7 coordinate geometry distance formula section midpoint collinear', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch7' },
+      { title: 'CBSE Maths Ch 8 • Introduction to Trigonometry', meta: 'CBSE NCERT Class 10 Maths • Trigonometric Ratios & Identities', keys: 'cbse maths ch8 ch 8 trigonometry ratio identity sin cos tan cosec sec cot', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch8' },
+      { title: 'CBSE Maths Ch 9 • Some Applications of Trigonometry', meta: 'CBSE NCERT Class 10 Maths • Heights & Distances, Elevation', keys: 'cbse maths ch9 ch 9 trigonometry application height distance angle elevation depression tower ladder', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch9' },
+      { title: 'CBSE Maths Ch 10 • Circles', meta: 'CBSE NCERT Class 10 Maths • Tangent Theorems & Point of Contact', keys: 'cbse maths ch10 ch 10 circle tangent secant point of contact radius perpendicular', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch10' },
+      { title: 'CBSE Maths Ch 11 • Areas Related to Circles', meta: 'CBSE NCERT Class 10 Maths • Sector, Segment & Arc Length', keys: 'cbse maths ch11 ch 11 area circle sector segment arc length quadrant', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch11' },
+      { title: 'CBSE Maths Ch 12 • Surface Areas and Volumes', meta: 'CBSE NCERT Class 10 Maths • Combination of Solids (Cone, Cylinder, Sphere)', keys: 'cbse maths ch12 ch 12 surface area volume mensuration cylinder cone sphere hemisphere cube', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch12' },
+      { title: 'CBSE Maths Ch 13 • Statistics', meta: 'CBSE NCERT Class 10 Maths • Mean, Median & Mode of Grouped Data', keys: 'cbse maths ch13 ch 13 statistic mean median mode grouped data assumed step deviation', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch13' },
+      { title: 'CBSE Maths Ch 14 • Probability', meta: 'CBSE NCERT Class 10 Maths • Dice, Coins, Cards & Events', keys: 'cbse maths ch14 ch 14 probability dice coin card playing complementary event', board: 'cbse10', sub: 'maths', href: './cbse10.html#chapter/m10_ch14' },
+
+      // CBSE Class 10 Science All 13 Chapters
+      { title: 'CBSE Science Ch 1 • Chemical Reactions and Equations', meta: 'CBSE NCERT Chemistry • Balancing, Decomposition, Displacement & Redox', keys: 'cbse science chemistry ch1 ch 1 chemical reaction equation balanced combination decomposition displacement redox oxidation reduction corrosion rancidity', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch1' },
+      { title: 'CBSE Science Ch 2 • Acids, Bases and Salts', meta: 'CBSE NCERT Chemistry • pH Scale, Chlor-Alkali, Baking & Washing Soda, POP', keys: 'cbse science chemistry ch2 ch 2 acid base salt indicator litmus ph neutralisation baking soda washing soda plaster paris bleaching powder', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch2' },
+      { title: 'CBSE Science Ch 3 • Metals and Non-metals', meta: 'CBSE NCERT Chemistry • Reactivity Series, Ionic Bonding & Metallurgy', keys: 'cbse science chemistry ch3 ch 3 metal nonmetal reactivity series amphoteric ionic extraction roasting calcination alloy galvanisation', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch3' },
+      { title: 'CBSE Science Ch 4 • Carbon and its Compounds', meta: 'CBSE NCERT Chemistry • Covalent Bond, IUPAC, Ethanol, Ethanoic Acid, Soaps', keys: 'cbse science chemistry ch4 ch 4 carbon compound covalent catenation homologous iupac alkane alkene ethanol ethanoic esterification soap detergent micelle', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch4' },
+      { title: 'CBSE Science Ch 5 • Life Processes', meta: 'CBSE NCERT Biology • Nutrition, Respiration, Heart & Excretion (Nephron)', keys: 'cbse science biology ch5 ch 5 life process nutrition photosynthesis digestion respiration aerobic heart blood xylem phloem excretion nephron kidney', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch5' },
+      { title: 'CBSE Science Ch 6 • Control and Coordination', meta: 'CBSE NCERT Biology • Neuron, Reflex Arc, Brain, Tropism & Hormones', keys: 'cbse science biology ch6 ch 6 control coordination neuron synapse reflex arc brain cerebellum tropism auxin hormone insulin adrenaline', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch6' },
+      { title: 'CBSE Science Ch 7 • How do Organisms Reproduce?', meta: 'CBSE NCERT Biology • Asexual Modes, Flower Pollination & Human Reproduction', keys: 'cbse science biology ch7 ch 7 organism reproduce reproduction dna fission budding fragmentation regeneration vegetative pollination fertilisation contraception', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch7' },
+      { title: 'CBSE Science Ch 8 • Heredity', meta: 'CBSE NCERT Biology • Mendel Laws, Monohybrid/Dihybrid Cross & Sex Determination', keys: 'cbse science biology ch8 ch 8 heredity genetic mendel monohybrid dihybrid dominant recessive genotype phenotype sex determination', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch8' },
+      { title: 'CBSE Science Ch 9 • Light – Reflection and Refraction', meta: 'CBSE NCERT Physics • Mirrors, Lenses, Snell Law & Ray Diagrams', keys: 'cbse science physics ch9 ch 9 light reflection refraction mirror lens concave convex magnification snell refractive index power dioptre ray diagram', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch9' },
+      { title: 'CBSE Science Ch 10 • The Human Eye and the Colourful World', meta: 'CBSE NCERT Physics • Myopia, Hypermetropia, Prism, Dispersion & Scattering', keys: 'cbse science physics ch10 ch 10 human eye accommodation myopia hypermetropia presbyopia prism dispersion rainbow refraction twinkling tyndall scattering', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch10' },
+      { title: 'CBSE Science Ch 11 • Electricity', meta: 'CBSE NCERT Physics • Ohm Law, Resistance, Series/Parallel & Power', keys: 'cbse science physics ch11 ch 11 electricity electric current ohm law resistance resistivity series parallel joule heating power kwh circuit', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch11' },
+      { title: 'CBSE Science Ch 12 • Magnetic Effects of Electric Current', meta: 'CBSE NCERT Physics • Solenoid, Fleming Left-Hand Rule & Domestic Circuits', keys: 'cbse science physics ch12 ch 12 magnetic effect electric current solenoid thumb fleming electromagnet domestic circuit fuse earthing', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch12' },
+      { title: 'CBSE Science Ch 13 • Our Environment', meta: 'CBSE NCERT Biology • Ecosystem, Food Chain, 10% Law & Ozone Layer', keys: 'cbse science biology ch13 ch 13 environment ecosystem food chain web 10 percent law trophic biomagnification ozone biodegradable', board: 'cbse10', sub: 'science', href: './cbse10.html#chapter/s10_ch13' }
     ];
 
     function vmNormLauncherQuery(raw) {
       var s = String(raw || '').toLowerCase().trim();
       s = s.replace(/[^\w\s\u0B80-\u0BFF]/g, ' ').replace(/\s+/g, ' ');
       var rules = [
-        [/\b(trignomentry|trignometry|trignomentri|trigonametry|trigno|trig)\b/g, 'trigonometry'],
+        [/\b(trignomentry|trignometry|trignomentri|trigonametry|trigonmetry|trigno|trig)\b/g, 'trigonometry'],
+        [/\b(tringle|tringles|triangl|triangles)\b/g, 'triangle'],
+        [/\b(circles)\b/g, 'circle'],
+        [/\b(polynomials)\b/g, 'polynomial'],
+        [/\b(equations|eqn|eqns)\b/g, 'equation'],
+        [/\b(arithemetic|arithmatic)\b/g, 'arithmetic'],
+        [/\b(progressions|progession)\b/g, 'progression'],
+        [/\b(quadratics|qudratic)\b/g, 'quadratic'],
+        [/\b(co[\s-]?ordinte|coordinat|coordinates)\b/g, 'coordinate'],
+        [/\b(geomentry|geomtry)\b/g, 'geometry'],
+        [/\b(mensuraton)\b/g, 'mensuration'],
+        [/\b(probablity|probablitiy)\b/g, 'probability'],
+        [/\b(statistics|stat)\b/g, 'statistic'],
+        [/\b(reactions)\b/g, 'reaction'],
+        [/\b(acids)\b/g, 'acid'],
+        [/\b(bases)\b/g, 'base'],
+        [/\b(salts)\b/g, 'salt'],
+        [/\b(metals)\b/g, 'metal'],
+        [/\b(non[\s-]?metals?)\b/g, 'nonmetal'],
+        [/\b(compounds)\b/g, 'compound'],
+        [/\b(processes)\b/g, 'process'],
+        [/\b(organisms)\b/g, 'organism'],
+        [/\b(reproduce|reproduction)\b/g, 'reproduction'],
+        [/\b(elecricity|electricty)\b/g, 'electricity'],
+        [/\b(reflections)\b/g, 'reflection'],
+        [/\b(refractions)\b/g, 'refraction'],
+        [/\b(magnets|magnetic)\b/g, 'magnetic'],
+        [/\b(formulas|formulae)\b/g, 'formula'],
+        [/\b(papers|qp|qps)\b/g, 'paper'],
         [/\bqns\b/g, 'questions'],
         [/\bqn\b/g, 'question'],
         [/\b(imp|impt|imprtant|importent)\b/g, 'important'],
         [/\b(pyq|pyqs|prev|previous|repeat|repeating|repeatedly)\b/g, 'repeated'],
-        [/\bchp?\s*(\d+)\b/g, 'ch$1'],
-        [/\bq\s*(\d+)\b/g, 'q$1'],
+        [/\b(chapter|chp|ch)\s*(\d+)\b/g, 'ch$2'],
+        [/\bq(?:uestion)?\s*(\d+)\b/g, 'q$1'],
         [/\bsci\b/g, 'science'],
         [/\bsoc\b/g, 'social'],
         [/\beng\b/g, 'english'],
         [/\btam\b/g, 'tamil'],
-        [/\bmath\b/g, 'maths'],
-        [/\barithmetic\s+progressions?\b/g, 'arithmetic progressions']
+        [/\bmathematics\b/g, 'maths'],
+        [/\bmath\b/g, 'maths']
       ];
       for (var i = 0; i < rules.length; i++) {
         s = s.replace(rules[i][0], rules[i][1]);
@@ -767,51 +842,116 @@
       var q = vmNormLauncherQuery(raw);
       if (!q) return { mode: 'empty', query: '', items: [] };
 
-      var cbseMatch = q.match(/\bcbse\b.*?\bch\s*(\d{1,2})\b(?:\s+q\s*(\d{1,3}))?|\bch\s*(\d{1,2})\b(?:\s+q\s*(\d{1,3}))?/);
-      if (q.indexOf('cbse') !== -1 && cbseMatch) {
-        var chNum = cbseMatch[1] || cbseMatch[3];
-        var qNum = cbseMatch[2] || cbseMatch[4];
-        var chInt = parseInt(chNum, 10);
-        if (chInt >= 1 && chInt <= 14) {
-          var cbseHref = './cbse10.html#chapter/m10_ch' + chInt + (qNum ? ('/q/c' + chInt + '_q' + qNum) : '');
-          var directItem = {
-            title: 'CBSE Maths Ch ' + chInt + (qNum ? (' • Question ' + qNum) : ' • Full Chapter'),
-            meta: 'Direct Jump • CBSE Class 10 Board Syllabus',
-            board: 'cbse10',
-            href: cbseHref
+      var hasCbse = /\b(cbse|ncert)\b/.test(q);
+      var hasSamacheer = /\b(samacheer|tn|tm|em)\b/.test(q) || /[\u0B80-\u0BFF]/.test(q);
+      var wantsSci = /\b(science|physics|chemistry|biology)\b/.test(q);
+      var wantsMaths = /\b(maths)\b/.test(q);
+      var wantsSocial = /\b(social|history|geography|civics|economics)\b/.test(q);
+
+      var cbseMatch = q.match(/\bch\s*(\d{1,2})\b(?:\s+q\s*(\d{1,3}))?/);
+      if (hasCbse && cbseMatch) {
+        var chInt = parseInt(cbseMatch[1], 10);
+        var qNum = cbseMatch[2];
+        if (wantsSci && chInt >= 1 && chInt <= 13) {
+          var qPad = qNum ? ('/q/sc' + chInt + '_q' + (parseInt(qNum, 10) < 10 ? '0' + parseInt(qNum, 10) : parseInt(qNum, 10))) : '';
+          return {
+            mode: 'direct',
+            query: q,
+            items: [{
+              title: 'CBSE Science Ch ' + chInt + (qNum ? (' • Question ' + qNum) : ' • Full Chapter'),
+              meta: 'Direct Jump • CBSE Class 10 Science NCERT',
+              board: 'cbse10',
+              href: './cbse10.html#chapter/s10_ch' + chInt + qPad
+            }]
           };
-          return { mode: 'direct', query: q, items: [directItem] };
+        }
+        if (chInt >= 1 && chInt <= 14) {
+          return {
+            mode: 'direct',
+            query: q,
+            items: [{
+              title: 'CBSE Maths Ch ' + chInt + (qNum ? (' • Question ' + qNum) : ' • Full Chapter'),
+              meta: 'Direct Jump • CBSE Class 10 Maths NCERT',
+              board: 'cbse10',
+              href: './cbse10.html#chapter/m10_ch' + chInt + (qNum ? ('/q/c' + chInt + '_q' + qNum) : '')
+            }]
+          };
         }
       }
 
+      var scopeWords = {
+        cbse: 1, ncert: 1, samacheer: 1, tn: 1, class: 1, '10': 1, '10th': 1, std: 1,
+        tm: 1, em: 1, tamil: 1, english: 1, medium: 1, maths: 1, science: 1, social: 1,
+        open: 1, show: 1, chapter: 1, unit: 1
+      };
       var tokens = q.split(' ').filter(Boolean);
-      var isImpIntent = /\b(important|repeated)\b/.test(q) || /\bquestions?\b/.test(q) && tokens.length <= 3;
+      var topicTokens = tokens.filter(function (t) { return !scopeWords[t]; });
+      var isImpIntent = !hasCbse && (/\b(important|repeated)\b/.test(q) || (/\bquestions?\b/.test(q) && tokens.length <= 3));
 
       var scored = [];
       for (var i = 0; i < VM_LAUNCHER_CATALOG.length; i++) {
         var item = VM_LAUNCHER_CATALOG[i];
-        var hay = (item.title + ' ' + item.meta + ' ' + item.keys).toLowerCase();
-        var score = 0;
-        var matchedTokens = 0;
-        for (var t = 0; t < tokens.length; t++) {
-          var tok = tokens[t];
-          if (hay.indexOf(tok) !== -1) {
-            matchedTokens++;
-            score += tok.length >= 5 ? 6 : 3;
+        if (hasCbse && !hasSamacheer && item.board !== 'cbse10') continue;
+        if (hasSamacheer && !hasCbse && item.board !== 'samacheer') continue;
+
+        var titleLow = (item.title || '').toLowerCase();
+        var hay = (titleLow + ' ' + (item.meta || '') + ' ' + (item.keys || '')).toLowerCase();
+
+        var topicHits = 0;
+        var topicScore = 0;
+        for (var t = 0; t < topicTokens.length; t++) {
+          var tok = topicTokens[t];
+          if (titleLow.indexOf(tok) !== -1) {
+            topicHits++;
+            topicScore += 14;
+          } else if (hay.indexOf(tok) !== -1) {
+            topicHits++;
+            topicScore += (tok.length >= 5 ? 8 : 5);
           }
         }
-        if (q.indexOf('em') !== -1 && item.med === 'em') score += 5;
-        if (q.indexOf('tm') !== -1 && item.med === 'tm') score += 5;
-        if (q.indexOf('cbse') !== -1 && item.board === 'cbse10') score += 6;
-        if (matchedTokens > 0) {
-          if (matchedTokens === tokens.length) score += 8;
-          scored.push({ item: item, score: score, matched: matchedTokens });
+        // CRITICAL: If user gave topic words (like "triangle" in "cbse triangle"), reject items with 0 topic hits!
+        if (topicTokens.length > 0 && topicHits === 0) continue;
+
+        var score = topicScore;
+        if (topicTokens.length > 0 && topicHits === topicTokens.length) score += 12;
+
+        // Scope matching (board, subject, medium)
+        if (hasCbse && item.board === 'cbse10') score += 6;
+        if (q.indexOf('em') !== -1 && item.med === 'em') score += 6;
+        if (q.indexOf('tm') !== -1 && item.med === 'tm') score += 6;
+        if (wantsSci && item.sub === 'science') score += (item.isHub ? 14 : 8);
+        if (wantsMaths && item.sub === 'maths') score += (item.isHub ? 14 : 8);
+        if (wantsSocial && item.sub === 'social') score += 10;
+        if (topicTokens.length === 0) {
+          // Pure subject / hub query like "cbse science", "cbse maths", "maths tm"
+          var scopeHits = 0;
+          for (var sIdx = 0; sIdx < tokens.length; sIdx++) {
+            if (hay.indexOf(tokens[sIdx]) !== -1) { scopeHits++; score += 5; }
+          }
+          if (scopeHits === 0) continue;
+          if (item.isHub && scopeHits === tokens.length) score += 8;
+        }
+
+        if (score > 0) {
+          scored.push({ item: item, score: score, topicHits: topicHits });
         }
       }
       scored.sort(function (a, b) { return b.score - a.score; });
 
-      var hasStrongMatch = scored.length > 0 && scored[0].score >= 8;
-      var results = scored.slice(0, 4).map(function (s) { return s.item; });
+      var hasStrongMatch = scored.length > 0 && (topicTokens.length > 0 ? scored[0].topicHits > 0 : scored[0].score >= 8);
+      var results = scored.slice(0, 5).map(function (s) { return s.item; });
+
+      // If CBSE query didn't hit a specific chapter above, send user into full 27-chapter CBSE search results!
+      if (hasCbse && !hasStrongMatch) {
+        var cbseSearchCard = {
+          title: '🔍 Search CBSE 10 for "' + String(raw || '').trim() + '"',
+          meta: 'Search all 27 NCERT Maths & Science chapters, formulas & Q&A',
+          board: 'cbse10',
+          href: './cbse10.html#search=' + encodeURIComponent(String(raw || '').trim())
+        };
+        return { mode: 'match', query: q, items: [cbseSearchCard].concat(results).slice(0, 4) };
+      }
+
       if (isImpIntent || !hasStrongMatch) {
         var repeatedHref = './samacheer.html#go=' + encodeURIComponent(raw || 'important qns');
         var repeatedCard = {

@@ -334,11 +334,49 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c5_q37", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks (Case Study)", level: "both",
+        videoFile: "videos/cbse_m10_ch5_q37_auditorium.mp4",
         q: "Q37. In a school auditorium, Row 1 has 20 seats, Row 2 has 24 seats, Row 3 has 28 seats, and so on for 15 rows.<br>(i) How many seats are in the 15th (last) row?<br>(ii) How many total seats are in the auditorium?",
-        ans: "<div class='step-line'>AP: 20, 24, 28, ... (a = 20, d = 4, n = 15).</div><div class='step-line'><b>(i)</b> a₁₅ = 20 + 14(4) = 20 + 56 = <b>76 seats</b>.</div><div class='step-line'><b>(ii)</b> S₁₅ = (15/2)(20 + 76) = (15/2)(96) = 15 × 48 = <b>720 seats</b>.</div><span class='ans-box'>Last row: 76 seats • Total: 720 seats</span>",
-        teacherNote: "Once you compute a₁₅ = 76 in part (i), plug it straight into the shorter formula (n/2)(a + l) for part (ii)!",
+        ans: "<div class='step-line'><b>Identify AP Pattern:</b> Seats per row form 20, 24, 28, … (+4 seats added each row) for 15 rows ⇒ <b>a = 20, d = 4, n = 15</b>.</div><div class='step-line'><b>(i) Seats in the 15th (last) row — General Term aₙ = a + (n − 1)d:</b><br>Row 1 already has 20 seats, so we jump forward only <b>15 − 1 = 14 times</b> (NOT 15!):<br>a₁₅ = 20 + (15 − 1)(4) = 20 + 14(4) = 20 + 56 = <b>76 seats</b>.</div><div class='step-line'><b>(ii) Total seats in all 15 rows — Sum Formula Sₙ:</b><br>• Short form (using l = a₁₅ = 76): S₁₅ = (15/2)(20 + 76) = (15/2)(96) = 15 × 48 = <b>720 seats</b>.<br>• Full form check: S₁₅ = (15/2)[2(20) + (15 − 1)(4)] = (15/2)(40 + 56) = (15/2)(96) = <b>720 seats</b>.<br><i>Why it works (Opposite-Pairs Check):</i> Row 1 (20) + Row 15 (76) = <b>96</b>, Row 2 (24) + Row 14 (72) = <b>96</b>, … ⇒ (15/2) pairs × 96 = <b>720</b>!</div><span class='ans-box'>(i) 15th Row: 76 seats • (ii) Total Auditorium: 720 seats</span>",
+        teacherNote: "<b>Exam Solving Points:</b><br>• <b>1. Why 14 Jumps (Not 15):</b> Row 1 already starts at 20 seats, so advancing to Row 15 takes <b>15 − 1 = 14</b> additions of +4 (avoid the trap 20 + 15 × 4 = 80 ❌).<br>• <b>2. Single Row vs Total Hall:</b> One specific row ('in the 15th row') uses <b>aₙ = a + (n − 1)d</b>, while entire auditorium ('total seats') uses <b>Sₙ</b>.<br>• <b>3. Opposite-Pairs Intuition:</b> Pairing ends inward — Row 1 (20) + Row 15 (76) = 96, Row 2 (24) + Row 14 (72) = 96 — explains why multiplying (15/2) × 96 gives 720!<br>• <b>4. Calculation Shortcut:</b> Once a₁₅ = 76 is known from (i), divide even 96 by 2 first (48) before multiplying 15 × 48 = 720.",
         practice: { q: "Which row has exactly 56 seats?", ans: "20 + 4(n - 1) = 56 ⇒ 4(n - 1) = 36 ⇒ <b>10th row</b>." },
-        steps: [{ badge: "15th Row", html: "20 + 14(4) = <b>76</b>" }, { badge: "Total Seats", html: "(15/2)(20 + 76) = <b>720</b>" }]
+        steps: [
+          {
+            badge: "Spot the Row Pattern (a, d, n)",
+            html: "<div class='bb-factor-box'>Seats per row: <b>Row 1: 20</b> → <b>Row 2: 24</b> → <b>Row 3: 28</b> … (up to Row 15)<br>• First term: <b>a = 20</b> &nbsp;• Common difference: <b>d = +4</b> &nbsp;• Total rows: <b>n = 15</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Constant Jump:</b> Every new row increases by exactly +4 seats, forming an Arithmetic Progression.</div></div></div>",
+            note: "List a = 20, d = 4, and n = 15 clearly before choosing any formula.",
+            speech: "First spot the seating pattern: Row 1 has 20 seats, Row 2 has 24 seats, and Row 3 has 28 seats. Because every next row adds 4 seats, this is an Arithmetic Progression with first term a equals 20, common difference d equals 4, and total rows n equals 15."
+          },
+          {
+            badge: "Part (i): Why 14 Jumps (Not 15!)",
+            html: "<div class='bb-factor-box'>Formula for 1 specific row: <b>aₙ = a + (n − 1)d</b><br>For 15th row: <b>n − 1 = 15 − 1 = 14 steps</b> of +4<div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>⚠️ Crucial Understanding:</b> Why add 4 only <b>14 times</b> instead of 15? Because <b>Row 1 already starts with 20 seats</b> — we only step forward 14 gaps from Row 1 to Row 15!</div></div></div>",
+            note: "Most common board-exam error here is computing 20 + 15(4) = 80 instead of 20 + 14(4) = 76.",
+            speech: "Part 1 asks for seats in the 15th row alone, so use a n equals a plus n minus 1 times d. Notice 15 minus 1 gives 14 jumps of plus 4, not 15, because Row 1 already starts with 20 seats."
+          },
+          {
+            badge: "Part (i): Calculate Row 15 Seats (76)",
+            html: "<div class='bb-factor-box'>a₁₅ = 20 + (15 − 1)(4)<br>= 20 + 14 × 4 = 20 + 56<br>= <span class='bb-ans-pill'>76 seats in 15th row</span></div>",
+            note: "Always write the unit 'seats' in your final boxed part (i) answer.",
+            speech: "Substitute a equals 20 and 14 times 4 equals 56. Adding 20 plus 56 gives 76 seats in the 15th and last row."
+          },
+          {
+            badge: "Part (ii): Total Auditorium Seats S₁₅",
+            html: "<div class='bb-factor-box'>Short Form (with l = a₁₅ = 76): <b>Sₙ = (n/2)(a + l)</b><br>S₁₅ = (15/2)(20 + 76) = (15/2)(96) = 15 × 48 = <span class='bb-ans-pill'>720 total seats</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Full Formula Check:</b> S₁₅ = (15/2)[2(20) + (15 − 1)(4)] = (15/2)(40 + 56) = 15 × 48 = <b>720 seats</b> ✓<br><b>Mental Tip:</b> Halve 96 ÷ 2 = <b>48</b> first, then compute 15 × 48 = 720!</div></div></div>",
+            note: "Using Sₙ = (n/2)(a + l) with l = 76 from part (i) saves time and matches Sₙ = (n/2)[2a + (n-1)d].",
+            speech: "Part 2 asks for total seats across all 15 rows, so use the sum formula S n equals n divided by 2 times a plus l. Plug in 15 divided by 2 times 20 plus 76, which is 15 divided by 2 times 96. Divide 96 by 2 to get 48, and 15 times 48 gives 720 total seats."
+          },
+          {
+            badge: "Visual Proof: Opposite-Pairs Method",
+            html: "<div class='bb-factor-box'><b>Why does (15/2)(20 + 76) work?</b> Pair ends inward!<br>• Row 1 (20) + Row 15 (76) = <b>96 seats</b><br>• Row 2 (24) + Row 14 (72) = <b>96 seats</b><br>• Row 3 (28) + Row 13 (68) = <b>96 seats</b><br>(15/2) symmetric pairs × 96 = <span class='bb-ans-pill'>720 seats ✓</span></div>",
+            note: "Gauss's pairing trick explains WHY the AP sum formula works—great for remembering (n/2)(a + l) under exam stress!",
+            speech: "Why does this sum formula work? Pair outer rows moving inward: Row 1 with 20 seats plus Row 15 with 76 seats equals 96. Row 2 with 24 plus Row 14 with 72 also equals 96. Multiplying 15 divided by 2 pairs by 96 gives 720 total seats!"
+          },
+          {
+            badge: "Exam Trap & Self-Check",
+            html: "<div class='bb-tip-box'><b>🎯 Quick Classroom Exam Check:</b><br>• <b>Single Row (15th row):</b> use <b>aₙ</b> → <b>76 seats</b><br>• <b>Entire Auditorium (Total):</b> use <b>Sₙ</b> → <b>720 seats</b><br>• <b>Avoid Trap:</b> 15 rows ⇒ <b>14 additions</b> of d = 4 (not 15!)</div>",
+            note: "Always re-read both parts to confirm single-row answer (76) vs cumulative auditorium total (720).",
+            speech: "Before finishing, double check the two key exam rules: use a n for a single row to get 76 seats, use S n for total seats to get 720 seats, and always use n minus 1 jumps, 14 instead of 15."
+          }
+        ]
       },
       {
         id: "c5_q38", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
@@ -386,45 +424,45 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         id: "c5_q43", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 4, type: "HOTS (4M)", level: "standard",
         videoUrl: "https://youtu.be/06vej0Fyr5w",
         q: "Q43. The houses of a row are numbered consecutively from 1 to 49. Show that there is a value of x such that the sum of numbers of houses preceding x equals the sum of numbers of houses following x. Find x.",
-        ans: "<div class='step-line'>Sum before x = Sₓ₋₁; Sum after x = S₄₉ - Sₓ.</div><div class='step-line'>(x - 1)x / 2 = (49 × 50 / 2) - x(x + 1) / 2.<br>Multiply by 2: x² - x = 2450 - x² - x ⇒ 2x² = 2450 ⇒ x² = 1225 ⇒ <b>x = 35</b>.</div><span class='ans-box'>x = 35</span>",
-        teacherNote: "NCERT Optional Exercise classic! Watch how both '-x' terms cancel completely, leaving 2x² = 2450 → x = √1225 = 35!",
+        ans: "<div class='step-line'><b>Understand Setup:</b> House x itself sits in the middle and is <b>not included</b> in either sum: left side has houses <b>1 to (x − 1)</b>; right side has houses <b>(x + 1) to 49</b>.</div><div class='step-line'><b>Use Formula Sₙ = n(n + 1)/2:</b> Total of all 49 houses: S₄₉ = (49 × 50)/2 = <b>1225</b>.<br>Sum before x = Sₓ₋₁ = <b>(x − 1)x / 2</b>.<br>Sum after x = S₄₉ − Sₓ = <b>1225 − x(x + 1) / 2</b>.</div><div class='step-line'><b>Solve &amp; Cancel Linear Terms:</b><br>(x − 1)x / 2 = 1225 − x(x + 1) / 2<br>⇒ (x² − x)/2 + (x² + x)/2 = 1225 ⇒ 2x²/2 = 1225 ⇒ <b>x² = 1225</b> ⇒ <b>x = 35</b> (reject −35).</div><div class='step-line'><b>Verify:</b> Before 35: 34 × 35 / 2 = <b>595</b>; After 35: 1225 − (35 × 36)/2 = 1225 − 630 = <b>595</b> ✓!</div><span class='ans-box'>x = 35</span>",
+        teacherNote: "<b>Exam Solving Points:</b><br>• <b>1. Exclude House x Itself:</b> Houses before x stop at <b>(x − 1)</b>, NOT x!<br>• <b>2. Clever Right-Sum Trick:</b> Never build a messy AP from (x + 1) to 49 — simply subtract <b>S₄₉ − Sₓ</b>!<br>• <b>3. Clean Cancellation &amp; √1225 Trick:</b> −x and +x cancel out completely leaving x² = 1225. For numbers ending in 25: 12 = 3 × 4, so √1225 = <b>35</b> immediately!<br>• <b>4. Verification:</b> 595 before house 35 equals 595 after house 35 ✓.",
         practice: { q: "Check both sums for x = 35.", ans: "1..34: 34×35/2 = <b>595</b>; 36..49: 14×85/2 = <b>595 ✓</b>." },
         steps: [
           {
             badge: "Understand the Houses Row (1 to 49)",
-            html: "<div class='bb-factor-box'>Houses on the street: <b>1, 2, ..., (x − 1)</b> | <b>[House x]</b> | <b>(x + 1), ..., 49</b><br>We want: <b>Sum before house x = Sum after house x</b></div>",
-            note: "House x itself is left out of both sums — only houses 1 to x−1 go on the left, and x+1 to 49 go on the right.",
-            speech: "Let us understand the house numbers problem. Houses are numbered 1 to 49 in order. We want to find a balancing house number x, such that the sum of house numbers before x equals the sum of house numbers after x."
+            html: "<div class='bb-factor-box'>Houses on street: <b>1, 2, …, (x − 1)</b> | <b>[House x]</b> | <b>(x + 1), …, 49</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Key Point:</b> House <b>x</b> itself is left OUT of both sums!</div><div class='bb-detail-line'>• <b>Left side (preceding):</b> houses 1 to (x − 1)</div><div class='bb-detail-line'>• <b>Right side (following):</b> houses (x + 1) to 49</div></div></div>",
+            note: "Setting the boundary at (x - 1) on the left and (x + 1) on the right avoids the common off-by-one mistake.",
+            speech: "Let us understand the house numbers problem. Houses are numbered 1 to 49 in order. Remember that house x itself is left out of both sums: only houses 1 to x minus 1 go on the left, and x plus 1 to 49 go on the right."
           },
           {
-            badge: "Formula Needed: Sum of First n Natural Numbers",
-            html: "<div class='bb-factor-box'>Key Identity: <span class='bb-ans-pill'>Sₙ = n(n + 1) / 2</span><br>Total of all 49 houses: S₄₉ = (49 × 50) / 2 = 49 × 25 = <b>1225</b></div>",
-            note: "Because the house numbers start at 1 and go up by 1, the natural-number sum formula Sₙ = n(n+1)/2 makes it super fast!",
-            speech: "First keep our formula ready: the sum of the first n natural numbers is n into n plus 1, divided by 2. So the sum of all 49 houses is 49 times 50, divided by 2, which equals 1225."
+            badge: "Use Formula Sₙ = n(n + 1)/2 for 1 to 49",
+            html: "<div class='bb-factor-box'>Key Identity: <span class='bb-ans-pill'>Sₙ = n(n + 1) / 2</span><br>Total of all 49 houses: S₄₉ = (49 × 50) / 2 = 49 × 25 = <b>1225</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Why this formula works:</b> House numbers start at 1 with step +1, so summing 1 to n is n(n + 1) / 2 immediately!</div></div></div>",
+            note: "Computing S₄₉ = 1225 once now makes writing the right-side sum super clean.",
+            speech: "Since house numbers go 1, 2, 3 up to 49, use the sum of natural numbers formula S n equals n into n plus 1, divided by 2. The total sum of all 49 houses is 49 times 50, divided by 2, which equals 1225."
           },
           {
-            badge: "Write Left Sum & Right Sum in Terms of x",
-            html: "<div class='bb-factor-box'>• Sum before x (1 to x − 1): <b>Sₓ₋₁ = (x − 1)x / 2</b><br>• Sum up to x (1 to x): <b>Sₓ = x(x + 1) / 2</b><br>• Sum after x (x + 1 to 49): <b>S₄₉ − Sₓ = 1225 − x(x + 1) / 2</b></div>",
-            note: "Subtracting Sₓ from S₄₉ leaves every house from x+1 through 49 cleanly!",
-            speech: "Now set up both sides. The sum of houses before x is x minus 1 times x, divided by 2. And the sum after x equals the total 1225 minus the sum up to x, which is x times x plus 1, divided by 2."
+            badge: "Express Left Sum & Right Sum Using Subtraction",
+            html: "<div class='bb-factor-box'>• Left sum (1 to x − 1): <b>Sₓ₋₁ = (x − 1)x / 2</b><br>• Sum up to x (1 to x): <b>Sₓ = x(x + 1) / 2</b><br>• Right sum (x + 1 to 49): <b>S₄₉ − Sₓ = 1225 − x(x + 1) / 2</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Why S₄₉ − Sₓ?</b> Subtracting houses 1..x from all 49 leaves houses (x + 1)..49 cleanly without finding number of remaining terms!</div></div></div>",
+            note: "Always subtract Sₓ from total S₄₉ rather than computing a separate AP sum from x + 1 to 49.",
+            speech: "Write the left sum as x minus 1 times x, divided by 2. Instead of building a separate A P from x plus 1 to 49, find the right sum cleanly by taking total 1225 minus S x, which is x times x plus 1, divided by 2."
           },
           {
-            badge: "Equate Both Sides & Clear Fractions",
-            html: "<div class='bb-factor-box'>(x − 1)x / 2 = 1225 − x(x + 1) / 2<br>Move −Sₓ left: <b>(x² − x)/2 + (x² + x)/2 = 1225</b><br>(2x²) / 2 = 1225 ⇒ <span class='bb-ans-pill'>x² = 1225</span></div>",
-            note: "Watch −x and +x cancel out completely — no messy middle term to factor!",
-            speech: "Set both sums equal and bring the x term from the right side to the left. Expanding gives x squared minus x divided by 2, plus x squared plus x divided by 2, equals 1225. Both x terms cancel out, leaving 2 x squared divided by 2 equals 1225, so x squared equals 1225."
+            badge: "Equate Both Sums & Watch −x and +x Cancel",
+            html: "<div class='bb-factor-box'>(x − 1)x / 2 = 1225 − x(x + 1) / 2<br>Move −Sₓ left: <b>(x² − x)/2 + (x² + x)/2 = 1225</b><br>(2x²) / 2 = 1225 ⇒ <span class='bb-ans-pill'>x² = 1225</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Key Observation:</b> <b>−x</b> and <b>+x</b> cancel completely, leaving pure x² = 1225 — no middle-term factoring needed!</div></div></div>",
+            note: "Moving Sₓ to the left combines denominators cleanly and cancels linear x terms in one step.",
+            speech: "Set both sums equal and move minus S x to the left. Expanding gives x squared minus x by 2 plus x squared plus x by 2 equals 1225. Notice minus x and plus x cancel completely! That leaves 2 x squared divided by 2 equals 1225, so x squared equals 1225."
           },
           {
             badge: "Solve x² = 1225 & Reality Check",
-            html: "<div class='bb-factor-box'>x = ±√1225 = <b>±35</b><br>Reject x = −35 (house numbers are positive, 1 to 49)<br>Balancing House Number: <span class='bb-ans-pill'>x = 35</span></div>",
-            note: "Shortcut for √1225: numbers ending in 25 come from (k5)² = k(k+1)25; since 3 × 4 = 12, √1225 = 35 instantly!",
-            speech: "Taking the square root gives x equals plus or minus 35. Since house numbers run from 1 to 49, reject minus 35. Therefore, the balancing house number is x equals 35."
+            html: "<div class='bb-factor-box'>x = ±√1225 = <b>±35</b><br>Reject x = −35 ❌ (house numbers run from 1 to 49)<br>Balancing House: <span class='bb-ans-pill'>x = 35</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Shortcut for √1225:</b> Numbers ending in 25 come from (k5)² = k(k+1)25. Since 12 = <b>3 × 4</b>, √1225 = <b>35</b>!</div></div></div>",
+            note: "Remember both square roots (+35 and -35) before rejecting -35 with a clear reason.",
+            speech: "Taking the square root gives x equals plus or minus 35. Since house numbers are positive between 1 and 49, reject minus 35. Use the k 5 shortcut: 12 equals 3 times 4, so square root of 1225 is 35 instantly!"
           },
           {
-            badge: "Final Verification (Before 35 = After 35)",
-            html: "<div class='bb-factor-box'>• Before 35 (1 to 34): (34 × 35) / 2 = <b>595</b><br>• After 35 (36 to 49): 1225 − (35 × 36) / 2 = 1225 − 630 = <b>595 ✓</b></div><div class='bb-sub-ans'>Both sides equal 595! Final Answer: <b>x = 35</b></div>",
-            note: "Always verify both sums in HOTS questions — seeing 595 = 595 proves your answer is 100% right!",
-            speech: "Let us verify our answer. The sum of houses 1 to 34 is 34 times 35 divided by 2, equals 595. The sum of houses 36 to 49 is 1225 minus 630, which also equals 595. Both sides match!"
+            badge: "Verify Balance (Before 35 = After 35)",
+            html: "<div class='bb-factor-box'>• Before house 35 (1 to 34): (34 × 35) / 2 = <b>595</b><br>• After house 35 (36 to 49): 1225 − (35 × 36) / 2 = 1225 − 630 = <b>595 ✓</b></div><div class='bb-sub-ans'>595 = 595 verified! Final Answer: <span class='bb-ans-pill'>x = 35</span></div>",
+            note: "Seeing 595 = 595 guarantees full marks and zero arithmetic slips.",
+            speech: "Let us verify both sides: houses 1 to 34 sum to 595, and houses 36 to 49 give 1225 minus 630, which is also 595. Both sums match! So x equals 35."
           }
         ]
       },
@@ -432,45 +470,45 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         id: "c5_q44", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
         videoUrl: "https://youtu.be/ajz0NNWR4ss",
         q: "Q44. Which term of the AP: 121, 117, 113, ... is its first negative term?",
-        ans: "<div class='step-line'>a = 121, d = -4. For a negative term, set <b>aₙ &lt; 0</b>.</div><div class='step-line'>121 + (n - 1)(-4) &lt; 0 ⇒ 125 - 4n &lt; 0 ⇒ n &gt; 125/4 = 31.25.</div><div class='step-line'>The smallest integer greater than 31.25 is <b>n = 32</b>.</div><span class='ans-box'>32nd term (value = -3)</span>",
-        teacherNote: "Check: a₃₁ = 121 - 30(4) = +1 (still positive!); a₃₂ = 121 - 31(4) = <b>-3</b> (first negative ✓!).",
+        ans: "<div class='step-line'><b>Identify a &amp; d:</b> AP 121, 117, 113, … has <b>a = 121</b> and <b>d = 117 − 121 = −4</b> (negative d ⇒ decreasing sequence heading below 0).</div><div class='step-line'><b>Simplify aₙ:</b> aₙ = 121 + (n − 1)(−4) = 121 − 4n + 4 = <b>125 − 4n</b> (careful: (−1)(−4) = <b>+4</b>!).</div><div class='step-line'><b>Solve Inequality aₙ &lt; 0:</b> 125 − 4n &lt; 0 ⇒ 125 &lt; 4n (move −4n right to avoid flipping &lt;!) ⇒ n &gt; 125/4 = <b>31.25</b>.</div><div class='step-line'><b>Pick Next Whole Number &amp; Verify Boundary:</b> Smallest integer &gt; 31.25 is <b>n = 32</b> (never round down to 31!).<br>Check: a₃₁ = 125 − 124 = <b>+1</b> (positive); a₃₂ = 125 − 128 = <b>−3</b> (first negative ✓!).</div><span class='ans-box'>32nd term (value = −3)</span>",
+        teacherNote: "<b>Exam Solving Points:</b><br>• <b>1. Negative Sign Trap:</b> In 121 + (n − 1)(−4), multiply both parts carefully: (−1) × (−4) = <b>+4</b>, giving 125 − 4n.<br>• <b>2. Safe Inequality Trick:</b> Move <b>−4n</b> to the right (125 &lt; 4n) so you divide by +4 and NEVER forget to flip '&lt;' when dividing by a negative!<br>• <b>3. Step UP Rule:</b> n &gt; 31.25 means n CANNOT be 31 — always jump UP to the next whole number, <b>n = 32</b>, and verify a₃₁ &gt; 0 vs a₃₂ &lt; 0.",
         practice: { q: "Find the first negative term of 20, 19¼, 18½, 17¾, ...", ans: "20.75 - 0.75n &lt; 0 ⇒ n &gt; 27.67 ⇒ <b>28th term (-¼)</b>." },
         steps: [
           {
             badge: "Identify First Term a & Common Difference d",
-            html: "<div class='bb-factor-box'>Given AP: <b>121, 117, 113, ...</b><br>• First term: <b>a = 121</b><br>• Common difference: <b>d = 117 − 121 = −4</b></div>",
-            note: "Because d = −4 is negative, the terms step down by 4 every time until they cross below zero.",
-            speech: "Look at the given A P: 121, 117, 113, and so on. Here the first term a equals 121, and the common difference d equals 117 minus 121, which is minus 4. Since d is negative, the sequence keeps decreasing and will eventually go below zero."
+            html: "<div class='bb-factor-box'>Given AP: <b>121, 117, 113, ...</b><br>• First term: <b>a = 121</b> • Step: <b>d = 117 − 121 = −4</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Why does it turn negative?</b> Because <b>d = −4</b> (negative), each term drops by 4 and eventually crosses below zero!</div></div></div>",
+            note: "Always compute second term minus first term (117 - 121 = -4) so you don't accidentally write d = +4.",
+            speech: "Look at the A P: 121, 117, 113. Here the first term a equals 121, and common difference d equals 117 minus 121, which is minus 4. Since d is negative, the terms drop by 4 each step and must eventually go below zero."
           },
           {
-            badge: "Write the nth Term Formula aₙ",
-            html: "<div class='bb-factor-box'>aₙ = a + (n − 1)d<br>aₙ = 121 + (n − 1)(−4) = 121 − 4n + 4<br><span class='bb-ans-pill'>aₙ = 125 − 4n</span></div>",
-            note: "Be careful multiplying (n − 1) by (−4): (−1) × (−4) = +4, so 121 + 4 = 125!",
-            speech: "Next, write the nth term formula: a n equals a plus n minus 1 times d. Substituting a equals 121 and d equals minus 4 gives 121 minus 4 n plus 4, which simplifies to a n equals 125 minus 4 n."
+            badge: "Write & Simplify nth Term aₙ",
+            html: "<div class='bb-factor-box'>aₙ = a + (n − 1)d = 121 + (n − 1)(−4)<br>= 121 − 4n + 4 ⇒ <span class='bb-ans-pill'>aₙ = 125 − 4n</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Sign Watch:</b> Multiply carefully: <b>(−1) × (−4) = +4</b>, so 121 + 4 = <b>125</b>!</div></div></div>",
+            note: "Doubling-checking (-1) × (-4) = +4 prevents the #1 sign mistake in this question.",
+            speech: "Write the nth term formula: a n equals 121 plus n minus 1 times minus 4. Careful with signs: minus 1 times minus 4 gives plus 4, so 121 plus 4 becomes 125 minus 4 n."
           },
           {
-            badge: "Set Up Inequality aₙ < 0",
-            html: "<div class='bb-factor-box'>First negative term means <b>aₙ &lt; 0</b><br>125 − 4n &lt; 0 ⇒ 125 &lt; 4n<br>n &gt; 125 / 4 ⇒ <span class='bb-ans-pill'>n &gt; 31.25</span></div>",
-            note: "Move −4n to the right side so it becomes +4n — no inequality sign-flip mistakes!",
-            speech: "For a term to be negative, it must be less than zero. So set 125 minus 4 n less than zero. Adding 4 n to both sides gives 125 less than 4 n, so n is greater than 125 divided by 4, which is 31 point 25."
+            badge: "Solve Inequality aₙ < 0 Safely",
+            html: "<div class='bb-factor-box'>First negative term means <b>aₙ &lt; 0</b><br>125 − 4n &lt; 0 ⇒ 125 &lt; 4n<br>n &gt; 125 / 4 ⇒ <span class='bb-ans-pill'>n &gt; 31.25</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Why move −4n right?</b> Adding 4n to both sides keeps coefficient <b>+4</b> positive so you NEVER forget to flip '&lt;' when dividing by a negative!</div></div></div>",
+            note: "Moving -4n to the right turns it positive and keeps the inequality direction crystal clear.",
+            speech: "Set the nth term less than zero: 125 minus 4 n less than zero. Move minus 4 n to the right side so it stays positive: 125 less than 4 n. Dividing by positive 4 gives n greater than 125 divided by 4, which is 31 point 25."
           },
           {
-            badge: "Pick the Next Whole Number n",
-            html: "<div class='bb-factor-box'>Since term position <b>n</b> must be a whole number:<br>Smallest integer greater than 31.25 is <span class='bb-ans-pill'>n = 32</span></div>",
-            note: "Do NOT round 31.25 down to 31! The condition is n > 31.25, so step UP to 32.",
-            speech: "Because the term position n must be a whole number greater than 31 point 25, we take the very next integer, which is n equals 32. So the 32nd term is the first negative term."
+            badge: "Pick Whole Number n > 31.25 (Step UP!)",
+            html: "<div class='bb-factor-box'>Term position <b>n</b> must be a positive integer.<br>Smallest integer strictly greater than 31.25:<br><span class='bb-ans-pill'>n = 32 (32nd term)</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Common Trap:</b> Do NOT round 31.25 down to 31! Term 31 is still positive!</div></div></div>",
+            note: "Since n > 31.25, n must jump UP to 32.",
+            speech: "Since term position n must be a whole number greater than 31 point 25, do not round down! Step up to the very next integer: n equals 32. So the 32nd term is the first negative term."
           },
           {
-            badge: "Verify a₃₁ (Positive) vs a₃₂ (Negative)",
-            html: "<div class='bb-factor-box'>• a₃₁ = 125 − 4(31) = 125 − 124 = <b>+1</b> (last positive)<br>• a₃₂ = 125 − 4(32) = 125 − 128 = <span class='bb-ans-pill'>−3</span> (first negative ✓)</div>",
-            note: "Checking both n = 31 (+1) and n = 32 (−3) confirms the exact crossing point across zero!",
-            speech: "Let us verify near the end of the sequence. At n equals 31, a 31 equals 125 minus 124, which is plus 1, still positive. At n equals 32, a 32 equals 125 minus 128, which is minus 3, the first negative term."
+            badge: "Boundary Check: Compare a₃₁ vs a₃₂",
+            html: "<div class='bb-factor-box'>• a₃₁ = 125 − 4(31) = 125 − 124 = <b>+1</b> (last positive)<br>• a₃₂ = 125 − 4(32) = 125 − 128 = <span class='bb-ans-pill'>−3</span> (first negative ✓)<div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Why test both?</b> Seeing +1 flip to −3 proves 32 is the exact first crossing below zero!</div></div></div>",
+            note: "Testing adjacent terms n = 31 and n = 32 gives 100% certainty before writing the final statement.",
+            speech: "Verify both boundary terms: at n equals 31, a 31 equals 125 minus 124, which is plus 1, still positive. At n equals 32, a 32 equals 125 minus 128, which is minus 3, the very first negative term!"
           },
           {
-            badge: "Final Exam Statement",
-            html: "<div class='bb-factor-box'>Therefore, the <span class='bb-ans-pill'>32nd term</span> is the first negative term, and its value is <b>−3</b>.</div><div class='bb-sub-ans'>End of AP: ..., 5, 1, −3, −7, ... ✓</div>",
-            note: "Always write both the term position (32nd term) and check whether the question asks for its value (-3) too!",
-            speech: "So the final answer is the 32nd term, whose value is minus 3. Always write the nth term less than zero, solve for n, and step up to the next whole number!"
+            badge: "Final Board Exam Statement",
+            html: "<div class='bb-factor-box'>Therefore, the <span class='bb-ans-pill'>32nd term</span> is the first negative term, and its value is <b>−3</b>.</div><div class='bb-sub-ans'>Tail of AP: …, 5, +1, −3, −7, … ✓</div>",
+            note: "State both the term rank (32nd term) and its value (-3) clearly.",
+            speech: "Therefore, the final answer is the 32nd term, with value minus 3. Always set a n less than zero, solve safely for n, and step up to the next integer!"
           }
         ]
       },
@@ -520,34 +558,47 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c5_q47", part: "PART F – 5 MARK LONG ANSWER QUESTIONS", marks: 5, type: "5 Marks", level: "both",
+        videoUrl: "https://youtu.be/_IG7jmXXfho",
         q: "Q47. A student starts a weekly saving plan by putting ₹50 in her piggy bank in Week 1, and increases her saving by ₹15 every subsequent week (₹50, ₹65, ₹80, ...).<br>(i) How much does she save in the 20th week alone?<br>(ii) In which week does her weekly saving reach ₹275?<br>(iii) Find her total savings at the end of 20 weeks.<br>(iv) After how many complete weeks will her total savings reach ₹2,600?",
-        ans: "<div class='step-line'>AP of weekly savings: 50, 65, 80, ... ⇒ <b>a = 50, d = 15</b>.</div><div class='step-line'><b>(i) Saving in 20th week (a₂₀):</b><br>a₂₀ = 50 + (20 - 1)(15) = 50 + 285 = <b>₹335</b>.</div><div class='step-line'><b>(ii) Week when weekly saving = ₹275:</b><br>50 + (n - 1)(15) = 275 ⇒ 15(n - 1) = 225 ⇒ n - 1 = 15 ⇒ <b>n = 16</b> (16th week).</div><div class='step-line'><b>(iii) Total savings after 20 weeks (S₂₀):</b><br>S₂₀ = (20/2)(50 + 335) = 10 × 385 = <b>₹3,850</b>.</div><div class='step-line'><b>(iv) Weeks needed for total savings Sₙ = ₹2,600:</b><br>(n/2)[2(50) + (n - 1)(15)] = 2600 ⇒ n(15n + 85) = 5200.<br>Divide by 5: n(3n + 17) = 1040 ⇒ <b>3n² + 17n - 1040 = 0</b>.<br>Split middle term: 3n² + 65n - 48n - 1040 = 0 ⇒ (n - 16)(3n + 65) = 0.<br>Reject n = -65/3 (not a natural number) ⇒ <b>n = 16 weeks</b>.<br><i>Check:</i> S₁₆ = (16/2)(50 + 275) = 8 × 325 = ₹2,600 ✓!</div><span class='ans-box'>(i) ₹335 • (ii) 16th week • (iii) ₹3,850 • (iv) 16 weeks</span>",
-        teacherNote: "Watch the crucial exam distinction: 'saving IN the nth week' uses <b>aₙ</b>, while 'TOTAL savings after n weeks' uses <b>Sₙ</b>! And check the lovely bonus: Week 16 hits BOTH ₹275/week AND ₹2,600 total (8 × 325 = 2,600 ✓)!",
+        ans: "<div class='step-line'><b>Identify a &amp; d:</b> Weekly savings form 50, 65, 80, … ⇒ constant increase +15 each week ⇒ AP with <b>a = 50, d = 15</b>.</div><div class='step-line'><b>(i) Saving in 20th week alone (Forward Evaluation a₂₀):</b><br>a₂₀ = 50 + (20 − 1)(15) = 50 + 285 = <b>₹335</b>.</div><div class='step-line'><b>(ii) Week when weekly saving = ₹275 (Inverse Resolution n):</b><br>50 + (n − 1)(15) = 275 ⇒ 15(n − 1) = 225 ⇒ n − 1 = 15 ⇒ <b>n = 16</b> (16th week).</div><div class='step-line'><b>(iii) Total cumulative savings after 20 weeks (S₂₀):</b><br>S₂₀ = (20/2)[2(50) + (20 − 1)(15)] = 10(100 + 285) = 10 × 385 = <b>₹3,850</b>.</div><div class='step-line'><b>(iv) Weeks needed for cumulative savings Sₙ = ₹2,600:</b><br>(n/2)[2(50) + (n − 1)(15)] = 2600 ⇒ 5200 = n(15n + 85) ⇒ 15n² + 85n − 5200 = 0.<br>Divide by 5 early: <b>3n² + 17n − 1040 = 0</b>.<br>Split middle term (+65n − 48n = 17n; 65 × −48 = −3120):<br>3n(n − 16) + 65(n − 16) = 0 ⇒ (n − 16)(3n + 65) = 0.<br>Reject n = −65/3 (weeks n must be a positive whole number!) ⇒ <b>n = 16 weeks</b>.<br><i>Check:</i> S₁₆ = (16/2)(50 + 275) = 8 × 325 = ₹2,600 ✓!</div><span class='ans-box'>(i) ₹335 • (ii) 16th week • (iii) ₹3,850 • (iv) 16 weeks</span>",
+        teacherNote: "<b>Exam Solving Points:</b><br>• <b>1. Two-Way Sequence Rule (aₙ):</b> Forward evaluation computes a₂₀ from n = 20; inverse resolution works backwards from aₙ = 275 to find n = 16.<br>• <b>2. Single Week vs Total Sum Trap:</b> Saving IN one single week (i &amp; ii) uses <b>aₙ = a + (n − 1)d</b>, whereas TOTAL cumulative savings (iii &amp; iv) uses <b>Sₙ = (n/2)[2a + (n − 1)d]</b>.<br>• <b>3. Why Quadratic Appears:</b> Whenever Sₙ is known and n is unknown, simplifying gives a quadratic — always divide by common factors (here ÷5) first, split +17n as (+65n − 48n), and reject negative/fractional n because weeks count as positive whole numbers.<br>• <b>4. Self-Check Bonus:</b> Week 16 hits BOTH ₹275/week AND ₹2,600 total (8 × 325 = ₹2,600 ✓)!",
         practice: { q: "A boy saves ₹100 in Month 1 and increases his saving by ₹20 each month. Find his saving in Month 12 and his total savings after 12 months.", ans: "a₁₂ = 100 + 11(20) = <b>₹320</b> • S₁₂ = (12/2)(100 + 320) = 6 × 420 = <b>₹2,520</b>." },
         steps: [
           {
-            badge: "Step 1: Find 20th Week Saving (a₂₀)",
-            html: "<div class='bb-factor-box'>a = 50, d = 15<br>a₂₀ = 50 + 19(15) = 50 + 285 = <span class='bb-ans-pill'>₹335</span></div>",
-            note: "Multiply 19 × 15 easily as (20 - 1) × 15 = 300 - 15 = 285!",
-            speech: "The weekly savings form an A P with first term 50 and common difference 15. For the 20th week alone, use a 20 equals 50 plus 19 times 15, which is 50 plus 285, equals 335 rupees."
+            badge: "Identify Arithmetic Progression (a & d)",
+            html: "<div class='bb-factor-box'>Weekly Savings: <b>Week 1: ₹50</b> → <b>Week 2: ₹65</b> → <b>Week 3: ₹80</b><br>• First term: <b>a = 50</b> • Common difference: <b>d = +15</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Why is this an AP?</b> Savings jump by the exact same constant amount (+₹15) every week!</div></div></div>",
+            note: "Always spot a and d first before touching any part — verify +15 works from Week 1 to 2 and Week 2 to 3.",
+            speech: "First spot the pattern of weekly savings: 50 rupees in week 1, 65 in week 2, and 80 in week 3. Because it increases by a constant plus 15 each week, it forms an A P with first term a equals 50 and common difference d equals 15."
           },
           {
-            badge: "Step 2: Week When Saving = ₹275",
-            html: "<div class='bb-factor-box'>50 + (n - 1)(15) = 275<br>15(n - 1) = 225 ⇒ n - 1 = 15<br>n = <span class='bb-ans-pill'>16th week</span></div>",
-            note: "Notice 225 = 15², so 225 ÷ 15 = 15 instantly!",
-            speech: "Set the nth term equal to 275. Subtract 50 to get 225. Dividing 225 by 15 gives 15, so n equals 16. Her weekly saving reaches 275 rupees in the 16th week."
+            badge: "Parts (i) & (ii) — Two-Way Term Formula aₙ",
+            html: "<div class='bb-factor-box'>General Term: <b>aₙ = a + (n − 1)d</b><br>• <b>(i) Direct Evaluation (n = 20 → a₂₀):</b><br>&nbsp;&nbsp;a₂₀ = 50 + (20 − 1)(15) = 50 + 285 = <span class='bb-ans-pill'>₹335</span><br>• <b>(ii) Inverse Resolution (aₙ = 275 → n):</b><br>&nbsp;&nbsp;275 = 50 + (n − 1)(15) ⇒ 225 = 15(n − 1)<br>&nbsp;&nbsp;n − 1 = 225 / 15 = 15 ⇒ <span class='bb-ans-pill'>n = 16th week</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Key Link:</b> Forward computes amount aₙ from n; Inverse flips the same formula to solve week n from aₙ! (Also note 225 = 15²!)</div></div></div>",
+            note: "Both parts (i) and (ii) use single-week amount aₙ because neither asks for total savings yet.",
+            speech: "Now apply the general term formula a n equals a plus n minus 1 times d in two directions. For part 1, forward evaluation with n equals 20 gives a 20 equals 50 plus 19 times 15, equals 335 rupees. For part 2, inverse resolution sets 275 equal to 50 plus n minus 1 times 15, giving 225 divided by 15 equals 15, so n equals 16th week."
           },
           {
-            badge: "Step 3: Total Savings in 20 Weeks (S₂₀)",
-            html: "<div class='bb-factor-box'>S₂₀ = (20/2)(a₁ + a₂₀)<br>= 10 × (50 + 335) = 10 × 385 = <span class='bb-ans-pill'>₹3,850</span></div>",
-            note: "Reuse a₂₀ = 335 directly inside (n/2)(a + l) to finish part (iii) in one clean line!",
-            speech: "For total savings over 20 weeks, use n by 2 times first term plus last term. That gives 10 times 50 plus 335, which is 10 times 385, equals 3,850 rupees."
+            badge: "Part (iii) — Total Cumulative Savings S₂₀",
+            html: "<div class='bb-factor-box'>Sum Formula: <b>Sₙ = (n/2)[2a + (n − 1)d]</b><br>S₂₀ = (20/2)[2(50) + (20 − 1)(15)]<br>= 10 × [100 + 285] = 10 × 385 = <span class='bb-ans-pill'>₹3,850</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Why Sₙ here?</b> 'Total savings at the end of 20 weeks' adds all 20 weeks together — quick check via (n/2)(a₁ + a₂₀) = 10(50 + 335) = ₹3,850!</div></div></div>",
+            note: "Evaluate inside the bracket (100 + 285 = 385) cleanly before multiplying by the outside 20/2 = 10.",
+            speech: "Part 3 asks for total cumulative savings at the end of 20 weeks, so switch to the sum formula S n. Substitute n 20, a 50, and d 15 to get 20 divided by 2 times 100 plus 285. That is 10 times 385, equals 3,850 rupees."
           },
           {
-            badge: "Step 4: Weeks for Total Savings = ₹2,600",
-            html: "<div class='bb-factor-box'>(n/2)[100 + 15(n - 1)] = 2600<br>n(15n + 85) = 5200 &nbsp;(÷5)<br><b>3n² + 17n - 1040 = 0</b><br>(n - 16)(3n + 65) = 0 ⇒ <span class='bb-ans-pill'>n = 16 weeks</span></div><div class='bb-sub-ans'>Check: S₁₆ = 8 × (50 + 275) = 8 × 325 = ₹2,600 ✓</div>",
-            note: "Divide by 5 early to keep coefficients tiny! Always reject negative/fractional n because n counts complete weeks.",
-            speech: "Now set S n equal to 2,600. Simplifying and dividing by 5 gives 3 n squared plus 17 n minus 1,040 equals 0. Factoring gives n minus 16 times 3 n plus 65 equals 0. Rejecting the negative fraction leaves n equals 16 weeks. Quick check: 8 times 325 equals 2,600 exactly!"
+            badge: "Part (iv) — Derive & Reduce Quadratic (Sₙ = 2600)",
+            html: "<div class='bb-factor-box'>2600 = (n/2)[2(50) + (n − 1)(15)]<br>Multiply by 2: 5200 = n(15n + 85)<br>15n² + 85n − 5200 = 0 &nbsp;(Divide all terms by 5)<br><span class='bb-ans-pill'>3n² + 17n − 1040 = 0</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Rule:</b> Whenever Total Sum Sₙ is known and weeks n are unknown, you get a quadratic — divide by 5 early to shrink coefficients!</div></div></div>",
+            note: "Dividing 15n² + 85n - 5200 = 0 by 5 drops numbers from 5200 down to 1040 before factoring.",
+            speech: "In part 4, total sum S n equals 2,600 is known while weeks n are unknown, which creates a quadratic equation. Double both sides to clear half: 5,200 equals 15 n squared plus 85 n. Rearrange and divide every term by 5 to shrink the equation to 3 n squared plus 17 n minus 1,040 equals zero."
+          },
+          {
+            badge: "Middle-Term Split (+65n − 48n) & Factoring",
+            html: "<div class='bb-factor-box'>Product = 3 × (−1040) = <b>−3120</b> • Sum = <b>+17</b><br>Split <b>+17n = +65n − 48n</b> (since 65 × −48 = −3120):<br>3n² − 48n + 65n − 1040 = 0<br>3n(n − 16) + 65(n − 16) = 0 ⇒ <span class='bb-ans-pill'>(n − 16)(3n + 65) = 0</span></div>",
+            note: "Writing −48n next to 3n² makes factoring out 3n(n − 16) immediate.",
+            speech: "Split middle term 17 n using two numbers multiplying to 3 times minus 1,040, which is minus 3,120, and adding to 17: plus 65 and minus 48. Grouping 3 n squared minus 48 n plus 65 n minus 1,040 factors cleanly into n minus 16 times 3 n plus 65 equals zero."
+          },
+          {
+            badge: "Reality Check & Single-Week vs Cumulative Rule",
+            html: "<div class='bb-factor-box'>Roots: <b>n = 16</b> &nbsp;or&nbsp; n = −65/3 ❌<br>Reject −65/3 (count of weeks must be a <b>positive whole number</b>)<br>Valid Answer: <span class='bb-ans-pill'>n = 16 weeks</span></div><div class='bb-tip-box'><b>⚠️ Crucial Exam Distinction:</b><br>• <b>Single Week Amount:</b> use <b>aₙ = a + (n − 1)d</b><br>• <b>Total Cumulative Sum:</b> use <b>Sₙ = (n/2)[2a + (n − 1)d]</b><br><i>Check S₁₆ = 8 × (50 + 275) = ₹2,600 ✓!</i></div>",
+            note: "Notice Week 16 hits BOTH ₹275 single-week saving and ₹2,600 total cumulative savings!",
+            speech: "Setting each factor to zero gives n equals 16 or minus 65 divided by 3. Since the number of weeks must be a positive whole number, reject the negative fraction and accept n equals 16 weeks. Always double-check whether a question asks for a single week amount a n or cumulative total S n!"
           }
         ]
       },

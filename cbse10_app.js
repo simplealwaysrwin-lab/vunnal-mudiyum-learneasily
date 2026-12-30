@@ -919,7 +919,80 @@
       wrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&controls=1&playsinline=1" title="Video Solution" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
     } else if (/\.mp4(?:[?#].*)?$/i.test(vidSrc)) {
       if (extEl) extEl.style.display = 'none';
-      wrap.innerHTML = `<video controls autoplay playsinline controlslist="nodownload" style="position:absolute;inset:0;width:100%;height:100%;background:#000;"><source src="${esc(vidSrc)}" type="video/mp4">Your browser cannot play this video.</video>`;
+      wrap.innerHTML = '';
+      const vid = document.createElement('video');
+      vid.id = 'cbseMp4Player';
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.playsInline = true;
+      vid.preload = 'auto';
+      vid.setAttribute('playsinline', '');
+      vid.setAttribute('webkit-playsinline', '');
+      vid.setAttribute('controlslist', 'nodownload');
+      vid.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000;';
+      vid.src = vidSrc;
+      wrap.appendChild(vid);
+
+      const showTapPlayOverlay = () => {
+        if (!document.body.contains(vid) || wrap.querySelector('.cbse-vid-tap-overlay')) return;
+        const ov = document.createElement('button');
+        ov.type = 'button';
+        ov.className = 'cbse-vid-tap-overlay';
+        ov.style.cssText = 'position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);border:none;cursor:pointer;';
+        ov.innerHTML = '<span style="background:rgba(37,99,235,0.95);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,0.45);">▶ Tap to Play Video</span>';
+        ov.addEventListener('click', () => {
+          ov.remove();
+          const p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        });
+        wrap.appendChild(ov);
+      };
+
+      const handleMp4Error = () => {
+        if (!document.body.contains(vid)) return;
+        const fname = vidSrc.split('/').pop().split('?')[0];
+        if (!vid.dataset.triedRoot && fname && fname !== vidSrc) {
+          vid.dataset.triedRoot = '1';
+          vid.src = fname;
+          vid.load();
+          const p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+          return;
+        }
+        wrap.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'cbse-vid-fallback';
+        box.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#090e17;color:#e2e8f0;padding:18px;text-align:center;';
+        box.innerHTML = `<div style="font-size:14.5px;font-weight:800;color:#fca5a5;">Video file not reachable (${esc(vidSrc)})</div><div style="font-size:12px;color:#94a3b8;max-width:420px;line-height:1.45;">Ensure <code>${esc(vidSrc)}</code> is uploaded (or check connection). All solution steps are ready offline in Teach Mode:</div>`;
+        const bbBtn = document.createElement('button');
+        bbBtn.type = 'button';
+        bbBtn.style.cssText = 'background:#2563eb;color:#fff;border:none;padding:9px 18px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;';
+        bbBtn.textContent = '👨‍🏫 Open Teach Mode Solution';
+        bbBtn.addEventListener('click', () => {
+          closeCbseVideo();
+          openBlackboard(qId);
+        });
+        box.appendChild(bbBtn);
+        wrap.appendChild(box);
+      };
+
+      vid.addEventListener('error', handleMp4Error);
+      vid.addEventListener('playing', () => {
+        const ov = wrap.querySelector('.cbse-vid-tap-overlay');
+        if (ov) ov.remove();
+      });
+      vid.load();
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch((err) => {
+          if (!document.body.contains(vid) || !err) return;
+          if (err.name === 'NotAllowedError') {
+            showTapPlayOverlay();
+          } else if (err.name !== 'AbortError') {
+            handleMp4Error();
+          }
+        });
+      }
     } else {
       if (extEl) {
         extEl.href = vidSrc;

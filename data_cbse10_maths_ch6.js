@@ -392,11 +392,49 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
       },
       {
         id: "c6_q44", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
+        videoUrl: "https://youtu.be/pzluLZ_38pc",
         q: "Q44. If a line intersects sides AB and AC of △ABC at D and E and is parallel to BC, prove that AD/AB = AE/AC (and DB/AB = EC/AC).",
-        ans: "<div class='step-line'>By BPT: AD/DB = AE/EC. Take reciprocals: <b>DB/AD = EC/AE</b>.</div><div class='step-line'>Add 1 to both sides: (DB + AD)/AD = (EC + AE)/AE ⇒ AB/AD = AC/AE.<br>Invert: <b>AD/AB = AE/AC</b>.</div><div class='step-line'>For the second form, add 1 directly to AD/DB = AE/EC ⇒ AB/DB = AC/EC ⇒ <b>DB/AB = EC/AC</b>.</div><span class='ans-box'>Both BPT corollaries proved</span>",
-        teacherNote: "NCERT Example 1! Mastering the '+1 trick' lets you switch between part/part and part/whole ratios effortlessly.",
+        ans: "<div class='step-line'><b>Given:</b> In △ABC, DE ∥ BC. By standard BPT: <b>AD/DB = AE/EC</b>.</div><div class='step-line'><b>Step 1 (+1 trick):</b> Add 1 to both sides:<br>AD/DB + 1 = AE/EC + 1 ⇒ (AD + DB)/DB = (AE + EC)/EC.<br>Since AD + DB = AB and AE + EC = AC: <b>AB/DB = AC/EC</b>.</div><div class='step-line'><b>Step 2 (Reciprocal ⇒ Result 2):</b> Flip both fractions:<br><b>DB/AB = EC/AC ✓</b></div><div class='step-line'><b>Step 3 (Subtract from 1 ⇒ Result 1):</b><br>1 − DB/AB = 1 − EC/AC ⇒ (AB − DB)/AB = (AC − EC)/AC ⇒ <b>AD/AB = AE/AC ✓</b><br><i>(Real check: AD=4, DB=6, AE=6, EC=9 ⇒ 4/10 = 6/15 = 2/5 &amp; 6/10 = 9/15 = 3/5 ✓)</i></div><span class='ans-box'>Both BPT whole-side corollaries proved</span>",
+        teacherNote: "<b>NCERT Example 1!</b> Notice the clean 3-move flow: start from AD/DB = AE/EC, apply the <b>+1 trick</b> to build whole sides AB and AC, flip to get DB/AB = EC/AC, and subtract from 1 for AD/AB = AE/AC!",
         practice: { q: "If AD/AB = 3/7 and EC = 8 cm, find AC.", ans: "DB/AB = EC/AC = 4/7 ⇒ <b>AC = 14 cm</b>." },
-        steps: [{ badge: "Invert & +1", html: "AB/AD = AC/AE" }, { badge: "Invert", html: "<b>AD/AB = AE/AC ✓</b>" }]
+        steps: [
+          {
+            badge: "Standard BPT & Goal",
+            html: "<div class='bb-factor-box'>Given: In △ABC, <b>DE ∥ BC</b><br>Goal 1: <b>AD/AB = AE/AC</b><br>Goal 2: <b>DB/AB = EC/AC</b></div><div style='margin-top:6px;'>Start with standard BPT (comparing triangle areas): <span class='bb-sub-ans'>AD / DB = AE / EC</span></div>",
+            note: "Standard BPT compares part-to-part (AD/DB = AE/EC), whereas our corollaries compare each cut segment against the WHOLE side AB and AC.",
+            speech: "In triangle A B C, D E is parallel to base B C. Our goal is to prove the whole side corollaries: A D over A B equals A E over A C, and D B over A B equals E C over A C. Start with standard B P T: A D over D B equals A E over E C."
+          },
+          {
+            badge: "+1 on Both Sides",
+            html: "<div class='bb-factor-box'>AD/DB + <b>1</b> = AE/EC + <b>1</b><br>Take common denominators:<br><b>(AD + DB) / DB = (AE + EC) / EC</b></div>",
+            note: "Why add 1? Writing 1 as DB/DB on the left and EC/EC on the right joins the upper and lower parts in each numerator.",
+            speech: "Use the plus 1 trick on both sides: A D over D B plus 1 equals A E over E C plus 1. Combining with common denominators gives A D plus D B, over D B, equals A E plus E C, over E C."
+          },
+          {
+            badge: "Build Whole Sides AB & AC",
+            html: "<div class='bb-factor-box'>From the triangle segments:<br>• AD + DB = Whole side <b>AB</b><br>• AE + EC = Whole side <b>AC</b></div><div style='margin-top:6px;'>Ratio becomes: <span class='bb-sub-ans'>AB / DB = AC / EC</span></div>",
+            note: "Along sides AB and AC, adding the upper segment and lower segment forms the complete side lengths.",
+            speech: "Look at the diagram. A D plus D B joins together to form the whole side A B, and A E plus E C forms whole side A C. Therefore, A B over D B equals A C over E C."
+          },
+          {
+            badge: "Take Reciprocals → Result 2",
+            html: "<div class='bb-factor-box'>Flip both fractions (reciprocals):<br>AB / DB = AC / EC<br>⇒ <b>DB / AB = EC / AC</b></div><div style='margin-top:6px;'><span class='bb-ans-pill'>✓ Result 2 Proved: DB/AB = EC/AC</span></div>",
+            note: "Taking reciprocals of equal non-zero fractions keeps them equal — immediately proving our second whole-side corollary!",
+            speech: "Next, take reciprocals by flipping both fractions upside down. Immediately we get D B over A B equals E C over A C. That proves the second corollary!"
+          },
+          {
+            badge: "Subtract from 1 → Result 1",
+            html: "<div class='bb-factor-box'>Subtract both sides from 1:<br><b>1 − DB/AB = 1 − EC/AC</b><br>(AB − DB) / AB = (AC − EC) / AC</div><div style='margin-top:6px;'>Since AB − DB = <b>AD</b> and AC − EC = <b>AE</b>:<br><span class='bb-ans-pill'>✓ Result 1 Proved: AD/AB = AE/AC</span></div>",
+            note: "Taking lower segment DB away from whole side AB leaves upper segment AD (and similarly AE on AC). (Equivalently, flip BPT first and add 1.)",
+            speech: "Now subtract this result from 1 on both sides. One minus D B over A B becomes A B minus D B, over A B. Taking D B away from A B leaves A D, and taking E C from A C leaves A E. So A D over A B equals A E over A C. First result proved!"
+          },
+          {
+            badge: "Numerical Check & Exam Tip",
+            html: "<div class='bb-factor-box'>Let AD = 4, DB = 6 (AB = 10) &amp; AE = 6, EC = 9 (AC = 15)<br>• Check 1: AD/AB = <b>4/10 = 2/5</b> &amp; AE/AC = <b>6/15 = 2/5 ✓</b><br>• Check 2: DB/AB = <b>6/10 = 3/5</b> &amp; EC/AC = <b>9/15 = 3/5 ✓</b></div><div style='margin-top:6px;'><span class='bb-ans-pill'>Both Corollaries Verified ✓</span></div>",
+            note: "Exam cheat sheet: DE ∥ BC lets you switch smoothly between AD/DB, AD/AB, and DB/AB ratios across the whole side!",
+            speech: "Let us check with real numbers! Take A D equals 4 and D B equals 6 so A B is 10; and A E equals 6 and E C equals 9 so A C is 15. Then 4 over 10 equals 6 over 15, both two fifths! And 6 over 10 equals 9 over 15, both three fifths! Both corollaries verified!"
+          }
+        ]
       },
       {
         id: "c6_q45", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 4, type: "HOTS (Assertion–Reason)", level: "standard",

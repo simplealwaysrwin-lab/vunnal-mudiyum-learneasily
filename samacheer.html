@@ -13205,17 +13205,36 @@ function resumeLastVisitedLesson() {
       `;
     } else {
       if (extEl) extEl.style.display = 'none';
-      container.innerHTML = `
-        <video 
-          controls 
-          autoplay 
-          playsinline 
-          controlslist="nodownload" 
-          style="position: absolute; top:0; left:0; width:100%; height:100%; background:#000;">
-          <source src="${videoSource}" type="video/mp4">
-          ${isEm ? 'Your browser cannot play this video.' : 'உங்கள் பிரவுசரில் இந்த வீடியோவை இயக்க இயலவில்லை.'}
-        </video>
-      `;
+      container.innerHTML = '';
+      const vid = document.createElement('video');
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.playsInline = true;
+      vid.preload = 'auto';
+      vid.setAttribute('playsinline', '');
+      vid.setAttribute('webkit-playsinline', '');
+      vid.setAttribute('controlslist', 'nodownload');
+      vid.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;background:#000;';
+      vid.src = videoSource;
+      container.appendChild(vid);
+      vid.addEventListener('error', () => {
+        if (!document.body.contains(vid)) return;
+        const fname = String(videoSource).split('/').pop().split('?')[0];
+        if (!vid.dataset.triedRoot && fname && fname !== videoSource) {
+          vid.dataset.triedRoot = '1';
+          vid.src = fname;
+          vid.load();
+          const p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+          return;
+        }
+        container.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fca5a5;font-size:14px;padding:18px;text-align:center;">${isEm ? 'Video file not reachable right now. Please use Teaching Mode or check your connection.' : 'வீடியோ கோப்பை இப்போது இயக்க இயலவில்லை. கற்பித்தல் முறை (Teaching Mode)-ஐப் பயன்படுத்தவும்.'}</div>`;
+      });
+      vid.load();
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
     }
 
     modal.classList.add('open');

@@ -5366,23 +5366,23 @@
 <script src="data_english_u7.js?v=20261124_v125"></script>
 <script src="data_english_writing.js?v=20261116_v84"></script>
 <script src="data_english_grammar.js?v=20261217_v235"></script>
-  <script src="data_maths_tm_u1.js?v=20261230_v277"></script>
+  <script src="data_maths_tm_u1.js?v=20261230_v281"></script>
 <script src="data_maths_tm_u2.js?v=20261220_v244"></script>
 <script src="data_maths_tm_u3.js?v=20261202_v167"></script>
-<script src="data_maths_tm_u4.js?v=20261126_v135"></script>
+<script src="data_maths_tm_u4.js?v=20261230_v281"></script>
 <script src="data_maths_tm_u5.js?v=20261204_v177"></script>
 <script src="data_maths_tm_u6.js?v=20261228_v265"></script>
 <script src="data_maths_tm_u7.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u8.js?v=20261126_v135"></script>
-  <script src="data_maths_em_u1.js?v=20261230_v277"></script>
+  <script src="data_maths_em_u1.js?v=20261230_v281"></script>
 <script src="data_maths_em_u2.js?v=20261220_v244"></script>
 <script src="data_maths_em_u3.js?v=20261202_v167"></script>
-<script src="data_maths_em_u4.js?v=20261126_v135"></script>
+<script src="data_maths_em_u4.js?v=20261230_v281"></script>
 <script src="data_maths_em_u5.js?v=20261204_v177"></script>
 <script src="data_maths_em_u6.js?v=20261228_v264"></script>
 <script src="data_maths_em_u7.js?v=20261126_v135"></script>
 <script src="data_maths_em_u8.js?v=20261126_v135"></script>
-<script src="data_maths_formulas_and_bb_upgrade.js?v=20261220_v244"></script>
+<script src="data_maths_formulas_and_bb_upgrade.js?v=20261230_v281"></script>
 <script src="data_maths_10stage_coach.js?v=20261206_v184"></script>
 <script src="data_science_diagram_tips.js?v=20261220_v244"></script>
 <script src="data_science_u1.js?v=20261031_v31"></script>
@@ -13217,6 +13217,22 @@ function resumeLastVisitedLesson() {
       vid.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;background:#000;';
       vid.src = videoSource;
       container.appendChild(vid);
+
+      const showTapPlayOverlay = () => {
+        if (!document.body.contains(vid) || container.querySelector('.sam-vid-tap-overlay')) return;
+        const ov = document.createElement('button');
+        ov.type = 'button';
+        ov.className = 'sam-vid-tap-overlay';
+        ov.style.cssText = 'position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);border:none;cursor:pointer;';
+        ov.innerHTML = `<span style="background:rgba(37,99,235,0.95);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,0.45);">${isEm ? '▶ Tap to Play Video' : '▶ வீடியோ இயக்கத் தட்டவும்'}</span>`;
+        ov.addEventListener('click', () => {
+          ov.remove();
+          const p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        });
+        container.appendChild(ov);
+      };
+
       vid.addEventListener('error', () => {
         if (!document.body.contains(vid)) return;
         const fname = String(videoSource).split('/').pop().split('?')[0];
@@ -13225,7 +13241,7 @@ function resumeLastVisitedLesson() {
           vid.src = fname;
           vid.load();
           const p = vid.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
+          if (p && typeof p.catch === 'function') p.catch(() => showTapPlayOverlay());
           return;
         }
         container.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fca5a5;font-size:14px;padding:18px;text-align:center;">${isEm ? 'Video file not reachable right now. Please use Teaching Mode or check your connection.' : 'வீடியோ கோப்பை இப்போது இயக்க இயலவில்லை. கற்பித்தல் முறை (Teaching Mode)-ஐப் பயன்படுத்தவும்.'}</div>`;
@@ -13233,7 +13249,7 @@ function resumeLastVisitedLesson() {
       vid.load();
       const playPromise = vid.play();
       if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {});
+        playPromise.catch(() => showTapPlayOverlay());
       }
     }
 

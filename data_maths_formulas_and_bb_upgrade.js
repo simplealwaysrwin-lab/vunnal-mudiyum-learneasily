@@ -2010,8 +2010,8 @@
       intro: {
         badgeTa: '👩‍🏫 படி 1: ஆசிரியர் உத்தி (LHS = RHS நிரூபணம்)',
         badgeEn: '👩‍🏫 Step 1: Teacher Strategy (LHS = RHS Proof)',
-        teacherTa: 'மாணவர்களே, வீடியோ விளக்கத்தின் படி முதலில் A × A (LHS)-ஐத் தனியாகக் காண்க. பிறகு B × B மற்றும் C × C கண்டு அவற்றின் பொதுச் சோடிகளை (∩) எடுத்தால் LHS = RHS என எளிதில் நிரூபிக்கலாம்!',
-        teacherEn: 'Students, just like in the video lesson, compute A × A (LHS) first, then find B × B and C × C separately and take their common pairs (∩) to verify LHS = RHS!',
+        teacherTa: 'மாணவர்களே, முதலில் A × A (LHS)-ஐத் தனியாகக் காண்க. பிறகு B × B மற்றும் C × C கண்டு அவற்றின் பொதுச் சோடிகளை (∩) எடுத்தால் LHS = RHS என எளிதில் நிரூபிக்கலாம்!',
+        teacherEn: 'Students, compute A × A (LHS) first, then find B × B and C × C separately and take their common pairs (∩) to verify LHS = RHS!',
         formulaTa: 'A × A = (B × B) ∩ (C × C)  |  ∩ = இரு கணங்களிலும் உள்ள பொதுச் சோடிகள் மட்டும்',
         formulaEn: 'A × A = (B × B) ∩ (C × C)  |  ∩ = Common ordered pairs only',
         audioTa: 'படி 1: முதலில் இடப்பக்கம் A பெருக்கல் A காண்க. பிறகு வலப்பக்கம் B பெருக்கல் B மற்றும் C பெருக்கல் C கண்டு பொதுவான சோடிகளை எடுக்கவும்.',
@@ -2032,8 +2032,8 @@
       intro: {
         badgeTa: '👩‍🏫 படி 1: பட்டியல் வடிவம் & பங்கீட்டு உத்தி',
         badgeEn: '👩‍🏫 Step 1: Roster Form & Distributive Strategy',
-        teacherTa: 'மாணவர்களே, வீடியோவில் முக்கியமாகக் கவனிக்க வேண்டியது: <b>W = {0, 1, 2...}</b> (0 உண்டு!), <b>N = {1, 2, 3...}</b> (0 இல்லை!). முதலில் A, B, C-ஐ எண்களாக மாற்றினால்தான் கணக்கு சரியாகும்!',
-        teacherEn: 'Students, watch the key rule from the video: <b>W (Whole numbers) starts at 0</b>, while <b>N (Natural numbers) starts at 1</b>! Always convert set-builder notation to roster form first!',
+        teacherTa: 'மாணவர்களே, கவனிக்க வேண்டிய முக்கிய விதி: <b>W = {0, 1, 2...}</b> (0 உண்டு!), <b>N = {1, 2, 3...}</b> (0 இல்லை!). முதலில் A, B, C-ஐ எண்களாக மாற்றினால்தான் கணக்கு சரியாகும்!',
+        teacherEn: 'Students, watch this key boundary rule: <b>W (Whole numbers) starts at 0</b>, while <b>N (Natural numbers) starts at 1</b>! Always convert set-builder notation to roster form first!',
         formulaTa: 'A = {0, 1}, B = {2, 3, 4}, C = {3, 5}  |  ∪ = சேர்ப்பு (அனைத்தும்)',
         formulaEn: 'A = {0, 1}, B = {2, 3, 4}, C = {3, 5}  |  ∪ = Union (combine without repeats)',
         audioTa: 'படி 1: முழு எண்கள் W பூஜ்ஜியத்தில் தொடங்கும், இயல் எண்கள் N ஒன்றில் தொடங்கும். எனவே முதலில் A, B, C கணங்களைப் பட்டியல் வடிவில் எழுதிக் கொள்ளுங்கள்.',

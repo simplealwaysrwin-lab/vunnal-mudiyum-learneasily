@@ -186,6 +186,7 @@ const MATHS_TM_UNIT_1_DATA = {
         },
         {
           "id": "m_tm_1_4",
+          "videoFile": "videos/samacheer_u1_q4_sets.mp4",
           "type": "5m",
           "mark": "5 மதிப்பெண்",
           "blackboard": {
@@ -255,6 +256,7 @@ const MATHS_TM_UNIT_1_DATA = {
         },
         {
           "id": "m_tm_1_5",
+          "videoFile": "videos/samacheer_u1_q5_distributive.mp4",
           "type": "5m",
           "mark": "5 மதிப்பெண்",
           "blackboard": {

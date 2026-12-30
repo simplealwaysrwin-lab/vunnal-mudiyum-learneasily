@@ -296,10 +296,47 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         id: "c1_q32", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "both",
         videoUrl: "https://youtu.be/xIPID4-k1Ag?si=yK84PKs6DkTdHBz4",
         q: "Q32. Prove that √3 is an irrational number.",
-        ans: "<div class='step-line'>Assume √3 = a/b (a, b coprime integers, b ≠ 0).</div><div class='step-line'>Square: a² = 3b² ⇒ 3 divides a² ⇒ 3 divides a. Put a = 3k.</div><div class='step-line'>Substitute: 9k² = 3b² ⇒ b² = 3k² ⇒ 3 divides b² ⇒ 3 divides b.</div><div class='step-line'>Common factor 3 contradicts that a and b are coprime.</div><span class='ans-box'>Hence proved: √3 is irrational</span>",
-        teacherNote: "Same exact steps as √2, replacing 2 with 3 everywhere (and 4k² becomes 9k²!).",
-        practice: { q: "If a² = 3b² and a = 3k, why is b divisible by 3?", ans: "Because 9k² = 3b² simplifies to <b>b² = 3k²</b>, and 3 is prime." },
-        steps: [{ badge: "Assume", html: "√3 = a/b (coprime)" }, { badge: "3 | a & 3 | b", html: "a² = 3b², b² = 3k²" }, { badge: "Contradiction", html: "<b>√3 is irrational</b> ✓" }]
+        ans: "<div class='step-line'><b>Step 1 (Assumption):</b> Let us assume √3 is rational. Then √3 = <span class='frac'><span class='num'>p</span><span class='den'>q</span></span>, where q ≠ 0 and p, q are <b>integers and co-prime</b> (no common factor other than 1).</div><div class='step-line'><b>Step 2 (Square Both Sides):</b> (√3)² = (p/q)² ⇒ 3 = p²/q² ⇒ <b>3q² = p²</b> … (1).</div><div class='step-line'><b>Step 3 (3 divides p):</b> 3 divides p² ⇒ since 3 is prime, <b>3 divides p</b> (e.g., 3 | 9² = 81 ⇒ 3 | 9; 3 | 6² = 36 ⇒ 3 | 6).</div><div class='step-line'><b>Step 4 (Substitute p = 3c):</b> Let p = 3c (where c is a constant / integer). Squaring both sides: (3c)² = p². Using (1): 9c² = 3q² ⇒ 9c²/3 = q² ⇒ <b>3c² = q²</b>.</div><div class='step-line'><b>Step 5 (3 divides q):</b> 3 divides q² ⇒ since 3 is prime, <b>3 divides q</b>.</div><div class='step-line'><b>Step 6 (Contradiction &amp; Conclusion):</b> 3 is a common factor of both p and q, so p and q are <b>not co-prime</b>. Our assumption is wrong.</div><span class='ans-box'>Hence proved: √3 is irrational</span>",
+        teacherNote: "<b>Exam Solving Points:</b><br>• <b>1. Proof by Contradiction Rule:</b> Assume the opposite (√3 = p/q rational, co-prime with q ≠ 0) and prove both p and q share prime factor 3.<br>• <b>2. Why Prime Matters:</b> When 3 divides a square p², prime property guarantees 3 divides p (compare: 3|81 ⇒ 3|9 and 3|36 ⇒ 3|6).<br>• <b>3. Letter Freedom:</b> Using p/q &amp; p = 3c is mathematically identical to NCERT's a/b &amp; a = 3k!<br>• <b>4. Bonus Skill:</b> Once √3 is proved irrational, expressions like 5 − √3 are easily proved irrational too.",
+        practice: { q: "If p² = 3q² and p = 3c, why is q divisible by 3?", ans: "Because 9c² = 3q² simplifies to <b>q² = 3c²</b>, and 3 is prime." },
+        steps: [
+          {
+            badge: "Assume √3 is Rational",
+            html: "<div class='bb-factor-box'>Assume √3 = <b>p / q</b><br>• q ≠ 0<br>• p, q are <b>integers</b> and <b>co-prime</b> (only common factor is 1)<div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Method:</b> Proof by Contradiction — assume rational first, then show it breaks the co-prime condition!</div></div></div>",
+            note: "Always write 'p and q are co-prime integers, q ≠ 0' — missing 'co-prime' loses 1 mark in CBSE!",
+            speech: "Students, let us prove that root 3 is irrational using proof by contradiction. First, assume that root 3 is rational. Then we can write root 3 equals p by q, where q is not equal to zero, and p and q are integers and co-prime. That means p and q have no common factor other than 1."
+          },
+          {
+            badge: "Square Both Sides — Equation (1)",
+            html: "<div class='bb-factor-box'>(√3)² = (p / q)² ⇒ 3 = p² / q²<br><span class='bb-ans-pill'>3q² = p²</span> &nbsp;⋯ (1)<div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Why square?</b> Squaring removes the radical sign √3 cleanly and links p² to a multiple of 3.</div></div></div>",
+            note: "Square both sides and cross-multiply q² to form Equation (1): 3q² = p².",
+            speech: "Next, square both sides. Root 3 whole squared equals p by q whole squared. This gives 3 equals p squared by q squared. Cross-multiplying gives 3 q squared equals p squared. Call this equation 1."
+          },
+          {
+            badge: "Show 3 Divides p",
+            html: "<div class='bb-factor-box'>From (1): 3q² = p² ⇒ 3 divides p²<br>⇒ <b>3 divides p</b> (since 3 is <b>prime</b>)<div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Quick Intuition:</b> 3 | 9² (81) ⇒ 3 | 9 • 3 | 6² (36) ⇒ 3 | 6!</div></div></div>",
+            note: "Mentioning 'since 3 is prime' justifies stepping from 3 | p² to 3 | p.",
+            speech: "From equation 1, 3 q squared equals p squared, which means 3 divides p squared. Since 3 is a prime number, 3 also divides p. You can verify this with numbers: 3 divides 9 squared, which is 81, and 3 divides 9. Similarly, 3 divides 6 squared, which is 36, and 3 divides 6."
+          },
+          {
+            badge: "Put p = 3c & Substitute into (1)",
+            html: "<div class='bb-factor-box'>Let <b>p = 3c</b> (c is an integer constant)<br>(3c)² = p² ⇒ replace p² = 3q²:<br>9c² = 3q² ⇒ divide by 3: <span class='bb-ans-pill'>3c² = q²</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Note:</b> You can write p = 3c or p = 3k — both mean 'some multiple of 3'.</div></div></div>",
+            note: "Squaring 3c gives 9c², and dividing by 3 isolates q² = 3c² immediately.",
+            speech: "Since 3 divides p, we can write p equals 3 c, where c is an integer constant. Now square both sides: 3 c whole squared equals p squared. Substitute p squared equals 3 q squared from equation 1. That gives 9 c squared equals 3 q squared. Divide both sides by 3, and we get 3 c squared equals q squared."
+          },
+          {
+            badge: "Show 3 Divides q",
+            html: "<div class='bb-factor-box'>From 3c² = q² ⇒ 3 divides q²<br>⇒ <span class='bb-ans-pill'>3 divides q</span> (since 3 is <b>prime</b>)</div>",
+            note: "Now q² = 3 × c² forces prime 3 to divide q as well.",
+            speech: "Now look at 3 c squared equals q squared. This means 3 divides q squared. Again, since 3 is a prime number, 3 must divide q."
+          },
+          {
+            badge: "Contradiction & Conclusion",
+            html: "<div class='bb-factor-box'>• <b>3 divides p</b> AND <b>3 divides q</b><br>• So <b>3 is a common factor</b> of p and q ⇒ <b>NOT co-prime!</b><br>• Contradicts our starting assumption ⇒ assumption is false!</div><div class='bb-sub-ans'><span class='bb-ans-pill'>Hence proved: √3 is irrational ✓</span></div>",
+            note: "Always connect back explicitly to 'p and q have common factor 3, contradicting co-prime'!",
+            speech: "Putting both results together: 3 divides p and 3 divides q. So 3 is a common factor of p and q. That means p and q are not co-prime! This contradicts our starting assumption. Therefore, our assumption is wrong, and root 3 is irrational. Hence proved! And remember, once you know root 3 is irrational, you can also easily prove expressions like 5 minus root 3 are irrational."
+          }
+        ]
       },
       {
         id: "c1_q33", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "both",
@@ -313,19 +350,87 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         id: "c1_q34", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Proof)", level: "both",
         videoUrl: "https://youtu.be/ryRF7j4U2i8?si=Hvs_CDdsNjVA6QYk",
         q: "Q34. Prove that √7 is an irrational number.",
-        ans: "<div class='step-line'>Assume √7 = a/b (a, b coprime integers, b ≠ 0).</div><div class='step-line'>Square: a² = 7b² ⇒ 7 divides a² ⇒ 7 divides a. Put a = 7k.</div><div class='step-line'>Substitute: 49k² = 7b² ⇒ b² = 7k² ⇒ 7 divides b.</div><div class='step-line'>Both a and b have factor 7 — contradiction!</div><span class='ans-box'>Hence proved: √7 is irrational</span>",
-        teacherNote: "Notice why this proof fails for √4: 4 is NOT prime, so '4 divides a² ⇒ 4 divides a' is false (4 divides 6², not 6)!",
+        ans: "<div class='step-line'><b>Step 1 (Assumption &amp; Setup):</b> Suppose √7 is a rational number. Then we can find two integers a and b such that √7 = <span class='frac'><span class='num'>a</span><span class='den'>b</span></span> (b ≠ 0), where a and b are <b>co-prime</b> (no common factor other than 1).</div><div class='step-line'><b>Step 2 (Rearrangement):</b> Squaring both sides and rearranging: <b>7b² = a²</b> … (1).</div><div class='step-line'><b>Step 3 (Analysis of a):</b> 7 divides a² ⇒ <b>7 divides a</b> (since 7 is prime). Dividing a by 7 gives quotient c (an integer), so <b>a = 7c</b>.</div><div class='step-line'><b>Step 4 (Substitute &amp; Analysis of b):</b> Put a = 7c in (1): 7b² = (7c)² = 49c² ⇒ <b>b² = 7c²</b> ⇒ 7 divides b² ⇒ <b>7 divides b</b>.</div><div class='step-line'><b>Step 5 (Contradiction &amp; Conclusion):</b> Both a and b have at least one common factor other than 1, namely <b>7</b>. This contradicts our assumption that a and b are co-prime, caused by the erroneous assumption that √7 is rational.</div><span class='ans-box'>Hence proved: √7 is irrational</span>",
+        teacherNote: "<b>Exam Solving Points:</b><br>• <b>1. Co-Prime Rule:</b> Assuming a and b have no common factor other than 1 is essential for the final contradiction.<br>• <b>2. Why Prime 7 Is Needed:</b> Notice why this proof fails for √4: 4 is NOT prime, so '4 divides a² ⇒ 4 divides a' is false (4 divides 6² = 36, yet 4 does NOT divide 6!). Because 7 IS prime, 7 | a² guarantees 7 | a.<br>• <b>3. Variable Choice:</b> Integer quotient c (or k) both mean a = 7 × (integer).",
         practice: { q: "Does the proof work for √11?", ans: "<b>Yes</b> — 11 is prime, so substitute 11 everywhere (121k² = 11b² ⇒ b² = 11k²)." },
-        steps: [{ badge: "7 | a", html: "a² = 7b² ⇒ a = 7k" }, { badge: "7 | b", html: "b² = 7k² ⇒ 7 | b" }, { badge: "Contradiction", html: "<b>√7 is irrational</b> ✓" }]
+        steps: [
+          {
+            badge: "Assumption & Setup",
+            html: "<div class='bb-factor-box'>Suppose <b>√7 is rational</b> ⇒ √7 = <b>a / b</b> &nbsp;(b ≠ 0)<br>• a and b are <b>co-prime integers</b> (no common factor other than 1)<div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Goal:</b> Show a and b share factor 7, contradicting co-prime!</div></div></div>",
+            note: "State both conditions clearly: b ≠ 0 and a, b are co-prime integers.",
+            speech: "Students, let us prove that the square root of 7 is an irrational number. First, suppose that root 7 is a rational number. Therefore, we can obtain two integers a and b such that root 7 equals a upon b, and b is not equal to zero. Also assume that a and b do not have any common factor other than 1, which means a and b are co-prime."
+          },
+          {
+            badge: "Square Both Sides & Rearrange — Equation (1)",
+            html: "<div class='bb-factor-box'>(√7)² = (a / b)² ⇒ 7 = a² / b²<br><span class='bb-ans-pill'>7b² = a²</span> &nbsp;⋯ (1)</div>",
+            note: "Squaring removes √7 and gives Equation (1): 7b² = a² cleanly.",
+            speech: "By squaring both sides and rearranging, we get 7 b squared equals a squared. Call this equation 1."
+          },
+          {
+            badge: "Show 7 Divides a & Write a = 7c",
+            html: "<div class='bb-factor-box'>7b² = a² ⇒ 7 divides a² ⇒ <b>7 divides a</b> (7 is prime)<br>Dividing a by 7 gives integer quotient c ⇒ <b>a = 7c</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Why does prime 7 matter?</b> For composite 4, 4 | 6² does NOT mean 4 | 6 — only primes guarantee p | a² ⇒ p | a!</div></div></div>",
+            note: "Always write 'since 7 is prime' before concluding 7 divides a and letting a = 7c.",
+            speech: "Equation 1 means that 7 divides a squared. Therefore, since 7 is prime, 7 will also divide a. Suppose when we divide a by 7, we get c as a quotient, where c is an integer. So we can write a equals 7 c."
+          },
+          {
+            badge: "Substitute a = 7c & Show 7 Divides b",
+            html: "<div class='bb-factor-box'>Put a = 7c in (1): 7b² = (7c)² = 49c²<br>Divide by 7: <b>b² = 7c²</b><br>⇒ 7 divides b² ⇒ <span class='bb-ans-pill'>7 divides b</span></div>",
+            note: "Simplify 7b² = 49c² carefully by dividing both sides by 7 first.",
+            speech: "Now put the value a equals 7 c in equation 1 and solve. 7 b squared equals 49 c squared. Dividing both sides by 7, we get b squared equals 7 c squared. This shows that 7 divides b squared, so 7 will also divide b."
+          },
+          {
+            badge: "Finding the Contradiction",
+            html: "<div class='bb-factor-box'>• Result 1: <b>7 divides a</b> • Result 2: <b>7 divides b</b><br>⇒ a and b share common factor <b>7</b> (other than 1)<br><b>Contradiction!</b> Assumed a and b are co-prime!</div>",
+            note: "Both a and b being multiples of 7 directly breaks the co-prime assumption.",
+            speech: "We get two results here: 7 divides a, and 7 divides b. Thus, we know that a and b have at least one common factor, and that common factor is 7. Note that we had assumed a and b do not have any common factor other than 1. So the opposite, or contradiction, of our assumption is obtained."
+          },
+          {
+            badge: "Proof Conclusion",
+            html: "<div class='bb-factor-box'>Contradiction arose from our <b>incorrect assumption</b> that √7 is rational.</div><div class='bb-sub-ans'><span class='bb-ans-pill'>Hence proved: √7 is irrational ✓</span></div>",
+            note: "Close with the exact CBSE concluding sentence stating why our rational assumption failed.",
+            speech: "This contradiction has occurred because we made an incorrect, or erroneous, assumption that the square root of 7 is a rational number. Therefore, we have proven that root 7 is an irrational number, because we found a common factor other than 1 in a and b."
+          }
+        ]
       },
       {
         id: "c1_q35", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",
         videoUrl: "https://youtu.be/I7V84TTdB7Y?si=aSrU4nZq1vcPhWjP",
         q: "Q35. Sonia takes 18 minutes to drive one round of a circular field, while Ravi takes 12 minutes. Both start together from the same point. After how many minutes will they meet again at the start?",
-        ans: "<div class='step-line'>They meet again at <b>LCM(18, 12)</b>.<br>18 = 2 × 3², 12 = 2² × 3.</div><div class='step-line'>LCM = 2² × 3² = 4 × 9 = <b>36 minutes</b>.</div><div class='step-line'>(In 36 min, Sonia completes 2 rounds and Ravi completes 3 rounds.)</div><span class='ans-box'>After 36 minutes</span>",
-        teacherNote: "Checking rounds confirms it visually: 18 × 2 = 36 and 12 × 3 = 36 — both land at the start line at minute 36!",
+        ans: "<div class='step-line'><b>Given:</b> Sonia = 18 min/round • Ravi = 12 min/round (same point, same time, same direction).</div><div class='step-line'><b>Why LCM?</b> Sonia returns at multiples of 18 (18, 36, 54, …) and Ravi returns at multiples of 12 (12, 24, 36, 48, …). Their <i>first</i> meeting at the start is the <b>smallest (least) common multiple</b> = <b>LCM(18, 12)</b>.</div><div class='step-line'><b>Prime Factorisation:</b><br>18 = 2 × 9 = 2¹ × 3²<br>12 = 4 × 3 = 2² × 3¹</div><div class='step-line'><b>LCM (greatest powers of all primes):</b> LCM(18, 12) = 2² × 3² = 4 × 9 = <b>36 minutes</b>.<br><i>(Check: in 36 min, Sonia completes 2 rounds and Ravi completes 3 rounds.)</i></div><span class='ans-box'>After 36 minutes</span>",
+        teacherNote: "<b>Exam Solving Points (LCM vs HCF):</b><br>• <b>1. Quick Size Trick:</b> If the expected answer must be <b>≥ given numbers</b> (here ≥ 18 min so Sonia finishes at least 1 round), find <b>LCM</b>; if smaller, find HCF.<br>• <b>2. Logical Way:</b> Sonia lands at start at 18, 36, 54… min; Ravi lands at 12, 24, 36… min ⇒ earliest shared time = <b>LCM(18, 12) = 36 min</b>.<br>• <b>3. Power Rule:</b> LCM picks ALL primes with <b>GREATEST</b> powers (2² × 3² = 36), whereas HCF picks ONLY common primes with smallest powers!",
         practice: { q: "If Sonia took 20 min and Ravi took 15 min, when would they meet again?", ans: "LCM(20, 15) = <b>60 minutes</b> (1 hour)." },
-        steps: [{ badge: "Factorise", html: "18 = 2×3², 12 = 2²×3" }, { badge: "LCM", html: "2²×3² = <b>36 min</b>" }]
+        steps: [
+          {
+            badge: "Given & Quick Trick (LCM or HCF?)",
+            html: "<div class='bb-factor-box'>• <b>Sonia:</b> 18 min/round • <b>Ravi:</b> 12 min/round<br>• Same start, same time, same direction<br><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Quick Exam Trick:</b> First meeting cannot happen before Sonia completes 1 round (18 min) ⇒ answer ≥ 18 (bigger) ⇒ find <b>LCM</b>! (Smaller answer ⇒ HCF)</div></div></div>",
+            note: "Decide LCM vs HCF first: since meeting together takes ≥ 18 minutes, we must find LCM.",
+            speech: "Students, first read what is given. Sonia takes 18 minutes for one full round, and Ravi takes 12 minutes for one full round. Both start from the same point, at the same time, in the same direction. Now, should we find L C M or H C F? Here is a quick trick: their first meeting must be at 18 minutes or more, so the expected answer is bigger than 18 and 12. When the expected answer is bigger, we find L C M."
+          },
+          {
+            badge: "Logical Reason (Multiples of 18 & 12)",
+            html: "<div class='bb-factor-box'>• <b>Sonia</b> returns at multiples of 18: <b>18</b>, <b>36</b>, 54, 72… min<br>• <b>Ravi</b> returns at multiples of 12: 12, 24, <b>36</b>, 48… min<br><br>Earliest shared return = <b>Smallest Common Multiple = LCM(18, 12)</b></div>",
+            note: "Listing a few multiples immediately builds intuition for why LCM answers 'meet again at start' problems.",
+            speech: "Now understand this logically. Sonia completes one round in 18 minutes, the second round in 36 minutes, the third in 54 minutes — all multiples of 18. Ravi completes rounds in 12, 24, 36, and 48 minutes — all multiples of 12. They meet at the starting point at the common multiples of 18 and 12. So their first meeting happens at the smallest common multiple, which is the L C M of 18 and 12."
+          },
+          {
+            badge: "Prime Factorisation of 18 and 12",
+            html: "<div class='bb-factor-box'>18 = 2 × 9 = <b>2¹ × 3²</b><br>12 = 4 × 3 = <b>2² × 3¹</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Always write exponents:</b> Keeping 2¹ and 3¹ visible prevents missing the highest power in the next step!</div></div></div>",
+            note: "Express both numbers in prime-power form before comparing exponents.",
+            speech: "Now find the L C M by prime factorisation. 18 equals 2 times 9, which is 2 to the power 1 times 3 squared. 12 equals 4 times 3, which is 2 squared times 3 to the power 1. Notice the only prime factors appearing are 2 and 3."
+          },
+          {
+            badge: "Find LCM (Greatest Powers Rule)",
+            html: "<div class='bb-factor-box'>Pick <b>ALL</b> primes with their <b>GREATEST</b> power:<br>• Highest power of 2 = <b>2²</b><br>• Highest power of 3 = <b>3²</b><br>LCM(18, 12) = 2² × 3² = 4 × 9 = <span class='bb-ans-pill'>36 minutes</span></div>",
+            note: "Don't mix up LCM and HCF: LCM uses greatest powers (2² × 3²), while HCF uses smallest.",
+            speech: "For L C M, we multiply all prime factors using their biggest power. The biggest power of 2 is 2 squared, and the biggest power of 3 is 3 squared. So L C M of 18 and 12 equals 2 squared times 3 squared, which is 4 times 9, equals 36 minutes."
+          },
+          {
+            badge: "Final Answer & Round Verification",
+            html: "<div class='bb-factor-box'>• Sonia in 36 min: 36 ÷ 18 = <b>2 full rounds</b><br>• Ravi in 36 min: 36 ÷ 12 = <b>3 full rounds</b><br>Both cross the start line together again!</div><div class='bb-sub-ans'><span class='bb-ans-pill'>After 36 minutes ✓</span></div>",
+            note: "Checking integer lap counts (2 rounds & 3 rounds) confirms 36 minutes is 100% right!",
+            speech: "Let us double-check: in 36 minutes, Sonia completes 36 divided by 18, which is 2 full rounds, and Ravi completes 36 divided by 12, which is 3 full rounds. Both arrive together at the starting point! So our final answer is: after 36 minutes."
+          }
+        ]
       },
       {
         id: "c1_q36", part: "PART D – 4 MARK PROOF & CASE STUDY QUESTIONS", marks: 4, type: "4 Marks (Case Study)", level: "both",

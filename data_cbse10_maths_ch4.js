@@ -296,45 +296,45 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         id: "c4_q32", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
         videoUrl: "https://youtu.be/RR4KZqCvCJY",
         q: "Q32. A train travels 360 km at a uniform speed. If the speed had been 5 km/h more, it would take 1 hour less. Find the speed of the train.",
-        ans: "<div class='step-line'>360/x - 360/(x + 5) = 1 ⇒ 1800 = x² + 5x ⇒ x² + 5x - 1800 = 0.<br>(x + 45)(x - 40) = 0 ⇒ <b>x = 40 km/h</b>.</div><span class='ans-box'>40 km/h</span>",
-        teacherNote: "Check: 360/40 = 9 hrs, 360/45 = 8 hrs → 1 hour less ✓!",
+        ans: "<div class='step-line'><b>Step 1 (Set Variables &amp; Times):</b> Let uniform speed = <b>x km/h</b>. Increased speed = <b>(x + 5) km/h</b>. Using <b>Time = Distance ÷ Speed</b>:<br>Normal time = <b>360/x</b> hr • Faster time = <b>360/(x + 5)</b> hr.</div><div class='step-line'><b>Step 2 (Equation &amp; Why):</b> Slower normal travel takes <i>more</i> time, so put 360/x first:<br><b>360/x − 360/(x + 5) = 1</b>.</div><div class='step-line'><b>Step 3 (Clear Denominators):</b> Multiply by x(x + 5):<br>360(x + 5) − 360x = x(x + 5) ⇒ 360x + 1800 − 360x = x² + 5x ⇒ <b>x² + 5x − 1800 = 0</b>.</div><div class='step-line'><b>Step 4 (Factorise &amp; Reality Check):</b> +45 × (−40) = −1800 and +45 − 40 = +5 ⇒ (x + 45)(x − 40) = 0 ⇒ x = −45 (reject, speed &gt; 0) or <b>x = 40 km/h</b>.</div><span class='ans-box'>40 km/h</span>",
+        teacherNote: "<b>Exam Solving Points:</b><br>• <b>1. Order Matters (Time Trap):</b> Smaller denominator = larger fraction, so normal time <b>360/x</b> MUST come BEFORE faster time <b>360/(x + 5)</b> — swapping them gives −1 and a quadratic with imaginary roots!<br>• <b>2. Clean Cancellation:</b> Multiplying by x(x + 5) cancels +360x and −360x completely, leaving just 1800 = x² + 5x.<br>• <b>3. Verify Time Difference:</b> 360 ÷ 40 = 9 hrs and 360 ÷ 45 = 8 hrs ⇒ exact <b>1 hour saved</b> ✓!",
         practice: { q: "If a train covers 480 km and 8 km/h slower takes 3 hrs more, find speed.", ans: "480/(x-8) - 480/x = 3 ⇒ x² - 8x - 1280 = 0 ⇒ <b>40 km/h</b>." },
         steps: [
           {
             badge: "Decoding the Problem",
-            html: "<div class='bb-factor-box'>Distance = <b>360 km</b> (constant)<br>Scenario 1: Uniform Speed = <b>x km/h</b><br>Scenario 2: Faster Speed = <b>(x + 5) km/h</b> ⇒ Takes <b>1 hour less</b></div>",
-            note: "Spot the three key values first: Distance = 360 km, Speed increase = +5 km/h, and Time saved = 1 hour.",
-            speech: "Let us decode the train problem first. A train travels 360 kilometres at a uniform speed. If the speed had been 5 kilometres per hour more, it would take 1 hour less. We need to find the uniform speed of the train."
+            html: "<div class='bb-factor-box'>Distance = <b>360 km</b> (constant)<br>Scenario 1: Uniform Speed = <b>x km/h</b><br>Scenario 2: Faster Speed = <b>(x + 5) km/h</b> ⇒ Takes <b>1 hour less</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Key Rule:</b> Higher speed = shorter travel time, while distance stays fixed at 360 km.</div></div></div>",
+            note: "Spot all three clues cleanly before picking variables: 360 km fixed, +5 km/h speed, 1 hour less time.",
+            speech: "Let us decode the train problem first. A train travels 360 kilometres at a uniform speed. If the speed had been 5 kilometres per hour more, it would take 1 hour less. Notice distance stays fixed while higher speed reduces travel time."
           },
           {
             badge: "Translating English to Algebra",
-            html: "<div class='bb-factor-box'>Formula: <b>Time = Distance ÷ Speed</b><br>Normal Time = <b>360 / x</b> hr<br>Faster Time = <b>360 / (x + 5)</b> hr</div>",
-            note: "Use Time = Distance ÷ Speed to express both journey times cleanly in terms of x.",
-            speech: "Now translate English into algebra using Time equals Distance divided by Speed. Let the normal speed be x. In Scenario 1, the normal journey time is 360 divided by x. In Scenario 2, the increased speed is x plus 5, so the time taken is 360 divided by x plus 5."
+            html: "<div class='bb-factor-box'>Formula: <b>Time = Distance ÷ Speed</b><br>• Normal Time = <b>360 / x</b> hr<br>• Faster Time = <b>360 / (x + 5)</b> hr<div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Compare Sizes:</b> Since x &lt; x + 5, dividing 360 by smaller x gives the <b>larger</b> time!</div></div></div>",
+            note: "Use Time = Distance ÷ Speed to convert both speed scenarios into hours cleanly.",
+            speech: "Translate English into algebra using Time equals Distance divided by Speed. Normal time is 360 divided by x hours, and faster time is 360 divided by x plus 5 hours. Since x is smaller than x plus 5, normal time is larger."
           },
           {
-            badge: "Building the Equation",
-            html: "<div class='bb-factor-box'>Slower Normal Time − Faster Time = 1 hour<br><span class='bb-ans-pill'>360/x − 360/(x + 5) = 1</span></div>",
-            note: "The slower normal trip takes MORE time, so put 360/x first and subtract 360/(x + 5).",
-            speech: "The normal journey takes longer than the faster journey. Subtracting the faster time from the slower time gives the 1 hour difference. So write: 360 divided by x, minus 360 divided by x plus 5, equals 1."
+            badge: "Building the Equation (Larger Time First)",
+            html: "<div class='bb-factor-box'>Slower Normal Time − Faster Time = 1 hour<br><span class='bb-ans-pill'>360/x − 360/(x + 5) = 1</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Order Trap:</b> Never write 360/(x + 5) − 360/x = 1 — slower trip ALWAYS comes first!</div></div></div>",
+            note: "Always double-check larger time minus smaller time equals +1.",
+            speech: "Because the normal trip takes longer, subtract faster time from slower normal time to get the 1 hour difference: 360 divided by x, minus 360 divided by x plus 5, equals 1."
           },
           {
-            badge: "Simplifying to Standard Form",
-            html: "<div class='bb-factor-box'>Multiply by x(x + 5): 360(x + 5) − 360x = x(x + 5)<br>360x + 1800 − 360x = x² + 5x<br>1800 = x² + 5x ⇒ <span class='bb-ans-pill'>x² + 5x − 1800 = 0</span></div>",
-            note: "Multiply both sides by x(x + 5); +360x and −360x cancel out cleanly!",
-            speech: "To reach standard form, multiply the whole equation by x times x plus 5. That gives 360 x plus 1800 minus 360 x equals x squared plus 5 x. Cancel plus 360 x and minus 360 x on the left, leaving 1800 equals x squared plus 5 x. Move 1800 to the right to get standard form: x squared plus 5 x minus 1800 equals zero."
+            badge: "Simplifying to Standard Quadratic Form",
+            html: "<div class='bb-factor-box'>Multiply by x(x + 5): 360(x + 5) − 360x = x(x + 5)<br>360x + 1800 − 360x = x² + 5x<br>1800 = x² + 5x ⇒ <span class='bb-ans-pill'>x² + 5x − 1800 = 0</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Clean Shortcut:</b> +360x and −360x cancel out immediately, leaving a clean quadratic!</div></div></div>",
+            note: "Always cancel +360x and −360x before rearranging into x² + bx + c = 0.",
+            speech: "Multiply the entire equation by x into x plus 5. Distributing gives 360 x plus 1800 minus 360 x equals x squared plus 5 x. Cancel plus 360 x and minus 360 x to get standard form: x squared plus 5 x minus 1800 equals zero."
           },
           {
-            badge: "Splitting the Middle Term",
-            html: "<div class='bb-factor-box'>Product = −1800 • Sum = +5 ⇒ Pair: <b>+45 &amp; −40</b><br>x² + 45x − 40x − 1800 = 0<br>x(x + 45) − 40(x + 45) = 0 ⇒ <span class='bb-ans-pill'>(x + 45)(x − 40) = 0</span></div>",
-            note: "45 × (−40) = −1800 and 45 − 40 = +5.",
-            speech: "Now split the middle term. Find two numbers that multiply to minus 1800 and add to plus 5. That pair is 45 and minus 40. Rewrite the equation as x squared plus 45 x minus 40 x minus 1800 equals zero. Factoring by grouping gives x plus 45 times x minus 40 equals zero."
+            badge: "Splitting the Middle Term (+45 & −40)",
+            html: "<div class='bb-factor-box'>Product = −1800 • Sum = +5 ⇒ Pair: <b>+45 &amp; −40</b><br>x² + 45x − 40x − 1800 = 0<br>x(x + 45) − 40(x + 45) = 0 ⇒ <span class='bb-ans-pill'>(x + 45)(x − 40) = 0</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Check Pair:</b> 45 × (−40) = −1800 ✓ and 45 − 40 = +5 ✓</div></div></div>",
+            note: "Look for factors of 18 × 100 that differ by 5: 45 and 40 jump right out!",
+            speech: "Split the middle term by finding two numbers that multiply to minus 1800 and add to plus 5: 45 and minus 40. Factoring by grouping gives x plus 45 times x minus 40 equals zero."
           },
           {
-            badge: "The Final Answer",
-            html: "<div class='bb-factor-box'>x = −45 or x = 40<br>Reject x = −45 (speed cannot be negative)<br>Valid Speed: <span class='bb-ans-pill'>x = 40 km/h</span></div><div class='bb-sub-ans'>Check: 360 ÷ 40 = 9 hr • 360 ÷ 45 = 8 hr (1 hour saved ✓)</div>",
-            note: "Always reject negative speed and verify the 1-hour difference!",
-            speech: "Setting each bracket to zero gives x equals minus 45 or x equals 40. Reject minus 45 because train speed cannot be negative. Therefore, the uniform speed of the train is 40 kilometres per hour."
+            badge: "Reality Check & Final Verification",
+            html: "<div class='bb-factor-box'>x = −45 ❌ or x = 40<br>Reject x = −45 (train speed cannot be negative)<br>Uniform Train Speed: <span class='bb-ans-pill'>x = 40 km/h</span></div><div class='bb-sub-ans'>Check: 360 ÷ 40 = 9 hr • 360 ÷ 45 = 8 hr (1 hour saved ✓)</div>",
+            note: "Verify both times explicitly (9 hrs − 8 hrs = 1 hr) to guarantee zero arithmetic errors!",
+            speech: "Setting each bracket to zero gives x equals minus 45 or 40. Reject minus 45 since speed cannot be negative. So uniform train speed is 40 kilometres per hour — checked: 9 hours minus 8 hours equals 1 hour saved."
           }
         ]
       },
@@ -350,57 +350,57 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         id: "c4_q34", part: "PART D – 4 MARK WORD PROBLEMS & CASE STUDY", marks: 4, type: "4 Marks", level: "both",
         videoUrl: "https://youtu.be/AGiQ2d-XTSM",
         q: "Q34. Sum of the areas of two squares is 468 m². If the difference of their perimeters is 24 m, find the sides of the two squares.",
-        ans: "<div class='step-line'>4x - 4y = 24 ⇒ x - y = 6 ⇒ x = y + 6.<br>y² + (y + 6)² = 468 ⇒ 2y² + 12y - 432 = 0 ⇒ y² + 6y - 216 = 0.<br>(y + 18)(y - 12) = 0 ⇒ <b>y = 12 m</b>, <b>x = 18 m</b>.</div><span class='ans-box'>18 m and 12 m</span>",
-        teacherNote: "Check: 18² + 12² = 324 + 144 = 468 ✓ and 72 - 48 = 24 ✓!",
+        ans: "<div class='step-line'><b>Step 1 (Define Sides &amp; Perimeters):</b> Let larger square side = <b>x m</b> and smaller square side = <b>y m</b>. Perimeter of a square = 4 × side.<br>4x − 4y = 24 ⇒ divide by 4: x − y = 6 ⇒ <b>x = y + 6</b>.</div><div class='step-line'><b>Step 2 (Translate Areas):</b> Area = side² ⇒ <b>x² + y² = 468</b>.</div><div class='step-line'><b>Step 3 (Substitute &amp; Expand Using (a + b)²):</b> Put x = y + 6:<br>(y + 6)² + y² = 468 ⇒ (y² + 12y + 36) + y² = 468 ⇒ 2y² + 12y − 432 = 0.<br>Divide by 2: <b>y² + 6y − 216 = 0</b>.</div><div class='step-line'><b>Step 4 (Factorise &amp; Reality Check):</b> 18 × (−12) = −216 and 18 − 12 = +6 ⇒ (y + 18)(y − 12) = 0.<br>Reject y = −18 (side length &gt; 0) ⇒ <b>y = 12 m</b>, and <b>x = 12 + 6 = 18 m</b>.<br><i>Check:</i> 18² + 12² = 324 + 144 = 468 m² ✓; 4(18) − 4(12) = 24 m ✓.</div><span class='ans-box'>18 m and 12 m</span>",
+        teacherNote: "<b>Exam Solving Points:</b><br>• <b>1. Divide Perimeters Early:</b> Dividing 4x − 4y = 24 by 4 gives <b>x = y + 6</b> cleanly.<br>• <b>2. Expansion Identity Trap:</b> Expand (y + 6)² = <b>y² + 12y + 36</b> using (a + b)² = a² + 2ab + b² — never forget the middle <b>12y</b> term!<br>• <b>3. Factorisation &amp; Reality Check:</b> Divide 2y² + 12y − 432 = 0 by 2 before factoring (+18 &amp; −12), then reject y = −18 because a physical square cannot have negative side length.<br>• <b>4. Double Check:</b> 18² + 12² = 468 ✓ and 72 − 48 = 24 ✓.",
         practice: { q: "If sum of areas is 244 m² and difference of perimeters is 8 m, find sides.", ans: "x = y + 2 ⇒ y² + 2y - 120 = 0 ⇒ <b>12 m and 10 m</b>." },
         steps: [
           {
             badge: "The Challenge: Two Squares",
-            html: "<div class='bb-factor-box'>Larger square side = <b>x m</b> • Smaller square side = <b>y m</b><br>Sum of areas = <b>468 m²</b><br>Difference of perimeters = <b>24 m</b></div>",
-            note: "Assign clear letters first: x for the larger square's side and y for the smaller square's side.",
-            speech: "Let us decode the challenge of the two squares. We have a bigger square and a smaller square. The sum of their areas is 468 square metres, and the difference of their perimeters is 24 metres. We need to find the side length of both squares."
+            html: "<div class='bb-factor-box'>Larger square side = <b>x m</b> • Smaller square side = <b>y m</b><br>• Sum of areas = <b>468 m²</b><br>• Difference of perimeters = <b>24 m</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Key Plan:</b> Use two geometric formulas — Perimeter (4 × side) to link x &amp; y, then Area (side²) to build a quadratic!</div></div></div>",
+            note: "Assign distinct letters first (x > y) so larger perimeter minus smaller perimeter stays positive.",
+            speech: "Let us decode the challenge of the two squares. Assign x to the larger side and y to the smaller side. We will use the perimeter clue first to link x and y, then substitute into the area equation."
           },
           {
-            badge: "Translating Perimeters",
-            html: "<div class='bb-factor-box'>Perimeter of square = 4 × side<br>4x − 4y = 24 ⇒ Divide by 4: x − y = 6<br><span class='bb-ans-pill'>x = y + 6</span></div>",
-            note: "A square has 4 equal sides, so perimeter = 4 × side. Dividing by 4 gives x = y + 6 cleanly.",
-            speech: "A square has four equal sides, so perimeter equals 4 times its side. The large square has perimeter 4 x, and the small square has perimeter 4 y. Their difference is 4 x minus 4 y equals 24. Divide every term by 4 to get x minus y equals 6, which gives x equals y plus 6."
+            badge: "Translating Perimeters (4x − 4y = 24)",
+            html: "<div class='bb-factor-box'>Perimeter of square = 4 × side<br>4x − 4y = 24 ⇒ Divide all terms by 4: x − y = 6<br><span class='bb-ans-pill'>x = y + 6</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Simplification Rule:</b> Divide by 4 right away so x = y + 6 makes substitution super clean!</div></div></div>",
+            note: "Isolating x in terms of y lets us reduce the area equation to a single variable y.",
+            speech: "A square has four equal sides, so perimeter equals 4 times its side. Their difference is 4 x minus 4 y equals 24. Divide every term by 4 to get x minus y equals 6, which gives x equals y plus 6."
           },
           {
-            badge: "Translating Areas",
-            html: "<div class='bb-factor-box'>Area of square = side²<br>Area Eq: <span class='bb-ans-pill'>x² + y² = 468</span></div>",
-            note: "Area of each square = side × side, giving x² + y² = 468.",
-            speech: "Next, translate the areas into algebra. Area of a square is side times side, so the large square has area x squared and the small square has area y squared. Adding them gives x squared plus y squared equals 468."
+            badge: "Translating Areas (x² + y² = 468)",
+            html: "<div class='bb-factor-box'>Area of square = side²<br>Area Eq: <span class='bb-ans-pill'>x² + y² = 468</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Check Clues:</b> Larger square contributes x², smaller contributes y², and their sum equals 468 m².</div></div></div>",
+            note: "Keep x² + y² = 468 ready for substituting x = y + 6.",
+            speech: "Next, translate the areas into algebra. Area of a square is side squared, so summing the areas gives x squared plus y squared equals 468."
           },
           {
-            badge: "The Math Toolkit: Expansion Identity",
-            html: "<div class='bb-factor-box'>Identity: <b>(a + b)² = a² + 2ab + b²</b><br>(y + 6)² = y² + 2(y)(6) + 6² = <b>y² + 12y + 36</b></div>",
-            note: "Match a → y and b → 6 carefully so you never miss the middle 12y term.",
-            speech: "Before solving, keep our expansion identity ready: a plus b whole squared equals a squared plus 2 a b plus b squared. We will use this pattern with a equal to y and b equal to 6 to expand y plus 6 whole squared into y squared plus 12 y plus 36."
+            badge: "Algebra Toolkit: Expansion Identity (a + b)²",
+            html: "<div class='bb-factor-box'>Identity: <b>(a + b)² = a² + 2ab + b²</b><br>(y + 6)² = y² + 2(y)(6) + 6² = <b>y² + 12y + 36</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>⚠️ Common Mistake:</b> Never write (y + 6)² = y² + 36 — always keep the middle term <b>2ab = 12y</b>!</div></div></div>",
+            note: "Match a → y and b → 6 carefully so 2ab = 12y is never dropped.",
+            speech: "Keep our expansion identity sharp: a plus b whole squared equals a squared plus 2 a b plus b squared. Applying this with y and 6 gives y squared plus 12 y plus 36. Never drop that middle 12 y term!"
           },
           {
-            badge: "Substitution & Expansion",
-            html: "<div class='bb-factor-box'>Substitute x = y + 6: (y + 6)² + y² = 468<br>y² + 12y + 36 + y² = 468 ⇒ 2y² + 12y − 432 = 0<br>Divide by 2: <span class='bb-ans-pill'>y² + 6y − 216 = 0</span></div>",
-            note: "Substitute x = y + 6, combine y² + y² = 2y², bring 468 over, and divide all terms by 2.",
-            speech: "Now substitute x equals y plus 6 into x squared plus y squared equals 468. That gives y plus 6 whole squared plus y squared equals 468. Expand to y squared plus 12 y plus 36 plus y squared equals 468. Combine terms to get 2 y squared plus 12 y minus 432 equals zero, then divide by 2 to reach y squared plus 6 y minus 216 equals zero."
+            badge: "Substitution, Expansion & Reduction",
+            html: "<div class='bb-factor-box'>Put x = y + 6: (y + 6)² + y² = 468<br>y² + 12y + 36 + y² = 468 ⇒ 2y² + 12y − 432 = 0<br>Divide all terms by 2: <span class='bb-ans-pill'>y² + 6y − 216 = 0</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Rule:</b> Combining y² + y² = 2y² and dividing by 2 shrinks 432 down to 216 before factoring!</div></div></div>",
+            note: "Always divide out common factor 2 from every term so middle-term splitting is twice as fast.",
+            speech: "Now substitute x equals y plus 6 into x squared plus y squared equals 468. Combine y squared terms to get 2 y squared plus 12 y minus 432 equals zero, then divide every term by 2 to get y squared plus 6 y minus 216 equals zero."
           },
           {
-            badge: "Solving the Quadratic: Factorisation",
-            html: "<div class='bb-factor-box'>Product = −216 • Sum = +6 ⇒ Pair: <b>18 &amp; −12</b><br>y² + 18y − 12y − 216 = 0<br><span class='bb-ans-pill'>(y + 18)(y − 12) = 0</span> ⇒ y = −18 or <b>12</b></div>",
-            note: "18 × (−12) = −216 and 18 + (−12) = +6; factor into (y + 18)(y − 12) = 0.",
-            speech: "Now factorise y squared plus 6 y minus 216 equals zero. Find two numbers that multiply to minus 216 and add to plus 6. That winning pair is 18 and minus 12. Splitting the middle term and grouping gives y plus 18 times y minus 12 equals zero, so y equals minus 18 or y equals 12."
+            badge: "Solving the Quadratic by Factorisation",
+            html: "<div class='bb-factor-box'>Product = −216 • Sum = +6 ⇒ Pair: <b>+18 &amp; −12</b><br>y² + 18y − 12y − 216 = 0<br><span class='bb-ans-pill'>(y + 18)(y − 12) = 0</span> ⇒ y = −18 or <b>12</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Verify Pair:</b> 18 × (−12) = −216 ✓ and 18 − 12 = +6 ✓</div></div></div>",
+            note: "With product −216 and small positive sum +6, check factors near √216 ≈ 15: 12 and 18 work cleanly!",
+            speech: "Factorise y squared plus 6 y minus 216 equals zero. Find two numbers multiplying to minus 216 and adding to plus 6: 18 and minus 12. Grouping gives y plus 18 times y minus 12 equals zero, so y equals minus 18 or 12."
           },
           {
-            badge: "Interpreting Roots: Reality Check",
-            html: "<div class='bb-factor-box'>Reject y = −18 ❌ (side length cannot be negative)<br>Smaller square side: <span class='bb-ans-pill'>y = 12 m</span></div>",
-            note: "A physical square cannot have negative side length, so only y = 12 m is valid.",
-            speech: "Let us do a reality check on the two roots. Reject y equals minus 18 because a physical square cannot have a negative side length. Therefore, 12 metres is the valid side for the smaller square."
+            badge: "Reality Check on Roots (y = 12 m)",
+            html: "<div class='bb-factor-box'>Reject y = −18 ❌ (a geometric side cannot be negative)<br>Smaller square side: <span class='bb-ans-pill'>y = 12 m</span></div>",
+            note: "Always write the explicit reason for rejecting the negative root in board answers.",
+            speech: "Do a reality check: reject y equals minus 18 because a physical square cannot have a negative side length. So 12 metres is the valid side for the smaller square."
           },
           {
-            badge: "Final Answer & Verification",
-            html: "<div class='bb-factor-box'>x = y + 6 = 12 + 6 = <span class='bb-ans-pill'>18 m</span><br>Two square sides: <b>12 m and 18 m</b></div><div class='bb-sub-ans'>Check: 18² + 12² = 324 + 144 = 468 m² ✓ • 4(18) − 4(12) = 72 − 48 = 24 m ✓</div>",
-            note: "Verify both clues at the end: sum of areas = 468 m² and difference of perimeters = 24 m!",
-            speech: "Finally, find the larger side using x equals y plus 6, which gives 12 plus 6 equals 18 metres. So the sides of the two squares are 12 metres and 18 metres. Quick check: 18 squared plus 12 squared equals 468 square metres, and their perimeters 72 minus 48 give 24 metres. Problem solved!"
+            badge: "Final Sides & Verification of Both Clues",
+            html: "<div class='bb-factor-box'>x = y + 6 = 12 + 6 = <span class='bb-ans-pill'>18 m</span><br>Two square sides: <b>12 m and 18 m</b></div><div class='bb-sub-ans'>Verify: 18² + 12² = 324 + 144 = 468 m² ✓ • 4(18) − 4(12) = 72 − 48 = 24 m ✓</div>",
+            note: "Testing BOTH conditions (area sum 468 & perimeter diff 24) confirms 100% accuracy!",
+            speech: "Finally, find the larger side using x equals y plus 6, giving 12 plus 6 equals 18 metres. Quick check: 18 squared plus 12 squared equals 468 square metres, and perimeters 72 minus 48 give 24 metres. Both clues match!"
           }
         ]
       },
@@ -474,39 +474,39 @@ window.CBSE10_MATHS_CHAPTERS = (window.CBSE10_MATHS_CHAPTERS || []).concat([
         id: "c4_q43", part: "PART E – HOTS / COMPETENCY QUESTIONS", marks: 3, type: "HOTS (3M)", level: "standard",
         videoUrl: "https://youtu.be/DMBAqIjc1Pg",
         q: "Q43. A student spends ₹300 on books. If he had bought 5 more books for the same amount, each book would cost ₹10 less. Find how many books he originally bought.",
-        ans: "<div class='step-line'>300/x - 300/(x + 5) = 10 ⇒ divide by 10: 30/x - 30/(x + 5) = 1.<br>150 = x² + 5x ⇒ x² + 5x - 150 = 0 ⇒ (x + 15)(x - 10) = 0 ⇒ <b>x = 10 books</b>.</div><span class='ans-box'>10 books (at ₹30 each)</span>",
-        teacherNote: "Check: 10 books at ₹30 = ₹300; 15 books at ₹20 = ₹300 (₹10 less!) ✓.",
+        ans: "<div class='step-line'><b>Step 1 (Compare Both Scenarios):</b> Budget = ₹300 (fixed).<br>Originally bought <b>x books</b> ⇒ price/book = <b>300/x</b>.<br>With 5 more books ⇒ quantity = <b>(x + 5)</b> ⇒ new price/book = <b>300/(x + 5)</b> (lower!).</div><div class='step-line'><b>Step 2 (Frame &amp; Shrink Equation):</b> Higher Original Price − Lower New Price = ₹10:<br><b>300/x − 300/(x + 5) = 10</b> ⇒ divide by 10 first: <b>30/x − 30/(x + 5) = 1</b>.</div><div class='step-line'><b>Step 3 (Clear Denominators):</b> Multiply by x(x + 5): 30(x + 5) − 30x = x(x + 5) ⇒ 30x + 150 − 30x = x² + 5x ⇒ <b>x² + 5x − 150 = 0</b>.</div><div class='step-line'><b>Step 4 (Factorise &amp; Reality Check):</b> Split +5x as +15x − 10x ⇒ (x − 10)(x + 15) = 0.<br>Reject x = −15 (you cannot buy negative books!) ⇒ <b>x = 10 books</b> (Check: ₹300 ÷ 10 = ₹30 vs ₹300 ÷ 15 = ₹20, ₹10 less ✓!).</div><span class='ans-box'>10 books (at ₹30 each)</span>",
+        teacherNote: "<b>Exam Solving Points:</b><br>• <b>1. Budget ÷ Quantity Rule:</b> Total spend stays fixed at ₹300 — buying more books forces per-book price down, so <b>300/x</b> is ALWAYS larger than <b>300/(x + 5)</b>.<br>• <b>2. Divide by 10 Early:</b> Dividing 300/x − 300/(x + 5) = 10 by 10 gives tiny 30s and RHS = 1 immediately!<br>• <b>3. Clean Cancellation:</b> +30x and −30x cancel completely leaving x² + 5x − 150 = 0 (+15 &amp; −10). Reject −15 and check ₹30 − ₹20 = ₹10 ✓.",
         practice: { q: "Find the cost per book before and after.", ans: "Before: <b>₹30</b>; After: <b>₹20</b>." },
         steps: [
           {
-            badge: "Step 1: Define x & Two Scenarios",
-            html: "<div class='bb-factor-box'>Total Budget = <b>₹300</b><br>Scenario 1 (Original): Books = <b>x</b> ⇒ Price/book = <b>300 / x</b><br>Scenario 2 (What If): Books = <b>x + 5</b> ⇒ Price/book = <b>300 / (x + 5)</b></div>",
-            note: "Price per book = Total Budget ÷ Quantity. Buying more books reduces each book's price!",
-            speech: "Step 1: Let x be the original number of books bought. In Scenario 1, price per book equals 300 divided by x. If he buys 5 more books for the same 300 rupees, the new price equals 300 divided by x plus 5."
+            badge: "Define x & Break Into Two Scenarios",
+            html: "<div class='bb-factor-box'>Total Budget = <b>₹300</b> (fixed)<br>• <b>Scenario 1 (Original):</b> Books = <b>x</b> ⇒ Price/book = <b>300 / x</b><br>• <b>Scenario 2 (What If):</b> Books = <b>x + 5</b> ⇒ Price/book = <b>300 / (x + 5)</b><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Rule:</b> Total Budget ÷ Quantity = Price/book. Buying MORE books drops the price of each book!</div></div></div>",
+            note: "Setting up Scenario 1 (original) vs Scenario 2 (+5 books) makes choosing the larger price obvious.",
+            speech: "Let x be the original number of books bought. By Total Budget divided by Quantity, Scenario 1 has price per book equal to 300 divided by x. Buying 5 more books drops the price to 300 divided by x plus 5."
           },
           {
-            badge: "Step 2: Translate Clue 3 Into Equation",
-            html: "<div class='bb-factor-box'>Original Price − New Price = ₹10<br><b>300/x − 300/(x + 5) = 10</b></div>",
-            note: "Always subtract the LOWER new price from the HIGHER original price so the difference is +10.",
-            speech: "Step 2: Since the new price is 10 rupees less, subtract the lower new price from the higher original price: 300 divided by x, minus 300 divided by x plus 5, equals 10."
+            badge: "Translate Price Drop Into Equation",
+            html: "<div class='bb-factor-box'>Higher Original Price − Lower New Price = ₹10<br><span class='bb-ans-pill'>300/x − 300/(x + 5) = 10</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Sign Rule:</b> Put higher original price <b>300/x</b> FIRST so the ₹10 difference stays positive!</div></div></div>",
+            note: "Always put the smaller denominator fraction first so LHS is positive (+10).",
+            speech: "Since the new price is 10 rupees less, subtract the lower new price from the higher original price: 300 divided by x, minus 300 divided by x plus 5, equals 10."
           },
           {
-            badge: "Step 3: Clear Fractions & Form Quadratic",
-            html: "<div class='bb-factor-box'>Divide by 10: 30/x − 30/(x + 5) = 1<br>Multiply by x(x + 5): 30(x + 5) − 30x = x(x + 5)<br>30x + 150 − 30x = x² + 5x ⇒ <span class='bb-ans-pill'>x² + 5x − 150 = 0</span></div>",
-            note: "Dividing by 10 first shrinks 300 down to 30 immediately, making algebra effortless!",
-            speech: "Step 3: Divide all terms by 10 to get 30 divided by x minus 30 divided by x plus 5 equals 1. Multiply through by x into x plus 5. The 30 x terms cancel out, leaving x squared plus 5 x minus 150 equals zero."
+            badge: "Shrink by Dividing by 10 & Clear Fractions",
+            html: "<div class='bb-factor-box'>Divide every term by 10: <b>30/x − 30/(x + 5) = 1</b><br>Multiply by x(x + 5): 30(x + 5) − 30x = x(x + 5)<br>30x + 150 − 30x = x² + 5x ⇒ <span class='bb-ans-pill'>x² + 5x − 150 = 0</span><div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Time Saver:</b> Dividing by 10 first drops 300 to 30 and keeps multiplication small, while +30x and −30x cancel out!</div></div></div>",
+            note: "Simplifying coefficients early prevents arithmetic slips on 1500 vs 150.",
+            speech: "Divide all terms by 10 first to get 30 divided by x minus 30 divided by x plus 5 equals 1. Multiply through by x into x plus 5. The 30 x terms cancel out completely, leaving x squared plus 5 x minus 150 equals zero."
           },
           {
-            badge: "Step 4: Split Middle Term (+15 & −10)",
-            html: "<div class='bb-factor-box'>Product = −150 • Sum = +5 ⇒ Split as <b>+15x − 10x</b><br>x(x + 15) − 10(x + 15) = 0<br><b>(x − 10)(x + 15) = 0</b> ⇒ x = 10 or x = −15</div>",
-            note: "Set each bracket to zero: x = 10 or x = −15.",
-            speech: "Step 4: Split plus 5 x into plus 15 x minus 10 x, because 15 times minus 10 is minus 150. Factorising gives x minus 10 times x plus 15 equals zero, so x equals 10 or x equals minus 15."
+            badge: "Split Middle Term (+15 & −10) & Solve",
+            html: "<div class='bb-factor-box'>Product = −150 • Sum = +5 ⇒ Split: <b>+15x − 10x</b><br>x(x + 15) − 10(x + 15) = 0<br><b>(x − 10)(x + 15) = 0</b> ⇒ x = 10 or x = −15<div class='bb-detail-lines' style='margin-top:8px;'><div class='bb-detail-line'><b>Factor Check:</b> 15 × (−10) = −150 ✓ and 15 − 10 = +5 ✓</div></div></div>",
+            note: "Set each linear bracket to zero carefully: x − 10 = 0 gives x = 10, x + 15 = 0 gives x = −15.",
+            speech: "Split plus 5 x into plus 15 x minus 10 x, because 15 times minus 10 equals minus 150. Factorising gives x minus 10 times x plus 15 equals zero, so x equals 10 or x equals minus 15."
           },
           {
-            badge: "Step 5: Reality Check & Final Verdict",
-            html: "<div class='bb-factor-box'>Reject x = −15 (you cannot buy negative books!)<br>Valid Solution: <span class='bb-ans-pill'>x = 10 books</span></div><div class='bb-sub-ans'>Check: ₹300 ÷ 10 = ₹30/book • ₹300 ÷ 15 = ₹20/book (₹10 less ✓)</div>",
-            note: "Always verify your answer back against the story before boxing it in the exam!",
-            speech: "Step 5: Reject x equals minus 15 because the number of books cannot be negative. Therefore, he originally bought 10 books. Quick check: 300 divided by 10 is 30 rupees, and 300 divided by 15 is 20 rupees, an exact 10 rupee difference!"
+            badge: "Reality Check & Price Verification",
+            html: "<div class='bb-factor-box'>Reject x = −15 ❌ (book count cannot be negative)<br>Original Books Bought: <span class='bb-ans-pill'>x = 10 books</span></div><div class='bb-sub-ans'>Check: ₹300 ÷ 10 = ₹30/book • ₹300 ÷ 15 = ₹20/book (exact ₹10 less ✓)</div>",
+            note: "Checking per-book costs (₹30 − ₹20 = ₹10) confirms your answer back against the story!",
+            speech: "Reject x equals minus 15 because you cannot buy negative books. Therefore, he originally bought 10 books. Quick check: 300 divided by 10 is 30 rupees, and 300 divided by 15 is 20 rupees — an exact 10 rupee difference!"
           }
         ]
       },

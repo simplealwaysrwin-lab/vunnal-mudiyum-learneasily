@@ -80,7 +80,7 @@
     view: 'home', // home | maths | science | chapter | blueprint | formulas | bookmarks | papers | preview
     unitFilter: 'all',
     chapterId: null,
-    chapterTab: 'overview', // overview | exam | progress
+    chapterTab: 'exam', // overview | exam | progress
     overviewSub: 'formulas', // formulas | slides | flashcards | comics
     slideIdx: 0,
     slidePlaying: false,
@@ -124,7 +124,8 @@
     if (rawTab === 'concepts') return { chapterTab: 'overview', overviewSub: 'formulas' };
     if (rawTab === 'qa' || rawTab === 'exam') return { chapterTab: 'exam', overviewSub };
     if (rawTab === 'quiz' || rawTab === 'progress') return { chapterTab: 'progress', overviewSub };
-    return { chapterTab: 'overview', overviewSub };
+    if (rawTab === 'overview') return { chapterTab: 'overview', overviewSub };
+    return { chapterTab: 'exam', overviewSub };
   }
 
   function isOverviewSlidesOpen(chId) {
@@ -2082,7 +2083,7 @@
         state.flashFilter = 'all';
       }
       state.chapterId = param;
-      state.chapterTab = 'overview';
+      state.chapterTab = 'exam';
       state.overviewSub = 'formulas';
       state.partFilter = 'all';
       state.slidePlaying = false;

@@ -166,7 +166,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261230_v282';
+    const CURRENT_BUILD = '20261231_v285';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -828,6 +828,75 @@
     padding: 20px;
     margin-bottom: 20px;
     box-shadow: var(--shadow);
+  }
+  .lesson-header-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .lesson-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .lesson-hero-title {
+    width: 100%;
+    font-size: clamp(19px, 4.8vw, 23px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0 0 10px 0;
+    color: var(--text-main);
+    word-break: break-word;
+  }
+  .sam-long-sol-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    margin: 6px 0 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #93c5fd;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    color: #1d4ed8;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .sam-long-sol-toggle:hover {
+    border-color: #2563eb;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.15);
+  }
+  .sam-long-sol-toggle.is-open {
+    background: var(--bg-page);
+    border-color: var(--border);
+    color: var(--text-muted);
+  }
+  body.dark .sam-long-sol-toggle {
+    background: rgba(37, 99, 235, 0.18);
+    border-color: rgba(96, 165, 250, 0.45);
+    color: #93c5fd;
+  }
+  body.dark .sam-long-sol-toggle.is-open {
+    background: rgba(148, 163, 184, 0.12);
+    border-color: var(--border);
+    color: var(--text-muted);
+  }
+  @media (max-width: 680px) {
+    .guide-header-card {
+      padding: 14px 12px;
+      margin-bottom: 14px;
+    }
+    .lesson-header-actions .tab-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
   }
   .guide-tabs {
     display: flex;
@@ -5366,15 +5435,15 @@
 <script src="data_english_u7.js?v=20261124_v125"></script>
 <script src="data_english_writing.js?v=20261116_v84"></script>
 <script src="data_english_grammar.js?v=20261217_v235"></script>
-  <script src="data_maths_tm_u1.js?v=20261230_v282"></script>
+  <script src="data_maths_tm_u1.js?v=20261231_v285"></script>
 <script src="data_maths_tm_u2.js?v=20261220_v244"></script>
 <script src="data_maths_tm_u3.js?v=20261202_v167"></script>
-<script src="data_maths_tm_u4.js?v=20261230_v282"></script>
+<script src="data_maths_tm_u4.js?v=20261231_v285"></script>
 <script src="data_maths_tm_u5.js?v=20261204_v177"></script>
 <script src="data_maths_tm_u6.js?v=20261228_v265"></script>
 <script src="data_maths_tm_u7.js?v=20261126_v135"></script>
 <script src="data_maths_tm_u8.js?v=20261126_v135"></script>
-  <script src="data_maths_em_u1.js?v=20261230_v281"></script>
+  <script src="data_maths_em_u1.js?v=20261231_v285"></script>
 <script src="data_maths_em_u2.js?v=20261220_v244"></script>
 <script src="data_maths_em_u3.js?v=20261202_v167"></script>
 <script src="data_maths_em_u4.js?v=20261230_v281"></script>
@@ -9303,7 +9372,7 @@ function resumeLastVisitedLesson() {
     }
   }
 
-  let currentLessonPart = 'overview'; // 'overview' | 'exam' | 'progress'
+  let currentLessonPart = 'exam'; // 'overview' | 'exam' | 'progress'
   let currentSubSection = 'all';
   let lessonSearchQuery = '';
   let contentFontSize = 16;
@@ -9713,13 +9782,37 @@ function resumeLastVisitedLesson() {
     renderLessonGuide();
   }
 
+  window.__setAppHash = function(hashNoPound, usePush) {
+    const clean = String(hashNoPound || '').replace(/^[#/]+/, '');
+    const withPound = '#' + clean;
+    try {
+      if (usePush) history.pushState(null, '', withPound);
+      else history.replaceState(null, '', withPound);
+      window.__expectedSelfHash = clean;
+      window.__expectedSelfHashTs = Date.now();
+      return;
+    } catch (e) {}
+    try {
+      if (window.location.hash !== withPound) {
+        window.__expectedSelfHash = clean;
+        window.__expectedSelfHashTs = Date.now();
+        window.location.hash = clean;
+      }
+    } catch (err) {}
+  };
+
   function setLessonPart(part) {
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
     if (window.storyAudioPlayer) storyAudioPlayer.stop();
     if (window.continuousAudioPlayer) continuousAudioPlayer.stop();
     if (typeof stopStudentTipVoice === 'function') stopStudentTipVoice();
     currentLessonPart = (part === 'exam' || part === 'progress') ? part : 'overview';
+    formulaGuideExpanded = (currentLessonPart === 'overview');
     if (currentLessonPart !== 'overview') currentLessonViewMode = 'qa';
+    if (currentSubject && currentLesson) {
+      const partSuffix = (currentLessonPart === 'overview') ? '/overview' : (currentLessonPart === 'progress' ? '/progress' : '');
+      window.__setAppHash(`${currentSubject.id}/${currentLesson.id}${partSuffix}`, false);
+    }
     renderLessonGuide();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -10528,7 +10621,8 @@ function resumeLastVisitedLesson() {
     }
     resolveLessonData(currentLesson);
     try { if (currentSubject && currentLesson) { saveLastVisitedLesson(subId, lesId, currentSubject.name, currentLesson.title || currentLesson.unit || ''); } } catch(e) {}
-    currentLessonPart = (defaultFilter && defaultFilter !== 'all') ? 'exam' : 'overview';
+    window.samacheerOpenLongAns = {};
+    currentLessonPart = (opts && opts.part) ? opts.part : 'exam';
     currentSubSection = 'all';
     currentFilter = defaultFilter;
     lessonSearchQuery = '';
@@ -10538,12 +10632,7 @@ function resumeLastVisitedLesson() {
       currentStoryId = currentLesson.stories[0].id;
     }
     const targetHash = (defaultFilter && defaultFilter !== 'all') ? `${subId}/${lesId}/${defaultFilter}` : `${subId}/${lesId}`;
-    try {
-      if (opts && opts.skipPushState) history.replaceState(null, '', '#' + targetHash);
-      else history.pushState(null, '', '#' + targetHash);
-    } catch(e) {
-      if (!(opts && opts.skipPushState)) { try { window.location.hash = targetHash; } catch(err) {} }
-    }
+    window.__setAppHash(targetHash, !(opts && opts.skipPushState));
     const isEm = currentSubject && (currentSubject.id.endsWith('_em') || currentSubject.id === 'english');
     updateBreadcrumb([
       { name: isEm ? 'Home' : 'முகப்பு', action: 'goHome()' },
@@ -10606,12 +10695,9 @@ function resumeLastVisitedLesson() {
     const part3Sub = isEm ? 'Mock Test • Performance • Strengths & Weaknesses' : 'மாதிரித் தேர்வு • செயல்திறன் • பலம் & பலவீனம்';
     return `
       <div class="guide-header-card">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-          <div style="min-width:0; flex:1;">
-            <span class="unit-badge">${currentLesson.unit}</span>
-            <h2 style="font-size:22px; font-weight:800; margin-top:6px; word-break:break-word;">${currentLesson.title}</h2>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="lesson-header-top-row">
+          <span class="unit-badge">${currentLesson.unit}</span>
+          <div class="lesson-header-actions">
             <button class="tab-btn" onclick="selectSubject('${currentSubject.id}')" style="display:flex; align-items:center; gap:5px; background:var(--primary-light); color:var(--primary); font-weight:800;">
               ⬅ ${isEm ? 'Units' : (isTm ? 'அலகுகள்' : 'அலகுகள் (Units)')}
             </button>
@@ -10620,6 +10706,7 @@ function resumeLastVisitedLesson() {
             </button>
           </div>
         </div>
+        <h2 class="lesson-hero-title">${currentLesson.title}</h2>
 
         <div class="lesson-parts-tabs" role="tablist" aria-label="Lesson Sections">
           <button type="button" role="tab" aria-selected="${currentLessonPart === 'overview'}" class="part-tab-btn ${currentLessonPart === 'overview' ? 'active' : ''}" onclick="setLessonPart('overview')">
@@ -11728,6 +11815,9 @@ function resumeLastVisitedLesson() {
           const masterQNum = masterIdx >= 0 ? (masterIdx + 1) : (globalIdx + 1);
           const isFiltered = (currentFilter !== 'all') || (lessonSearchQuery && lessonSearchQuery.trim().length > 0) || (currentSubSection !== 'all');
           const displayQNum = isFiltered ? (globalIdx + 1) : masterQNum;
+          const isMapQ = isSocial && ((item.id && item.id.includes('map')) || (item.mark && (item.mark.includes('Map') || item.mark.includes('வரைபடம்'))));
+          const isLongQ = !isCheckpointsView && !isMapQ && isSamacheerLongQuestion(item);
+          const isLongOpen = Boolean(window.samacheerOpenLongAns && window.samacheerOpenLongAns[item.id]);
           return `
             <div class="qa-card" id="card_${item.id}">
               <div class="qa-header-bar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -11924,6 +12014,12 @@ function resumeLastVisitedLesson() {
                     </div>
                   </details>
                 ` : `
+                  ${isLongQ ? `
+                    <button type="button" id="longAnsToggleBtn_${item.id}" class="sam-long-sol-toggle ${isLongOpen ? 'is-open' : ''}" data-en="${(isEm || isEnglish) ? '1' : '0'}" aria-expanded="${isLongOpen ? 'true' : 'false'}" onclick="toggleSamacheerLongAns('${item.id}')">
+                      ${isLongOpen ? ((isEm || isEnglish) ? '🙈 Hide Answer &amp; Solution' : '🙈 விடை &amp; தீர்வை மறைக்க') : ((isEm || isEnglish) ? '👁 Show Answer &amp; Solution' : '👁 விடை &amp; தீர்வைக் காண்க')}
+                    </button>
+                    <div id="longAnsBody_${item.id}" class="sam-long-sol-body" style="display:${isLongOpen ? 'block' : 'none'};">
+                  ` : ''}
                   ${(item.type === '2m' || (item.mark && item.mark.includes('2'))) ? `
                     <div class="chalkboard-card">
                       <div class="chalkboard-slate">
@@ -12132,6 +12228,7 @@ function resumeLastVisitedLesson() {
                 `}
 
                 ${renderCommonMistakesBox(item, isEm || isEnglish, contentFontSize)}
+                ${isLongQ ? '</div>' : ''}
 
                 <!-- Doubt, Audio, and Public Exam Action Bar -->
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:10px; border-top:1px dashed var(--border);">
@@ -17544,6 +17641,36 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     if (toggleText) toggleText.innerText = anyClosed ? (isEm ? 'Collapse All' : 'அனைத்தையும் மூடுக') : (isEm ? 'Expand All' : 'அனைத்தையும் திறக்க');
   };
 
+  window.samacheerOpenLongAns = window.samacheerOpenLongAns || {};
+
+  function isSamacheerLongQuestion(item) {
+    if (!item) return false;
+    const t = String(item.type || '').trim().toLowerCase();
+    const mk = String(item.mark || '');
+    if (t === '4m' || t === '5m' || t === '7m' || t === '8m' || item.is8Mark) return true;
+    if (t === '1m' || t === '2m') return false;
+    if (/(?:4|5|7|8)/.test(mk)) return true;
+    const plainAns = String(item.ans || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    return plainAns.length >= 260;
+  }
+
+  window.toggleSamacheerLongAns = function(qId) {
+    window.samacheerOpenLongAns = window.samacheerOpenLongAns || {};
+    const body = document.getElementById('longAnsBody_' + qId);
+    const btn = document.getElementById('longAnsToggleBtn_' + qId);
+    const nextOpen = !window.samacheerOpenLongAns[qId];
+    window.samacheerOpenLongAns[qId] = nextOpen;
+    if (body) body.style.display = nextOpen ? 'block' : 'none';
+    if (btn) {
+      const isEn = btn.dataset.en === '1';
+      btn.classList.toggle('is-open', nextOpen);
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      btn.innerHTML = nextOpen
+        ? (isEn ? '🙈 Hide Answer &amp; Solution' : '🙈 விடை &amp; தீர்வை மறைக்க')
+        : (isEn ? '👁 Show Answer &amp; Solution' : '👁 விடை &amp; தீர்வைக் காண்க');
+    }
+  };
+
     window.toggleDetailedSolution = function(qId) {
     const body = document.getElementById('solBody_' + qId);
     const arrow = document.getElementById('solArrow_' + qId);
@@ -17610,6 +17737,9 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
     if (window.teacherAudioPlayer) teacherAudioPlayer.stop();
     if (window.blackboardPlayer) blackboardPlayer.stop();
     const rawHash = window.location.hash.replace(/^[#/]+/, '').trim();
+    if (window.__expectedSelfHash && rawHash === window.__expectedSelfHash && (Date.now() - (window.__expectedSelfHashTs || 0)) < 500) {
+      return;
+    }
     if (window.EnglishGrammarUI && typeof window.EnglishGrammarUI.stopVoice === 'function') window.EnglishGrammarUI.stopVoice();
     if (rawHash === 'english_grammar' || rawHash === 'eng_grammar' || rawHash === 'grammar' || rawHash.startsWith('english_grammar/') || rawHash.startsWith('eng_grammar/') || rawHash.startsWith('grammar/')) {
       const gParts = rawHash.split('/');
@@ -17778,9 +17908,12 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
             currentLessonPart = 'exam';
             currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
             const isSci = subId && subId.startsWith("science"); if (isSci && target === "5m") { currentFilter = "7m"; } else { currentFilter = target; }
-          } else {
+          } else if (target === 'overview') {
             currentLessonPart = 'overview';
-            currentLessonViewMode = 'qa'; formulaGuideExpanded = (currentLessonPart === 'overview');
+            currentLessonViewMode = 'qa'; formulaGuideExpanded = true;
+          } else {
+            currentLessonPart = 'exam';
+            currentLessonViewMode = 'qa'; formulaGuideExpanded = false;
           }
 
           if (currentLesson.stories && currentLesson.stories.length > 0) {

@@ -469,6 +469,11 @@ body.dark .cbse-direct-match {
   margin-bottom: 14px;
 }
 .chapter-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.chapter-hero-top > div:first-child { flex: 1 1 280px; min-width: 0; }
+@media (max-width: 680px) {
+  .chapter-hero-top { flex-direction: column; align-items: stretch; }
+  .chapter-hero-top > div:first-child { flex: none; width: 100%; }
+}
 .chapter-hero h2 { font-size: 20px; font-weight: 800; line-height: 1.25; margin-top: 6px; }
 .chapter-hero p { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
 .done-btn {

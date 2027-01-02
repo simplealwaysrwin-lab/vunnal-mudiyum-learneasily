@@ -1,4 +1,4 @@
-﻿// 10th Standard Science - Unit 1: Laws of Motion (English Medium)
+// 10th Standard Science - Unit 1: Laws of Motion (English Medium)
 // Tamil Nadu State Board Samacheer Kalvi Question Bank & Solutions
 
 const SCIENCE_EM_UNIT_1_DATA = {
@@ -401,7 +401,71 @@ const SCIENCE_EM_UNIT_1_DATA = {
           blackboard: {
             title: "Rocket Propulsion (Working & Principles)",
             engTitle: "Rocket Propulsion (Working & Principles)",
-            fullBoardImg: "images/sci_bb_rocket_propulsion.jpg"
+            fullBoardImg: "images/sci_bb_rocket_propulsion.jpg",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "📌 1. Underlying Scientific Principles",
+                badgeEn: "📌 1. Underlying Scientific Principles",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">Two Fundamental Principles</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      1. <b>Newton's Third Law of Motion:</b> For every action, there is an equal and opposite reaction.<br>
+                      2. <b>Law of Conservation of Linear Momentum:</b> Total linear momentum of a system remains constant when no external force acts on it.
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Rocket propulsion is based on two fundamental scientific principles: Newton's Third Law of Motion, and the Law of Conservation of Linear Momentum."
+              },
+              {
+                stepNum: 2,
+                badge: "🔥 2. Combustion & Downward Exhaust (Action)",
+                badgeEn: "🔥 2. Combustion & Downward Exhaust (Action)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">Propellant Burning & Gas Ejection</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • Rockets carry <b>propellant (fuel + oxidizer)</b> inside the combustion chamber.<br>
+                      • Upon ignition, the propellant burns violently to produce hot gases at extremely high temperature and pressure.<br>
+                      • These gases rush out downward through the exhaust nozzle at tremendous velocity (<b>Action</b>).
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Inside the combustion chamber, the propellant burns violently to produce hot high-pressure gases, which rush downward through the nozzle at tremendous speed. This downward gas ejection is the action."
+              },
+              {
+                stepNum: 3,
+                badge: "🚀 3. Upward Reaction Thrust",
+                badgeEn: "🚀 3. Upward Reaction Thrust",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">Newton's 3rd Law in Action</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • According to <b>Newton's Third Law</b>, the downward rushing exhaust gases exert an equal and opposite <b>upward thrust</b> on the rocket body (<b>Reaction</b>).<br>
+                      • This upward reaction force lifts the rocket off the launch pad into space.
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "According to Newton's Third Law, the downward rushing gases exert an equal and opposite upward thrust on the rocket body. This reaction force propels the rocket upwards."
+              },
+              {
+                stepNum: 4,
+                badge: "📈 4. Decreasing Mass, Escape Velocity & Diagram",
+                badgeEn: "📈 4. Decreasing Mass, Escape Velocity & Diagram",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">Conservation of Momentum & Escape Velocity</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • As the rocket ascends, fuel burns continuously, so the <b>total mass of the rocket decreases</b>.<br>
+                      • By conservation of momentum (<b>Mass × Velocity = constant</b>), as mass decreases, the <b>velocity increases continuously</b>.<br>
+                      • Eventually the rocket attains the required <b>escape velocity</b> to overcome Earth's gravity.
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "As fuel is consumed, the total mass of the rocket decreases gradually. By the law of conservation of momentum, as mass decreases, velocity increases continuously until the rocket attains escape velocity."
+              }
+            ]
           }
         }
       ]
@@ -456,7 +520,66 @@ const SCIENCE_EM_UNIT_1_DATA = {
           blackboard: {
             title: "Mass vs Weight (Chalkboard Summary)",
             engTitle: "Mass vs Weight (Chalkboard Summary)",
-            fullBoardImg: "images/sci_bb_mass_weight.jpg"
+            fullBoardImg: "images/sci_bb_mass_weight.jpg",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "📌 1. Definition (Mass vs Weight)",
+                badgeEn: "📌 1. Definition (Mass vs Weight)",
+                chalkHtml: `
+                  <div class="bb-compare-card" style="margin-top:6px;">
+                    <div class="bb-compare-title" style="color:#fde047; font-weight:800; font-size:14.5px; margin-bottom:8px;">📌 Definition</div>
+                    <div class="bb-compare-row bb-row-west" style="margin-bottom:8px;">
+                      <span class="bb-compare-badge-west" style="background:#0284c7; color:#f0f9ff; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">Mass</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">It is the quantity of matter contained in a body.</div>
+                    </div>
+                    <div class="bb-compare-row bb-row-east">
+                      <span class="bb-compare-badge-east" style="background:#16a34a; color:#f0fdf4; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">Weight</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">It is the gravitational pull exerted on a body (<b>W = mg</b>).</div>
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "First, Definition: Mass is the quantity of matter contained in a body. Weight is the gravitational pull exerted on a body, given by W equals m g."
+              },
+              {
+                stepNum: 2,
+                badge: "📌 2. Scalar vs Vector & Variation",
+                badgeEn: "📌 2. Scalar vs Vector & Variation",
+                chalkHtml: `
+                  <div class="bb-compare-card" style="margin-top:6px;">
+                    <div class="bb-compare-title" style="color:#fde047; font-weight:800; font-size:14.5px; margin-bottom:8px;">📌 Quantity Type & Constancy</div>
+                    <div class="bb-compare-row bb-row-west" style="margin-bottom:8px;">
+                      <span class="bb-compare-badge-west" style="background:#0284c7; color:#f0f9ff; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">Mass</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">• It is a <b>scalar quantity</b> (magnitude only).<br>• Remains <b>constant</b> everywhere in the universe.</div>
+                    </div>
+                    <div class="bb-compare-row bb-row-east">
+                      <span class="bb-compare-badge-east" style="background:#16a34a; color:#f0fdf4; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">Weight</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">• It is a <b>vector quantity</b> (magnitude and downward direction).<br>• <b>Varies</b> from place to place depending on acceleration due to gravity <b>g</b>.</div>
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Second, Mass is a scalar quantity and remains constant everywhere in the universe. Weight is a vector quantity directed downwards and varies from place to place depending on g."
+              },
+              {
+                stepNum: 3,
+                badge: "📌 3. SI Units, Instruments & Diagram",
+                badgeEn: "📌 3. SI Units, Instruments & Diagram",
+                chalkHtml: `
+                  <div class="bb-compare-card" style="margin-top:6px;">
+                    <div class="bb-compare-title" style="color:#fde047; font-weight:800; font-size:14.5px; margin-bottom:8px;">📌 SI Unit & Measuring Instrument</div>
+                    <div class="bb-compare-row bb-row-west" style="margin-bottom:8px;">
+                      <span class="bb-compare-badge-west" style="background:#0284c7; color:#f0f9ff; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">Mass</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">SI Unit: <b>Kilogram (kg)</b>. Measured using a <b>beam balance</b>.</div>
+                    </div>
+                    <div class="bb-compare-row bb-row-east">
+                      <span class="bb-compare-badge-east" style="background:#16a34a; color:#f0fdf4; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">Weight</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">SI Unit: <b>Newton (N)</b>. Measured using a <b>spring balance</b>.</div>
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Third, SI unit of mass is kilogram and it is measured using a beam balance. SI unit of weight is newton and it is measured using a spring balance."
+              }
+            ]
           }
         },
         {

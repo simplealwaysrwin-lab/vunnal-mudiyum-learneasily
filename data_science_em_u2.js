@@ -371,7 +371,78 @@ const SCIENCE_EM_UNIT_2_DATA = {
           blackboard: {
             title: "Myopia vs Hypermetropia (Revision Chalkboard)",
             engTitle: "Myopia vs Hypermetropia (Revision Chalkboard)",
-            fullBoardImg: "images/sci_bb_myopia_hypermetropia.jpg"
+            fullBoardImg: "images/sci_bb_myopia_hypermetropia.jpg",
+            fullBoardImages: [
+              "images/sci_bb_myopia_hypermetropia.jpg",
+              "images/sci_bb_myopia.jpg",
+              "images/sci_bb_hypermetropia.jpg"
+            ],
+            steps: [
+              {
+                stepNum: 1,
+                badge: "👁️ 1. Myopia (Short-sightedness) — Causes & Effect",
+                badgeEn: "👁️ 1. Myopia (Short-sightedness) — Causes & Effect",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">Myopia (Short-sightedness)</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • <b>Symptoms:</b> A person can see <b>nearby objects clearly</b>, but cannot see <b>distant objects</b> distinctly.<br>
+                      • <b>Causes:</b> Elongation of the eyeball or shortening (decrease) of focal length of the eye lens.<br>
+                      • <b>Effect:</b> Image of distant objects is formed <b>in front of the retina</b>.
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "First, Myopia or short-sightedness. A person with myopia can see nearby objects clearly, but cannot see distant objects distinctly. It is caused by elongation of the eyeball or shortening of the focal length of the eye lens. As a result, the image of distant objects is formed in front of the retina."
+              },
+              {
+                stepNum: 2,
+                badge: "🔎 2. Correction of Myopia (Concave Lens)",
+                badgeEn: "🔎 2. Correction of Myopia (Concave Lens)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">How Myopia is Corrected</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • <b>Corrective Lens:</b> Use a <b>Concave Lens (Diverging lens)</b> of suitable focal length.<br>
+                      • <b>Working:</b> It diverges the incoming parallel rays slightly before they enter the eye lens, shifting the image back onto the <b>retina</b>.<br>
+                      • <b>Power Formula:</b> <b>f = -d</b> (negative focal length and negative lens power).
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Myopia is corrected by using a concave or diverging lens of suitable focal length. It diverges incoming light rays so that the image forms accurately on the retina."
+              },
+              {
+                stepNum: 3,
+                badge: "👁️ 3. Hypermetropia (Long-sightedness) — Causes & Effect",
+                badgeEn: "👁️ 3. Hypermetropia (Long-sightedness) — Causes & Effect",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">Hypermetropia (Long-sightedness)</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • <b>Symptoms:</b> A person can see <b>distant objects clearly</b>, but cannot see <b>nearby objects</b> distinctly.<br>
+                      • <b>Causes:</b> Shortening of the eyeball or increase in focal length of the eye lens.<br>
+                      • <b>Effect:</b> Image of nearby objects is focused <b>behind the retina</b>.
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Next, Hypermetropia or long-sightedness. A person with hypermetropia can see distant objects clearly, but cannot see nearby objects distinctly. It is caused by shortening of the eyeball or increase in focal length of the eye lens. Hence, the image of nearby objects is focused behind the retina."
+              },
+              {
+                stepNum: 4,
+                badge: "🔎 4. Correction of Hypermetropia (Convex Lens) & Ray Diagram",
+                badgeEn: "🔎 4. Correction of Hypermetropia (Convex Lens) & Ray Diagram",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">How Hypermetropia is Corrected</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • <b>Corrective Lens:</b> Use a <b>Convex Lens (Converging lens)</b> of suitable focal length.<br>
+                      • <b>Working:</b> It converges rays from nearby objects so the eye lens brings them to a sharp focus right on the <b>retina</b>.<br>
+                      • <b>Quick Recall:</b> Myopia → <b>Concave</b> (distant unclear); Hypermetropia → <b>Convex</b> (nearby unclear).
+                    </div>
+                  </div>
+                `,
+                audioScriptEn: "Hypermetropia is corrected using a convex or converging lens of suitable focal length, which converges the rays to focus directly on the retina. Remember: Myopia uses a concave lens, while Hypermetropia uses a convex lens."
+              }
+            ]
           }
         }
       ]

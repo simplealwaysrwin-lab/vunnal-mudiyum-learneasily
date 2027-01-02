@@ -1,4 +1,4 @@
-﻿// 10-ஆம் வகுப்பு அறிவியல் - அலகு 1: இயக்க விதிகள் (Laws of Motion)
+// 10-ஆம் வகுப்பு அறிவியல் - அலகு 1: இயக்க விதிகள் (Laws of Motion)
 // தமிழ்நாடு அரசு சமச்சீர் கல்வி வினா-விடை வழிகாட்டி
 
 const SCIENCE_UNIT_1_DATA = {
@@ -264,7 +264,70 @@ const SCIENCE_UNIT_1_DATA = {
           blackboard: {
             title: "ராக்கெட் ஏவுதல் தத்துவம் (Rocket Propulsion)",
             engTitle: "Rocket Propulsion (Working & Principles)",
-            fullBoardImg: "images/sci_bb_rocket_propulsion_tm.jpg"
+            fullBoardImg: "images/sci_bb_rocket_propulsion_tm.jpg",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "📌 1. அடிப்படைத் தத்துவங்கள்",
+                badgeEn: "📌 1. Fundamental Principles",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">இரு முக்கிய அறிவியல் விதிகள்</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      1. <b>நியூட்டனின் மூன்றாம் இயக்க விதி:</b> ஒவ்வொரு வினைக்கும் சமமான எதிர்த்திசை எதிர்வினை உண்டு.<br>
+                      2. <b>நேர்க்கோட்டு உந்த மாறாக் கோட்பாடு:</b> புறவிசை இல்லாதபோது அமைப்பின் மொத்த உந்தம் மாறிலியாக இருக்கும்.
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "ராக்கெட் ஏவுதலில் இரு முக்கிய அறிவியல் விதிகள் பயன்படுகின்றன. ஒன்று, நியூட்டனின் மூன்றாம் இயக்க விதி. இரண்டு, நேர்க்கோட்டு உந்த மாறாக் கோட்பாடு."
+              },
+              {
+                stepNum: 2,
+                badge: "🔥 2. எரிபொருள் எரிதல் & கீழ்நோக்கிய வாயு வெளியேற்றம்",
+                badgeEn: "🔥 2. Combustion & Downward Exhaust",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">செயல்படும் முறை — வினை (Action)</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • ராக்கெட்டுகளில் உள்ள <b>எரிபொருள் (திட அல்லது திரவ)</b> எரியூட்டும் அறையில் எரிக்கப்படுகிறது.<br>
+                      • இதனால் மிக அதிக வெப்பநிலை மற்றும் அழுத்தத்தில் உருவாகும் வாயுக்கள் வால்பகுதி (Nozzle) வழியாக அதிவேகத்துடன் <b>கீழ்நோக்கி</b> வெளியேற்றப்படுகின்றன (<b>வினை - Action</b>).
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "ராக்கெட்டின் எரியூட்டும் அறையில் எரிபொருள் எரிக்கப்பட்டு, அதிக வெப்பநிலை வாயுக்கள் வால்பகுதி வழியாக அதிவேகத்துடன் கீழ்நோக்கி வெளியேற்றப்படுகின்றன. இதுவே வினை ஆகும்."
+              },
+              {
+                stepNum: 3,
+                badge: "🚀 3. மேல்நோக்கிய எதிர்விசை உந்துதல்",
+                badgeEn: "🚀 3. Upward Reaction Thrust",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">எதிர்வினை (Reaction Thrust)</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • நியூட்டனின் மூன்றாம் விதிப்படி, கீழ்நோக்கிச் செல்லும் வாயுக்கள் செலுத்தும் வினைக்குச் சமமான <b>எதிர்விசை (Reaction)</b> ராக்கெட்டின் மீது <b>மேல்நோக்கி</b> செயல்படுகிறது.<br>
+                      • இந்த மேல்நோக்கிய உந்துவிசை ராக்கெட்டை அதிவேகத்தில் முன்னோக்கி உந்தித் செலுத்துகிறது.
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "நியூட்டனின் மூன்றாம் விதிப்படி, கீழ்நோக்கிப் பாயும் வாயுக்கள் ராக்கெட்டின் மீது சமமான மேல்நோக்கிய எதிர்விசையைச் செலுத்துகின்றன. இதனால் ராக்கெட் அதிவேகத்தில் மேல்நோக்கிப் பறக்கிறது."
+              },
+              {
+                stepNum: 4,
+                badge: "📈 4. நிறை குறைதல், விடுபடு திசைவேகம் & வரைபடம்",
+                badgeEn: "📈 4. Decreasing Mass, Escape Velocity & Diagram",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">உந்த மாறாக் கோட்பாடு & விடுபடு திசைவேகம்</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • ராக்கெட் மேலே செல்லச் செல்ல எரிபொருள் எரிந்து அதன் <b>நிறை (Mass) படிப்படியாகக் குறைகிறது</b>.<br>
+                      • உந்த மாறாக் கோட்பாட்டின்படி (<b>நிறை × திசைவேகம் = மாறிலி</b>), நிறை குறையக் குறைய <b>திசைவேகம் தொடர்ந்து அதிகரிக்கிறது</b>.<br>
+                      • குறிப்பிட்ட உயரத்தில் புவியீர்ப்பு விசையிலிருந்து விடுபடத் தேவையான <b>விடுபடு திசைவேகத்தை (Escape velocity)</b> ராக்கெட் அடைகிறது.
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "ராக்கெட் மேலே செல்லச் செல்ல எரிபொருள் எரிந்து அதன் நிறை படிப்படியாகக் குறைகிறது. உந்த மாறாக் கோட்பாட்டின்படி நிறை குறையக் குறைய திசைவேகம் தொடர்ந்து அதிகரித்து, ராக்கெட் விடுபடு திசைவேகத்தை அடைகிறது."
+              }
+            ]
           }
         }
       ]
@@ -319,7 +382,66 @@ const SCIENCE_UNIT_1_DATA = {
           blackboard: {
             title: "நிறை vs எடை (Mass vs Weight)",
             engTitle: "Mass vs Weight (Chalkboard Summary)",
-            fullBoardImg: "images/sci_bb_mass_weight.jpg"
+            fullBoardImg: "images/sci_bb_mass_weight.jpg",
+            steps: [
+              {
+                stepNum: 1,
+                badge: "📌 1. வரையறை (நிறை vs எடை)",
+                badgeEn: "📌 1. Definition (Mass vs Weight)",
+                chalkHtml: `
+                  <div class="bb-compare-card" style="margin-top:6px;">
+                    <div class="bb-compare-title" style="color:#fde047; font-weight:800; font-size:14.5px; margin-bottom:8px;">📌 வரையறை</div>
+                    <div class="bb-compare-row bb-row-west" style="margin-bottom:8px;">
+                      <span class="bb-compare-badge-west" style="background:#0284c7; color:#f0f9ff; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">நிறை (Mass)</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">பொருளில் உள்ள பருப்பொருளின் அளவே நிறை ஆகும்.</div>
+                    </div>
+                    <div class="bb-compare-row bb-row-east">
+                      <span class="bb-compare-badge-east" style="background:#16a34a; color:#f0fdf4; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">எடை (Weight)</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">பொருளின் மீது செயல்படும் புவியீர்ப்பு விசையே எடை ஆகும் (<b>W = mg</b>).</div>
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "முதலில் வரையறை: பொருளில் உள்ள பருப்பொருளின் அளவே நிறை ஆகும். பொருளின் மீது செயல்படும் புவியீர்ப்பு விசையே எடை ஆகும், இதன் சமன்பாடு W சமம் m g."
+              },
+              {
+                stepNum: 2,
+                badge: "📌 2. இயற்பியல் அளவு & மாறுபாடு",
+                badgeEn: "📌 2. Scalar vs Vector & Variation",
+                chalkHtml: `
+                  <div class="bb-compare-card" style="margin-top:6px;">
+                    <div class="bb-compare-title" style="color:#fde047; font-weight:800; font-size:14.5px; margin-bottom:8px;">📌 அளவு வகை & மாறுபாடு</div>
+                    <div class="bb-compare-row bb-row-west" style="margin-bottom:8px;">
+                      <span class="bb-compare-badge-west" style="background:#0284c7; color:#f0f9ff; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">நிறை (Mass)</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">• இது எண்மதிப்பு மட்டுமே கொண்ட <b>ஸ்கேலார் அளவு</b>.<br>• இடத்திற்கு இடம் <b>மாறாது</b> (எங்கும் மாறிலி).</div>
+                    </div>
+                    <div class="bb-compare-row bb-row-east">
+                      <span class="bb-compare-badge-east" style="background:#16a34a; color:#f0fdf4; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">எடை (Weight)</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">• இது எண்மதிப்பும் திசையும் கொண்ட <b>வெக்டார் அளவு</b>.<br>• ஈர்ப்பு முடுக்கத்தைப் பொறுத்து இடத்திற்கு இடம் <b>மாறுபடும்</b>.</div>
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "இரண்டாவதாக, நிறை என்பது ஸ்கேலார் அளவு மற்றும் இடத்திற்கு இடம் மாறாது. எடை என்பது வெக்டார் அளவு மற்றும் ஈர்ப்பு முடுக்கத்தைப் பொறுத்து இடத்திற்கு இடம் மாறுபடும்."
+              },
+              {
+                stepNum: 3,
+                badge: "📌 3. SI அலகுகள் & வரைபடம்",
+                badgeEn: "📌 3. SI Units & Diagram",
+                chalkHtml: `
+                  <div class="bb-compare-card" style="margin-top:6px;">
+                    <div class="bb-compare-title" style="color:#fde047; font-weight:800; font-size:14.5px; margin-bottom:8px;">📌 SI அலகு & அளவிடும் கருவி</div>
+                    <div class="bb-compare-row bb-row-west" style="margin-bottom:8px;">
+                      <span class="bb-compare-badge-west" style="background:#0284c7; color:#f0f9ff; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">நிறை (Mass)</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">SI அலகு: <b>கிலோகிராம் (kg)</b>. இயற்பியல் தராசு மூலம் அளக்கப்படுகிறது.</div>
+                    </div>
+                    <div class="bb-compare-row bb-row-east">
+                      <span class="bb-compare-badge-east" style="background:#16a34a; color:#f0fdf4; font-size:12px; font-weight:800; padding:3px 8px; border-radius:4px;">எடை (Weight)</span>
+                      <div class="bb-compare-text" style="color:#ffffff; font-size:14px; line-height:1.6;">SI அலகு: <b>நியூட்டன் (N)</b>. சுருள்வில் தராசு மூலம் அளக்கப்படுகிறது.</div>
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "மூன்றாவதாக, நிறையின் SI அலகு கிலோகிராம், இயற்பியல் தராசால் அளக்கப்படுகிறது. எடையின் SI அலகு நியூட்டன், சுருள்வில் தராசால் அளக்கப்படுகிறது."
+              }
+            ]
           }
         },
         {

@@ -1,4 +1,4 @@
-﻿// 10-ஆம் வகுப்பு அறிவியல் - அலகு 2: ஒளியியல் (Optics)
+// 10-ஆம் வகுப்பு அறிவியல் - அலகு 2: ஒளியியல் (Optics)
 // தமிழ்நாடு அரசு சமச்சீர் கல்வி வினா-விடை வழிகாட்டி
 
 const SCIENCE_UNIT_2_DATA = {
@@ -274,7 +274,77 @@ const SCIENCE_UNIT_2_DATA = {
           blackboard: {
             title: "கிட்டப்பார்வை vs தூரப்பார்வை (Myopia vs Hypermetropia)",
             engTitle: "Myopia vs Hypermetropia (Revision Chalkboard)",
-            fullBoardImg: "images/sci_bb_myopia_hypermetropia.jpg"
+            fullBoardImg: "images/sci_bb_myopia_hypermetropia.jpg",
+            fullBoardImages: [
+              "images/sci_bb_myopia_hypermetropia.jpg",
+              "images/sci_bb_myopia.jpg",
+              "images/sci_bb_hypermetropia.jpg"
+            ],
+            steps: [
+              {
+                stepNum: 1,
+                badge: "👁️ 1. கிட்டப்பார்வை (மையோபியா - Myopia) — காரணங்கள்",
+                badgeEn: "👁️ 1. Myopia — Causes & Effect",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">கிட்டப்பார்வை (Myopia / Short-sightedness)</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • <b>அறிகுறி:</b> அருகிலுள்ள பொருள்களைத் தெளிவாகக் காண முடியும்; தொலைவிலுள்ள பொருள்களைத் தெளிவாகக் காண முடியாது.<br>
+                      • <b>காரணங்கள்:</b> விழிப்பாவை நீண்டு போதல் அல்லது கண் லென்சின் குவியத்தொலைவு குறைதல்.<br>
+                      • <b>விளைவு:</b> தொலைவிலுள்ள பொருளின் பிம்பம் விழித்திரைக்கு <b>முன்பாகவே</b> குவிக்கப்படுகிறது.
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "முதலில் கிட்டப்பார்வை அல்லது மையோபியா. இதனால் அருகிலுள்ள பொருள்களைத் தெளிவாகக் காண முடியும், ஆனால் தொலைவிலுள்ள பொருள்களைத் தெளிவாகக் காண முடியாது. விழிப்பாவை நீண்டு போவதாலும் கண் லென்சின் குவியத்தொலைவு குறைவதாலும் பிம்பம் விழித்திரைக்கு முன்பாகவே குவிக்கப்படுகிறது."
+              },
+              {
+                stepNum: 2,
+                badge: "🔎 2. கிட்டப்பார்வை சரிசெய்யும் முறை (குழி லென்சு)",
+                badgeEn: "🔎 2. Correction of Myopia (Concave Lens)",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">கிட்டப்பார்வையைச் சரிசெய்தல்</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • <b>சரிசெய்யும் லென்சு:</b> தகுந்த குவியத்தொலைவு கொண்ட <b>குழி லென்சு (Concave Lens)</b> பயன்படுத்தப்படுகிறது.<br>
+                      • <b>செயல்பாடு:</b> குழி லென்சு ஒளிக்கதிர்களைச் சிறிது விரித்து கண் லென்சிற்கு அனுப்புவதால், பிம்பம் சரியாக <b>விழித்திரையில் (Retina)</b> விழுகிறது.
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "தகுந்த குவியத்தொலைவு கொண்ட குழி லென்சைப் பயன்படுத்தி கிட்டப்பார்வைக் குறைபாட்டைச் சரிசெய்யலாம். குழி லென்சு ஒளிக்கதிர்களை விரித்து பிம்பத்தைச் சரியாக விழித்திரையில் விழச் செய்கிறது."
+              },
+              {
+                stepNum: 3,
+                badge: "👁️ 3. தூரப்பார்வை (ஹைப்பர்மெட்ரோபியா - Hypermetropia)",
+                badgeEn: "👁️ 3. Hypermetropia — Causes & Effect",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">தூரப்பார்வை (Hypermetropia / Long-sightedness)</div>
+                  <div class="bb-box-cyan">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • <b>அறிகுறி:</b> தொலைவிலுள்ள பொருள்களைத் தெளிவாகக் காண முடியும்; அருகிலுள்ள பொருள்களைத் தெளிவாகக் காண முடியாது.<br>
+                      • <b>காரணங்கள்:</b> விழிப்பாவை சுருங்குதல் அல்லது கண் லென்சின் குவியத்தொலைவு அதிகரித்தல்.<br>
+                      • <b>விளைவு:</b> அருகிலுள்ள பொருளின் பிம்பம் விழித்திரைக்குப் <b>பின்னே</b> குவிக்கப்படுகிறது.
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "அடுத்ததாகத் தூரப்பார்வை அல்லது ஹைப்பர்மெட்ரோபியா. இதனால் தொலைவிலுள்ள பொருள்களைத் தெளிவாகக் காண முடியும், ஆனால் அருகிலுள்ள பொருள்களைத் தெளிவாகக் காண முடியாது. விழிப்பாவை சுருங்குவதாலும் குவியத்தொலைவு அதிகரிப்பதாலும் பிம்பம் விழித்திரைக்குப் பின்னே குவிக்கப்படுகிறது."
+              },
+              {
+                stepNum: 4,
+                badge: "🔎 4. தூரப்பார்வை சரிசெய்யும் முறை (குவி லென்சு) & வரைபடம்",
+                badgeEn: "🔎 4. Correction of Hypermetropia (Convex Lens) & Diagram",
+                chalkHtml: `
+                  <div class="bb-line bb-title" style="color:#fde047; font-weight:800; font-size:15px; margin-bottom:8px;">தூரப்பார்வையைச் சரிசெய்தல்</div>
+                  <div class="bb-box-blue">
+                    <div class="bb-line" style="font-size:15px; color:#ffffff; line-height:1.7;">
+                      • <b>சரிசெய்யும் லென்சு:</b> தகுந்த குவியத்தொலைவு கொண்ட <b>குவி லென்சு (Convex Lens)</b> பயன்படுத்தப்படுகிறது.<br>
+                      • <b>செயல்பாடு:</b> குவி லென்சு அருகிலுள்ள ஒளிக்கதிர்களைக் குவிப்பதால், பிம்பம் சரியாக <b>விழித்திரையில் (Retina)</b> விழுகிறது.<br>
+                      • <b>நினைவுக் குறிப்பு:</b> கிட்டப்பார்வை → <b>குழி லென்சு</b>; தூரப்பார்வை → <b>குவி லென்சு</b>.
+                    </div>
+                  </div>
+                `,
+                audioScriptTa: "தகுந்த குவியத்தொலைவு கொண்ட குவி லென்சைப் பயன்படுத்தி தூரப்பார்வைக் குறைபாட்டைச் சரிசெய்யலாம். கிட்டப்பார்வைக்கு குழி லென்சும், தூரப்பார்வைக்கு குவி லென்சும் பயன்படுகின்றன என்பதை நினைவில் கொள்ளுங்கள்."
+              }
+            ]
           }
         }
       ]

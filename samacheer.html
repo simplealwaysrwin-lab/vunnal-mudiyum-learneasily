@@ -166,7 +166,7 @@
 <script>
   // Build tracker & Auto-Cache Invalidator for Instant Updates
   (function() {
-    const CURRENT_BUILD = '20261231_v285';
+    const CURRENT_BUILD = '20270102_v286';
     try {
       const prevBuild = localStorage.getItem('vm_build_ver');
       if (prevBuild && prevBuild !== CURRENT_BUILD) {
@@ -5454,12 +5454,12 @@
 <script src="data_maths_formulas_and_bb_upgrade.js?v=20261230_v281"></script>
 <script src="data_maths_10stage_coach.js?v=20261206_v184"></script>
 <script src="data_science_diagram_tips.js?v=20261220_v244"></script>
-<script src="data_science_u1.js?v=20261031_v31"></script>
-<script src="data_science_u2.js?v=20261031_v31"></script>
+<script src="data_science_u1.js?v=20270102_v286"></script>
+<script src="data_science_u2.js?v=20270102_v286"></script>
 <script src="data_science_u3.js?v=20261031_v31"></script>
 <script src="data_science_u4.js?v=20261031_v31"></script>
-<script src="data_science_em_u1.js?v=20261031_v31"></script>
-<script src="data_science_em_u2.js?v=20261031_v31"></script>
+<script src="data_science_em_u1.js?v=20270102_v286"></script>
+<script src="data_science_em_u2.js?v=20270102_v286"></script>
 <script src="data_science_em_u3.js?v=20261220_v244"></script>
 <script src="data_science_em_u4.js?v=20261031_v31"></script>
 <script src="data_social_u1.js?v=20261127_v140"></script>
@@ -12233,7 +12233,7 @@ function resumeLastVisitedLesson() {
                 <!-- Doubt, Audio, and Public Exam Action Bar -->
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:10px; border-top:1px dashed var(--border);">
                   <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                    ${((item.blackboard || item.isImportant || item.type === '5m' || item.type === '2m' || (item.mark && item.mark.includes('2'))) && item.type !== '1m') ? `
+                    ${((item.blackboard || item.isImportant || item.type === '5m' || item.type === '2m' || item.type === '4m' || item.type === '7m' || item.type === '8m' || (item.mark && item.mark.includes('2'))) && item.type !== '1m' && item.type !== 'tips') ? `
                     <button type="button" class="blackboard-btn" onclick="openBlackboardModal('${item.id}', 'steps')" title="${isEm || isEnglish ? 'Interactive Blackboard Demo (Step-by-step animation)' : 'கரும்பலகை அனிமேஷன் பாடம் (படிநிலைகளாகக் காண்க)'}">
                       <span>👨‍🏫</span>
                       <span>${isEm || isEnglish ? 'Teaching Mode (Blackboard)' : 'கற்பித்தல் முறை (கரும்பலகை)'}</span>
@@ -16388,19 +16388,35 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
       }
       if (!item && typeof currentSubject !== 'undefined' && currentSubject && currentSubject.lessons) {
         for (let l of currentSubject.lessons) {
+          if (typeof resolveLessonData === 'function' && (!l.questions || l.questions.length === 0)) {
+            resolveLessonData(l);
+          }
           if (l.questions) {
             item = l.questions.find(q => q.id === qId);
             if (item) break;
           }
         }
       }
+      if (!item && typeof findQuestionById === 'function') {
+        item = findQuestionById(qId);
+      }
       if (!item) return;
 
-      // If item doesn't have custom blackboard, generate one on the fly!
+      // If item doesn't have custom blackboard (or defines metadata/fullBoardImg without steps), generate steps on the fly!
       if (!item.blackboard) {
         item.blackboard = this.buildAutoBlackboard(item);
+      } else if (!Array.isArray(item.blackboard.steps) || item.blackboard.steps.length === 0) {
+        const autoBb = this.buildAutoBlackboard(item);
+        if (autoBb && Array.isArray(autoBb.steps) && autoBb.steps.length > 0) {
+          item.blackboard = Object.assign({}, autoBb, item.blackboard, { steps: autoBb.steps });
+        }
       }
-      if (!item.blackboard || !item.blackboard.steps || item.blackboard.steps.length === 0) return;
+      if (!item.blackboard) return;
+      if (!Array.isArray(item.blackboard.steps)) item.blackboard.steps = [];
+      const hasFullBoardVisual = !!(item.blackboard.fullBoardImg || (Array.isArray(item.blackboard.fullBoardImages) && item.blackboard.fullBoardImages.length > 0));
+      if (item.blackboard.steps.length === 0 && !hasFullBoardVisual && !item.ans && !item.ansTamil && !item.explanation && !item.diagramImg && !item.diagramSvg) {
+        return;
+      }
 
       const isEnglish = currentSubject && currentSubject.id === 'english';
       const isTamil = currentSubject && currentSubject.id === 'tamil';
@@ -16642,7 +16658,8 @@ text = text.replace(/Fe[₂2]\s*O[₃3]\s*[\u00B7\u22C5\.]\s*x\s*H[₂2]\s*O/gi,
                 let valB = '';
 
                 if (hasTopicCol && cells.length >= 3) {
-                  topic = cleanText(cells[0]).replace(/^\d+[\.\)]\s*/, '').trim();
+                  topic = cleanText(cells[0]).replace(/^\d+[\.\)]?\s*/, '').trim();
+                  if (/^\d+$/.test(topic)) topic = '';
                   valA = cells[1].trim();
                   valB = cells[2].trim();
                 } else if (cells.length >= 2) {
